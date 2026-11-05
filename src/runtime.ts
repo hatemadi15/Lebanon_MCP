@@ -3,7 +3,13 @@ import { createPgDb, type Db } from './data/db.js';
 import { MemoryCatalog } from './data/memory.js';
 import { PostgresCatalog } from './data/postgres.js';
 import type { CatalogRepository } from './data/repository.js';
-import { createApp } from './http/app.js';
+import { createApp, type AuthIntegration } from './http/app.js';
+import { PostgresAccountStore } from './data/accounts.js';
+import { createAuthServer } from './auth/server.js';
+import { MagicLinkProvider } from './auth/providers/magic-link.js';
+import { ResisAuthProvider } from './auth/providers/resis.js';
+import { DevConsoleEmailSender, DisabledEmailSender } from './auth/email.js';
+import type { EmailSender } from './auth/types.js';
 import { MemoryRateLimiter, PostgresRateLimiter, type RateLimiter } from './security/rate-limit.js';
 
 /** Wire the app from environment configuration (shared by the dev server and the Vercel entry). */
@@ -20,6 +26,19 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     catalog = MemoryCatalog.fromFixtureFile();
   }
   const rateLimiter: RateLimiter = db ? new PostgresRateLimiter(db) : new MemoryRateLimiter();
-  const app = createApp({ config, catalog, rateLimiter });
+
+  // Sign-in needs a database and a hashing secret; without them only the public catalog tools are served.
+  let auth: AuthIntegration | undefined;
+  let accounts: PostgresAccountStore | undefined;
+  if (db && config.HASH_SECRET) {
+    const email: EmailSender = config.EMAIL_TRANSPORT === 'dev-console' ? new DevConsoleEmailSender() : new DisabledEmailSender();
+    const providers = [
+      new MagicLinkProvider({ db, email, rateLimiter, hashSecret: config.HASH_SECRET, baseUrl: config.PUBLIC_BASE_URL, allowedDomains: config.authEmailDomains }),
+      new ResisAuthProvider(),
+    ];
+    auth = createAuthServer({ config, db, rateLimiter, providers, hashSecret: config.HASH_SECRET });
+    accounts = new PostgresAccountStore(db);
+  }
+  const app = createApp({ config, catalog, rateLimiter, auth, accounts });
   return { app, config, db };
 }

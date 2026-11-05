@@ -29,29 +29,42 @@ create table planner.oauth_clients (
   last_used_at timestamptz
 );
 
--- A pending sign-in started on /authorize, completed by magic link or code.
-create table planner.login_requests (
+-- An OAuth authorization request that passed validation on /authorize and is
+-- waiting for the person to sign in with one of the providers.
+create table planner.authorization_requests (
   id uuid primary key default gen_random_uuid(),
   browser_binding_hash bytea not null,    -- hash of a secret cookie set in the browser that started the flow
-  email_hash bytea not null,
-  email_domain text not null,
-  link_token_hash bytea not null unique,
-  otp_hash bytea not null,
   client_id text not null references planner.oauth_clients on delete cascade,
   redirect_uri text not null,
   code_challenge text not null,
   scope text not null,
   resource text not null,
   state text,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null,
+  consumed_at timestamptz
+);
+create index authorization_requests_expires_idx on planner.authorization_requests (expires_at);
+
+-- Magic-link provider: one e-mailed link + one-time code per sign-in attempt.
+create table planner.magic_links (
+  id uuid primary key default gen_random_uuid(),
+  authorization_request_id uuid not null references planner.authorization_requests on delete cascade,
+  email_hash bytea not null,
+  email_domain text not null,
+  link_token_hash bytea not null unique,
+  otp_hash bytea not null,
   attempts smallint not null default 0,
   created_at timestamptz not null default now(),
   expires_at timestamptz not null,
   consumed_at timestamptz
 );
-create index login_requests_expires_idx on planner.login_requests (expires_at);
+create index magic_links_request_idx on planner.magic_links (authorization_request_id);
+create index magic_links_email_idx on planner.magic_links (email_hash, created_at);
 
 create table planner.auth_codes (
   code_hash bytea primary key,
+  family_id uuid not null default gen_random_uuid(), -- tokens minted from this code; code reuse revokes them
   user_id uuid not null references planner.users on delete cascade,
   client_id text not null references planner.oauth_clients on delete cascade,
   redirect_uri text not null,
@@ -126,7 +139,7 @@ create policy saved_schedules_owner on planner.saved_schedules for all to planne
 do $$
 declare t text;
 begin
-  foreach t in array array['oauth_clients', 'login_requests', 'auth_codes', 'refresh_tokens', 'access_tokens', 'rate_limits'] loop
+  foreach t in array array['oauth_clients', 'authorization_requests', 'magic_links', 'auth_codes', 'refresh_tokens', 'access_tokens', 'rate_limits'] loop
     execute format('alter table planner.%I enable row level security', t);
     execute format('create policy %I on planner.%I for all to planner_app using (true) with check (true)', t || '_server', t);
     execute format('grant select, insert, update, delete on planner.%I to planner_app', t);
@@ -159,7 +172,7 @@ grant execute on function planner.current_user_id() to planner_app;
 create or replace function planner.purge_expired() returns void
   language sql security definer set search_path = planner, pg_temp
 as $$
-  delete from planner.login_requests where expires_at < now() - interval '1 day';
+  delete from planner.authorization_requests where expires_at < now() - interval '1 day';
   delete from planner.auth_codes where expires_at < now() - interval '1 day';
   delete from planner.access_tokens where expires_at < now() - interval '1 day';
   delete from planner.refresh_tokens where expires_at < now() - interval '1 day';
