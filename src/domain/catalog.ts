@@ -63,6 +63,10 @@ export function componentOf(section: Section, rule: LinkRule | undefined): strin
   return rule.components.includes(section.scheduleType) ? section.scheduleType : PRIMARY_COMPONENT;
 }
 
+/** Canonical section order: course key, then section code in natural order (E2 before E10). */
+export const compareSections = (a: Section, b: Section) =>
+  a.courseKey.localeCompare(b.courseKey) || a.section.localeCompare(b.section, 'en', { numeric: true });
+
 export function buildSnapshot(args: {
   institution: CatalogSnapshot['institution'];
   source: string;
@@ -71,9 +75,7 @@ export function buildSnapshot(args: {
   fetchedAt: string;
   sections: Section[];
 }): CatalogSnapshot {
-  const sections = [...args.sections].sort(
-    (a, b) => a.courseKey.localeCompare(b.courseKey) || a.section.localeCompare(b.section, 'en', { numeric: true }),
-  );
+  const sections = [...args.sections].sort(compareSections);
   return {
     institution: args.institution,
     source: args.source,

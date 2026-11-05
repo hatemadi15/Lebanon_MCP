@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { withUser } from '../src/data/db.js';
+import { createTestDb } from './pglite.js';
+
+describe('migrations and row-level security', () => {
+  it('applies cleanly and isolates saved schedules per user', async () => {
+    const { as } = await createTestDb();
+    const app = as('planner_app');
+    const [a] = await app.query<{ id: string }>(`select planner.upsert_user_by_email_hash($1, 'mail.aub.edu') as id`, [Buffer.from('a')]);
+    const [b] = await app.query<{ id: string }>(`select planner.upsert_user_by_email_hash($1, 'mail.aub.edu') as id`, [Buffer.from('b')]);
+    // Same e-mail hash -> same user.
+    const [a2] = await app.query<{ id: string }>(`select planner.upsert_user_by_email_hash($1, 'mail.aub.edu') as id`, [Buffer.from('a')]);
+    expect(a2!.id).toBe(a!.id);
+
+    await withUser(app, a!.id, (tx) =>
+      tx.query(`insert into planner.saved_schedules (institution, term_code, name, crns) values ('AUB','202710','mine',array['11341'])`),
+    );
+    await withUser(app, b!.id, (tx) =>
+      tx.query(`insert into planner.saved_schedules (institution, term_code, name, crns) values ('AUB','202710','theirs',array['11342'])`),
+    );
+
+    // A query with no WHERE clause still only sees the caller's rows.
+    const seenByA = await withUser(app, a!.id, (tx) => tx.query<{ name: string }>(`select name from planner.saved_schedules`));
+    expect(seenByA.map((r) => r.name)).toEqual(['mine']);
+
+    // No user context -> nothing visible.
+    expect(await app.query(`select * from planner.saved_schedules`)).toEqual([]);
+    expect(await app.query(`select * from planner.users`)).toEqual([]);
+
+    // A user cannot write rows for someone else.
+    await expect(
+      withUser(app, a!.id, (tx) =>
+        tx.query(`insert into planner.saved_schedules (user_id, institution, term_code, name, crns) values ($1,'AUB','202710','x',array['1'])`, [b!.id]),
+      ),
+    ).rejects.toThrow(/row-level security/);
+
+    // Deleting your own user removes your data and nobody else's.
+    await withUser(app, a!.id, (tx) => tx.query(`delete from planner.users where id = planner.current_user_id()`));
+    const left = await withUser(app, b!.id, (tx) => tx.query<{ name: string }>(`select name from planner.saved_schedules`));
+    expect(left.map((r) => r.name)).toEqual(['theirs']);
+  });
+
+  it('lets the app read the catalog but not write it', async () => {
+    const { as } = await createTestDb();
+    await as('planner_ingest').query(`insert into planner.terms (institution, code, name) values ('AUB','202710','Fall 2026-2027')`);
+    expect(await as('planner_app').query(`select code from planner.terms`)).toEqual([{ code: '202710' }]);
+    await expect(as('planner_app').query(`insert into planner.terms (institution, code, name) values ('AUB','202720','x')`)).rejects.toThrow(
+      /permission denied/,
+    );
+  });
+});
