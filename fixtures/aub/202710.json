@@ -1,0 +1,4317 @@
+{
+ "terms": [
+  {
+   "code": "202795",
+   "name": "Clubs 2026-2027",
+   "viewOnly": false
+  },
+  {
+   "code": "202772",
+   "name": "Online Fall 2 2026-2027",
+   "viewOnly": true
+  },
+  {
+   "code": "202771",
+   "name": "Online Fall 1 2026-2027",
+   "viewOnly": true
+  },
+  {
+   "code": "202720",
+   "name": "Spring 2026-2027",
+   "viewOnly": true
+  },
+  {
+   "code": "202710",
+   "name": "Fall 2026-2027",
+   "viewOnly": false
+  },
+  {
+   "code": "202699",
+   "name": "Executive 2026-2028",
+   "viewOnly": true
+  },
+  {
+   "code": "202695",
+   "name": "Clubs 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202675",
+   "name": "Online Summer 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202674",
+   "name": "Online Spring 2 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202673",
+   "name": "Online Spring 1 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202672",
+   "name": "Online Fall 2 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202671",
+   "name": "Online Fall 1 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202630",
+   "name": "Summer 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202620",
+   "name": "Spring 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202615",
+   "name": "Winter Session 2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202611",
+   "name": "Med I:Aug 11,2025- Jun 26,2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202610",
+   "name": "Fall 2025-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202599",
+   "name": "Executive 2025-2027",
+   "viewOnly": true
+  },
+  {
+   "code": "202575",
+   "name": "Online Summer 2024-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202574",
+   "name": "Online Spring 2 2024-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202573",
+   "name": "Online Spring 1 2024-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202572",
+   "name": "Online Fall 2 2024-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202571",
+   "name": "Online Fall 1 2024-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202530",
+   "name": "Summer 2024-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202520",
+   "name": "Spring 2024-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202515",
+   "name": "Winter Session 2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202510",
+   "name": "Fall 2024-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202499",
+   "name": "Executive 2024-2026",
+   "viewOnly": true
+  },
+  {
+   "code": "202475",
+   "name": "Online Summer 2023-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202474",
+   "name": "Online Spring 2 2023-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202473",
+   "name": "Online Spring 1 2023-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202472",
+   "name": "Online Fall 2 2023-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202471",
+   "name": "Online Fall 1 2023-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202450",
+   "name": "CEC Spring Term 2023 - 2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202430",
+   "name": "Summer 2023-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202420",
+   "name": "Spring 2023-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202415",
+   "name": "Winter Session 2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202410",
+   "name": "Fall 2023-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202399",
+   "name": "Executive 2023-2025",
+   "viewOnly": true
+  },
+  {
+   "code": "202392",
+   "name": "Progreen Spring 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202391",
+   "name": "Progreen Fall 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202375",
+   "name": "Online Summer 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202374",
+   "name": "Online Spring 2 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202373",
+   "name": "Online Spring 1 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202372",
+   "name": "Online Fall 2 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202371",
+   "name": "Online Fall 1 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202330",
+   "name": "Summer 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202320",
+   "name": "Spring 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202315",
+   "name": "Winter Session 2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202310",
+   "name": "Fall 2022-2023",
+   "viewOnly": true
+  },
+  {
+   "code": "202299",
+   "name": "Executive 2022-2024",
+   "viewOnly": true
+  },
+  {
+   "code": "202292",
+   "name": "Progreen Spring 2021-2022",
+   "viewOnly": true
+  },
+  {
+   "code": "202291",
+   "name": "Progreen Fall 2021-2022",
+   "viewOnly": true
+  },
+  {
+   "code": "202260",
+   "name": "CEC Summer Term 2021 - 2022",
+   "viewOnly": true
+  },
+  {
+   "code": "202250",
+   "name": "CEC Spring Term 2021 - 2022",
+   "viewOnly": true
+  },
+  {
+   "code": "202240",
+   "name": "CEC Fall Term 2021 - 2022",
+   "viewOnly": true
+  },
+  {
+   "code": "202230",
+   "name": "Summer 2021-2022",
+   "viewOnly": true
+  },
+  {
+   "code": "202220",
+   "name": "Spring 2021-2022",
+   "viewOnly": true
+  },
+  {
+   "code": "202210",
+   "name": "Fall 2021-2022",
+   "viewOnly": true
+  },
+  {
+   "code": "202195",
+   "name": "Clubs 2020-2021",
+   "viewOnly": true
+  },
+  {
+   "code": "202115",
+   "name": "Winter Session 2021",
+   "viewOnly": true
+  },
+  {
+   "code": "202110",
+   "name": "Fall 2020-2021",
+   "viewOnly": true
+  },
+  {
+   "code": "202095",
+   "name": "Clubs 2019-2020",
+   "viewOnly": true
+  },
+  {
+   "code": "202093",
+   "name": "Progreen Summer 2019-2020",
+   "viewOnly": true
+  },
+  {
+   "code": "202060",
+   "name": "CEC Summer Term 2019 - 2020",
+   "viewOnly": true
+  },
+  {
+   "code": "202050",
+   "name": "CEC Spring Term 2019 - 2020",
+   "viewOnly": true
+  },
+  {
+   "code": "202031",
+   "name": "Freshman Boost Camp 2019-2020",
+   "viewOnly": true
+  },
+  {
+   "code": "202030",
+   "name": "Summer 2019-2020",
+   "viewOnly": true
+  },
+  {
+   "code": "202020",
+   "name": "Spring 2019-2020(*)",
+   "viewOnly": true
+  },
+  {
+   "code": "202015",
+   "name": "Winter Session 2020",
+   "viewOnly": true
+  },
+  {
+   "code": "202010",
+   "name": "Fall 2019-2020",
+   "viewOnly": true
+  },
+  {
+   "code": "201995",
+   "name": "Clubs 2018-2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201993",
+   "name": "Progreen Summer 2018-2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201992",
+   "name": "Progreen Spring 2018-2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201960",
+   "name": "CEC Summer Term 2018 - 2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201950",
+   "name": "CEC Spring Term 2018 - 2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201930",
+   "name": "Summer 2018-2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201929",
+   "name": "Executive 2019-2020",
+   "viewOnly": true
+  },
+  {
+   "code": "201920",
+   "name": "Spring 2018-2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201915",
+   "name": "Winter Session 2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201913",
+   "name": "Med III:June 4, 2018-May 25,19",
+   "viewOnly": true
+  },
+  {
+   "code": "201910",
+   "name": "Fall 2018-2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201899",
+   "name": "Executive 2018-2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201895",
+   "name": "Clubs 2017-2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201893",
+   "name": "Progreen Summer 2017-2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201860",
+   "name": "CEC Summer Term 2017 - 2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201850",
+   "name": "CEC Spring Term 2017 - 2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201840",
+   "name": "CEC Fall Term 2017 - 2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201830",
+   "name": "Summer 2017-2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201829",
+   "name": "Executive 2018 - 2019",
+   "viewOnly": true
+  },
+  {
+   "code": "201820",
+   "name": "Spring 2017- 2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201815",
+   "name": "Winter Session 2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201810",
+   "name": "Fall 2017-2018",
+   "viewOnly": true
+  },
+  {
+   "code": "201795",
+   "name": "Clubs 2016-2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201793",
+   "name": "Progreen Summer 2016-2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201792",
+   "name": "Progreen Spring 2016-2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201760",
+   "name": "CEC Summer Term 2016 - 2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201750",
+   "name": "CEC Spring Term 2016 - 2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201740",
+   "name": "CEC Fall Term 2016 - 2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201730",
+   "name": "Summer 2016-2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201720",
+   "name": "Spring 2016-2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201714",
+   "name": "Med IV: Jun.6,16 -May 30,2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201713",
+   "name": "Med III: Jun.6, 16-May 30,2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201712",
+   "name": "Med II:Aug.12,16- Apr.28,2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201711",
+   "name": "Med I:Aug.16,2016- Jul.3,2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201710",
+   "name": "Fall 2016-2017",
+   "viewOnly": true
+  },
+  {
+   "code": "201660",
+   "name": "CEC Summer Term 2015 -2016",
+   "viewOnly": true
+  },
+  {
+   "code": "201650",
+   "name": "CEC Spring Term 2015 - 2016",
+   "viewOnly": true
+  },
+  {
+   "code": "201640",
+   "name": "CEC Fall Term 2015 - 2016",
+   "viewOnly": true
+  },
+  {
+   "code": "201630",
+   "name": "Summer 2015-2016",
+   "viewOnly": true
+  },
+  {
+   "code": "201620",
+   "name": "Spring 2015-2016",
+   "viewOnly": true
+  },
+  {
+   "code": "201610",
+   "name": "Fall 2015-2016",
+   "viewOnly": true
+  },
+  {
+   "code": "201599",
+   "name": "Executive 2015 - 2017",
+   "viewOnly": true
+  },
+  {
+   "code": "200930",
+   "name": "Summer 2008-2009",
+   "viewOnly": true
+  },
+  {
+   "code": "200910",
+   "name": "Fall 2008-2009",
+   "viewOnly": true
+  },
+  {
+   "code": "200810",
+   "name": "Fall 2007-2008",
+   "viewOnly": true
+  },
+  {
+   "code": "200530",
+   "name": "Summer 2004 - 2005",
+   "viewOnly": true
+  },
+  {
+   "code": "200210",
+   "name": "Fall 2001 - 2002",
+   "viewOnly": true
+  }
+ ],
+ "snapshot": {
+  "institution": "AUB",
+  "source": "AUB Banner public class schedule (fixture snapshot)",
+  "sourceUrl": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_dyn_sched",
+  "term": {
+   "code": "202710",
+   "name": "Fall 2026-2027",
+   "viewOnly": false
+  },
+  "fetchedAt": "2026-11-05T18:30:16Z",
+  "courses": [
+   {
+    "key": "ECON 212",
+    "subject": "ECON",
+    "number": "212",
+    "title": "Element. Macroeconomic Theory",
+    "credits": 3,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ]
+   },
+   {
+    "key": "EECE 230",
+    "subject": "EECE",
+    "number": "230",
+    "title": "Intro to Computation& Program.",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ]
+   },
+   {
+    "key": "MATH 201",
+    "subject": "MATH",
+    "number": "201",
+    "title": "Calculus & Analytical Geom.III",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ]
+   }
+  ],
+  "sections": [
+   {
+    "id": "202710:11168",
+    "termCode": "202710",
+    "crn": "11168",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E1",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicely Hall 318",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Pamela Nader"
+      ]
+     }
+    ],
+    "instructors": [
+     "Pamela Nader"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11175",
+    "termCode": "202710",
+    "crn": "11175",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E2",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Nicely Hall 327",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Raja Sabra"
+      ]
+     }
+    ],
+    "instructors": [
+     "Raja Sabra"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11176",
+    "termCode": "202710",
+    "crn": "11176",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E3",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Physics Building 329",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hassan Mansour"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Mansour"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11177",
+    "termCode": "202710",
+    "crn": "11177",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E4",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 321",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Pamela Nader"
+      ]
+     }
+    ],
+    "instructors": [
+     "Pamela Nader"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11178",
+    "termCode": "202710",
+    "crn": "11178",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E5",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 327",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Raja Sabra"
+      ]
+     }
+    ],
+    "instructors": [
+     "Raja Sabra"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11179",
+    "termCode": "202710",
+    "crn": "11179",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E6",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 212",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hassan Mansour"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Mansour"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11180",
+    "termCode": "202710",
+    "crn": "11180",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E7",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Physics Building 219",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Rabia Chaudhry"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rabia Chaudhry"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11181",
+    "termCode": "202710",
+    "crn": "11181",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E8",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Nicely Hall 202",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Raja Sabra"
+      ]
+     }
+    ],
+    "instructors": [
+     "Raja Sabra"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11182",
+    "termCode": "202710",
+    "crn": "11182",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E9",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 410",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Pamela Nader"
+      ]
+     }
+    ],
+    "instructors": [
+     "Pamela Nader"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11169",
+    "termCode": "202710",
+    "crn": "11169",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E10",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 410",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Rabia Chaudhry"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rabia Chaudhry"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11170",
+    "termCode": "202710",
+    "crn": "11170",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E11",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 105",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hassan Mansour"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Mansour"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11171",
+    "termCode": "202710",
+    "crn": "11171",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E12",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Physics Building 327",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Rabia Chaudhry"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rabia Chaudhry"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11172",
+    "termCode": "202710",
+    "crn": "11172",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E13",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Nicely Hall 414",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Rabia Chaudhry"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rabia Chaudhry"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11173",
+    "termCode": "202710",
+    "crn": "11173",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E14",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Elemer &Mamdouha Bobst Chem.Bg 101",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Rabia Chaudhry"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rabia Chaudhry"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11174",
+    "termCode": "202710",
+    "crn": "11174",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E15",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 321",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Pamela Nader"
+      ]
+     }
+    ],
+    "instructors": [
+     "Pamela Nader"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11183",
+    "termCode": "202710",
+    "crn": "11183",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "L1",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 620,
+      "location": "West Hall BATHISH",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ramzi Karam"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ramzi Karam"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11184",
+    "termCode": "202710",
+    "crn": "11184",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "L2",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "West Hall BATHISH",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ramzi Karam"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ramzi Karam"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11185",
+    "termCode": "202710",
+    "crn": "11185",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "L3",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Charles Hostler Student Center AUDITORIUM",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ranim Assi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ranim Assi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11341",
+    "termCode": "202710",
+    "crn": "11341",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "1",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Bechtel Engineering Building 204",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 302",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Louay Bazzi"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 20,
+     "remaining": -2,
+     "waitlistCapacity": 0,
+     "waitlistEnrolled": 0
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng. Computer Science & Engineering",
+     "Must be enrolled in one of the following Classifications: Junior Sophomore"
+    ]
+   },
+   {
+    "id": "202710:11344",
+    "termCode": "202710",
+    "crn": "11344",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "2",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Bechtel Engineering Building 204",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 215",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11345",
+    "termCode": "202710",
+    "crn": "11345",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "3",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Bechtel Engineering Building 204",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 217",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11346",
+    "termCode": "202710",
+    "crn": "11346",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "4",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Ray Irani Oxy Eng'g Complex 210-B",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hussein El Jlailaty",
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "Ray Irani Oxy Eng'g Complex 518",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Hussein El Jlailaty",
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11347",
+    "termCode": "202710",
+    "crn": "11347",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "5",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Ray Irani Oxy Eng'g Complex 210-B",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hussein El Jlailaty",
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 207",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Hussein El Jlailaty",
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11348",
+    "termCode": "202710",
+    "crn": "11348",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "6",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Bechtel Engineering Building 211",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hussein El Jlailaty",
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 213",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Hussein El Jlailaty",
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11349",
+    "termCode": "202710",
+    "crn": "11349",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "7",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Bechtel Engineering Building 211",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hussein El Jlailaty",
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "F"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "Ray Irani Oxy Eng'g Complex 312",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Hussein El Jlailaty",
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11350",
+    "termCode": "202710",
+    "crn": "11350",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "8",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Bechtel Engineering Building 203",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ibrahim Abou Faycal",
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 302",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Ibrahim Abou Faycal",
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11351",
+    "termCode": "202710",
+    "crn": "11351",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "9",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Bechtel Engineering Building 203",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ibrahim Abou Faycal",
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 201",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Ibrahim Abou Faycal",
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11342",
+    "termCode": "202710",
+    "crn": "11342",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "10",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Bechtel Engineering Building 211",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Rosette Maria Bichara",
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "Ray Irani Oxy Eng'g Complex 312",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Rosette Maria Bichara",
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:11343",
+    "termCode": "202710",
+    "crn": "11343",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "11",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": "Active Learning",
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Bechtel Engineering Building 211",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Rosette Maria Bichara",
+       "Louay Bazzi"
+      ]
+     },
+     {
+      "days": [
+       "F"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 413",
+      "scheduleType": "Lab",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Rosette Maria Bichara",
+     "Louay Bazzi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12139",
+    "termCode": "202710",
+    "crn": "12139",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E1",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Nicely Hall 327",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12150",
+    "termCode": "202710",
+    "crn": "12150",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E2",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 1020,
+      "end": 1070,
+      "location": "Nicely Hall 107",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Lara Baalbaki"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lara Baalbaki"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12161",
+    "termCode": "202710",
+    "crn": "12161",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E3",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Bliss Hall 105",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12169",
+    "termCode": "202710",
+    "crn": "12169",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E4",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Bliss Hall 205",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Razane Berjawi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Razane Berjawi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12170",
+    "termCode": "202710",
+    "crn": "12170",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E5",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 210",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Lina Rahhal"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lina Rahhal"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12171",
+    "termCode": "202710",
+    "crn": "12171",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E6",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 210",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Fida Nashef"
+      ]
+     }
+    ],
+    "instructors": [
+     "Fida Nashef"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12172",
+    "termCode": "202710",
+    "crn": "12172",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E7",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Physics Building 329",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Fida Nashef"
+      ]
+     }
+    ],
+    "instructors": [
+     "Fida Nashef"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12173",
+    "termCode": "202710",
+    "crn": "12173",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E8",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Physics Building 215",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Lina Rahhal"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lina Rahhal"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12174",
+    "termCode": "202710",
+    "crn": "12174",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E9",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 202",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hassan Yamani"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Yamani"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12140",
+    "termCode": "202710",
+    "crn": "12140",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E10",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 327",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12141",
+    "termCode": "202710",
+    "crn": "12141",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E11",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Bliss Hall 105",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12142",
+    "termCode": "202710",
+    "crn": "12142",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E12",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Physics Building 215",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12143",
+    "termCode": "202710",
+    "crn": "12143",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E13",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Bliss Hall 203",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12144",
+    "termCode": "202710",
+    "crn": "12144",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E14",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 1020,
+      "end": 1070,
+      "location": "Nicely Hall 322",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12145",
+    "termCode": "202710",
+    "crn": "12145",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E15",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 322",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12146",
+    "termCode": "202710",
+    "crn": "12146",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E16",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 327",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Lara Baalbaki"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lara Baalbaki"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12147",
+    "termCode": "202710",
+    "crn": "12147",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E17",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicely Hall 325",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ban Khayatt Saade"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ban Khayatt Saade"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12148",
+    "termCode": "202710",
+    "crn": "12148",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E18",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 322",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ban Khayatt Saade"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ban Khayatt Saade"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12149",
+    "termCode": "202710",
+    "crn": "12149",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E19",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Bliss Hall 205",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Lina Rahhal"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lina Rahhal"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12151",
+    "termCode": "202710",
+    "crn": "12151",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E20",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Bliss Hall 203",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Fida Nashef"
+      ]
+     }
+    ],
+    "instructors": [
+     "Fida Nashef"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12152",
+    "termCode": "202710",
+    "crn": "12152",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E21",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 1020,
+      "end": 1070,
+      "location": "Nicely Hall 212",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Lara Baalbaki"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lara Baalbaki"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12153",
+    "termCode": "202710",
+    "crn": "12153",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E22",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Bliss Hall 105",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Razane Berjawi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Razane Berjawi"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12154",
+    "termCode": "202710",
+    "crn": "12154",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E23",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Nicely Hall 108",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Zadour Khachadourian"
+      ]
+     }
+    ],
+    "instructors": [
+     "Zadour Khachadourian"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12155",
+    "termCode": "202710",
+    "crn": "12155",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E24",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 325",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ibrahim Nasr"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ibrahim Nasr"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12156",
+    "termCode": "202710",
+    "crn": "12156",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E25",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 325",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Fida Nashef"
+      ]
+     }
+    ],
+    "instructors": [
+     "Fida Nashef"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12157",
+    "termCode": "202710",
+    "crn": "12157",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E26",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Nicely Hall 322",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Fida Nashef"
+      ]
+     }
+    ],
+    "instructors": [
+     "Fida Nashef"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12158",
+    "termCode": "202710",
+    "crn": "12158",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E27",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 322",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Jana Attieh"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jana Attieh"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12159",
+    "termCode": "202710",
+    "crn": "12159",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E28",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Bliss Hall 205",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Mohamad Darwich"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mohamad Darwich"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12160",
+    "termCode": "202710",
+    "crn": "12160",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E29",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 318",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Mohamad Darwich"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mohamad Darwich"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12162",
+    "termCode": "202710",
+    "crn": "12162",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E30",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Physics Building 327",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Fida Nashef"
+      ]
+     }
+    ],
+    "instructors": [
+     "Fida Nashef"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12163",
+    "termCode": "202710",
+    "crn": "12163",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E31",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 210",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Zadour Khachadourian"
+      ]
+     }
+    ],
+    "instructors": [
+     "Zadour Khachadourian"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12164",
+    "termCode": "202710",
+    "crn": "12164",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E32",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Bliss Hall 205",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ibrahim Nasr"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ibrahim Nasr"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12165",
+    "termCode": "202710",
+    "crn": "12165",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E33",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Bliss Hall 105",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Dima Ismail"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dima Ismail"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12166",
+    "termCode": "202710",
+    "crn": "12166",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E34",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 325",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Mohamad Darwich"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mohamad Darwich"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12167",
+    "termCode": "202710",
+    "crn": "12167",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E35",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicely Hall 107",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hassan Yamani"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Yamani"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12168",
+    "termCode": "202710",
+    "crn": "12168",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E36",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 210",
+      "scheduleType": "Recitation",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Mohamad Darwich"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mohamad Darwich"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12175",
+    "termCode": "202710",
+    "crn": "12175",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L1",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Bliss Hall 203",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ayman Kachmar"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ayman Kachmar"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12179",
+    "termCode": "202710",
+    "crn": "12179",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L2",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Nicely Hall 211",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Elie Abdo"
+      ]
+     }
+    ],
+    "instructors": [
+     "Elie Abdo"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12180",
+    "termCode": "202710",
+    "crn": "12180",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L3",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "Bliss Hall 203",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hassan Yamani"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Yamani"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12181",
+    "termCode": "202710",
+    "crn": "12181",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L4",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Bliss Hall 203",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ban Khayatt Saade"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ban Khayatt Saade"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12182",
+    "termCode": "202710",
+    "crn": "12182",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L5",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 415",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Giuseppe Della Sala"
+      ]
+     }
+    ],
+    "instructors": [
+     "Giuseppe Della Sala"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12183",
+    "termCode": "202710",
+    "crn": "12183",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L6",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W"
+      ],
+      "start": 930,
+      "end": 1005,
+      "location": "Nicely Hall 211",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ban Khayatt Saade"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ban Khayatt Saade"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12184",
+    "termCode": "202710",
+    "crn": "12184",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L7",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Bliss Hall 203",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Colin Jahel"
+      ]
+     }
+    ],
+    "instructors": [
+     "Colin Jahel"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12185",
+    "termCode": "202710",
+    "crn": "12185",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L8",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Bliss Hall 203",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Bassam Shayya"
+      ]
+     }
+    ],
+    "instructors": [
+     "Bassam Shayya"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12186",
+    "termCode": "202710",
+    "crn": "12186",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L9",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 211",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Ahmad A Sabra"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ahmad A Sabra"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12176",
+    "termCode": "202710",
+    "crn": "12176",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L10",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Nicely Hall 415",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Mohamad Darwich"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mohamad Darwich"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12177",
+    "termCode": "202710",
+    "crn": "12177",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L11",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Bliss Hall 203",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Tamer Tlas"
+      ]
+     }
+    ],
+    "instructors": [
+     "Tamer Tlas"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:12178",
+    "termCode": "202710",
+    "crn": "12178",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L12",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Nicely Hall 415",
+      "scheduleType": "Lecture",
+      "startDate": "2026-08-31",
+      "endDate": "2026-12-18",
+      "instructors": [
+       "Hassan Yamani"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Yamani"
+    ],
+    "seats": null,
+    "restrictions": []
+   }
+  ],
+  "linkRules": [
+   {
+    "courseKey": "ECON 212",
+    "components": [
+     "Primary",
+     "Recitation"
+    ],
+    "basis": "inferred"
+   },
+   {
+    "courseKey": "MATH 201",
+    "components": [
+     "Primary",
+     "Recitation"
+    ],
+    "basis": "inferred"
+   }
+  ]
+ }
+}
