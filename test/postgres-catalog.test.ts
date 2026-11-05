@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadTermSnapshot, PostgresCatalog, replaceTermSnapshot } from '../src/data/postgres.js';
 import { MemoryCatalog } from '../src/data/memory.js';
-import { createTestDb } from './pglite.js';
+import { createTestDb } from '../src/data/pglite.js';
 import { loadFixture } from './helpers.js';
 
 describe('Postgres catalog', () => {

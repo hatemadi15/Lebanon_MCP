@@ -10,7 +10,7 @@ import { ResisAuthProvider } from '../src/auth/providers/resis.js';
 import { MemoryEmailSender } from '../src/auth/email.js';
 import { MemoryRateLimiter } from '../src/security/rate-limit.js';
 import { pkceChallenge, randomToken } from '../src/security/crypto.js';
-import { createTestDb } from './pglite.js';
+import { createTestDb } from '../src/data/pglite.js';
 import { loadFixture } from './helpers.js';
 
 const BASE = 'https://planner.test';

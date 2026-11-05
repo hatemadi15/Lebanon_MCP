@@ -68,7 +68,8 @@ describe('MCP over HTTP', () => {
     expect(check.missing_components).toEqual([]);
     expect(check.warnings.join(' ')).toMatch(/11341 .* full/);
 
-    const lone = data(await client.callTool({ name: 'check_conflicts', arguments: { term: '202710', crns: ['12175'] } }));
+    // Numeric term codes and CRNs are accepted too.
+    const lone = data(await client.callTool({ name: 'check_conflicts', arguments: { term: 202710, crns: [12175] } }));
     expect(lone.missing_components).toEqual(['MATH 201 needs a recitation section too.']);
 
     const gen = data(

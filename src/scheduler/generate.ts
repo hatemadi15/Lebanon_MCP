@@ -493,5 +493,6 @@ function tradeoffs(options: ScheduleOption[]): string[] {
   pick('Latest first class', (o) => o.metrics.earliestStart ?? 0, 'max', (v) => formatMinutes(v));
   pick('Earliest finish', (o) => o.metrics.latestEnd ?? 24 * 60, 'min', (v) => formatMinutes(v));
   pick('Most preferred instructors', (o) => o.metrics.preferredInstructorSections, 'max', (v) => `${v} section(s)`);
+  if (out.length === 0) out.push('These options are equally good on days, gaps, start and finish times; they differ only in which sections you take.');
   return out;
 }

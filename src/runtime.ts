@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { loadConfig, type Config } from './config.js';
 import { createPgDb, type Db } from './data/db.js';
 import { MemoryCatalog } from './data/memory.js';
@@ -16,7 +17,18 @@ import { MemoryRateLimiter, PostgresRateLimiter, type RateLimiter } from './secu
 export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
   const config: Config = loadConfig(env);
   let db: Db | undefined;
-  if (config.DATABASE_URL) db = await createPgDb(config.DATABASE_URL);
+  if (config.DATABASE_URL?.startsWith('pglite:')) {
+    // Local development only: in-process Postgres with the real migrations, seeded with the fixture.
+    if (config.NODE_ENV === 'production') throw new Error('pglite: databases are for local development only');
+    const { createTestDb } = await import('./data/pglite.js');
+    const { replaceTermSnapshot } = await import('./data/postgres.js');
+    const local = await createTestDb(config.DATABASE_URL.slice('pglite:'.length) || undefined);
+    const fixture = JSON.parse(readFileSync(new URL('../fixtures/aub/202710.json', import.meta.url), 'utf8'));
+    await replaceTermSnapshot(local.as('planner_ingest'), fixture.snapshot, fixture.terms);
+    db = local.as('planner_app');
+  } else if (config.DATABASE_URL) {
+    db = await createPgDb(config.DATABASE_URL);
+  }
 
   let catalog: CatalogRepository;
   if (config.CATALOG_SOURCE === 'postgres') {

@@ -373,7 +373,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     {
       title: 'Get saved schedules',
       description: 'List the schedules you saved (requires sign-in), optionally for one term.',
-      inputSchema: z.object({ term: z.string().regex(/^\d{6}$/).optional().describe('Term code to filter by.') }),
+      inputSchema: z.object({ term: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), z.string().regex(/^\d{6}$/)).optional().describe('Term code to filter by.') }),
       annotations: READ_ONLY,
       _meta: PRIVATE_META,
     },

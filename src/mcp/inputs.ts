@@ -36,10 +36,10 @@ export const TimeInput = z
     return m;
   });
 
-export const TermInput = z
-  .string()
-  .min(4)
-  .max(40)
+/** Accepts numbers too: AI clients often send codes like 202710 unquoted. */
+const numeric = (schema: z.ZodString) => z.preprocess((v) => (typeof v === 'number' && Number.isInteger(v) ? String(v) : v), schema);
+
+export const TermInput = numeric(z.string().min(4).max(40))
   .describe('Term code from list_terms (e.g. "202710") or its name (e.g. "Fall 2026-2027").');
 
 export const InstitutionInput = z.enum(['AUB', 'LAU']).default('AUB').describe('University. Only AUB data is available today.');
@@ -49,6 +49,6 @@ export const CourseInput = z
   .regex(/^\s*[A-Za-z]{2,5}\s*-?\s*\w{3,5}\s*$/, 'Use a course code like "EECE 230".')
   .describe('Course code, e.g. "EECE 230".');
 
-export const CrnInput = z.string().regex(/^\d{4,6}$/, 'CRNs are 4-6 digit numbers.');
+export const CrnInput = numeric(z.string().regex(/^\d{4,6}$/, 'CRNs are 4-6 digit numbers.'));
 
 export const NameInput = z.string().trim().min(1).max(80);

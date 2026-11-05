@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { withUser } from '../src/data/db.js';
-import { createTestDb } from './pglite.js';
+import { createTestDb } from '../src/data/pglite.js';
 
 describe('migrations and row-level security', () => {
   it('applies cleanly and isolates saved schedules per user', async () => {
