@@ -15,6 +15,10 @@ It is a **planning aid only**. It never registers anyone for courses, and every 
 
 Sign-in for saved schedules is live: a magic link or code is e-mailed from `signin@planner.purpigal.com`. The bundled fixtures are used by tests, previews and local development.
 
+**Credits.**
+- **Class timetables** (sections, times, seats, lecture–recitation pairings) come from [Resis](https://resis.org), built by René Adaimi, who shares its data with this planner through a read-only API.
+- **Program requirements and course descriptions** come from AUB's undergraduate catalogue and department websites, used with AUB's permission.
+
 ## Tools
 
 | Tool | Auth | What it does |
@@ -174,12 +178,12 @@ where institution = 'AUB' and code = '202720';
 
 AUB and LAU both publish their class schedules through public, login-free Ellucian Banner 8 pages (`www-banner.aub.edu.lb/pls/weba/…`, `banweb.lau.edu.lb/prod/…`).
 
-**Planned source: the Resis read-only API.** René Adaimi (Resis) offered a read-only API with a key, covering AUB (`uni=1`) and LAU (`uni=2`). Resis scrapes the same Banner pages; he confirmed he has no agreement with either university. Using his feed means one scraper instead of two, and it adds LAU and the lecture–recitation links. It does not add university permission.
+**Source: the Resis read-only API.** René Adaimi (Resis) offered a read-only API with a key, covering AUB (`uni=1`) and LAU (`uni=2`). Resis scrapes the same Banner pages; he confirmed he has no agreement with either university. Using his feed means one scraper instead of two, and it adds LAU and the lecture–recitation links. It does not add university permission.
 
 What we follow:
 - **Rate limit:** about 5 requests per minute; the client paces at 13 s.
 - **Caching:** a semester is downloaded only when its `lastUpdate` changes. The key goes only in the `Authorization` header.
-- **Attribution:** every response names Resis as the source.
+- **Attribution:** every timetable answer names Resis (resis.org) as its source, and the server asks the assistant to credit Resis when it presents sections or schedules. The website credits Resis and René Adaimi on the landing page, on the privacy page and in every page footer.
 
 What the data means for answers:
 - **Freshness:** Resis refreshes about 100 sections per hour. `data_as_of` is the semester's `lastUpdate`, which is the *newest* data, so each Resis answer carries a note that sections, and seats especially, can be hours out of date. Per-section timestamps are a requested addition.

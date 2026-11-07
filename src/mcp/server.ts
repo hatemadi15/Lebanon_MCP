@@ -106,7 +106,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         'includes source and data_as_of; mention them when relevant. For AUB program questions (technical electives, tracks, concentrations, ' +
         'focus areas, minors, General Education, course descriptions and prerequisites) use find_programs, get_program_requirements, ' +
         'get_course_info and search_catalogue (undergraduate catalogues and department websites), and search_courses with counts_for to see what is offered. ' +
-        'Course data comes from Resis, but this connector is Lebanon Course Planner, ' +
+        'Timetables (sections, times, seats) come from Resis (resis.org), built by René Adaimi: credit Resis when you present sections ' +
+        'or schedules. This connector is Lebanon Course Planner, ' +
         "not Resis, and it cannot see or change anyone's Resis or university account. Schedules saved with save_schedule are kept by this " +
         'planner only and do not show up in Resis or AUBsis. ' +
         NOT_REGISTRATION,
