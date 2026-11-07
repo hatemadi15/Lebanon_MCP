@@ -4,7 +4,7 @@ import { MemoryCatalog } from '../src/data/memory.js';
 import { PostgresAccountStore } from '../src/data/accounts.js';
 import { createApp } from '../src/http/app.js';
 import { createAuthServer } from '../src/auth/server.js';
-import { ClientRegistry, isCimdClientId, redirectUriMatches, validRedirectUri } from '../src/auth/clients.js';
+import { ClientRegistry, isCimdClientId, redirectUriMatches, validRedirectUri, type MetadataFetcher } from '../src/auth/clients.js';
 import { MagicLinkProvider } from '../src/auth/providers/magic-link.js';
 import { ResisAuthProvider } from '../src/auth/providers/resis.js';
 import { MemoryEmailSender } from '../src/auth/email.js';
@@ -18,18 +18,38 @@ const CLAUDE_CLIENT = 'https://claude.ai/oauth/mcp-oauth-client-metadata';
 const CLAUDE_CB = 'https://claude.ai/api/mcp/auth_callback';
 const SECRET = 'test-hash-secret-0123456789-0123456789-abcdef';
 
-async function setup() {
+const CHATGPT_CLIENT = 'https://chatgpt.com/oauth/client.json';
+const CHATGPT_CB = 'https://chatgpt.com/connector_platform_oauth_redirect';
+/** ChatGPT's published client metadata (fetched 2026-11-07): prefers private_key_jwt, also supports none. */
+const chatgptDocument = {
+  client_id: CHATGPT_CLIENT,
+  client_uri: 'https://chatgpt.com/',
+  redirect_uris: [CHATGPT_CB],
+  token_endpoint_auth_method: 'private_key_jwt',
+  token_endpoint_auth_methods_supported: ['none', 'private_key_jwt'],
+  grant_types: ['authorization_code', 'refresh_token'],
+  response_types: ['code'],
+  client_name: 'ChatGPT',
+  token_endpoint_auth_signing_alg: 'RS256',
+  jwks_uri: 'https://chatgpt.com/oauth/jwks.json',
+};
+
+async function setup(opts: { fetchMetadata?: MetadataFetcher } = {}) {
   const config = loadConfig({ NODE_ENV: 'test', PUBLIC_BASE_URL: BASE, HASH_SECRET: SECRET } as NodeJS.ProcessEnv);
   const { as, admin } = await createTestDb();
   const db = as('planner_app');
   const email = new MemoryEmailSender();
   const rateLimiter = new MemoryRateLimiter();
-  const clients = new ClientRegistry(db, async (url) => ({
-    client_id: url,
-    client_name: 'Claude',
-    redirect_uris: [CLAUDE_CB],
-    token_endpoint_auth_method: 'none',
-  }));
+  const clients = new ClientRegistry(
+    db,
+    opts.fetchMetadata ??
+      (async (url) => ({
+        client_id: url,
+        client_name: 'Claude',
+        redirect_uris: [CLAUDE_CB],
+        token_endpoint_auth_method: 'none',
+      })),
+  );
   const providers = [
     new MagicLinkProvider({ db, email, rateLimiter, hashSecret: SECRET, baseUrl: BASE, allowedDomains: ['mail.aub.edu'] }),
     new ResisAuthProvider(),
@@ -281,6 +301,28 @@ describe('magic-link sign-in and tokens', () => {
       expect(await admin.query(`select 1 from planner.${table}`)).toEqual([]);
     expect((await mcpCall(app, t.body.access_token, 'get_saved_schedules')).status).toBe(401);
     expect((await exchange(app, { grant_type: 'refresh_token', refresh_token: t.body.refresh_token, client_id: CLAUDE_CLIENT })).body.error).toBe('invalid_grant');
+  });
+
+  it("signs in ChatGPT through its client metadata document (prefers private_key_jwt, supports none)", async () => {
+    const fetchMetadata: MetadataFetcher = async (url) => (url === CHATGPT_CLIENT ? chatgptDocument : { client_id: url, redirect_uris: [CLAUDE_CB] });
+    const { app, email } = await setup({ fetchMetadata });
+    const s = await signIn(app, email, { clientId: CHATGPT_CLIENT, redirectUri: CHATGPT_CB });
+    expect(s.page).toContain('chatgpt.com');
+    expect(s.loc.origin + s.loc.pathname).toBe(CHATGPT_CB);
+    // ChatGPT exchanges the code as a public client (PKCE, no client authentication).
+    const tok = await exchange(app, { grant_type: 'authorization_code', code: s.loc.searchParams.get('code')!, code_verifier: s.verifier, redirect_uri: CHATGPT_CB, client_id: CHATGPT_CLIENT, resource: `${BASE}/mcp` });
+    expect(tok.status).toBe(200);
+    expect((await mcpCall(app, tok.body.access_token, 'get_saved_schedules')).status).toBe(200);
+  });
+
+  it('refuses a client metadata document that can only use client authentication', async () => {
+    const confidential = { ...chatgptDocument, token_endpoint_auth_methods_supported: ['private_key_jwt'] };
+    const { app } = await setup({ fetchMetadata: async () => confidential });
+    const res = await app.fetch(
+      new Request(authorizeUrl({ response_type: 'code', client_id: CHATGPT_CLIENT, redirect_uri: CHATGPT_CB, code_challenge: pkceChallenge(randomToken()), code_challenge_method: 'S256' })),
+    );
+    expect(res.status).toBe(400);
+    expect(await res.text()).toContain('Only public clients');
   });
 
   it('keeps the Resis provider disabled', async () => {
