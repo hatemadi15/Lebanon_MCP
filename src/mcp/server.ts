@@ -178,6 +178,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       let onlyCourses = a.courses?.map(normalizeCourseKey);
       let onlyPatterns: string[] | undefined;
       let countsFor: Record<string, unknown> | undefined;
+      let preferred: string[] = [];
       if (a.counts_for) {
         const store = deps.catalogues?.[a.institution];
         if (!store) return fail(noCatalogue(a.institution));
@@ -196,6 +197,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         }
         onlyCourses = onlyCourses ? onlyCourses.filter((c) => cf.courses.includes(c)) : cf.courses;
         onlyPatterns = a.courses ? undefined : cf.patterns;
+        // With no query, show the department's own courses first (EECE before ACCT and BIOL for CCE).
+        if (!a.query.trim()) preferred = store.primarySubjects(cf.page.id);
         countsFor = {
           program: cf.program ?? cf.page.title,
           department: cf.page.title,
@@ -208,7 +211,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           note: CATALOGUE_NOTE,
         };
       }
-      const hits = await catalog.searchCourses(
+      const found = await catalog.searchCourses(
         a.institution,
         term.code,
         a.query,
@@ -223,8 +226,18 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           onlyCourses,
           onlyPatterns,
         },
-        a.limit,
+        countsFor ? 1000 : a.limit,
       );
+      const rank = (key: string) => {
+        const i = preferred.indexOf(key.split(' ')[0]!);
+        return i < 0 ? preferred.length : i;
+      };
+      const hits = found
+        .map((h, i) => ({ h, i }))
+        .sort((x, y) => rank(x.h.course.key) - rank(y.h.course.key) || x.i - y.i)
+        .map((x) => x.h)
+        .slice(0, a.limit);
+      if (countsFor) countsFor.offered_this_term = found.length;
       return json({
         ...provenance(term),
         counts_for: countsFor,
