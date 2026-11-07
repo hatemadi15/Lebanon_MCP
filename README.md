@@ -164,6 +164,8 @@ where institution = 'AUB' and code = '202720';
 - **Row-level security.** User tables are protected per user (`planner.current_user_id()`, set per transaction). The app connects as a least-privilege `planner_app` role, and one narrow `SECURITY DEFINER` function handles find-or-create at sign-in. The schema is private, so Supabase's REST API does not expose it.
 - **Input validation.** Every tool input is validated with zod (lengths, formats, enums). Request bodies are capped at 256 KB.
 - **Rate limits.** There are per-IP limits (hashed bucket keys) and per-user limits on `/mcp`, plus separate limits on `/authorize`, `/token`, `/register`, magic-link sends (per address and per IP) and code attempts (5 per link).
+  - Per-IP limits are generous on purpose (e.g. 1,200 tool calls a minute, 150 sign-in e-mails per 15 minutes). Tool, token and registration requests come from Claude's and ChatGPT's servers on behalf of many students, and students on campus Wi-Fi share a few public addresses.
+  - The limits per user, per e-mail address (3 sign-in e-mails per 15 minutes) and per sign-in attempt protect individuals.
 - **Logs** carry path, status, JSON-RPC method, tool name and timing. They never contain IPs, e-mails, tokens, query strings or bodies.
 - **`delete_my_data`** deletes the user row. Saved schedules, codes and tokens cascade, and the user's magic-link records are removed.
 - **Headers.** Origin allowlist on `/mcp`; `frame-ancestors 'none'`, `no-referrer` and `no-store` on auth pages.

@@ -41,7 +41,11 @@ const EnvSchema = z.object({
   /** User-Agent pattern that identifies ChatGPT, which wants tool-level auth challenges instead of HTTP 401. */
   CHATGPT_UA_PATTERN: z.string().default('openai|chatgpt'),
 
-  RATE_LIMIT_PER_MINUTE_IP: z.coerce.number().int().positive().default(120),
+  /**
+   * Per IP address. Tool calls come from Claude's and ChatGPT's servers, so one IP stands for many
+   * students at once: this guards against floods, not individuals (RATE_LIMIT_PER_MINUTE_USER does).
+   */
+  RATE_LIMIT_PER_MINUTE_IP: z.coerce.number().int().positive().default(1200),
   RATE_LIMIT_PER_MINUTE_USER: z.coerce.number().int().positive().default(60),
 
   /** Banner ingestion is OFF unless explicitly enabled (see README "Data source and terms"). */
