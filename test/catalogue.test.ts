@@ -136,6 +136,11 @@ describe('bundled AUB 2026-27 catalogue', () => {
     expect(cce.courses.length).toBeGreaterThan(100);
   });
 
+  it("knows a department's own subjects, to list its courses first", () => {
+    expect(store.primarySubjects('msfea-dece')[0]).toBe('EECE');
+    expect(store.primarySubjects('fas-dcs')[0]).toBe('CMPS');
+  });
+
   it('knows where a course counts and searches text', () => {
     expect(store.listedIn('CMPS 214').some((x) => x.section.heading === 'Minor in Computer Science')).toBe(true);
     expect(store.search('machine learning', { kind: 'course', limit: 5 }).map((h) => h.course!.code)).toContain('CMPS 261');
@@ -175,6 +180,7 @@ describe('catalogue tools over MCP', () => {
     const { data } = await call('search_courses', { term: '202720', query: '', counts_for: { program: 'Minor in Computer Science', kind: 'minor' } });
     expect(data.results.map((r: any) => r.course)).toEqual(['CMPS 214']);
     expect(data.counts_for.lists).toContain('Minor in Computer Science');
+    expect(data.counts_for.offered_this_term).toBe(1);
   });
 
   it('describes a course, where it counts and where it is offered', async () => {

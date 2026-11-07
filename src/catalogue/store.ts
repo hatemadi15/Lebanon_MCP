@@ -97,6 +97,11 @@ export class CatalogueStore {
     }
   }
 
+  /** The subjects a page names most, e.g. ["EECE", "CMPS"] for the ECE department. */
+  primarySubjects(pageId: string, n = 2): string[] {
+    return (this.subjectsByPage.get(pageId) ?? []).slice(0, n);
+  }
+
   get meta() {
     const { institution, year, title, url, fetchedAt, notice } = this.data;
     return { institution, year, title, url, fetchedAt, notice };
