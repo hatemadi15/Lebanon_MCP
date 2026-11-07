@@ -1,6 +1,6 @@
 import { Hono, type Context } from 'hono';
 import type { Db } from '../../data/db.js';
-import { escapeHtml } from '../../http/pages.js';
+import { escapeHtml, icon, orList } from '../../http/pages.js';
 import { hmac, randomOtp, randomToken, safeEqual, sha256 } from '../../security/crypto.js';
 import type { RateLimiter } from '../../security/rate-limit.js';
 import type { AuthProvider, EmailSender, PendingAuthorization, ProviderHost } from '../types.js';
@@ -16,6 +16,8 @@ export interface MagicLinkOptions {
   baseUrl: string;
   /** Exact e-mail domains allowed to sign in, e.g. ["mail.aub.edu", "aub.edu.lb"]. */
   allowedDomains: string[];
+  /** The address sign-in e-mails come from, named in the "check your Junk folder" hint. */
+  senderAddress?: string;
 }
 
 export function normalizeEmail(raw: string): { email: string; domain: string } | null {
@@ -45,23 +47,40 @@ export class MagicLinkProvider implements AuthProvider {
     return this.o.email.configured && this.o.allowedDomains.length > 0;
   }
 
-  renderStart(p: PendingAuthorization): string {
+  renderStart(p: PendingAuthorization, prefill = ''): string {
     return `<form method="post" action="/auth/magic-link/start">
 <input type="hidden" name="ar" value="${escapeHtml(p.id)}">
-<label for="email">University e-mail</label>
-<input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@${escapeHtml(this.o.allowedDomains[0] ?? 'university.edu')}">
-<button type="submit">E-mail me a sign-in link</button>
-<p class="small">Allowed: ${this.o.allowedDomains.map((d) => '@' + escapeHtml(d)).join(', ')}. No password needed.</p>
+<label for="email">University email</label>
+<input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="you@${escapeHtml(this.o.allowedDomains[0] ?? 'university.edu')}"${prefill ? ` value="${escapeHtml(prefill)}"` : ''}>
+<button type="submit" data-busy="Sending…">Send me a code</button>
+<p class="hint">Use your ${this.domainList()} address. No password needed.</p>
 </form>`;
   }
 
-  private codeForm(arId: string, error?: string) {
-    return `<form method="post" action="/auth/magic-link/code">
+  private domainList() {
+    return orList(this.o.allowedDomains.map((d) => '@' + escapeHtml(d)));
+  }
+
+  private junkNote() {
+    const from = this.o.senderAddress ? ` It comes from <strong>${escapeHtml(this.o.senderAddress)}</strong>.` : '';
+    return `<div class="note">${icon('mail')}<span>Not in your inbox? Check your Junk or Spam folder.${from}</span></div>`;
+  }
+
+  /** Step 2: enter the code. `email` is only known right after sending (it is never stored). */
+  private codePage(arId: string, o: { email?: string; error?: string } = {}) {
+    const sentTo = o.email ? `We sent a 6-digit code to <strong>${escapeHtml(o.email)}</strong>.` : 'We sent a 6-digit code to your university email.';
+    return `<p class="eyebrow">Step 2 of 2</p>
+<h1>Check your email</h1>
+<p>${sentTo} Enter it below, or open the link in the email on this browser.</p>
+<form method="post" action="/auth/magic-link/code">
 <input type="hidden" name="ar" value="${escapeHtml(arId)}">
+${o.error ? `<div class="alert" role="alert">${icon('alert')}<span>${escapeHtml(o.error)}</span></div>` : ''}
 <label for="code">6-digit code</label>
-<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
-${error ? `<p class="err">${escapeHtml(error)}</p>` : ''}
-<button type="submit">Continue</button></form>`;
+<input id="code" class="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus>
+<button type="submit" data-busy="Signing in…">Sign in</button>
+<p class="hint">The code works for 10 minutes, and only in this browser.</p>
+</form>
+${this.junkNote()}`;
   }
 
   routes(host: ProviderHost): Hono {
@@ -73,9 +92,20 @@ ${error ? `<p class="err">${escapeHtml(error)}</p>` : ''}
       host.page(
         c,
         'Sign-in expired',
-        `<h1>This sign-in can't continue here</h1><p>Sign-in links and codes only work in the same browser where you started, for 10 minutes.
-Go back to that window and type the 6-digit code from the e-mail, or start again from Claude or ChatGPT.</p>`,
+        `<div class="status bad">${icon('clock')}</div>
+<h1>This sign-in can't continue here</h1>
+<p>Codes and links only work in the browser where you started, and only for 10 minutes.</p>
+<p>Go back to that window and enter the code from the email, or start again from Claude or ChatGPT.</p>`,
         400,
+      );
+    const slowDown = (c: Context) =>
+      host.page(
+        c,
+        'Slow down',
+        `<div class="status bad">${icon('clock')}</div>
+<h1>Slow down a little</h1>
+<p>Too many tries. Wait a few minutes, then start again from Claude or ChatGPT.</p>`,
+        429,
       );
 
     app.post('/start', async (c) => {
@@ -83,21 +113,31 @@ Go back to that window and type the 6-digit code from the e-mail, or start again
       const arId = String(form.ar ?? '');
       const pending = await host.getPending(c, arId);
       if (!pending) return expired(c);
-      if (await over(host.bucket('ml-start-ip', ip(c)), 10, 900))
-        return host.page(c, 'Slow down', '<h1>Too many attempts</h1><p>Please wait a few minutes.</p>', 429);
+      if (await over(host.bucket('ml-start-ip', ip(c)), 10, 900)) return slowDown(c);
 
       const parsed = normalizeEmail(String(form.email ?? ''));
       if (!parsed || !this.o.allowedDomains.includes(parsed.domain)) {
         return host.page(
           c,
           'Sign in',
-          `<h1>Use your university e-mail</h1><p class="err">Only ${this.o.allowedDomains.map((d) => '@' + escapeHtml(d)).join(', ')} addresses can sign in.</p>${this.renderStart(pending)}`,
+          `<p class="eyebrow">Step 1 of 2</p>
+<h1>Use your university email</h1>
+<div class="alert" role="alert">${icon('alert')}<span>That address can't sign in. Personal addresses like Gmail won't work.</span></div>
+${this.renderStart(pending, String(form.email ?? '').trim().slice(0, 254))}`,
           400,
         );
       }
       const emailHash = hmac(this.o.hashSecret, parsed.email);
       if (await over(host.bucket('ml-start-email', emailHash.toString('base64')), 3, 900))
-        return host.page(c, 'Check your inbox', '<h1>We already sent you a link</h1><p>Please use the most recent e-mail, or wait 15 minutes.</p>', 429);
+        return host.page(
+          c,
+          'Check your inbox',
+          `<div class="status">${icon('mail')}</div>
+<h1>Check your inbox</h1>
+<p>We've already sent a code to this address. Use the newest email, or try again in 15 minutes.</p>
+${this.junkNote()}`,
+          429,
+        );
 
       const token = randomToken(32);
       const otp = randomOtp();
@@ -116,14 +156,16 @@ Go back to that window and type the 6-digit code from the e-mail, or start again
             `Requested by: ${pending.clientLabel}\nThe code and link expire in 10 minutes. If you did not request this, ignore this e-mail.`,
         });
       } catch {
-        return host.page(c, 'Error', '<h1>We could not send the e-mail</h1><p>Please try again later.</p>', 503);
+        return host.page(
+          c,
+          'Email not sent',
+          `<div class="status bad">${icon('alert')}</div>
+<h1>We couldn't send the email</h1>
+<p>Something went wrong on our side. Try again in a few minutes.</p>`,
+          503,
+        );
       }
-      return host.page(
-        c,
-        'Check your e-mail',
-        `<h1>Check your e-mail</h1><p>We sent a sign-in link and a 6-digit code to <strong>${escapeHtml(parsed.email)}</strong>.
-Open the link in this browser, or enter the code here.</p>${this.codeForm(arId)}`,
-      );
+      return host.page(c, 'Check your email', this.codePage(arId, { email: parsed.email }));
     });
 
     app.post('/code', async (c) => {
@@ -132,7 +174,7 @@ Open the link in this browser, or enter the code here.</p>${this.codeForm(arId)}
       const code = String(form.code ?? '').trim();
       const pending = await host.getPending(c, arId);
       if (!pending) return expired(c);
-      if (await over(host.bucket('ml-code-ip', ip(c)), 20, 900)) return host.page(c, 'Slow down', '<h1>Too many attempts</h1>', 429);
+      if (await over(host.bucket('ml-code-ip', ip(c)), 20, 900)) return slowDown(c);
       const [ml] = await db.query<{ id: string; otp_hash: Buffer; attempts: number; email_hash: Buffer; email_domain: string }>(
         `update planner.magic_links set attempts = attempts + 1
          where id = (select id from planner.magic_links where authorization_request_id = $1 and consumed_at is null and expires_at > now()
@@ -142,7 +184,18 @@ Open the link in this browser, or enter the code here.</p>${this.codeForm(arId)}
       );
       if (!ml || ml.attempts > MAX_CODE_ATTEMPTS) return expired(c);
       if (!/^\d{6}$/.test(code) || !safeEqual(Buffer.from(ml.otp_hash), hmac(this.o.hashSecret, `${arId}:${code}`))) {
-        return host.page(c, 'Wrong code', `<h1>That code didn't match</h1>${this.codeForm(arId, `${MAX_CODE_ATTEMPTS - ml.attempts} attempt(s) left.`)}`, 400);
+        const left = MAX_CODE_ATTEMPTS - ml.attempts;
+        if (left <= 0) {
+          return host.page(
+            c,
+            'Too many wrong codes',
+            `<div class="status bad">${icon('alert')}</div>
+<h1>Too many wrong codes</h1>
+<p>This sign-in is now locked to keep your account safe. Start again from Claude or ChatGPT.</p>`,
+            400,
+          );
+        }
+        return host.page(c, 'Wrong code', this.codePage(arId, { error: `That code didn't match. ${left} ${left === 1 ? 'try' : 'tries'} left.` }), 400);
       }
       await db.query(`update planner.magic_links set consumed_at = now() where id = $1`, [ml.id]);
       return host.complete(c, arId, { kind: 'email', emailHash: Buffer.from(ml.email_hash), emailDomain: ml.email_domain });
@@ -155,8 +208,12 @@ Open the link in this browser, or enter the code here.</p>${this.codeForm(arId)}
       return host.page(
         c,
         'Confirm sign-in',
-        `<h1>Finish signing in</h1><form method="post" action="/auth/magic-link/verify"><input type="hidden" name="t" value="${escapeHtml(t)}">
-<button type="submit">Continue</button></form>`,
+        `<p class="eyebrow">Almost done</p>
+<h1>Finish signing in</h1>
+<p>Press the button to finish signing in on this browser.</p>
+<form method="post" action="/auth/magic-link/verify"><input type="hidden" name="t" value="${escapeHtml(t)}">
+<button type="submit" data-busy="Signing in…">Sign in</button></form>
+<p class="hint">This extra step stops email security scanners from using your link.</p>`,
       );
     });
 

@@ -9,7 +9,7 @@ import { PostgresAccountStore } from './data/accounts.js';
 import { createAuthServer } from './auth/server.js';
 import { MagicLinkProvider } from './auth/providers/magic-link.js';
 import { ResisAuthProvider } from './auth/providers/resis.js';
-import { DevConsoleEmailSender, ResendEmailSender } from './auth/email.js';
+import { DevConsoleEmailSender, ResendEmailSender, senderAddressOf } from './auth/email.js';
 import { purgeExpired } from './data/housekeeping.js';
 import { ingestResis, postgresSnapshotStore } from './ingest/resis.js';
 import { ResisClient } from './sources/resis/client.js';
@@ -51,7 +51,15 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     const email: EmailSender =
       config.EMAIL_TRANSPORT === 'resend' ? new ResendEmailSender(config.RESEND_API_KEY!, config.EMAIL_FROM!) : new DevConsoleEmailSender();
     const providers = [
-      new MagicLinkProvider({ db, email, rateLimiter, hashSecret: config.HASH_SECRET, baseUrl: config.PUBLIC_BASE_URL, allowedDomains: config.authEmailDomains }),
+      new MagicLinkProvider({
+        db,
+        email,
+        rateLimiter,
+        hashSecret: config.HASH_SECRET,
+        baseUrl: config.PUBLIC_BASE_URL,
+        allowedDomains: config.authEmailDomains,
+        senderAddress: senderAddressOf(config.EMAIL_FROM),
+      }),
       new ResisAuthProvider(),
     ];
     auth = createAuthServer({ config, db, rateLimiter, providers, hashSecret: config.HASH_SECRET });

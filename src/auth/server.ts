@@ -4,7 +4,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { cors } from 'hono/cors';
 import type { Config } from '../config.js';
 import type { Db } from '../data/db.js';
-import { escapeHtml, page } from '../http/pages.js';
+import { escapeHtml, icon, page, type PageOptions } from '../http/pages.js';
 import { USER_SCOPE } from '../mcp/server.js';
 import { hmac, pkceChallenge, randomToken, safeEqual, sha256 } from '../security/crypto.js';
 import type { RateLimiter } from '../security/rate-limit.js';
@@ -42,11 +42,48 @@ export function createAuthServer(deps: AuthServerDeps) {
   const limited = async (c: Context, kind: string, limit: number, windowSec: number) =>
     !(await rateLimiter.hit(bucket(kind, ipOf(c)), limit, windowSec)).allowed;
 
-  const html = (c: Context, title: string, body: string, status = 200, formTargets: string[] = []) => {
-    c.header('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self' ${formTargets.join(' ')}`.trim());
+  // Forms only post to this server (form-action 'self'). Browsers apply form-action to redirects
+  // that follow a form post as well, so nothing here answers a POST with an off-site redirect:
+  // finishing sign-in hands back to the client with a page instead (see `handoff`).
+  const html = (c: Context, title: string, body: string, status = 200, opts: PageOptions = {}) => {
+    c.header(
+      'Content-Security-Policy',
+      "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    );
     c.header('Cache-Control', 'no-store');
-    return c.html(page(title, body), status as 200);
+    return c.html(page(title, body, opts), status as 200);
   };
+  const problem = (c: Context, title: string, heading: string, text: string, status: number, iconName: 'alert' | 'clock' = 'alert') =>
+    html(c, title, `<div class="status bad">${icon(iconName)}</div>\n<h1>${heading}</h1>\n${text}`, status);
+
+  /** Who is asking and what they get; shown above the sign-in form. */
+  const consentIntro = (p: PendingAuthorization) => `<p class="eyebrow">Step 1 of 2</p>
+<h1>Sign in to save your schedules</h1>
+<div class="request">
+<p><strong>${escapeHtml(p.clientLabel)}</strong> wants to use your saved schedules.</p>
+<ul>
+<li class="yes">${icon('check')}<span>See and save the schedules you keep here</span></li>
+<li class="no">${icon('x')}<span>It can't register you or open your university account</span></li>
+</ul>
+</div>`;
+
+  /**
+   * Send the browser back to the client with the authorization code. A 302 would follow the code
+   * form's POST, and the page's form-action 'self' makes browsers block that cross-site redirect
+   * (Chrome silently stays on the form). A page that moves on by itself, with a link as fallback,
+   * is a new navigation that form-action does not govern.
+   */
+  const handoff = (c: Context, url: string, label: string) =>
+    html(
+      c,
+      'Signed in',
+      `<div class="status">${icon('check')}</div>
+<h1>You're signed in</h1>
+<p>Taking you back to <strong>${escapeHtml(label)}</strong>…</p>
+<a class="button" href="${escapeHtml(url)}">Continue to ${escapeHtml(label)}</a>`,
+      200,
+      { head: `<meta http-equiv="refresh" content="1;url=${escapeHtml(url)}">` },
+    );
 
   // ---- Discovery -----------------------------------------------------------------------
   const asMetadata = {
@@ -99,9 +136,11 @@ export function createAuthServer(deps: AuthServerDeps) {
 
   // ---- Authorization endpoint ------------------------------------------------------------
   app.get('/authorize', async (c) => {
-    if (await limited(c, 'authorize', 30, 60)) return html(c, 'Slow down', '<h1>Too many requests</h1><p>Please wait a minute and try again.</p>', 429);
+    if (await limited(c, 'authorize', 30, 60))
+      return problem(c, 'Slow down', 'Slow down a little', '<p>Too many sign-in attempts from this network. Wait a minute, then try again.</p>', 429, 'clock');
     const q = c.req.query();
-    const errorPage = (msg: string) => html(c, 'Sign-in error', `<h1>Can't start sign-in</h1><p class="err">${escapeHtml(msg)}</p>`, 400);
+    const errorPage = (msg: string) =>
+      problem(c, 'Sign-in error', "Can't start sign-in", `<p>${escapeHtml(msg)}</p>\n<p>Go back to Claude or ChatGPT and try connecting again.</p>`, 400);
     if (!q.client_id || !q.redirect_uri) return errorPage('Missing client_id or redirect_uri.');
     let client;
     try {
@@ -146,16 +185,10 @@ export function createAuthServer(deps: AuthServerDeps) {
       expiresAt: new Date(Date.now() + AUTH_REQUEST_TTL_SEC * 1000),
     };
     const enabled = deps.providers.filter((p) => p.enabled);
-    const body = enabled.length
+    const forms = enabled.length
       ? enabled.map((p) => p.renderStart(pending)).join('<hr>')
-      : '<p class="err">Sign-in is not available yet on this server.</p>';
-    return html(
-      c,
-      'Sign in',
-      `<h1>Sign in to Lebanon Course Planner</h1>
-<p><strong>${escapeHtml(pending.clientLabel)}</strong> is asking to access your saved schedules (scope: <code>${escapeHtml(scope)}</code>).
-It will not be able to register you for courses or see any university account.</p>${body}`,
-    );
+      : `<div class="alert">${icon('alert')}<span>Sign-in isn't available on this server yet.</span></div>`;
+    return html(c, 'Sign in', `${consentIntro(pending)}\n${forms}`);
   });
 
   // ---- Provider host -----------------------------------------------------------------------
@@ -183,15 +216,18 @@ It will not be able to register you for courses or see any university account.</
       };
     },
     async complete(c, pendingId, identity: VerifiedIdentity) {
-      if (!(await host.getPending(c, pendingId))) return html(c, 'Sign-in expired', '<h1>Sign-in expired</h1><p>Please start again from Claude or ChatGPT.</p>', 400);
+      const expired = () =>
+        problem(c, 'Sign-in expired', 'This sign-in has expired', '<p>Start again from Claude or ChatGPT.</p>', 400, 'clock');
+      const pending = await host.getPending(c, pendingId);
+      if (!pending) return expired();
       const [ar] = await db.query<{ client_id: string; redirect_uri: string; code_challenge: string; scope: string; resource: string; state: string | null }>(
         `update planner.authorization_requests set consumed_at = now()
          where id = $1 and consumed_at is null and expires_at > now()
          returning client_id, redirect_uri, code_challenge, scope, resource, state`,
         [pendingId],
       );
-      if (!ar) return html(c, 'Sign-in expired', '<h1>Sign-in expired</h1><p>Please start again.</p>', 400);
-      if (identity.kind !== 'email') return html(c, 'Not supported', '<h1>This sign-in method is not available.</h1>', 501);
+      if (!ar) return expired();
+      if (identity.kind !== 'email') return problem(c, 'Not supported', "This sign-in method isn't available", '', 501);
       const [u] = await db.query<{ id: string }>(`select planner.upsert_user_by_email_hash($1, $2) as id`, [identity.emailHash, identity.emailDomain]);
       const code = randomToken(32);
       await db.query(
@@ -204,7 +240,7 @@ It will not be able to register you for courses or see any university account.</
       dest.searchParams.set('code', code);
       if (ar.state) dest.searchParams.set('state', ar.state);
       dest.searchParams.set('iss', issuer);
-      return c.redirect(dest.toString(), 302);
+      return handoff(c, dest.toString(), pending.clientLabel);
     },
   };
   for (const p of deps.providers) app.route(`/auth/${p.id}`, p.routes(host));

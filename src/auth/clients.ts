@@ -82,6 +82,8 @@ const CimdDocument = z.object({
   client_name: z.string().max(200).optional(),
   redirect_uris: z.array(z.string().max(2000)).min(1).max(20),
   token_endpoint_auth_method: z.string().optional(),
+  // Not part of RFC 7591: ChatGPT lists the methods it can use here, e.g. ["none", "private_key_jwt"].
+  token_endpoint_auth_methods_supported: z.array(z.string()).max(20).optional(),
 });
 
 export type MetadataFetcher = (url: string) => Promise<unknown>;
@@ -123,7 +125,11 @@ export class ClientRegistry {
       throw e instanceof ClientError ? e : new ClientError('invalid_client', 'Invalid client metadata document');
     }
     if (doc.client_id !== clientId) throw new ClientError('invalid_client', 'client metadata document client_id mismatch');
-    if (doc.token_endpoint_auth_method && doc.token_endpoint_auth_method !== 'none')
+    // This server only has public clients (PKCE, no client authentication). A client whose preferred
+    // method is something else is fine if it says it can also work as a public client: ChatGPT's
+    // document prefers private_key_jwt but lists "none" too.
+    const preferred = doc.token_endpoint_auth_method ?? 'none';
+    if (preferred !== 'none' && !doc.token_endpoint_auth_methods_supported?.includes('none'))
       throw new ClientError('invalid_client', 'Only public clients (token_endpoint_auth_method "none") are supported');
     const redirectUris = doc.redirect_uris.filter(validRedirectUri);
     if (!redirectUris.length) throw new ClientError('invalid_client', 'No valid redirect_uris');

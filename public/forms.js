@@ -1,0 +1,31 @@
+// Sign-in forms: show progress and stop double submits. A second submit of the
+// code form would arrive after the first one used the code up, and replace the
+// "signed in" page with an error. The pages work without this script.
+(() => {
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (form.dataset.sent) {
+      e.preventDefault();
+      return;
+    }
+    form.dataset.sent = '1';
+    const button = form.querySelector('button[data-busy]');
+    if (button) {
+      button.dataset.label = button.textContent;
+      button.textContent = button.dataset.busy;
+      button.setAttribute('aria-disabled', 'true');
+    }
+  });
+  // Back/forward restores pages from cache: make their forms usable again.
+  window.addEventListener('pageshow', () => {
+    for (const form of document.querySelectorAll('form[data-sent]')) {
+      delete form.dataset.sent;
+      const button = form.querySelector('button[data-busy]');
+      if (button && button.dataset.label) {
+        button.textContent = button.dataset.label;
+        button.removeAttribute('aria-disabled');
+      }
+    }
+  });
+})();
