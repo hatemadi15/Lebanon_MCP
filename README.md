@@ -20,10 +20,15 @@ Sign-in for saved schedules is live: a magic link or code is e-mailed from `sign
 | Tool | Auth | What it does |
 |---|---|---|
 | `list_terms` | none | Terms, which ones have data, `data_as_of` |
-| `search_courses` | none | Search by code/title/instructor; filter by days, time window, instructor, attribute, campus, open seats |
+| `search_courses` | none | Search by code/title/instructor; filter by days, time window, instructor, attribute (GE category), campus, open seats, a course list, or `counts_for` a program (e.g. technical electives for CCE) |
 | `get_sections` | none | All sections of a course: CRNs, meetings (Asia/Beirut), instructors, seats, restrictions, and which recitations/labs go with which lecture (`goes_with`) |
 | `check_conflicts` | none | Time overlaps, TBA meetings, unknown CRNs, missing or wrongly paired recitation/lab |
 | `generate_schedules` | none | Ranked conflict-free timetables with tradeoffs. Takes avoid days, earliest/latest, preferred/avoided instructors, max gap, max days, campuses, open seats, kept CRNs, and "pick N from this list" |
+| `find_programs` | none | Majors, minors, tracks, concentrations and focus areas by name or abbreviation ("CCE", "ChE", "minor in data science", "EECE"); AUB, and LAU once loaded |
+| `get_program_requirements` | none | A program's requirements, elective lists, tracks/concentrations, minors and GE text from the current catalogue, with the course codes they name |
+| `get_course_info` | none | Catalogue description, credits and prerequisites; which programs list the course; where it is offered and its GE categories |
+| `search_catalogue` | none | Full-text search of program sections and course descriptions |
+| `list_course_attributes` | none | GE categories (and other attributes) used in a term, for `search_courses(attribute=...)` |
 | `save_schedule` | sign-in | Save a CRN set by name |
 | `get_saved_schedules` | sign-in | List saved schedules |
 | `delete_my_data` | sign-in | Delete the account and everything stored for it |
@@ -53,6 +58,8 @@ Supabase Postgres (private "planner" schema, RLS) ◀── /internal/cron (Verc
 | `src/sources/banner` | Banner 8 HTML parsers (pure) and the polite HTTP client |
 | `src/ingest` | Per-term sync into Postgres (Resis: only when a semester's `lastUpdate` changes) |
 | `src/scheduler` | `findConflicts` and `generateSchedules`: pure, no I/O |
+| `src/catalogue` | Catalogues: course-code extraction, page/PDF/LAU parsers (pure), the bundled datasets and lookups |
+| `scripts/catalogue` | Polite catalogue crawlers (AUB, LAU) and the dataset builds |
 | `src/data` | Repositories (memory/Postgres), account store, DB adapters |
 | `src/mcp` | Tool definitions and input validation |
 | `src/auth` | Authorization server, client registry (CIMD + DCR), providers |
@@ -182,6 +189,65 @@ What the data means for answers:
 **Our own Banner scraper stays off.** It is built and tested, but AUB's Banner host has `robots.txt` set to `User-agent: * / Disallow: /`. AUB's [copyright terms](https://www.aub.edu.lb/Pages/CopyRight.aspx) allow non-commercial copies that carry an AUB notice, and republishing needs written permission (contact: feedback@aub.edu.lb). Ingestion is gated twice: `BANNER_INGEST_ENABLED=false`, plus a workflow variable. Even when enabled, the client refuses robots.txt-disallowed paths unless `BANNER_ROBOTS_OVERRIDE` records the university's written permission.
 
 **Still open:** written permission from AUB (and LAU) would make the whole chain official, whichever scraper is used.
+
+## Catalogues (programs, electives, course descriptions)
+
+Students also ask what counts for their major: technical electives, tracks and concentrations, minors, General Education, prerequisites. Those answers come from the universities' undergraduate catalogues, bundled as `fixtures/catalogue/aub.json` and `fixtures/catalogue/lau.json`:
+
+| AUB 2026–27 | |
+|---|---|
+| Program pages (all six faculties) | 42 |
+| Sections: requirements, electives, tracks/concentrations/focus areas, minors, GE | 347 |
+| Course descriptions with credits and prerequisites | 1,967 |
+
+**AUB**
+- **Where it comes from.**
+  - Program pages: the catalogue on `www.aub.edu.lb/Registrar/catalogue<year>/ug/`.
+  - Course descriptions: the six faculty catalogue PDFs. The web pages load descriptions through a `/_layouts/` service that robots.txt disallows, so the published PDFs are used instead.
+  - Industrial Engineering: its approved technical-elective list is only on the department's site, so that page is added and labelled as such.
+- **What is left out on purpose.** Study plans (term-by-term curricula), academic rules (load, probation, residency), staff lists, mission statements and graduate programs.
+- **How answers use it.** Tools return the catalogue's own wording with the course codes it names.
+  - Shorthand is expanded: "CHEN 314, 490", "MATH 218/219", "MATH/STAT 234" and "SOAN 240–242" each name several courses.
+  - Exclusions ("except CMPS 260") and level patterns ("EECE 4xx") are kept.
+  - Every answer names the catalogue year and tells students to confirm with their advisor, since they follow the catalogue of the year they entered.
+  - The 2026–27 catalogue does not use "non-technical electives"; programs list General Education categories instead, and the tools say so.
+- **Notes we add.** Where the catalogue refers to a list it does not publish, `build-aub.ts` adds a note marked `editorial`; tools label it as not catalogue wording. The only one today is Chemical Engineering's science electives ("from the approved list").
+  - What was checked: the 2016–17, 2018–19, 2021–22, 2025–26 and 2026–27 catalogues, the MSFEA PDF and the department site (7 November 2026). None publishes the list.
+  - What the note says: the 2016–17 catalogue defined a science elective as "an approved GE science course", which today means the "Natural Sciences" attribute; other programs' science lists are given for reference; and students should confirm with the department.
+- **Known gaps.**
+  - Graduate courses named in elective lists (e.g. EECE 6xx, CMPS 3xx) have no description; they are in the graduate catalogue.
+  - Architecture electives are described by number pattern ("ARCH 01"), not as a list.
+- **Permission.** AUB's [copyright terms](https://www.aub.edu.lb/Pages/CopyRight.aspx) allow non-commercial copying with an AUB notice, which every answer carries. Republishing needs written permission, which has been requested.
+
+**LAU.** The current catalogue (2026–2027) is on `catalog.lau.edu.lb/<year>/`. Program pages are under `/undergraduate/programs/`, and there is one course-description page per subject under `/courses/`. Its robots.txt allows crawling, but LAU's Cloudflare firewall refuses this project's cloud server (HTTP 403 on every page, whatever the User-Agent), so `fixtures/catalogue/lau.json` is still empty and the tools say LAU's catalogue is not loaded yet.
+- `scripts/catalogue/crawl-lau.ts` and `build-lau.ts` are ready. The parsers are tested on pages shaped like LAU's.
+- The scheduled refresh tries LAU from GitHub's servers. If those are refused too, the options are:
+  - run the two LAU scripts from a home connection;
+  - ask LAU to allow the crawler, at provost.office@lau.edu.lb, which is also where to ask about reuse.
+
+**Collection rules (both).** The crawlers follow robots.txt, send an identifying User-Agent, and make one request at a time with a 2.5 s pause. They store page content under `.cache/`, which is not committed. A firewall refusal stops the crawl with a message rather than being worked around.
+
+**Keeping it current.** `.github/workflows/catalogue.yml` runs monthly (and on demand from the Actions tab).
+- It picks the newest published catalogue year by itself. A new year appears over the summer, so from July the next year is tried first.
+- It re-crawls both universities, rebuilds, and runs the tests.
+- It opens or updates a "Refresh course catalogue data" pull request only when content changed, with a summary of what changed and any warnings. Warnings include failing tests and notes written for an older catalogue year.
+- Review the summary and the `*.report.md` diff before merging, since a changed page can parse differently.
+- It needs Settings › Actions › General › Workflow permissions › "Allow GitHub Actions to create and approve pull requests".
+
+By hand:
+
+```bash
+NODE_USE_ENV_PROXY=1 npx tsx scripts/catalogue/crawl-aub.ts --year auto   # NODE_USE_ENV_PROXY only behind an HTTPS proxy
+npx tsx scripts/catalogue/build-aub.ts --year auto                       # needs pdftotext (poppler)
+```
+
+```bash
+npx tsx scripts/catalogue/crawl-lau.ts --year auto
+```
+
+```bash
+npx tsx scripts/catalogue/build-lau.ts --year auto
+```
 
 ## How Resis integration plugs in
 

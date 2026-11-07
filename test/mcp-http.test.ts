@@ -47,7 +47,21 @@ describe('MCP over HTTP', () => {
     const client = await connect(makeApp());
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
-    expect(names).toEqual(['check_conflicts', 'delete_my_data', 'generate_schedules', 'get_saved_schedules', 'get_sections', 'list_terms', 'save_schedule', 'search_courses']);
+    expect(names).toEqual([
+      'check_conflicts',
+      'delete_my_data',
+      'find_programs',
+      'generate_schedules',
+      'get_course_info',
+      'get_program_requirements',
+      'get_saved_schedules',
+      'get_sections',
+      'list_course_attributes',
+      'list_terms',
+      'save_schedule',
+      'search_catalogue',
+      'search_courses',
+    ]);
     for (const t of tools.filter((t) => ['list_terms', 'search_courses', 'get_sections', 'check_conflicts', 'generate_schedules'].includes(t.name))) {
       expect(t.annotations).toEqual({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
       expect(t.title).toBeTruthy();

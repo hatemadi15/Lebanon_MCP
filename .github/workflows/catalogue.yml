@@ -1,0 +1,64 @@
+# Keeps the bundled AUB and LAU catalogues current. Each run crawls the newest published
+# catalogue (politely: robots.txt, one request at a time), rebuilds the datasets and, only if
+# something changed, opens or updates a pull request with a summary to review before merging.
+#
+# Needs: Settings > Actions > General > Workflow permissions >
+#        "Allow GitHub Actions to create and approve pull requests".
+name: catalogue refresh
+on:
+  schedule:
+    # Monthly, on the 3rd at 04:23 UTC: catches each new catalogue year (published over the summer)
+    # and mid-year corrections. No pull request when nothing changed.
+    - cron: '23 4 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: catalogue-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: npm ci
+      - name: AUB catalogue
+        run: |
+          npx tsx scripts/catalogue/crawl-aub.ts --year auto
+          npx tsx scripts/catalogue/build-aub.ts --year auto
+      - name: LAU catalogue
+        id: lau
+        # LAU's firewall refuses some networks; the AUB refresh goes ahead either way.
+        continue-on-error: true
+        run: |
+          npx tsx scripts/catalogue/crawl-lau.ts --year auto
+          npx tsx scripts/catalogue/build-lau.ts --year auto
+      - run: npm run typecheck
+      - name: Tests
+        id: tests
+        # Some tests check catalogue content; a new catalogue year can change it. Flag, don't block.
+        continue-on-error: true
+        run: npm test
+      - name: Summary
+        run: |
+          mkdir -p .cache
+          touch .cache/catalogue-summary.md
+          if [ "${{ steps.lau.outcome }}" = "failure" ]; then printf '## LAU\n\nThe LAU crawl failed (see the run log; usually LAU'"'"'s firewall refusing this network). LAU data is unchanged.\n\n' >> .cache/catalogue-summary.md; fi
+          if [ "${{ steps.tests.outcome }}" = "failure" ]; then printf '⚠️ Tests failed with the new data. Check the run log before merging.\n' >> .cache/catalogue-summary.md; fi
+          cat .cache/catalogue-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: catalogue-refresh
+          add-paths: fixtures/catalogue/*
+          commit-message: Refresh course catalogue data
+          title: Refresh course catalogue data
+          body-path: .cache/catalogue-summary.md
+          delete-branch: true
