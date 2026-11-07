@@ -281,4 +281,13 @@ describe('public pages', () => {
     expect(html).toContain('data-copy="https://planner.test/mcp"');
     for (const step of ['Add custom connector', 'Sign in when needed', 'chatgpt.com/plugins', 'Add custom MCP server', 'OAuth', '6-digit code']) expect(html).toContain(step);
   });
+
+  it('credit Resis, with a link, on every page', async () => {
+    const app = makeApp();
+    for (const path of ['/', '/privacy']) {
+      const html = await (await app.fetch(new Request(`https://planner.test${path}`))).text();
+      expect(html).toContain('Timetables from <a href="https://resis.org"');
+      expect(html).toContain('René Adaimi');
+    }
+  });
 });

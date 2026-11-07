@@ -112,7 +112,7 @@ ${opts.head ?? ''}
 <main class="panel${opts.wide ? ' wide' : ''}">
 ${body}
 </main>
-<footer class="foot">Planning aid only. It can't register you for courses. <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></footer>
+<footer class="foot">Planning aid only. It can't register you for courses. Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></footer>
 </div>
 </body>
 </html>`;
@@ -153,7 +153,9 @@ export function landingPage(config: Config): string {
 </ul>
 <h2>Saving schedules</h2>
 <p>You don't need an account to plan. To save schedules, sign in with your university email and type the 6-digit code it sends you (check Junk if you don't see it). It never asks for your AUBsis or Resis password, and saved schedules are kept here, not in your Resis or AUBsis account.</p>
-<p>Course data comes from Resis and the AUB catalogue. Always check sections, times and seats on your university's system before you register.</p>`,
+<h2>Where the data comes from</h2>
+<p>Class timetables (sections, times and seats) come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. Program requirements and course descriptions come from AUB's undergraduate catalogue and department websites, used with AUB's permission.</p>
+<p>Always check sections, times and seats on your university's system before you register.</p>`,
     { wide: true },
   );
 }
@@ -181,6 +183,7 @@ export function privacyPage(_config: Config): string {
 <h2>Who else handles your data</h2>
 <ul>
 <li>Resend, our email provider, receives your address to send the sign-in email.</li>
+<li>Resis, which provides the timetables, receives nothing about you: the planner only downloads timetables from it.</li>
 <li>The service runs on Vercel, and its database on Supabase, both in Frankfurt, Germany.</li>
 <li>Your conversations are handled by Claude or ChatGPT under their own privacy policies. This service only receives the requests their tools send, such as course codes and terms.</li>
 </ul>
@@ -193,7 +196,7 @@ export function privacyPage(_config: Config): string {
 <h2>Deleting your data</h2>
 <p>Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${mail}.</p>
 <h2>Course information</h2>
-<p>Timetables come from Resis; program and course descriptions come from AUB's catalogue and department websites, used with AUB's permission. Always check sections, times and seats on your university's system before you register.</p>`,
+<p>Class timetables come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. Program and course descriptions come from AUB's catalogue and department websites, used with AUB's permission. Always check sections, times and seats on your university's system before you register.</p>`,
     { wide: true },
   );
 }
