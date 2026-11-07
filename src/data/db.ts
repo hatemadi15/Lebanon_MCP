@@ -36,10 +36,54 @@ export function pgConnectionOptions(connectionString: string, mode: DbSslMode = 
   return { connectionString: url.toString(), ssl };
 }
 
-export async function createPgDb(connectionString: string, sslMode: DbSslMode = 'verify-full'): Promise<Db> {
+export interface PgDbOptions {
+  /**
+   * Fail a query that gets no answer within this many ms (default 15 s). Without it, a query sent on
+   * a connection that died unnoticed waits until the platform kills the request (300 s on Vercel).
+   * Bulk ingestion passes a longer limit.
+   */
+  queryTimeoutMs?: number;
+  /**
+   * After this long without database use (default 30 s), start a fresh pool instead of reusing the
+   * idle connections: Vercel can pause an instance between requests, and connections can die
+   * while it is paused without the pool noticing.
+   */
+  freshAfterIdleMs?: number;
+}
+
+export async function createPgDb(connectionString: string, sslMode: DbSslMode = 'verify-full', opts: PgDbOptions = {}): Promise<Db> {
   const { default: pg } = await import('pg');
-  // Supabase transaction pooler: keep the pool small per serverless instance.
-  const pool = new pg.Pool({ ...pgConnectionOptions(connectionString, sslMode), max: 3, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 8_000 });
+  const freshAfterIdleMs = opts.freshAfterIdleMs ?? 30_000;
+  const options = {
+    ...pgConnectionOptions(connectionString, sslMode),
+    // Supabase transaction pooler: keep the pool small per serverless instance.
+    max: 3,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 8_000,
+    query_timeout: opts.queryTimeoutMs ?? 15_000,
+    // Let the operating system notice a dead connection too.
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 10_000,
+  };
+  const newPool = () => {
+    const p = new pg.Pool(options);
+    // An idle connection the server drops is reported here; unhandled, it would crash the instance.
+    p.on('error', (e) => console.error(JSON.stringify({ t: new Date().toISOString(), db: 'idle connection error', error: e.message })));
+    return p;
+  };
+  let pool = newPool();
+  let lastUsed = Date.now();
+  /** The pool to use now: a fresh one after an idle spell, once nothing is using the old one. */
+  const current = () => {
+    const now = Date.now();
+    if (now - lastUsed > freshAfterIdleMs && pool.totalCount === pool.idleCount && pool.waitingCount === 0) {
+      const old = pool;
+      pool = newPool();
+      old.end().catch(() => undefined);
+    }
+    lastUsed = now;
+    return pool;
+  };
   const wrap = (runner: { query: (t: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }): Db => ({
     async query<T>(text: string, params?: unknown[]) {
       return (await runner.query(text, params)).rows as T[];
@@ -50,20 +94,25 @@ export async function createPgDb(connectionString: string, sslMode: DbSslMode = 
   });
   return {
     async query<T>(text: string, params?: unknown[]) {
-      return (await pool.query(text, params)).rows as T[];
+      return (await current().query(text, params)).rows as T[];
     },
     async transaction<T>(fn: (tx: Db) => Promise<T>) {
-      const client = await pool.connect();
+      const client = await current().connect();
+      // A connection problem (a timeout, a dropped socket) leaves the connection unusable: it is
+      // discarded rather than rolled back and reused. Postgres errors (with a severity) are normal.
+      let broken: Error | undefined;
       try {
         await client.query('begin');
         const out = await fn(wrap(client));
         await client.query('commit');
         return out;
       } catch (e) {
-        await client.query('rollback').catch(() => undefined);
+        if (e && typeof e === 'object' && 'severity' in e) await client.query('rollback').catch(() => undefined);
+        else broken = e instanceof Error ? e : new Error(String(e));
         throw e;
       } finally {
-        client.release();
+        client.release(broken);
+        lastUsed = Date.now();
       }
     },
     async close() {

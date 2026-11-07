@@ -58,7 +58,7 @@ if (values.source === 'resis' && !values['from-fixture']) {
     source = new ResisClient({ baseUrl: config.RESIS_API_URL, apiKey: config.RESIS_API_KEY ?? '', minDelayMs: config.RESIS_MIN_DELAY_MS });
   }
   const saved: { terms: Term[]; snapshot: CatalogSnapshot }[] = [];
-  const db = values.out ? null : dbUrl ? await createPgDb(dbUrl) : null;
+  const db = values.out ? null : dbUrl ? await createPgDb(dbUrl, undefined, { queryTimeoutMs: 600_000 }) : null;
   if (!values.out && !db) {
     console.error('Set INGEST_DATABASE_URL (or DATABASE_URL) or pass --out');
     process.exit(2);
@@ -126,7 +126,7 @@ if (values.out) {
     console.error('Set INGEST_DATABASE_URL (or DATABASE_URL) or pass --out');
     process.exit(2);
   }
-  const db = await createPgDb(dbUrl);
+  const db = await createPgDb(dbUrl, undefined, { queryTimeoutMs: 600_000 });
   for (const { snapshot, terms } of results) await replaceTermSnapshot(db, snapshot, terms);
   await db.close?.();
   console.log('saved to Postgres');
