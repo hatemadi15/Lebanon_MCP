@@ -17,8 +17,8 @@ export interface Block {
 
 const clean = (s: string) =>
   s
-    .replace(/[​‌‍﻿]/g, '')
-    .replace(/[ \t ]+/g, ' ')
+    .replace(/[\u200b\u200c\u200d\ufeff]/g, '')
+    .replace(/[\u00a0\t ]+/g, ' ')
     .replace(/\s*\n\s*/g, ' ')
     .trim();
 
@@ -183,7 +183,29 @@ export function blocksToSections(
       const lines = text.split('\n').filter((l) => l.trim());
       if (lines.every((l) => /^\s*-\s.{1,70}\bcourses\s*$/i.test(l))) continue;
     }
-    sections.push({ id: `${pageId}#${sections.length + 1}`, heading: r.heading, context: r.context, kind, text, ...refs });
+    const section: CatalogueSection = { id: `${pageId}#${sections.length + 1}`, heading: r.heading, context: r.context, kind, text, ...refs };
+    sections.push(section);
+    for (const list of electiveLines(section, knownSubjects)) sections.push({ ...list, id: `${pageId}#${sections.length + 1}` });
   }
   return { sections, programs };
+}
+
+const ELECTIVE_LINE = /^\s*(?:-\s*)?([^:|]{3,70}?\belectives?\b[^:|]{0,40}):\s*(.+)$/i;
+
+/**
+ * Elective lists printed inside a program's requirements ("- Technical Electives: CMPS 2xx...",
+ * "Chemical Engineering Electives: CHEN 413, CHEN 490..."), as electives sections of their own so
+ * that "what counts as an elective for X" finds them. The requirements section keeps the line too.
+ */
+export function electiveLines(section: CatalogueSection, knownSubjects?: ReadonlySet<string>): CatalogueSection[] {
+  if (section.kind !== 'requirements') return [];
+  const out: CatalogueSection[] = [];
+  for (const line of section.text.split('\n')) {
+    const m = ELECTIVE_LINE.exec(line);
+    if (!m) continue;
+    const refs = extractCourseRefs(m[2]!, knownSubjects);
+    if (refs.courses.length + refs.patterns.length < 2) continue;
+    out.push({ id: '', heading: m[1]!.trim(), context: section.context, kind: 'electives', text: line.trim().replace(/^-\s*/, ''), ...refs });
+  }
+  return out;
 }

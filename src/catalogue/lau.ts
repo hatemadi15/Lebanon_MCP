@@ -14,7 +14,7 @@ import type { CatalogueCourse } from './types.js';
 
 const clean = (s: string) =>
   s
-    .replace(/[​‌‍﻿]/g, '')
+    .replace(/[\u200b\u200c\u200d\ufeff]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 

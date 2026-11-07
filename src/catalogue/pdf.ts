@@ -43,7 +43,7 @@ export function parseCourseDescriptions(text: string, faculty: string): Catalogu
   const lines = text
     .replace(/\f/g, '\n')
     .split('\n')
-    .map((l) => l.replace(/[ ​]/g, ' ').trimEnd())
+    .map((l) => l.replace(/[\u00a0\u200b]/g, ' ').trimEnd())
     .filter((l) => !FURNITURE.test(l.trim()));
   const paragraphs: string[][] = [[]];
   for (const l of lines) {

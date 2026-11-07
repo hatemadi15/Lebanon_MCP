@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { extractCourseRefs } from '../../src/catalogue/codes.js';
+import { type DepartmentItem, type DepartmentResult, departmentSections } from '../../src/catalogue/depts.js';
 import { blocksToSections, blocksToText, htmlToBlocks } from '../../src/catalogue/html.js';
 import { parseCourseDescriptions } from '../../src/catalogue/pdf.js';
 import type { CatalogueCourse, CatalogueData, CataloguePage, CatalogueSection } from '../../src/catalogue/types.js';
@@ -28,24 +29,11 @@ const PDF_FACULTY = /fug(fas|msfea|osb|fafs|fhs|hson)\.pdf$/i;
 const HOME_FACULTY_HINT: Record<string, string> = { MATH: 'FAS', STAT: 'FAS', CHEM: 'FAS', BIOL: 'FAS', ECON: 'FAS', MCOM: 'FAS' };
 /**
  * Notes we add where the catalogue refers to a list it does not publish. Tools show them as our
- * notes, not catalogue wording. Re-check them when a new catalogue comes out.
+ * notes, not catalogue wording. Re-check them when a new catalogue comes out. (The chemical
+ * engineering science-electives note is gone: the department publishes its approved list, which
+ * crawl-aub-depts.ts collects.)
  */
-const NOTES: { year: string; page: string; program: string; heading: string; text: string; source?: string }[] = [
-  {
-    year: '2026-27',
-    page: 'msfea-bwbdceae',
-    program: 'Bachelor of Engineering (BE) Major: Chemical Engineering',
-    heading: 'Science electives: approved list not published',
-    source: 'https://www.aub.edu.lb/registrar/Documents/catalogue/undergraduate16-17/cpe.pdf',
-    text: [
-      'Note from Lebanon Course Planner, not catalogue wording (checked 7 November 2026).',
-      'The BE in chemical engineering requires 6 credits of science electives "from the approved list". The list itself is not published: not in the 2021-22 to 2026-27 catalogues, the MSFEA catalogue PDF, or the department website.',
-      '- The 2016-17 catalogue defined a science elective as "an approved GE science course". In the current General Education program, science courses carry the "Natural Sciences" attribute (part of "Understanding the World"); search_courses with attribute "Natural Sciences" lists the ones offered in a term.',
-      "- For reference only, other engineering programs' published science-elective lists show what MSFEA usually accepts: Mechanical Engineering (List of Pre-Approved Technical Electives, Science Electives) and CCE/ECE (List of Science Electives).",
-      '- Confirm with the Baha and Walid Bassatne Department of Chemical Engineering and Advanced Energy, or your advisor, before registering.',
-    ].join('\n'),
-  },
-];
+const NOTES: { year: string; page: string; program: string; heading: string; text: string; source?: string }[] = [];
 
 /** Department pages (crawl.ts EXTRA_PAGES) and the program each list belongs to. */
 const ATTACH: Record<string, { page: string; program: string }> = {
@@ -117,7 +105,7 @@ for (const file of readdirSync(join(CACHE, 'pages')).sort()) {
     skippedPages.push(p.slug);
     continue;
   }
-  pages.push({ id: p.slug, title: p.title.replace(/[​]/g, '').replace(/\s+/g, ' ').trim(), faculty, url: p.url, programs, sections });
+  pages.push({ id: p.slug, title: p.title.replace(/[\u200b]/g, '').replace(/\s+/g, ' ').trim(), faculty, url: p.url, programs, sections });
 }
 
 /**
@@ -151,6 +139,18 @@ function splitMinorList(section: CatalogueSection, programs: string[]): Catalogu
   return [{ ...section, text: intro.join('\n'), ...extractCourseRefs(intro.join('\n'), knownSubjects) }, ...out];
 }
 
+// 3. Lists from department websites (crawl-aub-depts.ts): approved science or technical electives,
+// minors, focus areas... that the catalogue refers to without printing.
+const DEPT_MANIFEST = join('.cache', 'aub-depts', 'manifest.json');
+let departments: DepartmentResult = { added: [], skipped: [] };
+if (existsSync(DEPT_MANIFEST)) {
+  const dept = JSON.parse(readFileSync(DEPT_MANIFEST, 'utf8')) as { crawledAt: string; items: DepartmentItem[] };
+  // Lists already filed by hand (ATTACH) are not added twice.
+  const attachedUrls = new Set(attached.map((a) => a.section.source?.toLowerCase()));
+  departments = departmentSections(pages, dept.items.filter((i) => !attachedUrls.has(i.url.toLowerCase())), knownSubjects);
+  attached.push(...departments.added);
+} else warnings.push('No department-website crawl (.cache/aub-depts): department lists such as approved science electives are missing. Run crawl-aub-depts.ts.');
+
 for (const n of NOTES) {
   if (n.year !== YEAR) warnings.push(`The note "${n.heading}" was written for the ${n.year} catalogue; check it still holds for ${YEAR}.`);
   attached.push({
@@ -178,7 +178,7 @@ const data: CatalogueData = {
   courses: Object.fromEntries(Object.entries(courses).sort(([a], [b]) => a.localeCompare(b))),
 };
 
-// 3. Review report.
+// 4. Review report.
 const sectionCount = pages.reduce((n, p) => n + p.sections.length, 0);
 const referenced = new Set(pages.flatMap((p) => p.sections.flatMap((s) => s.courses)));
 const missing = [...referenced].filter((c) => !courses[c]).sort();
@@ -190,6 +190,14 @@ const lines = [
   `Courses named in requirements but without a description (${missing.length}): ${missing.join(', ') || 'none'}`,
   '',
   `Pages left out (no requirements, electives, tracks, minors or GE sections, or not a program page): ${skippedPages.join(', ')}`,
+  '',
+  `## Department websites`,
+  '',
+  `Added (${departments.added.length}):`,
+  ...departments.added.map((a) => `- ${a.page}: [${a.section.kind}] ${a.section.heading}${a.section.context ? ` (${a.section.context})` : ''}: ${a.section.courses.length} courses, ${a.section.source}`),
+  '',
+  `Not added (${departments.skipped.length}):`,
+  ...departments.skipped.map((s) => `- ${s.item}: ${s.reason}`),
   '',
   '## Pages',
   '',

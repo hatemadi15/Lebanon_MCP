@@ -10,7 +10,7 @@ const STOP = new Set(['and', 'of', 'in', 'the', 'for', 'with', 'program', 'progr
 const norm = (s: string) =>
   s
     .normalize('NFKD')
-    .replace(/[̀-ͯ​]/g, '')
+    .replace(/[\u0300-\u036f\u200b]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9/ ]+/g, ' ')
     .replace(/\s+/g, ' ')

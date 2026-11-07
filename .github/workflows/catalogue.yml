@@ -1,6 +1,7 @@
 # Keeps the bundled AUB and LAU catalogues current. Each run crawls the newest published
-# catalogue (politely: robots.txt, one request at a time), rebuilds the datasets and, only if
-# something changed, opens or updates a pull request with a summary to review before merging.
+# catalogue and the AUB department websites (politely: one request at a time, identified),
+# rebuilds the datasets and, only if something changed, opens or updates a pull request with a
+# summary to review before merging.
 #
 # Needs: Settings > Actions > General > Workflow permissions >
 #        "Allow GitHub Actions to create and approve pull requests".
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,9 +31,15 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - run: npm ci
       - name: AUB catalogue
-        run: |
-          npx tsx scripts/catalogue/crawl-aub.ts --year auto
-          npx tsx scripts/catalogue/build-aub.ts --year auto
+        run: npx tsx scripts/catalogue/crawl-aub.ts --year auto
+      - name: AUB department websites
+        id: depts
+        # Approved-elective lists, minors and tracks on department sites (with AUB's permission).
+        # If this fails, the build says so and goes ahead with the catalogue alone.
+        continue-on-error: true
+        run: npx tsx scripts/catalogue/crawl-aub-depts.ts
+      - name: AUB dataset
+        run: npx tsx scripts/catalogue/build-aub.ts --year auto
       - name: LAU catalogue
         id: lau
         # LAU's firewall refuses some networks; the AUB refresh goes ahead either way.
@@ -50,6 +57,7 @@ jobs:
         run: |
           mkdir -p .cache
           touch .cache/catalogue-summary.md
+          if [ "${{ steps.depts.outcome }}" = "failure" ]; then printf '## AUB department websites\n\nThe department-site crawl failed (see the run log). Lists it found last time are missing from this build; do not merge until it succeeds.\n\n' >> .cache/catalogue-summary.md; fi
           if [ "${{ steps.lau.outcome }}" = "failure" ]; then printf '## LAU\n\nThe LAU crawl failed (see the run log; usually LAU'"'"'s firewall refusing this network). LAU data is unchanged.\n\n' >> .cache/catalogue-summary.md; fi
           if [ "${{ steps.tests.outcome }}" = "failure" ]; then printf '⚠️ Tests failed with the new data. Check the run log before merging.\n' >> .cache/catalogue-summary.md; fi
           cat .cache/catalogue-summary.md >> "$GITHUB_STEP_SUMMARY"
