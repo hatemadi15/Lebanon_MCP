@@ -261,3 +261,18 @@ describe('scheduled job endpoint and sign-in availability', () => {
     expect(JSON.stringify(r.content)).toMatch(/not available on this server yet/);
   });
 });
+
+describe('public pages', () => {
+  it('show who to contact, and a finished privacy page', async () => {
+    const app = makeApp();
+    for (const path of ['/', '/privacy']) {
+      const html = await (await app.fetch(new Request(`https://planner.test${path}`))).text();
+      expect(html).toContain('href="mailto:support@purpigal.com"');
+    }
+    const privacy = await (await app.fetch(new Request('https://planner.test/privacy'))).text();
+    expect(privacy).not.toMatch(/draft|not been reviewed/i);
+    expect(privacy).toContain('not an official AUB or LAU service');
+    expect(privacy).toContain('Resend');
+    expect(privacy).toContain('delete_my_data');
+  });
+});
