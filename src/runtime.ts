@@ -8,7 +8,7 @@ import { PostgresAccountStore } from './data/accounts.js';
 import { createAuthServer } from './auth/server.js';
 import { MagicLinkProvider } from './auth/providers/magic-link.js';
 import { ResisAuthProvider } from './auth/providers/resis.js';
-import { DevConsoleEmailSender, DisabledEmailSender } from './auth/email.js';
+import { DevConsoleEmailSender, DisabledEmailSender, ResendEmailSender } from './auth/email.js';
 import type { EmailSender } from './auth/types.js';
 import { MemoryRateLimiter, PostgresRateLimiter, type RateLimiter } from './security/rate-limit.js';
 
@@ -41,7 +41,12 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
   let auth: AuthIntegration | undefined;
   let accounts: PostgresAccountStore | undefined;
   if (db && config.HASH_SECRET) {
-    const email: EmailSender = config.EMAIL_TRANSPORT === 'dev-console' ? new DevConsoleEmailSender() : new DisabledEmailSender();
+    const email: EmailSender =
+      config.EMAIL_TRANSPORT === 'resend'
+        ? new ResendEmailSender(config.RESEND_API_KEY!, config.EMAIL_FROM!)
+        : config.EMAIL_TRANSPORT === 'dev-console'
+          ? new DevConsoleEmailSender()
+          : new DisabledEmailSender();
     const providers = [
       new MagicLinkProvider({ db, email, rateLimiter, hashSecret: config.HASH_SECRET, baseUrl: config.PUBLIC_BASE_URL, allowedDomains: config.authEmailDomains }),
       new ResisAuthProvider(),

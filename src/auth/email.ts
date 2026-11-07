@@ -24,3 +24,36 @@ export class MemoryEmailSender implements EmailSender {
     this.sent.push(msg);
   }
 }
+
+/**
+ * Resend (resend.com) over its HTTP API; no SDK needed. Free plan: 3,000
+ * emails/month, 100/day. The sender must be on a domain verified in Resend
+ * (SPF/DKIM), otherwise university mail servers will reject or junk it.
+ */
+export class ResendEmailSender implements EmailSender {
+  readonly configured = true;
+
+  constructor(
+    private readonly apiKey: string,
+    private readonly from: string,
+    private readonly fetchImpl: typeof fetch = fetch,
+  ) {}
+
+  async send(msg: EmailMessage): Promise<void> {
+    const res = await this.fetchImpl('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${this.apiKey}`,
+        'content-type': 'application/json',
+        // Resend rejects requests without a User-Agent.
+        'user-agent': 'LebanonCoursePlanner/0.1',
+      },
+      body: JSON.stringify({ from: this.from, to: [msg.to], subject: msg.subject, text: msg.text }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) {
+      // Never include the recipient, the message or the key in errors/logs.
+      throw new Error(`Resend returned HTTP ${res.status}`);
+    }
+  }
+}

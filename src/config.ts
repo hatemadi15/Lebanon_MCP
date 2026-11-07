@@ -27,9 +27,12 @@ const EnvSchema = z.object({
   /** Encryption key (base64, 32 bytes) for third-party tokens at rest, e.g. future Resis tokens. */
   TOKEN_ENCRYPTION_KEY: z.string().optional(),
 
-  /** Email delivery for magic links: "dev-console" (local only) or a provider adapter. */
-  EMAIL_TRANSPORT: z.enum(['dev-console', 'disabled']).default('disabled'),
+  /** Email delivery for magic links: "resend" (production), "dev-console" (local only), or "disabled". */
+  EMAIL_TRANSPORT: z.enum(['resend', 'dev-console', 'disabled']).default('disabled'),
+  /** Sender, e.g. "Lebanon Course Planner <signin@mail.example.com>", on a domain verified with the provider. */
   EMAIL_FROM: z.string().optional(),
+  /** Secret. Resend API key with sending access only. */
+  RESEND_API_KEY: z.string().optional(),
 
   /** Extra allowed browser Origins for the MCP endpoint (comma-separated). */
   ALLOWED_ORIGINS: z.string().default('https://claude.ai,https://chatgpt.com'),
@@ -80,6 +83,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     if (!c.HASH_SECRET) throw new Error('HASH_SECRET is required in production');
     if (c.EMAIL_TRANSPORT === 'dev-console') throw new Error('EMAIL_TRANSPORT=dev-console is not allowed in production');
     if (!c.PUBLIC_BASE_URL.startsWith('https://')) throw new Error('PUBLIC_BASE_URL must be https in production');
+  }
+  if (c.EMAIL_TRANSPORT === 'resend' && (!c.RESEND_API_KEY || !c.EMAIL_FROM)) {
+    throw new Error('EMAIL_TRANSPORT=resend requires RESEND_API_KEY and EMAIL_FROM');
   }
   const base = c.PUBLIC_BASE_URL.replace(/\/+$/, '');
   return {
