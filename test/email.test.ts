@@ -55,3 +55,13 @@ describe('Resend key alias', () => {
     expect(loadConfig({ RESEND_API_KEY: 're_main', RESIS_MCP_RESEND: 're_alias' } as NodeJS.ProcessEnv).RESEND_API_KEY).toBe('re_main');
   });
 });
+
+describe('senderAddressOf', () => {
+  it('takes the bare address out of a From header', async () => {
+    const { senderAddressOf } = await import('../src/auth/email.js');
+    expect(senderAddressOf('Lebanon Course Planner <signin@planner.purpigal.com>')).toBe('signin@planner.purpigal.com');
+    expect(senderAddressOf(' signin@planner.purpigal.com ')).toBe('signin@planner.purpigal.com');
+    expect(senderAddressOf('')).toBeUndefined();
+    expect(senderAddressOf(undefined)).toBeUndefined();
+  });
+});

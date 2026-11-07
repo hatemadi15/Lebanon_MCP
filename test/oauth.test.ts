@@ -17,7 +17,6 @@ const BASE = 'https://planner.test';
 const CLAUDE_CLIENT = 'https://claude.ai/oauth/mcp-oauth-client-metadata';
 const CLAUDE_CB = 'https://claude.ai/api/mcp/auth_callback';
 const SECRET = 'test-hash-secret-0123456789-0123456789-abcdef';
-
 const CHATGPT_CLIENT = 'https://chatgpt.com/oauth/client.json';
 const CHATGPT_CB = 'https://chatgpt.com/connector_platform_oauth_redirect';
 /** ChatGPT's published client metadata (fetched 2026-11-07): prefers private_key_jwt, also supports none. */
@@ -51,7 +50,7 @@ async function setup(opts: { fetchMetadata?: MetadataFetcher } = {}) {
       })),
   );
   const providers = [
-    new MagicLinkProvider({ db, email, rateLimiter, hashSecret: SECRET, baseUrl: BASE, allowedDomains: ['mail.aub.edu'] }),
+    new MagicLinkProvider({ db, email, rateLimiter, hashSecret: SECRET, baseUrl: BASE, allowedDomains: ['mail.aub.edu'], senderAddress: 'signin@planner.test' }),
     new ResisAuthProvider(),
   ];
   const auth = createAuthServer({ config, db, rateLimiter, providers, clients, hashSecret: SECRET });
@@ -73,6 +72,18 @@ const form = (data: Record<string, string>) => ({
   headers: { 'content-type': 'application/x-www-form-urlencoded' },
   body: new URLSearchParams(data).toString(),
 });
+
+const unescapeHtml = (s: string) => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, e: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]!);
+
+/** The "signed in" page moves on by itself to the client's redirect URI; returns that URL. */
+async function handoffTarget(res: Response): Promise<URL> {
+  expect(res.status).toBe(200);
+  expect(res.headers.get('location')).toBeNull();
+  const html = await res.text();
+  const refresh = /<meta http-equiv="refresh" content="1;url=([^"]+)">/.exec(html)![1]!;
+  expect(html).toContain(`href="${refresh}"`); // the same URL as a link, in case the refresh doesn't run
+  return new URL(unescapeHtml(refresh));
+}
 
 function authorizeUrl(params: Record<string, string>) {
   const u = new URL(`${BASE}/authorize`);
@@ -119,9 +130,8 @@ async function signIn(app: App, email: MemoryEmailSender, opts: { clientId?: str
   } else {
     done = await app.fetch(new Request(`${BASE}/auth/magic-link/code`, { ...form({ ar, code: otp }), headers: { ...form({}).headers, cookie } }));
   }
-  expect(done.status).toBe(302);
-  const loc = new URL(done.headers.get('location')!);
-  return { loc, verifier, ar, cookie, otp, link, page, clientId, redirectUri };
+  const loc = await handoffTarget(done);
+  return { loc, verifier, ar, cookie, otp, link, page, clientId, redirectUri, startPage: await start.text() };
 }
 
 async function exchange(app: App, params: Record<string, string>) {
@@ -301,6 +311,24 @@ describe('magic-link sign-in and tokens', () => {
       expect(await admin.query(`select 1 from planner.${table}`)).toEqual([]);
     expect((await mcpCall(app, t.body.access_token, 'get_saved_schedules')).status).toBe(401);
     expect((await exchange(app, { grant_type: 'refresh_token', refresh_token: t.body.refresh_token, client_id: CLAUDE_CLIENT })).body.error).toBe('invalid_grant');
+  });
+
+  it('never answers the code or link form with an off-site redirect (CSP form-action would block it)', async () => {
+    const { app, email } = await setup();
+    const s = await signIn(app, email);
+    // Chrome applies the form page's form-action 'self' to a redirect after the POST and silently stays
+    // on the page; the hand-off page (checked in signIn) is a fresh navigation instead.
+    expect(s.loc.origin + s.loc.pathname).toBe(CLAUDE_CB);
+    const viaLink = await signIn(app, email, { via: 'link' });
+    expect(viaLink.loc.origin + viaLink.loc.pathname).toBe(CLAUDE_CB);
+  });
+
+  it('tells people to check their Junk folder and names the sender', async () => {
+    const { app, email } = await setup();
+    const s = await signIn(app, email);
+    expect(s.startPage).toContain('Check your Junk or Spam folder');
+    expect(s.startPage).toContain('signin@planner.test');
+    expect(s.startPage).toContain('Student@Mail.AUB.edu'.toLowerCase());
   });
 
   it("signs in ChatGPT through its client metadata document (prefers private_key_jwt, supports none)", async () => {

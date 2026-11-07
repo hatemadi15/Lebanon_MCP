@@ -1,5 +1,11 @@
 import type { EmailMessage, EmailSender } from './types.js';
 
+/** The bare address from a From header: "Name <a@b.c>" -> "a@b.c". */
+export function senderAddressOf(from: string | undefined): string | undefined {
+  if (!from?.trim()) return undefined;
+  return /<([^<>\s]+@[^<>\s]+)>/.exec(from)?.[1] ?? from.trim();
+}
+
 /** Local development only (refused in production by config): prints the message to the terminal. */
 export class DevConsoleEmailSender implements EmailSender {
   readonly configured = true;
