@@ -1,3 +1,4 @@
+import { matchesPattern } from '../catalogue/codes.js';
 import { normalizeCourseKey } from '../scheduler/generate.js';
 import type { Course, Day, Section } from '../domain/types.js';
 
@@ -16,6 +17,10 @@ export interface SectionFilters {
   openSeatsOnly?: boolean;
   /** Case-insensitive substring of the campus, e.g. "Byblos". */
   campus?: string;
+  /** Only these courses ("EECE 412"), e.g. a program's elective list from the catalogue. */
+  onlyCourses?: string[];
+  /** ...or courses matching these level patterns ("MECH 5xx"). */
+  onlyPatterns?: string[];
 }
 
 export interface CourseHit {
@@ -69,7 +74,9 @@ export function searchCatalog(courses: Course[], sections: Section[], query: str
   const byCourse = new Map<string, Section[]>();
   for (const s of sections) byCourse.set(s.courseKey, [...(byCourse.get(s.courseKey) ?? []), s]);
   const scored: { hit: CourseHit; score: number }[] = [];
+  const only = filters.onlyCourses || filters.onlyPatterns ? new Set(filters.onlyCourses ?? []) : null;
   for (const c of courses) {
+    if (only && !only.has(c.key) && !(filters.onlyPatterns ?? []).some((p) => matchesPattern(c.key, p))) continue;
     const secs = byCourse.get(c.key) ?? [];
     const score = courseMatchScore(c, query, secs);
     if (score === 0) continue;

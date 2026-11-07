@@ -1,4 +1,6 @@
 import { loadConfig, type Config } from './config.js';
+import { BUNDLED_CATALOGUE } from './catalogue/bundled.js';
+import { CatalogueStore } from './catalogue/store.js';
 import { createPgDb, type Db } from './data/db.js';
 import { MemoryCatalog } from './data/memory.js';
 import { BUNDLED_FIXTURES } from './data/fixtures.js';
@@ -100,6 +102,7 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
       }
     : undefined;
 
-  const app = createApp({ config, catalog, rateLimiter, auth, accounts, db, cron });
+  const catalogue = new CatalogueStore(BUNDLED_CATALOGUE);
+  const app = createApp({ config, catalog, rateLimiter, auth, accounts, db, cron, catalogue });
   return { app, config, db };
 }

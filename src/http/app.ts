@@ -1,4 +1,5 @@
 import { createMcpHandler, originValidationResponse, type AuthInfo } from '@modelcontextprotocol/server';
+import type { CatalogueStore } from '../catalogue/store.js';
 import { Hono, type Context } from 'hono';
 import type { Config } from '../config.js';
 import type { CatalogRepository } from '../data/repository.js';
@@ -26,6 +27,8 @@ export interface AppDeps {
   db?: Db;
   /** Scheduled job (Vercel Cron), authorised with a shared secret. */
   cron?: { secret: string; run: () => Promise<Record<string, unknown>> };
+  /** AUB undergraduate catalogue (bundled dataset). */
+  catalogue?: CatalogueStore;
 }
 
 const MAX_BODY_BYTES = 256 * 1024;
@@ -73,6 +76,7 @@ export function createApp(deps: AppDeps): Hono {
         {
           catalog: deps.catalog,
           accounts: deps.accounts,
+          catalogue: deps.catalogue,
           authChallenge: () => bearerChallenge(config, { code: 'insufficient_scope', description: 'Sign in to use saved schedules' }),
         },
         { authInfo },
