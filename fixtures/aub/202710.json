@@ -679,7 +679,8 @@
      "Pamela Nader"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11175",
@@ -723,7 +724,8 @@
      "Raja Sabra"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11176",
@@ -767,7 +769,8 @@
      "Hassan Mansour"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11177",
@@ -811,7 +814,8 @@
      "Pamela Nader"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11178",
@@ -855,7 +859,8 @@
      "Raja Sabra"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11179",
@@ -899,7 +904,8 @@
      "Hassan Mansour"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11180",
@@ -943,7 +949,8 @@
      "Rabia Chaudhry"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11181",
@@ -987,7 +994,8 @@
      "Raja Sabra"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11182",
@@ -1031,7 +1039,8 @@
      "Pamela Nader"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11169",
@@ -1075,7 +1084,8 @@
      "Rabia Chaudhry"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11170",
@@ -1119,7 +1129,8 @@
      "Hassan Mansour"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11171",
@@ -1163,7 +1174,8 @@
      "Rabia Chaudhry"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11172",
@@ -1207,7 +1219,8 @@
      "Rabia Chaudhry"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11173",
@@ -1251,7 +1264,8 @@
      "Rabia Chaudhry"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11174",
@@ -1295,7 +1309,8 @@
      "Pamela Nader"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11183",
@@ -1340,7 +1355,8 @@
      "Ramzi Karam"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11184",
@@ -1385,7 +1401,8 @@
      "Ramzi Karam"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11185",
@@ -1430,7 +1447,8 @@
      "Ranim Assi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11341",
@@ -1499,7 +1517,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng. Computer Science & Engineering",
      "Must be enrolled in one of the following Classifications: Junior Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202710:11344",
@@ -1559,7 +1578,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11345",
@@ -1619,7 +1639,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11346",
@@ -1681,7 +1702,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11347",
@@ -1743,7 +1765,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11348",
@@ -1805,7 +1828,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11349",
@@ -1867,7 +1891,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11350",
@@ -1929,7 +1954,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11351",
@@ -1991,7 +2017,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11342",
@@ -2052,7 +2079,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:11343",
@@ -2113,7 +2141,8 @@
      "Louay Bazzi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12139",
@@ -2158,7 +2187,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12150",
@@ -2203,7 +2233,8 @@
      "Lara Baalbaki"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12161",
@@ -2248,7 +2279,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12169",
@@ -2293,7 +2325,8 @@
      "Razane Berjawi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12170",
@@ -2338,7 +2371,8 @@
      "Lina Rahhal"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12171",
@@ -2383,7 +2417,8 @@
      "Fida Nashef"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12172",
@@ -2428,7 +2463,8 @@
      "Fida Nashef"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12173",
@@ -2473,7 +2509,8 @@
      "Lina Rahhal"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12174",
@@ -2518,7 +2555,8 @@
      "Hassan Yamani"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12140",
@@ -2563,7 +2601,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12141",
@@ -2608,7 +2647,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12142",
@@ -2653,7 +2693,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12143",
@@ -2698,7 +2739,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12144",
@@ -2743,7 +2785,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12145",
@@ -2788,7 +2831,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12146",
@@ -2833,7 +2877,8 @@
      "Lara Baalbaki"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12147",
@@ -2878,7 +2923,8 @@
      "Ban Khayatt Saade"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12148",
@@ -2923,7 +2969,8 @@
      "Ban Khayatt Saade"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12149",
@@ -2968,7 +3015,8 @@
      "Lina Rahhal"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12151",
@@ -3013,7 +3061,8 @@
      "Fida Nashef"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12152",
@@ -3058,7 +3107,8 @@
      "Lara Baalbaki"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12153",
@@ -3103,7 +3153,8 @@
      "Razane Berjawi"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12154",
@@ -3148,7 +3199,8 @@
      "Zadour Khachadourian"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12155",
@@ -3193,7 +3245,8 @@
      "Ibrahim Nasr"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12156",
@@ -3238,7 +3291,8 @@
      "Fida Nashef"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12157",
@@ -3283,7 +3337,8 @@
      "Fida Nashef"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12158",
@@ -3328,7 +3383,8 @@
      "Jana Attieh"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12159",
@@ -3373,7 +3429,8 @@
      "Mohamad Darwich"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12160",
@@ -3418,7 +3475,8 @@
      "Mohamad Darwich"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12162",
@@ -3463,7 +3521,8 @@
      "Fida Nashef"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12163",
@@ -3508,7 +3567,8 @@
      "Zadour Khachadourian"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12164",
@@ -3553,7 +3613,8 @@
      "Ibrahim Nasr"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12165",
@@ -3598,7 +3659,8 @@
      "Dima Ismail"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12166",
@@ -3643,7 +3705,8 @@
      "Mohamad Darwich"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12167",
@@ -3688,7 +3751,8 @@
      "Hassan Yamani"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12168",
@@ -3733,7 +3797,8 @@
      "Mohamad Darwich"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12175",
@@ -3780,7 +3845,8 @@
      "Ayman Kachmar"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12179",
@@ -3827,7 +3893,8 @@
      "Elie Abdo"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12180",
@@ -3873,7 +3940,8 @@
      "Hassan Yamani"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12181",
@@ -3920,7 +3988,8 @@
      "Ban Khayatt Saade"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12182",
@@ -3967,7 +4036,8 @@
      "Giuseppe Della Sala"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12183",
@@ -4013,7 +4083,8 @@
      "Ban Khayatt Saade"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12184",
@@ -4059,7 +4130,8 @@
      "Colin Jahel"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12185",
@@ -4106,7 +4178,8 @@
      "Bassam Shayya"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12186",
@@ -4153,7 +4226,8 @@
      "Ahmad A Sabra"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12176",
@@ -4199,7 +4273,8 @@
      "Mohamad Darwich"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12177",
@@ -4245,7 +4320,8 @@
      "Tamer Tlas"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    },
    {
     "id": "202710:12178",
@@ -4292,7 +4368,8 @@
      "Hassan Yamani"
     ],
     "seats": null,
-    "restrictions": []
+    "restrictions": [],
+    "updatedAt": null
    }
   ],
   "linkRules": [

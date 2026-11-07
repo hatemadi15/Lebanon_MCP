@@ -131,6 +131,7 @@ export function parseSectionListing(html: string, termCode: string): Section[] {
       instructors,
       seats: null,
       restrictions: [],
+      updatedAt: null,
     });
   });
   return sections;

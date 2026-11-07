@@ -12,12 +12,22 @@ const config = loadConfig({ NODE_ENV: 'test', PUBLIC_BASE_URL: 'https://planner.
 const { terms, snapshot } = loadFixture();
 const catalog = MemoryCatalog.fromSnapshot(snapshot, terms);
 
+// Sign-in always comes with an account store in production; tests that enable auth get a stub.
+const stubAccounts = {
+  saveSchedule: async () => {
+    throw new Error('not used');
+  },
+  listSchedules: async () => [],
+  deleteAllData: async () => ({ savedSchedulesDeleted: 0 }),
+};
+
 function makeApp(opts: { auth?: AuthIntegration; ipLimit?: number } = {}) {
   return createApp({
     config: { ...config, RATE_LIMIT_PER_MINUTE_IP: opts.ipLimit ?? 1000 },
     catalog,
     rateLimiter: new MemoryRateLimiter(),
     auth: opts.auth,
+    accounts: opts.auth ? stubAccounts : undefined,
   });
 }
 
@@ -183,7 +193,7 @@ describe('MCP tools on Resis data (AUB Spring, LAU Fall)', () => {
   it('shows which sections go together and flags wrong pairings', async () => {
     const client = await connect(app());
     const secs = data(await client.callTool({ name: 'get_sections', arguments: { term: 'Spring 2026-2027', course: 'MATH 201' } }));
-    expect(secs.freshness).toMatch(/several hours/);
+    expect(secs.freshness).toMatch(/out of date/);
     expect(secs.required_components.pairing).toMatch(/goes_with/);
     const l1 = secs.sections.find((s: any) => s.section === 'L1');
     const e1 = secs.sections.find((s: any) => s.section === 'E1');
@@ -210,5 +220,30 @@ describe('MCP tools on Resis data (AUB Spring, LAU Fall)', () => {
     expect(gen.freshness).toMatch(/Resis/);
     const search = data(await client.callTool({ name: 'search_courses', arguments: { institution: 'LAU', term: '202710', query: 'BIO 101', campus: 'Byblos' } }));
     expect(search.results[0].sections.length).toBeGreaterThan(0);
+  });
+});
+
+describe('scheduled job endpoint and sign-in availability', () => {
+  it('requires the cron secret', async () => {
+    let runs = 0;
+    const app = createApp({
+      config,
+      catalog,
+      rateLimiter: new MemoryRateLimiter(),
+      cron: { secret: 'x'.repeat(40), run: async () => ({ ran: ++runs }) },
+    });
+    expect((await app.fetch(new Request('https://planner.test/internal/cron'))).status).toBe(401);
+    expect((await app.fetch(new Request('https://planner.test/internal/cron', { headers: { authorization: 'Bearer wrong' } }))).status).toBe(401);
+    const ok = await app.fetch(new Request('https://planner.test/internal/cron', { headers: { authorization: `Bearer ${'x'.repeat(40)}` } }));
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toMatchObject({ ok: true, ran: 1 });
+    expect((await makeApp().fetch(new Request('https://planner.test/internal/cron', { headers: { authorization: 'Bearer ' } }))).status).toBe(401);
+  });
+
+  it('explains that saved schedules are unavailable when sign-in is not set up', async () => {
+    const client = await connect(makeApp());
+    const r = await client.callTool({ name: 'get_saved_schedules', arguments: {} });
+    expect(r.isError).toBe(true);
+    expect(JSON.stringify(r.content)).toMatch(/not available on this server yet/);
   });
 });

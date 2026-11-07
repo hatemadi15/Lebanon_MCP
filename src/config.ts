@@ -65,6 +65,11 @@ const EnvSchema = z.object({
   RESIS_MIN_DELAY_MS: z.coerce.number().int().min(1000).default(13_000),
   /** How many of the newest semesters per university to keep in sync. */
   RESIS_TERMS_PER_UNI: z.coerce.number().int().min(1).max(6).default(2),
+
+  /** Secret. Vercel sends it as "Authorization: Bearer <CRON_SECRET>" to scheduled jobs. */
+  CRON_SECRET: z.string().min(32).optional(),
+  /** Secret. Connection string for the planner_ingest role, used by the scheduled sync. */
+  INGEST_DATABASE_URL: z.string().optional(),
 });
 
 export type Config = z.infer<typeof EnvSchema> & {

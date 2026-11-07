@@ -354,8 +354,14 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
 
   // ---- Signed-in tools (user data) -------------------------------------------------
   const requireUser = (): string | CallToolResult => {
+    if (!deps.accounts) {
+      return {
+        isError: true,
+        content: [{ type: 'text', text: 'Saved schedules are not available on this server yet (sign-in is not set up). The planning tools work without an account.' }],
+      };
+    }
     const uid = userIdOf(ctx.authInfo);
-    if (uid && deps.accounts) return uid;
+    if (uid) return uid;
     const challenge = deps.authChallenge?.();
     return {
       isError: true,

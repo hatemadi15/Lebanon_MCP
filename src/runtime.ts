@@ -9,7 +9,10 @@ import { PostgresAccountStore } from './data/accounts.js';
 import { createAuthServer } from './auth/server.js';
 import { MagicLinkProvider } from './auth/providers/magic-link.js';
 import { ResisAuthProvider } from './auth/providers/resis.js';
-import { DevConsoleEmailSender, DisabledEmailSender, ResendEmailSender } from './auth/email.js';
+import { DevConsoleEmailSender, ResendEmailSender } from './auth/email.js';
+import { purgeExpired } from './data/housekeeping.js';
+import { ingestResis, postgresSnapshotStore } from './ingest/resis.js';
+import { ResisClient } from './sources/resis/client.js';
 import type { EmailSender } from './auth/types.js';
 import { MemoryRateLimiter, PostgresRateLimiter, type RateLimiter } from './security/rate-limit.js';
 
@@ -40,16 +43,13 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
   }
   const rateLimiter: RateLimiter = db ? new PostgresRateLimiter(db) : new MemoryRateLimiter();
 
-  // Sign-in needs a database and a hashing secret; without them only the public catalog tools are served.
+  // Sign-in needs a database, a hashing secret and a way to send e-mail; without them only the
+  // public catalog tools are served (saved-schedule tools explain that sign-in is not set up).
   let auth: AuthIntegration | undefined;
   let accounts: PostgresAccountStore | undefined;
-  if (db && config.HASH_SECRET) {
+  if (db && config.HASH_SECRET && config.EMAIL_TRANSPORT !== 'disabled') {
     const email: EmailSender =
-      config.EMAIL_TRANSPORT === 'resend'
-        ? new ResendEmailSender(config.RESEND_API_KEY!, config.EMAIL_FROM!)
-        : config.EMAIL_TRANSPORT === 'dev-console'
-          ? new DevConsoleEmailSender()
-          : new DisabledEmailSender();
+      config.EMAIL_TRANSPORT === 'resend' ? new ResendEmailSender(config.RESEND_API_KEY!, config.EMAIL_FROM!) : new DevConsoleEmailSender();
     const providers = [
       new MagicLinkProvider({ db, email, rateLimiter, hashSecret: config.HASH_SECRET, baseUrl: config.PUBLIC_BASE_URL, allowedDomains: config.authEmailDomains }),
       new ResisAuthProvider(),
@@ -57,6 +57,41 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     auth = createAuthServer({ config, db, rateLimiter, providers, hashSecret: config.HASH_SECRET });
     accounts = new PostgresAccountStore(db);
   }
-  const app = createApp({ config, catalog, rateLimiter, auth, accounts, db });
+
+  // Daily scheduled job: sync the newest Resis semesters, then purge expired sign-in state.
+  const cron = config.CRON_SECRET
+    ? {
+        secret: config.CRON_SECRET,
+        run: async (): Promise<Record<string, unknown>> => {
+          const out: Record<string, unknown> = {};
+          if (config.RESIS_INGEST_ENABLED && config.RESIS_API_KEY && config.INGEST_DATABASE_URL) {
+            const ingestDb = await createPgDb(config.INGEST_DATABASE_URL, config.DATABASE_SSL);
+            try {
+              const client = new ResisClient({ baseUrl: config.RESIS_API_URL, apiKey: config.RESIS_API_KEY, minDelayMs: config.RESIS_MIN_DELAY_MS });
+              out.resis = await ingestResis(client, postgresSnapshotStore(ingestDb), {
+                institutions: ['AUB', 'LAU'],
+                termsPerUni: config.RESIS_TERMS_PER_UNI,
+              });
+              out.resisRequests = client.requests;
+              if (catalog instanceof PostgresCatalog) catalog.invalidate();
+            } catch (e) {
+              out.resis = { error: e instanceof Error ? e.message : 'failed' };
+            } finally {
+              await ingestDb.close?.();
+            }
+          } else out.resis = 'disabled';
+          if (db) {
+            try {
+              out.housekeeping = await purgeExpired(db);
+            } catch (e) {
+              out.housekeeping = { error: e instanceof Error ? e.message : 'failed' };
+            }
+          }
+          return out;
+        },
+      }
+    : undefined;
+
+  const app = createApp({ config, catalog, rateLimiter, auth, accounts, db, cron });
   return { app, config, db };
 }

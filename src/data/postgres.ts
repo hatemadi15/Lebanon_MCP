@@ -39,12 +39,12 @@ export async function replaceTermSnapshot(db: Db, snap: CatalogSnapshot, allTerm
 
     await tx.query(
       `insert into planner.sections (institution, term_code, crn, course_key, section, title, schedule_type, credits, attributes, levels,
-         campus, instructional_method, restrictions, seats_capacity, seats_enrolled, seats_remaining, waitlist_capacity, waitlist_enrolled)
+         campus, instructional_method, restrictions, seats_capacity, seats_enrolled, seats_remaining, waitlist_capacity, waitlist_enrolled, updated_at)
        select $1, $2, x.crn, x."courseKey", x.section, x.title, x."scheduleType", x.credits, x.attributes, x.levels,
          x.campus, x."instructionalMethod", x.restrictions, (x.seats->>'capacity')::int, (x.seats->>'enrolled')::int,
-         (x.seats->>'remaining')::int, (x.seats->>'waitlistCapacity')::int, (x.seats->>'waitlistEnrolled')::int
+         (x.seats->>'remaining')::int, (x.seats->>'waitlistCapacity')::int, (x.seats->>'waitlistEnrolled')::int, x."updatedAt"
        from jsonb_to_recordset($3::jsonb) as x(crn text, "courseKey" text, section text, title text, "scheduleType" text, credits numeric,
-         attributes text[], levels text[], campus text, "instructionalMethod" text, restrictions text[], seats jsonb)`,
+         attributes text[], levels text[], campus text, "instructionalMethod" text, restrictions text[], seats jsonb, "updatedAt" timestamptz)`,
       [inst, code, JSON.stringify(snap.sections)],
     );
 
@@ -177,6 +177,7 @@ export async function loadTermSnapshot(db: Db, institution: Institution, termCod
               waitlistEnrolled: num(r.waitlist_enrolled),
             },
       restrictions: r.restrictions as string[],
+      updatedAt: r.updated_at ? new Date(r.updated_at as string).toISOString() : null,
     };
   });
   sections.sort(compareSections);
@@ -211,6 +212,12 @@ export class PostgresCatalog implements CatalogRepository {
     private readonly db: Db,
     private readonly ttlMs = 10 * 60_000,
   ) {}
+
+  /** Drop cached terms, e.g. right after an ingestion run in this instance. */
+  invalidate() {
+    this.cache.clear();
+    this.termsCache = null;
+  }
 
   private fresh(at: number) {
     return Date.now() - at < this.ttlMs;

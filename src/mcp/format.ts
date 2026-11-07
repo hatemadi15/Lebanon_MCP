@@ -18,7 +18,7 @@ export interface Provenance {
 
 /** Resis refreshes roughly 100 sections an hour, so a term's lastUpdate is the newest data, not the oldest. */
 export const RESIS_FRESHNESS =
-  'data_as_of is when Resis last updated this term. Resis refreshes sections gradually (about 100 per hour), so individual sections, and especially seat counts, can be several hours or more out of date.';
+  'data_as_of is when Resis last updated this term. Resis refreshes sections gradually (about 100 per hour), so check each section\'s "updated" time: sections, and especially seat counts, can be a day or more out of date.';
 
 export function provenance(t: TermInfo): Provenance {
   return {
@@ -49,6 +49,7 @@ export function compactSection(s: Section, detail = false) {
       ...(detail ? { location: m.location, dates: m.startDate && m.endDate ? `${m.startDate} to ${m.endDate}` : null } : {}),
     })),
     seats: s.seats ? { capacity: s.seats.capacity, enrolled: s.seats.enrolled, remaining: s.seats.remaining } : null,
+    ...(s.updatedAt ? { updated: s.updatedAt } : {}),
     ...(detail ? { attributes: s.attributes, restrictions: s.restrictions, campus: s.campus, method: s.instructionalMethod } : {}),
   };
 }

@@ -32,6 +32,22 @@ describe('Resis parsing', () => {
     expect(sec(aub, 'MATH 201', 'E1').restrictions).toContain('Prerequisites: MATH 102');
   });
 
+  it('parses the live API shape: bare CRN map, ISO timestamps, per-section lastUpdate', () => {
+    expect(resisTimestampToIso('2026-11-07T04:45:25+00:00')).toBe('2026-11-07T04:45:25Z');
+    expect(resisTimestampToIso('2026-11-07T06:45:25+02:00')).toBe('2026-11-07T04:45:25Z');
+    const { snapshot, skipped } = resisToSnapshot({
+      institution: 'AUB',
+      term: { code: '202720', name: 'Spring 2026-2027', viewOnly: null },
+      lastUpdate: '2026-11-07T04:45:25Z',
+      data: resisRaw('live_aub_202720.json'),
+    });
+    expect(skipped).toBe(0);
+    expect(snapshot.sections.length).toBeGreaterThan(30);
+    expect(snapshot.sections.every((s) => s.updatedAt && /Z$/.test(s.updatedAt))).toBe(true);
+    // The live API currently omits "connected", so pairing falls back to the inferred rule.
+    expect(snapshot.linkRules.find((r) => r.courseKey === 'MATH 201')).toMatchObject({ basis: 'inferred' });
+  });
+
   it('parses instructor strings', () => {
     expect(parseInstructors('Ibrahim Issa (P), Sara Khaddaj')).toEqual(['Ibrahim Issa', 'Sara Khaddaj']);
     expect(parseInstructors('Maroun Nabih Daccache (El) (P)')).toEqual(['Maroun Nabih Daccache']);

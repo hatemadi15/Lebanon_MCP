@@ -45,14 +45,20 @@ const SectionSchema = z.object({
   seats: z.union([z.object({ capacity: z.coerce.number(), reserved: z.coerce.number() }), z.array(z.unknown())]).optional(),
   campus: z.string().nullish(),
   connected: z.array(z.string()).optional(),
+  /** Per-section refresh time (added to the API on 2026-11-07). */
+  lastUpdate: z.string().optional(),
 });
 export type ResisSection = z.infer<typeof SectionSchema>;
 
-export const CourseFileSchema = z.object({
-  time: z.string().optional(),
-  semester: z.string().optional(),
-  courses: z.record(z.string(), z.unknown()),
-});
+/**
+ * getSemester returns the CRN -> section map directly; the sample files shared
+ * earlier wrapped it as { time, semester, subjects, attributes, courses }.
+ * Both shapes are accepted.
+ */
+export const CourseFileSchema = z.union([
+  z.object({ courses: z.record(z.string(), z.unknown()) }).passthrough(),
+  z.record(z.string().regex(/^\d{4,6}$/), z.unknown()).transform((courses) => ({ courses })),
+]);
 
 export interface ResisSemester {
   code: string;
@@ -62,14 +68,19 @@ export interface ResisSemester {
 }
 
 /**
- * Resis `lastUpdate` values look like "2026-11-06 18:15:25" with no zone. In the
- * samples they are exactly two hours behind the course files' Beirut-local
- * "time" field, so they are read as UTC. TODO(resis): confirm with René.
+ * Resis timestamps are ISO 8601 with an offset (e.g. "2026-11-07T04:45:25+00:00")
+ * since 2026-11-07. Older responses used "2026-11-06 18:15:25" in UTC, which is
+ * still accepted. Output is UTC without milliseconds.
  */
 export function resisTimestampToIso(s: string): string {
-  const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})$/.exec(s.trim());
-  if (!m) throw new Error(`Unrecognised Resis timestamp: ${s}`);
-  return `${m[1]}T${m[2]}Z`;
+  const t = s.trim();
+  const legacy = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})$/.exec(t);
+  if (legacy) return `${legacy[1]}T${legacy[2]}Z`;
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})$/.test(t)) {
+    const ms = Date.parse(t);
+    if (Number.isFinite(ms)) return new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  }
+  throw new Error(`Unrecognised Resis timestamp: ${s}`);
 }
 
 export function parseResisSemesters(json: unknown): ResisSemester[] {
@@ -154,7 +165,17 @@ export function resisSectionToDomain(r: ResisSection, termCode: string): Section
     instructors,
     seats: seatsOf(r),
     restrictions: restrictionsOf(r),
+    updatedAt: safeTimestamp(r.lastUpdate),
   };
+}
+
+function safeTimestamp(s: string | undefined): string | null {
+  if (!s) return null;
+  try {
+    return resisTimestampToIso(s);
+  } catch {
+    return null;
+  }
 }
 
 /**

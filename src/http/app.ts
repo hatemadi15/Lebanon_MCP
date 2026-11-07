@@ -4,6 +4,7 @@ import type { Config } from '../config.js';
 import type { CatalogRepository } from '../data/repository.js';
 import type { Db } from '../data/db.js';
 import { buildServer, PROTECTED_TOOLS, USER_SCOPE, type AccountStore } from '../mcp/server.js';
+import { timingSafeEqual } from 'node:crypto';
 import { hmac } from '../security/crypto.js';
 import type { RateLimiter } from '../security/rate-limit.js';
 import { landingPage, privacyPage } from './pages.js';
@@ -23,6 +24,8 @@ export interface AppDeps {
   auth?: AuthIntegration;
   /** Used only by /healthz to report database reachability. */
   db?: Db;
+  /** Scheduled job (Vercel Cron), authorised with a shared secret. */
+  cron?: { secret: string; run: () => Promise<Record<string, unknown>> };
 }
 
 const MAX_BODY_BYTES = 256 * 1024;
@@ -93,8 +96,11 @@ export function createApp(deps: AppDeps): Hono {
       try {
         await deps.db.query('select 1');
         db = 'ok';
-      } catch {
+      } catch (e) {
         db = 'error';
+        // Error class and message only (no connection string or credentials are part of pg errors).
+        const err = e as { code?: string; message?: string };
+        console.error(JSON.stringify({ t: new Date().toISOString(), event: 'db_health_error', code: err.code, message: err.message?.slice(0, 200) }));
       }
     }
     c.header('Cache-Control', 'no-store');
@@ -102,6 +108,16 @@ export function createApp(deps: AppDeps): Hono {
   });
 
   if (deps.auth) app.route('/', deps.auth.routes);
+
+  app.get('/internal/cron', async (c) => {
+    const given = Buffer.from(c.req.header('authorization') ?? '');
+    const expected = Buffer.from(`Bearer ${deps.cron?.secret ?? ''}`);
+    if (!deps.cron || given.length !== expected.length || !timingSafeEqual(given, expected)) return c.json({ error: 'unauthorized' }, 401);
+    const started = Date.now();
+    const summary = await deps.cron.run();
+    log({ path: '/internal/cron', status: 200, ms: Date.now() - started, summary });
+    return c.json({ ok: true, ms: Date.now() - started, ...summary });
+  });
 
   const tooMany = (c: Context, retryAfter: number) =>
     c.json({ jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Rate limit exceeded; try again shortly.' } }, 429, {

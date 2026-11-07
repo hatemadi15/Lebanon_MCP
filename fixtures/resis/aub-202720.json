@@ -215,7 +215,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Biology",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20249",
@@ -268,7 +269,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Biology",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20250",
@@ -323,7 +325,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Biology",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20550",
@@ -371,7 +374,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Classifications: Freshman",
      "Prerequisites: CHEM 101"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20551",
@@ -419,7 +423,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Classifications: Freshman",
      "Prerequisites: CHEM 101"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20552",
@@ -471,7 +476,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Classifications: Freshman",
      "Prerequisites: CHEM 101"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20847",
@@ -515,7 +521,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20851",
@@ -559,7 +566,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20852",
@@ -603,7 +611,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20853",
@@ -647,7 +656,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20854",
@@ -691,7 +701,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20855",
@@ -735,7 +746,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20856",
@@ -779,7 +791,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20857",
@@ -823,7 +836,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20858",
@@ -867,7 +881,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20848",
@@ -911,7 +926,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20849",
@@ -955,7 +971,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20850",
@@ -999,7 +1016,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20859",
@@ -1045,7 +1063,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20860",
@@ -1091,7 +1110,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20861",
@@ -1137,7 +1157,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20862",
@@ -1183,7 +1204,8 @@
     "restrictions": [
      "May not be enrolled in one of the following Majors: Computer Science",
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20873",
@@ -1227,7 +1249,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: ( CMPS 211 or MATH 211 ) and ( CMPS 202 or CMPS 212 or EECE 330 )"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:20875",
@@ -1272,7 +1295,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: ( CMPS 211 or MATH 211 ) and ( CMPS 202 or CMPS 212 or EECE 330 )"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21067",
@@ -1320,7 +1344,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21077",
@@ -1368,7 +1393,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21078",
@@ -1416,7 +1442,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21079",
@@ -1464,7 +1491,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21080",
@@ -1512,7 +1540,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21081",
@@ -1560,7 +1589,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21082",
@@ -1608,7 +1638,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21083",
@@ -1656,7 +1687,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21084",
@@ -1704,7 +1736,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21068",
@@ -1752,7 +1785,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21069",
@@ -1800,7 +1834,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21070",
@@ -1848,7 +1883,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21071",
@@ -1896,7 +1932,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21072",
@@ -1944,7 +1981,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21073",
@@ -1992,7 +2030,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21074",
@@ -2040,7 +2079,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21075",
@@ -2088,7 +2128,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21076",
@@ -2136,7 +2177,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21085",
@@ -2189,7 +2231,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21086",
@@ -2242,7 +2285,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21087",
@@ -2295,7 +2339,8 @@
     },
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21275",
@@ -2364,7 +2409,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21277",
@@ -2433,7 +2479,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21278",
@@ -2504,7 +2551,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21279",
@@ -2575,7 +2623,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21280",
@@ -2646,7 +2695,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21281",
@@ -2717,7 +2767,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21282",
@@ -2787,7 +2838,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21283",
@@ -2857,7 +2909,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21284",
@@ -2927,7 +2980,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21276",
@@ -2997,7 +3051,8 @@
     "restrictions": [
      "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
      "Must be enrolled in one of the following Classifications: Sophomore"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21539",
@@ -3050,7 +3105,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21550",
@@ -3104,7 +3160,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21551",
@@ -3157,7 +3214,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21552",
@@ -3210,7 +3268,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21553",
@@ -3264,7 +3323,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21554",
@@ -3318,7 +3378,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21555",
@@ -3371,7 +3432,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21556",
@@ -3421,7 +3483,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21557",
@@ -3474,7 +3537,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21540",
@@ -3523,7 +3587,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21541",
@@ -3577,7 +3642,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21542",
@@ -3627,7 +3693,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21543",
@@ -3677,7 +3744,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21544",
@@ -3727,7 +3795,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21545",
@@ -3780,7 +3849,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21546",
@@ -3829,7 +3899,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21547",
@@ -3882,7 +3953,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21548",
@@ -3932,7 +4004,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:21549",
@@ -3981,7 +4054,8 @@
      "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22012",
@@ -4031,7 +4105,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: MATH 102"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22013",
@@ -4081,7 +4156,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: MATH 102"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22014",
@@ -4131,7 +4207,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: MATH 102"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22015",
@@ -4181,7 +4258,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: MATH 102"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22016",
@@ -4231,7 +4309,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: MATH 102"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22017",
@@ -4281,7 +4360,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: MATH 102"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22018",
@@ -4337,7 +4417,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: MATH 102"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22019",
@@ -4393,7 +4474,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman",
      "Prerequisites: MATH 102"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22250",
@@ -4603,7 +4685,8 @@
      "Must be enrolled in one of the following Departments: Mechanical Engineering",
      "Must be enrolled in one of the following Classifications: Senior",
      "Prerequisites: MECH 340 and MECH 320"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22251",
@@ -4813,7 +4896,8 @@
      "Must be enrolled in one of the following Departments: Mechanical Engineering",
      "Must be enrolled in one of the following Classifications: Senior",
      "Prerequisites: MECH 340 and MECH 320"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22252",
@@ -5023,7 +5107,8 @@
      "Must be enrolled in one of the following Departments: Mechanical Engineering",
      "Must be enrolled in one of the following Classifications: Senior",
      "Prerequisites: MECH 340 and MECH 320"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22812",
@@ -5076,7 +5161,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: MATH 201"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22813",
@@ -5129,7 +5215,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: MATH 201"
-    ]
+    ],
+    "updatedAt": null
    },
    {
     "id": "202720:22814",
@@ -5183,7 +5270,8 @@
     "restrictions": [
      "May not be enrolled as the following Classifications: Freshman; Intensive English",
      "Prerequisites: MATH 201"
-    ]
+    ],
+    "updatedAt": null
    }
   ],
   "linkRules": [

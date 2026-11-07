@@ -71,6 +71,8 @@ export interface Section {
   /** Seat counts come from a per-section detail page; null when not fetched. */
   seats: Seats | null;
   restrictions: string[];
+  /** When the source last refreshed this section (ISO, UTC); null when unknown. */
+  updatedAt: string | null;
 }
 
 export interface Course {

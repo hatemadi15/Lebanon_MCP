@@ -8,14 +8,15 @@ import { resisRaw } from './helpers.js';
 const KEY = 'test-key-not-real';
 
 function fakeResis(opts: { lastUpdate?: string; status?: number; courses?: (data: any) => any } = {}) {
-  const calls: { url: URL; auth: string | null; at: number }[] = [];
+  const calls: { url: URL; key: string | null; method: string; body: Record<string, string>; at: number }[] = [];
   let clock = 0;
   const fetchImpl = (async (input: string | URL, init?: RequestInit) => {
     const url = new URL(String(input));
-    calls.push({ url, auth: new Headers(init?.headers).get('authorization'), at: clock });
+    const body = JSON.parse(String(init?.body ?? '{}')) as Record<string, string>;
+    calls.push({ url, key: new Headers(init?.headers).get('x-api-key'), method: init?.method ?? 'GET', body, at: clock });
     if (opts.status) return new Response('nope', { status: opts.status });
-    const uni = url.searchParams.get('uni') === '1' ? 'aub' : 'lau';
-    const semester = url.searchParams.get('semester');
+    const uni = body.uniId === '1' ? 'aub' : 'lau';
+    const semester = body.method === 'getSemester' ? body.semesterId : undefined;
     if (!semester) {
       const list = resisRaw(`${uni}_semesters.json`);
       if (opts.lastUpdate) list[0].lastUpdate = opts.lastUpdate;
@@ -42,13 +43,15 @@ function fakeResis(opts: { lastUpdate?: string; status?: number; courses?: (data
 }
 
 describe('Resis client', () => {
-  it('sends the key only in the Authorization header and paces requests', async () => {
+  it('speaks the Resis protocol: POST JSON, key in X-API-Key only, paced', async () => {
     const { client, calls } = fakeResis();
     await client.semesters('AUB');
     await client.semester('AUB', '202720');
-    expect(calls.map((c) => c.url.search)).toEqual(['?uni=1', '?uni=1&semester=202720']);
-    expect(calls.every((c) => c.auth === `Bearer ${KEY}`)).toBe(true);
-    expect(calls.some((c) => c.url.toString().includes(KEY))).toBe(false);
+    expect(calls.map((c) => [c.method, c.body])).toEqual([
+      ['POST', { method: 'listSemesters', uniId: '1' }],
+      ['POST', { method: 'getSemester', uniId: '1', semesterId: '202720' }],
+    ]);
+    expect(calls.every((c) => c.key === KEY && c.url.search === '')).toBe(true);
     expect(calls[1]!.at - calls[0]!.at).toBeGreaterThanOrEqual(13_000);
   });
 

@@ -23,11 +23,10 @@ export interface ResisClientOptions {
 }
 
 /**
- * Client for the Resis read-only API.
- *
- * TODO(resis): the URL shape is provisional (René's example:
- * `/api/?uni=<1|2>&semester=<id>`; a semester list was promised for
- * `/api/?uni=<id>`). The key goes in the Authorization header only.
+ * Client for the Resis read-only API (https://resis.org/api/, 2026-11-07):
+ * POST JSON `{ method: "listSemesters", uniId }` or
+ * `{ method: "getSemester", uniId, semesterId }`, key in the `X-API-Key`
+ * header, gzip responses. Limits: 5 requests/minute, 500/day.
  */
 export class ResisClient implements ResisSource {
   private last = 0;
@@ -43,14 +42,9 @@ export class ResisClient implements ResisSource {
     this.now = o.now ?? Date.now;
   }
 
-  private url(params: Record<string, string>) {
-    const u = new URL(this.o.baseUrl);
-    for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
-    return u;
-  }
-
-  private async get(params: Record<string, string>): Promise<unknown> {
-    const url = this.url(params);
+  private async call(body: Record<string, string>): Promise<unknown> {
+    const url = new URL(this.o.baseUrl);
+    const what = Object.values(body).join(' ');
     for (let attempt = 0; attempt < 4; attempt++) {
       const wait = this.last + this.o.minDelayMs - this.now();
       if (wait > 0) await this.sleep(wait);
@@ -59,11 +53,15 @@ export class ResisClient implements ResisSource {
       let res: Response;
       try {
         res = await this.fetchImpl(url, {
+          method: 'POST',
           headers: {
-            authorization: `Bearer ${this.o.apiKey}`,
+            'x-api-key': this.o.apiKey,
+            'content-type': 'application/json',
             accept: 'application/json',
+            'accept-encoding': 'gzip',
             'user-agent': this.o.userAgent ?? 'LebanonCoursePlanner/0.1 (MCP connector)',
           },
+          body: JSON.stringify(body),
           signal: AbortSignal.timeout(60_000),
         });
       } catch {
@@ -76,25 +74,25 @@ export class ResisClient implements ResisSource {
         await this.sleep(Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter, 300) * 1000 : 15_000 * 2 ** attempt);
         continue;
       }
-      if (!res.ok) throw new ResisApiError(`Resis returned HTTP ${res.status} for ${url.searchParams.toString()}`);
+      if (!res.ok) throw new ResisApiError(`Resis returned HTTP ${res.status} for ${what}`);
       const text = await res.text();
       if (text.length > (this.o.maxBytes ?? 50_000_000)) throw new ResisApiError('Resis response too large');
       try {
         return JSON.parse(text);
       } catch {
-        throw new ResisApiError(`Resis returned invalid JSON for ${url.searchParams.toString()}`);
+        throw new ResisApiError(`Resis returned invalid JSON for ${what}`);
       }
     }
-    throw new ResisApiError(`Resis did not respond successfully for ${url.searchParams.toString()}`);
+    throw new ResisApiError(`Resis did not respond successfully for ${what}`);
   }
 
   async semesters(inst: ResisInstitution) {
-    return parseResisSemesters(await this.get({ uni: String(RESIS_UNI_IDS[inst]) }));
+    return parseResisSemesters(await this.call({ method: 'listSemesters', uniId: String(RESIS_UNI_IDS[inst]) }));
   }
 
   async semester(inst: ResisInstitution, code: string) {
     if (!/^\d{6}$/.test(code)) throw new ResisApiError('Invalid semester code');
-    return this.get({ uni: String(RESIS_UNI_IDS[inst]), semester: code });
+    return this.call({ method: 'getSemester', uniId: String(RESIS_UNI_IDS[inst]), semesterId: code });
   }
 }
 
