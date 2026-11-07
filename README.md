@@ -114,9 +114,9 @@ Use `npx @modelcontextprotocol/inspector` without `--cli` for the browser UI, wh
 
 | Piece | Where | State |
 |---|---|---|
-| App | Vercel project `lebanon-course-planner` (Hobby, functions in `fra1`), Hono zero-config entry `src/index.ts` | Live; pushes to `main` deploy production |
+| App | Vercel project `lebanon-course-planner` (Hobby), Hono zero-config entry `src/index.ts`, functions in `fra1` (Frankfurt, next to the database) | Live; pushes to `main` deploy production |
 | Database | Supabase project `lebanon-course-planner` (free, `eu-central-1`), migrations `0001`–`0003` | Live; app connects as `planner_app` via the `aws-1-eu-central-1` transaction pooler with TLS verify-full |
-| Data sync | `/internal/cron`, Vercel Cron daily at about 01:17 UTC (Hobby allows one run per day) | Live; first run loaded 9,759 sections in 66 s with 6 Resis requests |
+| Data sync | `/internal/cron`, Vercel Cron once a day, scheduled for 01:17 UTC; on Hobby it fires sometime in that hour (about 3–5 am Beirut time) | Live; first run loaded 9,759 sections in 66 s with 6 Resis requests |
 | Sign-in | Magic link via Resend from `signin@planner.purpigal.com` | Live (`EMAIL_TRANSPORT=resend`; the key is stored as `RESIS_MCP_RESEND`, an accepted alias) |
 
 **Production environment variables:**
@@ -126,6 +126,30 @@ Use `npx @modelcontextprotocol/inspector` without `--cli` for the browser UI, wh
 To rotate a database password, set a new one for the role in Supabase and update the matching variable in Vercel. `/healthz` reports `"db":"ok"` when the connection works.
 
 **Deployment Protection** is "standard": previews and per-deployment URLs need a Vercel login, but the production domain is public, which Claude and ChatGPT need.
+
+**Function region.** For Hono zero-config projects on Fluid compute, Vercel takes the region from the **project** setting (Settings → Functions → Region, API `resourceConfig.functionDefaultRegions`). The `regions` key in `vercel.json` alone left functions in the default `iad1` (Washington), so every database query crossed the Atlantic. The project is set to `fra1`. The `x-vercel-id` response header shows the serving region as `<edge>::fra1::<id>`.
+
+### Operations
+
+**What runs on its own:**
+- **Daily job** (`/internal/cron`):
+  - Lists the semesters for AUB and LAU (2 Resis requests).
+  - Re-downloads any of the two newest semesters per university whose Resis `lastUpdate` changed (at most 4 more requests). New semesters are picked up automatically.
+  - Removes expired sign-in state.
+- **Production deploys** on every push to `main`.
+
+**Nothing needs regular attention.** Watch for:
+- **Supabase pausing.** Free projects pause after a week of too little database activity, and Supabase emails a warning first. The daily job and normal use should keep the project active. If it does pause, click **Resume project** in the Supabase dashboard.
+- **A failed sync.** The previous data stays in place, and the next day's run tries again. Search the Vercel runtime logs for `internal/cron` to see the per-term results.
+
+**Run the sync now:** Vercel → project → Settings → Cron Jobs → **Run**, or `vercel crons run /internal/cron`.
+
+**Force a re-download when Resis changed data without changing `lastUpdate`:** move the stored timestamp back by a second, then run the sync:
+
+```sql
+update planner.terms set fetched_at = fetched_at - interval '1 second'
+where institution = 'AUB' and code = '202720';
+```
 
 ## Security and privacy
 
