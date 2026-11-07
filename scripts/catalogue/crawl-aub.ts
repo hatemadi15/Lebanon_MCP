@@ -13,7 +13,7 @@
  * with an AUB copyright notice (https://www.aub.edu.lb/Pages/CopyRight.aspx).
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import { UA, arg, loadRobots, newestYear, sleep } from './common.js';
@@ -100,6 +100,8 @@ async function main() {
   // --extra-only refreshes the extra pages and keeps the rest of the previous crawl.
   const pages: Record<string, ManifestEntry> = EXTRA_ONLY ? { ...previous } : {};
   const failures: string[] = [];
+  /** Faculty catalogue PDFs ("07fugfas.pdf"): the published source of course descriptions. */
+  const pdfs = new Set<string>();
   let fetched = 0;
   while (queue.length && fetched < MAX_PAGES) {
     const { url, external } = queue.shift()!;
@@ -139,8 +141,15 @@ async function main() {
 
     // Catalogue pages: follow every catalogue link on the page (navigation included).
     $('a[href]').each((_, a) => {
-      const u = normalize($(a).attr('href')!, url.href);
+      const href = $(a).attr('href')!;
+      const u = normalize(href, url.href);
       if (u && u.pathname.toLowerCase().startsWith(PREFIX.toLowerCase())) enqueue(u, false);
+      try {
+        const pdf = new URL(href, url.href);
+        if (pdf.origin === ORIGIN && new RegExp(`^/Registrar/catalogue${YEAR}/ug/Documents/\\d{2}fug[a-z]+\\.pdf$`, 'i').test(pdf.pathname)) pdfs.add(pdf.pathname);
+      } catch {
+        /* not a URL */
+      }
     });
     // Department pages linked from the content about electives, concentrations, tracks, minors.
     content.find('a[href]').each((_, a) => {
@@ -148,6 +157,23 @@ async function main() {
       if (!u || u.pathname.toLowerCase().startsWith('/registrar/')) return;
       if (EXTERNAL_TOPIC.test(u.pathname) || EXTERNAL_TOPIC.test($(a).text())) enqueue(u, true);
     });
+  }
+
+  // The faculty PDFs, for course descriptions (the web pages load them through a robots-disallowed service).
+  mkdirSync(join(OUT, 'pdf'), { recursive: true });
+  for (const path of [...pdfs].sort()) {
+    if (!allowed(path)) continue;
+    await sleep(DELAY_MS);
+    try {
+      const res = await fetch(`${ORIGIN}${path}`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(180_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const file = join(OUT, 'pdf', path.split('/').pop()!.toLowerCase());
+      writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+      rmSync(file.replace(/\.pdf$/, '.txt'), { force: true }); // re-extract the text from the new PDF
+      console.log(`pdf ${path}`);
+    } catch (e) {
+      failures.push(`${path}: ${(e as Error).message}`);
+    }
   }
 
   const changed = Object.values(pages).filter((p) => previous[p.slug] && previous[p.slug]!.sha256 !== p.sha256).map((p) => p.slug);

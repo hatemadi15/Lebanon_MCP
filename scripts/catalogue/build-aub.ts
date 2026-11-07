@@ -22,7 +22,8 @@ const CACHE = join('.cache', 'aub-catalogue', YEAR);
 const OUT_FILE = join('fixtures', 'catalogue', 'aub.json');
 const warnings: string[] = [];
 const FACULTIES: Record<string, string> = { fas: 'FAS', msfea: 'MSFEA', osb: 'OSB', fafs: 'FAFS', fhs: 'FHS', hson: 'HSON' };
-const PDFS: Record<string, string> = { FAS: '07fugfas', MSFEA: '11fugmsfea', OSB: '12fugosb', FAFS: '09fugfafs', FHS: '08fugfhs', HSON: '10fughson' };
+/** Faculty catalogue PDFs are named like "07fugfas.pdf" (the number can change between years). */
+const PDF_FACULTY = /fug(fas|msfea|osb|fafs|fhs|hson)\.pdf$/i;
 /** Subject codes owned by each faculty, used to pick the right entry when two PDFs describe a course. */
 const HOME_FACULTY_HINT: Record<string, string> = { MATH: 'FAS', STAT: 'FAS', CHEM: 'FAS', BIOL: 'FAS', ECON: 'FAS', MCOM: 'FAS' };
 /**
@@ -63,9 +64,14 @@ const manifest = JSON.parse(readFileSync(join(CACHE, 'manifest.json'), 'utf8')) 
 
 // 1. Course descriptions from the faculty PDFs.
 const courses: Record<string, CatalogueCourse> = {};
-for (const [faculty, file] of Object.entries(PDFS)) {
-  const pdf = join(CACHE, 'pdf', `${file}.pdf`);
-  const txt = join(CACHE, 'pdf', `${file}.txt`);
+const pdfFiles = existsSync(join(CACHE, 'pdf')) ? readdirSync(join(CACHE, 'pdf')).filter((f) => PDF_FACULTY.test(f)) : [];
+const pdfFaculties = new Set(pdfFiles.map((f) => PDF_FACULTY.exec(f)![1]!.toUpperCase()));
+const missingPdfs = Object.values(FACULTIES).filter((f) => !pdfFaculties.has(f));
+if (missingPdfs.length) warnings.push(`No catalogue PDF for ${missingPdfs.join(', ')}: their course descriptions are missing.`);
+for (const name of pdfFiles) {
+  const faculty = PDF_FACULTY.exec(name)![1]!.toUpperCase();
+  const pdf = join(CACHE, 'pdf', name);
+  const txt = pdf.replace(/\.pdf$/i, '.txt');
   if (!existsSync(txt)) execFileSync('pdftotext', ['-enc', 'UTF-8', pdf, txt]);
   for (const c of parseCourseDescriptions(readFileSync(txt, 'utf8'), faculty)) {
     const prior = courses[c.code];
