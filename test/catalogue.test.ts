@@ -2,7 +2,7 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 import { describe, expect, it } from 'vitest';
 import { BUNDLED_CATALOGUE } from '../src/catalogue/bundled.js';
 import { extractCourseRefs, matchesPattern } from '../src/catalogue/codes.js';
-import { type DepartmentItem, NOT_A_LIST, aubPath, departmentSections, documentText, siteOf, siteSubject, titleFromFileName } from '../src/catalogue/depts.js';
+import { type DepartmentItem, NOT_A_LIST, aubPath, departmentSections, documentText, sameProgramName, siteOf, siteSubject, titleFromFileName } from '../src/catalogue/depts.js';
 import { blocksToSections, htmlToBlocks } from '../src/catalogue/html.js';
 import { mainContent, parseLauCourses } from '../src/catalogue/lau.js';
 import { headerCodes, parseCourseDescriptions } from '../src/catalogue/pdf.js';
@@ -371,6 +371,15 @@ describe('department websites', () => {
       source: 'https://www.aub.edu.lb/msfea/cpe/CHEN-BS-BE/Documents/Approved-Science-Electives-List.pdf',
     });
     expect(siteSubject("Bachelor's Degrees in Chemical Engineering (BS, BE)")).toBe('Chemical Engineering');
+  });
+
+  it('matches program names the way departments write them', () => {
+    expect(sameProgramName('Minor in Aquatic and Environmental Sciences', 'Minor in Environmental and aquatic sciences')).toBe(true);
+    expect(sameProgramName('Track in Control and Robotics', 'Concentration in Control and Robotics')).toBe(true);
+    expect(sameProgramName('Integrated Product Design Minor', 'Minor in Integrated Product Design')).toBe(true);
+    expect(sameProgramName('Minor in Literature', 'Minor in English Literature', 'Department of English')).toBe(true);
+    expect(sameProgramName('Minor in Biomedical Engineering', 'Minor in Biomedical Engineering Design (18 Credits)', 'Maroun Semaan Faculty of Engineering and Architecture')).toBe(false);
+    expect(sameProgramName('Minor in Literature', 'Minor in English Literature')).toBe(false);
   });
 
   it('files a minor under the minor of that name', () => {

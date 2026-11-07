@@ -1,10 +1,82 @@
 # AUB catalogue 2026-27: build report
 
-Crawled 2026-11-07T15:16:09.965Z. 42 program pages, 347 sections, 1967 course descriptions.
+Crawled 2026-11-07T15:16:09.965Z. 42 program pages, 377 sections, 1967 course descriptions.
 
-Courses named in requirements but without a description (226): AGBU 292A, AGBU 292B, AGSC 215, AGSC 284, AGSC 295, AGSC 330, AHIS 222, ARAB 226, ARCH 022, ARCH 023, ARCH 039, ARCH 305B, ARCH 332, ARCH 344, ARDS 400, AROL 213, BIOL 267, BIOL 310, BIOL 370, BMEN 602, BMEN 798, BUSS 350D, CHEM 227, CHEN 400, CHEN 471, CHEN 500, CHEN 531, CHEN 699, CHLA 211A, CHLA 214B, CIVE 350, CIVE 400, CIVE 450, CIVE 565, CMPS 212, CMPS 256, CMPS 257, CMPS 272, CMPS 274, CMPS 276, CMPS 277, CMPS 281, CMPS 287, CMPS 297N, CMPS 314, CMPS 315, CMPS 316, CMPS 323, CMPS 332, CMPS 334, CMPS 345, CMPS 350, CMPS 351, CMPS 364, CMPS 365, CMPS 368, CMPS 371, CMPS 372, CMPS 373, CMPS 385, CMPS 422, CMPS 423, CMPS 433, CMPS 466, CMPS 491, CMPS 603, CMPS 623, CMPS 636, CMPS 644, CMPS 660, CMPS 661, CMPS 665, CMPS 694, CMPS 696, DCSN 310, DCSN 340, ECON 224, ECON 325, ECON 341, ECON 342, EDUC 267, EDUC 268, EECE 300, EECE 400, EECE 431L, EECE 434L, EECE 500, EECE 530, EECE 601, EECE 602, EECE 633, EECE 639, EECE 647, EECE 652, EECE 663, EECE 664, EECE 672, EECE 694, EECE 696, ENGL 100A, ENGL 100B, ENGL 201, ENGL 208, ENGL 241A, ENGL 244R, ENGL 245G, ENGL 254A, ENGL 254G, ENGL 284, ENMG 500, ENMG 604, ENMG 616, ENMG 622, ENMG 627, ENMG 654, ENMG 655, ENMG 656, ENMG 663, ENMG 698E, ENST 300, ENST 320, ENST 396, ENST 396D, ENTM 320, FEAA 500, FEAA 500A, GEOL 202, GEOL 211, GEOL 212, GEOL 214, GEOL 222, GEOL 290B, GEOL 319, GRDS 020, HIST 259, HIST 260, HPCH 202, INFO 205, INFO 220, LDEM 215, LDEM 301, LDEM 302, LDEM 630, LDEM 633, MATH 101I, MATH 303, MATH 304, MATH 305, MATH 306, MATH 314, MATH 315, MATH 341, MATH 344, MATH 350, MATH 351, MATH 358, MCOM 239, MCOM 244, MCOM 259, MCOM 290E, MCOM 291P, MCOM 293N, MECH 341L, MECH 500, MECH 656, MECH 705, MECH 768, MECH 798C, MEST 315M, MKTG 220, MKTG 234, MKTG 311, MKTG 312, MNGT 226, MNGT 229, NFSC 225A, NFSC 225B, NFSC 284A, NFSC 284B, NFSC 298F, NFSC 298S, NFSC 298W, NFSC 306, PBHL 303, PHIL 208A, PHIL 259, PHIL 263A, PHYS 301, PHYS 302, PHYS 303, PHYS 305, PHYS 306, PHYS 307, PSPA 288F, PSPA 289G, PSPA 290A, PSPA 290B, PSPA 290C, PSPA 293B, PSPA 293C, PSPA 293D, PSPA 293F, PSPA 300, PSYC 202, PSYC 213, PSYC 228, PSYC 305, SOAN 200, SOAN 241, SOAN 318, STAT 332, STAT 333, STAT 338, STAT 348, URDS 664, URPL 621, URPL 630, URPL 660, VIPP 201A, VIPP 201B, VIPP 202A, VIPP 202B, VIPP 301A, VIPP 301B, VIPP 401A, VIPP 401B
+Courses named in requirements but without a description (246): AGBU 292A, AGBU 292B, AGSC 215, AGSC 284, AGSC 295, AGSC 330, AHIS 222, ARAB 226, ARCH 022, ARCH 023, ARCH 039, ARCH 305B, ARCH 332, ARCH 344, ARDS 400, AROL 213, BIOL 267, BIOL 310, BIOL 370, BMEN 602, BMEN 798, BUSS 350D, CHEM 227, CHEM 470, CHEN 400, CHEN 471, CHEN 500, CHEN 531, CHEN 699, CHLA 211A, CHLA 214B, CIVE 350, CIVE 400, CIVE 450, CIVE 565, CMPS 200, CMPS 212, CMPS 256, CMPS 257, CMPS 272, CMPS 274, CMPS 276, CMPS 277, CMPS 281, CMPS 287, CMPS 297N, CMPS 314, CMPS 315, CMPS 316, CMPS 323, CMPS 332, CMPS 334, CMPS 345, CMPS 350, CMPS 351, CMPS 364, CMPS 365, CMPS 368, CMPS 371, CMPS 372, CMPS 373, CMPS 385, CMPS 422, CMPS 423, CMPS 433, CMPS 466, CMPS 491, CMPS 603, CMPS 623, CMPS 636, CMPS 644, CMPS 660, CMPS 661, CMPS 665, CMPS 694, CMPS 696, DCSN 310, DCSN 340, ECON 224, ECON 325, ECON 341, ECON 342, EDUC 267, EDUC 268, EECE 300, EECE 400, EECE 401, EECE 431L, EECE 434L, EECE 500, EECE 530, EECE 601, EECE 602, EECE 604, EECE 605, EECE 633, EECE 639, EECE 647, EECE 652, EECE 663, EECE 664, EECE 672, EECE 694, EECE 696, ENGL 100A, ENGL 100B, ENGL 201, ENGL 208, ENGL 241A, ENGL 244R, ENGL 245G, ENGL 254A, ENGL 254G, ENGL 256B, ENGL 258I, ENGL 284, ENHL 234A, ENMG 500, ENMG 604, ENMG 616, ENMG 622, ENMG 627, ENMG 654, ENMG 655, ENMG 656, ENMG 663, ENMG 698E, ENST 300, ENST 320, ENST 396, ENST 396D, ENTM 320, FEAA 500, FEAA 500A, GEOL 202, GEOL 211, GEOL 212, GEOL 214, GEOL 222, GEOL 290B, GEOL 319, GRDS 020, HIST 259, HIST 260, HPCH 202, INFO 205, INFO 220, LDEM 215, LDEM 301, LDEM 302, LDEM 630, LDEM 633, MATH 101I, MATH 303, MATH 304, MATH 305, MATH 306, MATH 314, MATH 315, MATH 341, MATH 344, MATH 350, MATH 351, MATH 358, MCOM 212I, MCOM 225, MCOM 230, MCOM 239, MCOM 241, MCOM 244, MCOM 245, MCOM 259, MCOM 290E, MCOM 291P, MCOM 293N, MECH 341L, MECH 500, MECH 656, MECH 705, MECH 768, MECH 798C, MEST 315M, MKTG 220, MKTG 234, MKTG 306, MKTG 311, MKTG 312, MNGT 226, MNGT 229, NFSC 225A, NFSC 225B, NFSC 284A, NFSC 284B, NFSC 298F, NFSC 298S, NFSC 298W, NFSC 306, PBHL 303, PHIL 208A, PHIL 259, PHIL 263A, PHYS 301, PHYS 302, PHYS 303, PHYS 305, PHYS 306, PHYS 307, PSPA 288F, PSPA 289G, PSPA 289T, PSPA 290A, PSPA 290B, PSPA 290C, PSPA 293B, PSPA 293C, PSPA 293D, PSPA 293F, PSPA 300, PSYC 202, PSYC 211, PSYC 213, PSYC 228, PSYC 240K, PSYC 305, SOAN 200, SOAN 231, SOAN 235, SOAN 241, SOAN 318, SOAN 323G, STAT 332, STAT 333, STAT 338, STAT 348, URDS 664, URPL 621, URPL 630, URPL 660, VIPP 201A, VIPP 201B, VIPP 202A, VIPP 202B, VIPP 301A, VIPP 301B, VIPP 401A, VIPP 401B
 
 Pages left out (no requirements, electives, tracks, minors or GE sections, or not a program page): administration, admissions, assessmenttestingcenter, boardoftrustees, ccc, cce, default, endowedfacultychairs, facultylist, fafs-agriacccoll, fafs-agriaeccoll, fafs-agriagcccoll, fafs-agriagrcccoll, fafs-agriatccoll, fafs-ldemlacccoll, fafs-ldemleccoll, fafs-nfscecnndcoll, fafs-nfscfsmcccoll, fafs-nfscndcccoll, fafs-nfscndcpcccoll, fafs, fas-ampl, fas-cames, fas-cameslcacoll, fas-camesmescoll, fas-camesmsacoll, fas-casarascoll, fas-celrt, fas-chlacrfscoll, fas-chlasscocoll, fas-danelcoll, fas-dbbccoll, fas-dcccoll, fas-dcsaidscoll, fas-dcscapccoll, fas-dcscscoll, fas-dcsggc, fas-dcsiccoll, fas-dcsplccoll, fas-dcsscoll, fas-dcssecoll, fas-dcssncoll, fas-dcstcscoll, fas-desescoll, fas-dfaahahcoll, fas-dfaahmcoll, fas-dfaahsacoll, fas-dhaacoll, fas-dhahcoll, fas-dhamsccoll, fas-doecoll, fas-doedmcoll, fas-doednmcoll, fas-doencscoll, fas-doenlccoll, fas-doenlcocoll, fas-doentccoll, fas-dommcoll, fas-domscoll, fas-dopcelcoll, fas-dophypcoll, fas-doppcoll, fas-dopsypcoll, fas-dsamsmccoll, fas-dsamssacoll, fas-pspapspacoll, fas-smec, fas-tcahmg, fas-upp, fas-uppcoll, fas-znpm, fas, feesetwi, fhs-crph, fhs-dehehccoll, fhs-deph, fhs-dephccoll, fhs-dhmp, fhs-dhmpccoll, fhs-dhpchccoll, fhs-k2p, fhs-masccoll, fhs-misccoll, fhs-mlsccoll, fhs-spark, fhs, financialaid, guai, hson-main, hson-nccoll, hson, medicalrecordnssfhip, msfea-bwbdcaececoll, msfea-bwbdcaegdppcoll, msfea-bwbdcaegecoll, msfea-dceeccoll, msfea-dceecemscoll, msfea-dceeescoll, msfea-dceegscoll, msfea-dceemgsecoll, msfea-dceemscoll, msfea-dceescoll, msfea-dceesscoll, msfea-dceetscoll, msfea-dceewrscoll, msfea-deceececoll, msfea-dmemecoll, msfea-ecctcoll, msfea-iemiemcoll, msfea-sadaccoll, msfea-sadappcoll, msfea-saddmcoll, msfea-sadeccacoll, msfea-sadeccbcoll, msfea-sadgdccoll, msfea-sadgdppcoll, msfea-sadtypocoll, msfea, notice, officeofstudentaffairs, oip, osb-main, osb-ubc, osb-ubcaccoll, osb-ubcbccoll, osb-ubcbdsccoll, osb-ubceccoll, osb-ubcfccoll, osb-ubcisccoll, osb-ubcmaccoll, osb-ubcmccoll, osb, theuniversity, thewritingcenter
+
+## Department websites
+
+Added (23):
+- fas-main: [minor] Minor in Aquatic and Environmental Sciences (department website) (Minor in Environmental and aquatic sciences): 29 courses, https://www.aub.edu.lb/fas/biology/Pages/MinorAquatic.aspx
+- fas-dom: [minor] Minor in Actuarial Science (department website) (Minor in Actuarial Science): 10 courses, https://www.aub.edu.lb/fas/math/Pages/minor_actuarial_sciences.aspx
+- fas-main: [minor] Women and Gender Studies Minor (department website) (Minor in Women and gender studies): 9 courses, https://www.aub.edu.lb/fas/wgs/Pages/Women-Gender-Studies-Minor.aspx
+- fhs-main: [minor] Minor in Environmental Health (department website) (Minor in Environmental Health): 9 courses, https://www.aub.edu.lb/fhs/Pages/minor-in-environment-health.aspx
+- fhs-main: [minor] Minor in Public Health (department website) (Minor in Public Health): 6 courses, https://www.aub.edu.lb/fhs/Pages/minor_ph.aspx
+- msfea-dece: [minor] Track and Minor in Artificial Intelligence (department website) (new program: Track and Minor in Artificial Intelligence): 47 courses, https://www.aub.edu.lb/msfea/ece/Pages/artificial-intelligence.aspx
+- msfea-dece: [minor] Minor in Biomedical Engineering (department website) (new program: Minor in Biomedical Engineering): 32 courses, https://www.aub.edu.lb/msfea/ece/Pages/minor-biomedical.aspx
+- msfea-iem: [electives] List of Approved Science Electives for Industrial Engineering Students (department website) (Bachelor of Engineering (BE) Major: Industrial Engineering): 24 courses, https://www.aub.edu.lb/msfea/iem/IE-BE/Pages/Science-Technical-Electives.aspx
+- msfea-dece: [track] Track in Control and Robotics: List C – Others (department website) (Concentration in Control and Robotics): 6 courses, https://www.aub.edu.lb/msfea/ece/Pages/control-robotics.aspx
+- msfea-dme: [minor] Integrated Product Design Minor: Elective Courses (department website) (Minor in Integrated Product Design): 69 courses, https://www.aub.edu.lb/msfea/Pages/integrated-product-design-minor.aspx
+- msfea-dme: [minor] Integrated Product Design Minor: Foundational Courses (department website) (Minor in Integrated Product Design): 14 courses, https://www.aub.edu.lb/msfea/Pages/integrated-product-design-minor.aspx
+- msfea-dme: [minor] Integrated Product Design Minor: Core Courses (department website) (Minor in Integrated Product Design): 20 courses, https://www.aub.edu.lb/msfea/Pages/integrated-product-design-minor.aspx
+- msfea-bwbdceae: [minor] Minor in Petroleum Engineering: Core Courses (department website) (Minor in Petroleum Engineering): 9 courses, https://www.aub.edu.lb/msfea/cpe/PETR/Pages/default.aspx
+- msfea-bwbdceae: [minor] Minor in Chemical Engineering: Elective Courses (department website) (Minor in Chemical Engineering): 13 courses, https://www.aub.edu.lb/msfea/cpe/CHEN-Minor/Pages/default.aspx
+- msfea-bwbdceae: [minor] Minor in Chemical Engineering: Core Courses (department website) (Minor in Chemical Engineering): 8 courses, https://www.aub.edu.lb/msfea/cpe/CHEN-Minor/Pages/default.aspx
+- msfea-sad: [minor] Minor in Urban Studies: Special-Topics Theory courses (department website) (Minor in Urban Studies): 19 courses, https://www.aub.edu.lb/msfea/ard/Pages/minor-UrbanStudies.aspx
+- msfea-sad: [minor] Minor in Urban Studies: Urban Studies Courses (department website) (Minor in Urban Studies): 20 courses, https://www.aub.edu.lb/msfea/ard/Pages/minor-UrbanStudies.aspx
+- fas-doen: [minor] Minor in Theater (department website) (Minor in Theater): 9 courses, https://www.aub.edu.lb/fas/english/Pages/minors.aspx
+- fas-doen: [minor] Minor in Creative Writing (department website) (Minor in Creative Writing): 9 courses, https://www.aub.edu.lb/fas/english/Pages/minors.aspx
+- fas-main: [minor] Minor in Human Rights and Transitional Justice (department website) (Minor in Human rights and transitional justice): 12 courses, https://www.aub.edu.lb/fas/soam/Pages/Minors.aspx
+- fas-main: [minor] Minor in Film and Visual Culture (department website) (Minor in Film and visual culture): 18 courses, https://www.aub.edu.lb/fas/soam/Pages/Minors.aspx
+- fas-main: [minor] Minor in Reporting in the Digital Age (department website) (Minor in Reporting in the digital age): 11 courses, https://www.aub.edu.lb/fas/soam/Pages/Minors.aspx
+- msfea-bwbdceae: [electives] Approved Science Electives List (department website) (Bachelor of Engineering (BE) Major: Chemical Engineering): 11 courses, https://www.aub.edu.lb/msfea/cpe/CHEN-BS-BE/Documents/Approved-Science-Electives-List.pdf
+
+Not added (43):
+- fas-biology/page/minor: already in the catalogue under "Minor in Biology"
+- fas-philosophy/page/undergraduate: not a list of electives, a minor, a track or general education
+- msfea-bme/page/bme-minor: "Minor in Bioengineering Design" is not in the catalogue, and 2 courses are too few to describe it
+- msfea-ece/page/control-robotics: already in the catalogue under "Concentration in Control and Robotics"
+- msfea/page/entrepreneurship-track: "Entrepreneurship Track" is not in the catalogue, and 2 courses are too few to describe it
+- msfea-ece/list/trackcollaps/list-b-robotics: already in the catalogue under "Elective Courses"
+- msfea-ece/list/trackcollaps/list-a-control: already in the catalogue under "Elective Courses"
+- msfea-me/list/minortabs/elective-courses: already in the catalogue under "Minor Requirements"
+- msfea-me/list/minortabs/core-courses: already in the catalogue under "Minor Requirements"
+- msfea-me-mech-be/list/becollapsibles/degree-requirements: not a list of electives, a minor, a track or general education
+- msfea-cpe-petr/list/minortab/elective-courses: already in the catalogue under "Program Requirements (18 Credits)"
+- msfea-ard/list/minorinurbandesigntab/general-theory-methods-courses: already in the catalogue under "Minor Requirements"
+- msfea-ard/list/minorinurbandesigntab/free-urban-studies-course: already in the catalogue under "Minor Requirements"
+- fas-histarc/list/mscucollapsiblesections/mscu-203-summer-fieldwork-course-3-0-3-cr: one course, not a list
+- fafs-nfsc/list/programs/minors: "Minors" does not say which program it is for
+- fhs-emhcl/list/emhcldetails/emhcl-curriculum: graduate program ("A graduate degree tailored for healthcare leaders navigating complex challenges and driving patient care advancement. LayoutLayout")
+- fas-soam/list/minors/minor-in-anthropology: already in the catalogue under "Minor in Anthropology"
+- fas-soam/list/minors/minor-in-media-and-communication: already in the catalogue under "Minor in Media and communication"
+- osb-undergradprogram/list/admissionscollapsible/for-students-admitted-prior-to-fall-23-24: not a list of electives, a minor, a track or general education
+- osb-undergradprogram/list/admissionscollapsible/for-students-admitted-in-academic-year-23-24: not a list of electives, a minor, a track or general education
+- fas-english/list/englishminors/minor-in-translation: already in the catalogue under "Minor in Translation"
+- fas-soam/list/minors/minor-in-sociology: already in the catalogue under "Minor in Sociology"
+- fas-english/list/englishminors/minor-in-film-and-visual-culture: an older or duplicate version of "Minor in Film and Visual Culture (department website)"
+- fas-cames-gdis/list/tabs/your-courses: graduate program ("The Online Graduate Diploma in Islamic Studies")
+- fas-wgs/list/minors/stat-203-statistics-for-gender-studies-alice-ashkar: one course, not a list
+- fas-gpcs/list/gpcs-risk-analysis/management-of-resources-ensc-630-natural-resource-management: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-risk-analysis/spatial-mapping-remote-sensing-which-can-be-applied-to-a-range-of-problems-in-health-science-agriculture-urban-planning: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-risk-analysis/statistical-analysis-of-data: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-data-analytics/computational-bioinformatics: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-data-analytics/data-visualization-and-imaging: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-data-analytics/machine-learning-data-analytics: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-data-analytics/eece-664m-introduction-to-machine-learning-3-cr: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-computational-theory/eece-641-information-theory: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-computational-theory/eece-631-cmps-356-advanced-algorithms: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-computational-mechanics/one-of-the-following-courses-mech-644-modal-analysis-3-cr-mech-664-advanced-topics-in-cfd-3-cr-mech-751-simulation-of-multiphase-flows-3-cr-mech-763-solidification-modeling-3-cr: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-computational-mechanics/mech-663-computational-fluid-dynamics-3-cr: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-gpcs/list/gpcs-computational-mechanics/mech-550-computer-application-in-mechanical-engineering-application-of-ansys-to-cfd-and-fea-stress-analysis: graduate program ("Graduate Program in Computational Science (GPCS)")
+- fas-english/list/englishminors/minor-in-gender-studies: already in the catalogue under "Minor in Gender Studies"
+- fas-english/list/englishminors/minor-in-literature: already in the catalogue under "Minor in English Literature"
+- msfea-cpe/doc/curriculum-and-list-of-courses-gr: graduate program ("Curriculum and list of courses GR")
+- fhs/doc/approved-electives-september6-2021: graduate program ("its text")
+- fafs-esdu/doc/electives-msc-rcode-2018: graduate program ("Electives MSC RCODE 2018")
+- fhs/doc/student-resources-approved-electives: graduate program ("its text")
 
 ## Pages
 
@@ -125,6 +197,7 @@ Programs: BS in Computer Science; BS/MS in Computer Science; Minor in Computer S
 - [requirements] Degree Requirements (BS in Computer Science): 0 courses
 - [general-education] University General Education Requirements (BS in Computer Science): 0 courses
 - [requirements] Major Requirements (BS in Computer Science): 34 courses, 2 excluded
+- [electives] Technical Electives (BS in Computer Science): 19 courses, 2 excluded
 - [track] Optional Focus Areas (BS in Computer Science): 11 courses
 - [requirements] 42 Credits in Computer Science (BS in Computer Science): 26 courses, 2 excluded
 
@@ -226,6 +299,8 @@ Programs: Minor in English Literature; Minor in English Language; Minor in Creat
 - [requirements] BA in English Literature: 39 Credits in English: 10 courses
 - [requirements] BA in English Language: 39 Credits in English: 18 courses
 - [requirements] Theater Program Courses (BA in English Language: 39 Credits in English): 0 courses
+- [minor] Minor in Theater (department website) (Minor in Theater): 9 courses
+- [minor] Minor in Creative Writing (department website) (Minor in Creative Writing): 9 courses
 
 ### Department of Mathematics (FAS, fas-dom)
 
@@ -247,6 +322,7 @@ Programs: BA or BS in Mathematics; Minor in Mathematics; BA or BS in Applied Mat
 - [requirements] BS in Applied Mathematics: 39 Credits in Mathematics: 14 courses
 - [requirements] BA in Statistics: 39 Credits in Statistics/Mathematics: 45 courses
 - [requirements] BS in Statistics: 39 Credits in Statistics/Mathematics: 45 courses
+- [minor] Minor in Actuarial Science (department website) (Minor in Actuarial Science): 10 courses
 
 ### Department of Philosophy (FAS, fas-dop)
 
@@ -369,6 +445,11 @@ Programs: Minor in Actuarial Science; Minor in American studies; Minor in Anthro
 - [minor] Minor in Theater: 8 courses
 - [minor] Minor in Translation: 16 courses
 - [minor] Minor in Women and gender studies: 5 courses
+- [minor] Minor in Aquatic and Environmental Sciences (department website) (Minor in Environmental and aquatic sciences): 29 courses
+- [minor] Women and Gender Studies Minor (department website) (Minor in Women and gender studies): 9 courses
+- [minor] Minor in Human Rights and Transitional Justice (department website) (Minor in Human rights and transitional justice): 12 courses
+- [minor] Minor in Film and Visual Culture (department website) (Minor in Film and visual culture): 18 courses
+- [minor] Minor in Reporting in the Digital Age (department website) (Minor in Reporting in the digital age): 11 courses
 
 ### Department of Political Studies and Public Administration (PSPA) (FAS, fas-pspa)
 
@@ -424,6 +505,8 @@ Programs: Minor in Environmental Health; Minor in Public Health; Table 1: Electi
 - [minor] Minor in Public Health: 2 courses
 - [electives] Table 1: Elective courses for the Minor in Public Health: 13 courses
 - [minor] Minor in Humanitarian Engineering and Public Health Innovations: 48 courses
+- [minor] Minor in Environmental Health (department website) (Minor in Environmental Health): 9 courses
+- [minor] Minor in Public Health (department website) (Minor in Public Health): 6 courses
 
 ### Bachelor of Science in Nursing (BSN) (HSON, hson-bsn)
 
@@ -440,29 +523,39 @@ Programs: BS/BA-BSN
 Programs: Bachelor of Engineering (BE) Major: Chemical Engineering; Bachelor of Science (BS) Major: Chemical Engineering; Minor in Chemical Engineering; Minor in Petroleum Engineering
 
 - [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Chemical Engineering): 77 courses, patterns CHLA 2xx CHEN 6xx
+- [electives] Chemical Engineering Electives (Bachelor of Engineering (BE) Major: Chemical Engineering): 33 courses, patterns CHEN 6xx
 - [requirements] Program Requirements (Bachelor of Science (BS) Major: Chemical Engineering): 35 courses, patterns CHLA 2xx
 - [minor] Minor in Chemical Engineering: 0 courses
 - [minor] Program Requirements (21 credits) (Minor in Chemical Engineering): 16 courses
 - [minor] Program Requirements (18 Credits) (Minor in Petroleum Engineering): 23 courses
-- [electives] Science electives: approved list not published (Bachelor of Engineering (BE) Major: Chemical Engineering): 0 courses
+- [minor] Minor in Petroleum Engineering: Core Courses (department website) (Minor in Petroleum Engineering): 9 courses
+- [minor] Minor in Chemical Engineering: Elective Courses (department website) (Minor in Chemical Engineering): 13 courses
+- [minor] Minor in Chemical Engineering: Core Courses (department website) (Minor in Chemical Engineering): 8 courses
+- [electives] Approved Science Electives List (department website) (Bachelor of Engineering (BE) Major: Chemical Engineering): 11 courses
 
 ### Department of Civil and Environmental Engineering (MSFEA, msfea-dcee)
 
 Programs: Bachelor of Engineering (BE) Major: Civil Engineering; Bachelor of Science (BS) Major: Construction Engineering
 
 - [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Civil Engineering): 51 courses, patterns CHLA 2xx
+- [electives] Construction Electives (Bachelor of Engineering (BE) Major: Civil Engineering): 2 courses
+- [electives] Geology Electives (Bachelor of Engineering (BE) Major: Civil Engineering): 3 courses
+- [electives] Hydrology Electives (Bachelor of Engineering (BE) Major: Civil Engineering): 2 courses
+- [electives] Structural Elective (Bachelor of Engineering (BE) Major: Civil Engineering): 2 courses
 - [requirements] Program Requirements (Bachelor of Science (BS) Major: Construction Engineering): 40 courses, patterns CHLA 2xx
 
 ### Department of Electrical and Computer Engineering (MSFEA, msfea-dece)
 
-Programs: Bachelor of Engineering (BE) Major: Computer and Communications Engineering; Bachelor of Engineering (BE) Major: Electrical and Computer Engineering; Concentration and Minor in Artificial Intelligence; Concentration in Control and Robotics
+Programs: Bachelor of Engineering (BE) Major: Computer and Communications Engineering; Bachelor of Engineering (BE) Major: Electrical and Computer Engineering; Concentration and Minor in Artificial Intelligence; Concentration in Control and Robotics; Track and Minor in Artificial Intelligence; Minor in Biomedical Engineering
 
 - [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 49 courses, 1 excluded, patterns CHLA 2xx
+- [electives] Undergraduate Elective (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 2 courses
 - [track] List of CCE Focus Area Courses (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 36 courses
 - [requirements] List of CCE Restricted Labs (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 9 courses
 - [electives] List of Pre-Approved Electives (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 0 courses
 - [electives] List of Science Electives (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 20 courses
 - [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 48 courses, 1 excluded, patterns CHLA 2xx
+- [electives] Undergraduate Electives (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 2 courses
 - [track] List of ECE Focus Area Courses (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 22 courses
 - [requirements] List of ECE Restricted Labs (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 7 courses
 - [electives] List of Science Electives (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 20 courses
@@ -474,6 +567,9 @@ Programs: Bachelor of Engineering (BE) Major: Computer and Communications Engine
 - [electives] Minor Elective courses (Concentration and Minor in Artificial Intelligence): 20 courses
 - [track] Concentration in Control and Robotics: 3 courses
 - [electives] Elective Courses (Concentration in Control and Robotics): 27 courses
+- [minor] Track and Minor in Artificial Intelligence (department website) (Track and Minor in Artificial Intelligence): 47 courses
+- [minor] Minor in Biomedical Engineering (department website) (Minor in Biomedical Engineering): 32 courses
+- [track] Track in Control and Robotics: List C – Others (department website) (Concentration in Control and Robotics): 6 courses
 
 ### Department of Mechanical Engineering (MSFEA, msfea-dme)
 
@@ -490,6 +586,9 @@ Programs: Bachelor of Engineering (BE) Major: Mechanical Engineering; Track I: T
 - [minor] Minor Requirements (Minor in Applied Energy): 26 courses
 - [minor] Minor in Integrated Product Design: 0 courses
 - [minor] Minor Requirements (Minor in Integrated Product Design): 72 courses
+- [minor] Integrated Product Design Minor: Elective Courses (department website) (Minor in Integrated Product Design): 69 courses
+- [minor] Integrated Product Design Minor: Foundational Courses (department website) (Minor in Integrated Product Design): 14 courses
+- [minor] Integrated Product Design Minor: Core Courses (department website) (Minor in Integrated Product Design): 20 courses
 
 ### Department of Industrial Engineering and Management (IEM) (MSFEA, msfea-iem)
 
@@ -500,6 +599,7 @@ Programs: Bachelor of Engineering (BE) Major: Industrial Engineering; Minor in E
 - [electives] Pre-Approved Technical Electives (Bachelor of Engineering (BE) Major: Industrial Engineering): 0 courses
 - [minor] Minor in Engineering Management: 1 courses
 - [electives] List of Approved Technical Electives for Industrial Engineering Students (department website) (Bachelor of Engineering (BE) Major: Industrial Engineering): 81 courses, 5 excluded
+- [electives] List of Approved Science Electives for Industrial Engineering Students (department website) (Bachelor of Engineering (BE) Major: Industrial Engineering): 24 courses
 
 ### Maroun Semaan Faculty of Engineering and Architecture (MSFEA) (MSFEA, msfea-main)
 
@@ -525,6 +625,8 @@ Programs: Bachelor of Architecture (BArch); Minor in Integrated Product Design; 
 - [requirements] Program Requirements (Bachelor of Fine Arts (BFA) in Graphic Design): 7 courses, patterns CHLA 2xx
 - [requirements] Mandatory Core Courses (Bachelor of Fine Arts (BFA) in Graphic Design): 3 courses
 - [electives] SoAD Elective Course Offerings (Bachelor of Fine Arts (BFA) in Graphic Design): 0 courses
+- [minor] Minor in Urban Studies: Special-Topics Theory courses (department website) (Minor in Urban Studies): 19 courses
+- [minor] Minor in Urban Studies: Urban Studies Courses (department website) (Minor in Urban Studies): 20 courses
 
 ### Undergraduate Program: BBA Program (OSB, osb-bbap)
 

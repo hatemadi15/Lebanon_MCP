@@ -73,7 +73,7 @@ const knownSubjects = new Set(Object.keys(courses).map((c) => c.split(' ')[0]!))
 // 2. Program pages: requirements, electives, tracks/concentrations, minors, general education.
 const pages: CataloguePage[] = [];
 const skippedPages: string[] = [];
-const attached: { page: string; section: CatalogueSection }[] = [];
+const attached: { page: string; section: CatalogueSection; program?: string }[] = [];
 for (const file of readdirSync(join(CACHE, 'pages')).sort()) {
   const p = JSON.parse(readFileSync(join(CACHE, 'pages', file), 'utf8')) as CachedPage;
   const attach = ATTACH[p.slug];
@@ -158,12 +158,14 @@ for (const n of NOTES) {
     section: { id: '', heading: n.heading, context: n.program, kind: 'electives', text: n.text, courses: [], excluded: [], patterns: [], source: n.source, editorial: true },
   });
 }
-for (const { page, section } of attached) {
+for (const { page, section, program } of attached) {
   const target = pages.find((p) => p.id === page);
   if (!target) {
     warnings.push(`"${section.heading}" was not added: page ${page} is not in this catalogue (renamed?). Update ATTACH/NOTES in build-aub.ts.`);
     continue;
   }
+  // A minor or track known only from its department's website becomes a program of the page.
+  if (program && !target.programs.includes(program)) target.programs.push(program);
   target.sections.push({ ...section, id: `${page}#${target.sections.length + 1}` });
 }
 
@@ -194,7 +196,7 @@ const lines = [
   `## Department websites`,
   '',
   `Added (${departments.added.length}):`,
-  ...departments.added.map((a) => `- ${a.page}: [${a.section.kind}] ${a.section.heading}${a.section.context ? ` (${a.section.context})` : ''}: ${a.section.courses.length} courses, ${a.section.source}`),
+  ...departments.added.map((a) => `- ${a.page}: [${a.section.kind}] ${a.section.heading}${a.section.context ? ` (${a.program ? 'new program: ' : ''}${a.section.context})` : ''}: ${a.section.courses.length} courses, ${a.section.source}`),
   '',
   `Not added (${departments.skipped.length}):`,
   ...departments.skipped.map((s) => `- ${s.item}: ${s.reason}`),

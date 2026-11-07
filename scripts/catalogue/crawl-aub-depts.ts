@@ -19,7 +19,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
-import { AUB_FACULTIES, type DepartmentItem, NOT_A_LIST, TOPIC, aubPath, documentText, siteOf as siteOfAny, titleFromFileName } from '../../src/catalogue/depts.js';
+import { AUB_FACULTIES, type DepartmentItem, GRADUATE_TITLE, NOT_A_LIST, TOPIC, aubPath, documentText, siteOf as siteOfAny, titleFromFileName } from '../../src/catalogue/depts.js';
 import { blocksToText, htmlToBlocks } from '../../src/catalogue/html.js';
 import { UA, arg, sleep } from './common.js';
 
@@ -43,7 +43,7 @@ const LINK_PARTS = new Set(['topboxes', 'resourcelinks', 'tileslisting', 'cardsl
 /** Lists that never hold course lists. */
 const SKIP_LISTS = /calendar|news|event|announcement|slider|gallery|photo|video|faculty|staff|people|contact|testimonial|partner|sponsor/i;
 /** Documents worth reading: lists of approved or elective courses. */
-const DOC_TOPIC = /elective|approved|course.?list|list.?of.?courses/i;
+const DOC_TOPIC = /elective|course.?list|list.?of.?courses/i;
 
 export interface DeptSite {
   web: string;
@@ -149,7 +149,7 @@ async function main() {
     // Lists of electives only: minors and tracks are on the pages themselves, and PDFs about them
     // tend to be forms, memos or course descriptions.
     const words = `${titleFromFileName(name)} ${label}`;
-    if (!DOC_TOPIC.test(words) || NOT_A_LIST.test(titleFromFileName(name))) return;
+    if (!DOC_TOPIC.test(words) || NOT_A_LIST.test(titleFromFileName(name)) || GRADUATE_TITLE.test(titleFromFileName(name))) return;
     seenDocs.add(path.toLowerCase());
     docQueue.push({ path, label, web, page, modified });
   };
@@ -198,6 +198,7 @@ async function main() {
         if (LINK_PARTS.has(tag) && site.depth > 1) return [];
         if (SKIP_LISTS.test(`${$(el).attr('listname') ?? ''} ${tag}`)) return [];
         const web = ($(el).attr('weburl') || site.web).trim().replace(/\/$/, '');
+        if (!web.startsWith('/')) return []; // a web part showing another server's list
         const name = $(el).attr('listname')?.trim();
         const links = $(el).attr('linkslistname')?.trim();
         return [...(name ? [{ web, name, library: LIBRARY_PARTS.has(tag) }] : []), ...(links ? [{ web, name: links, library: false }] : [])];

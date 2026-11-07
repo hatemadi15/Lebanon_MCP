@@ -15,13 +15,15 @@ export const AUB_FACULTIES = ['msfea', 'fas', 'osb', 'fafs', 'fhs', 'hson'];
 export const TOPIC = /elective|minor|concentration|track|focus|emphasis/i;
 /** Documents that are not course lists (rules, forms, plans, reports) even if they mention a topic word. */
 export const NOT_A_LIST =
-  /\bplans?(?![a-z])|flow.?chart|progression|checklist|regulation|attendance|\bgrades?(?![a-z])|graduation|probation|readmission|\bforms?(?![a-z])|petition|schedule|calendar|handbook|syllabus|syllabi|thesis|seminar|brochure|newsletter|report|abet|assessment|annual|outcomes?|objectives?|prerequisite|distribution|poster|flyer|application|guideline|minutes|agenda|policy|procedure/i;
+  /\bplans?(?![a-z])|flow.?chart|progression|checklist|regulation|attendance|\bgrades?(?![a-z])|graduation|probation|readmission|\bforms?(?![a-z])|petition|schedule|calendar|handbook|syllabus|syllabi|thesis|seminar|brochure|newsletter|report|abet|assessment|annual|outcomes?|objectives?|prerequisite|distribution|poster|flyer|application|guideline|minutes|agenda|polic(?:y|ies)|procedure|tenure|promotion/i;
 /** Department and program sites that are not about undergraduate programs: news, centres, units... */
 const NOT_ACADEMIC =
   /^(?:news|events?|research\w*|institute|creates|online|executiveeducation|alumni|about|impact|125|bootcamp|facultyresources|rich|idpp|prgr|careers?|giving|media|publications|library|admissions?|writing_center)$|(?:^|[-_])(?:center|centre|research|institute|unit|lab|labs|chair|initiative|office|conference)(?:$|[-_])/i;
 /** Graduate program sites: "MECH-ME" and "CHEN-ME-MS" below a department, "MSBA" or "OMBA" directly under a faculty. */
 const GRADUATE = /(?:^|[-_])(?:ME|MS|MA|MSc|MEng|MEM|MBA|EMBA|OMBA|MSBA|MHRM|MFE|MSF|PhD|MPH|MHM|MSN|DNP|MD|MPP|MUD|MUPP|MSLD|MFA|Diploma)(?:$|[-_])/i;
 const GRADUATE_TOP = /^(?:MBA|EMBA|OMBA|MSBA|MHRM|MFE|MSF|MPH|MHM|MSN|PhD)$/i;
+/** Titles of graduate programs and their documents ("Online Graduate Diploma", "Electives MSC", "... courses GR"). */
+export const GRADUATE_TITLE = /\bgraduate\b|\bmasters?\b|\bph\.?\s?d\b|\bdiploma\b|\bm\.?sc?\b|\bmba\b|\bmeng\b|\bgr\b/i;
 
 /** A site-relative path on www.aub.edu.lb (either host name), or null for anything else. */
 export function aubPath(href: string, base: string): string | null {
@@ -87,7 +89,8 @@ export interface DepartmentItem {
 }
 
 export interface DepartmentResult {
-  added: { page: string; section: CatalogueSection }[];
+  /** `program` is set for a minor or track the catalogue page does not list: it becomes one of the page's programs. */
+  added: { page: string; section: CatalogueSection; program?: string }[];
   skipped: { item: string; reason: string }[];
 }
 
@@ -122,81 +125,134 @@ function overlap(a: string[], b: string[]): number {
 /** Pages first (the department's current wording), then lists, then documents; newest first within each. */
 const KIND_ORDER = { page: 0, 'list-item': 1, document: 2 } as const;
 const isNamed = (k: SectionKind | null) => k === 'minor' || k === 'track';
-const clean = (s: string) => s.replace(/[\u200b]/g, '').replace(/\s+/g, ' ').trim();
+const clean = (s: string) => s.replace(/[​]/g, '').replace(/\s+/g, ' ').trim();
+/** Headings that say nothing about which program a list is for. */
+const GENERIC = /^(?:minors?|tracks?|concentrations?|electives?|courses|lists?|core courses|elective courses|required courses)$/i;
+/** Words that do not tell two program names apart ("Minor in X" = "X Minor"; "Track in X" = "Concentration in X"). */
+const NAME_NOISE = new Set(['minor', 'minors', 'track', 'tracks', 'concentration', 'concentrations', 'emphasis', 'focus', 'area', 'program', 'in', 'and', 'of', 'the', 'for', 'a', 'an']);
+const nameWords = (s: string) =>
+  new Set(
+    norm(s.replace(/\(.*?\)/g, ' '))
+      .split(' ')
+      .filter((w) => w && !NAME_NOISE.has(w) && !/^\d+$/.test(w)),
+  );
+/**
+ * Same program name, give or take word order, words like "minor in", and words of the department's
+ * own name: "Minor in Aquatic and Environmental Sciences" = "Minor in Environmental and aquatic
+ * sciences"; on the "Department of English" page, "Minor in Literature" = "Minor in English Literature".
+ */
+export function sameProgramName(a: string, b: string, departmentTitle = ''): boolean {
+  const x = nameWords(a);
+  const y = nameWords(b);
+  const dept = new Set(norm(departmentTitle).split(' '));
+  const extra = [...[...x].filter((w) => !y.has(w)), ...[...y].filter((w) => !x.has(w))];
+  return [...x].some((w) => y.has(w)) && extra.every((w) => dept.has(w));
+}
 
 export function departmentSections(pages: CataloguePage[], items: DepartmentItem[], knownSubjects?: ReadonlySet<string>): DepartmentResult {
   const store = new CatalogueStore({ institution: 'AUB', year: '', title: '', url: '', fetchedAt: '', notice: '', pages, courses: {} });
   const result: DepartmentResult = { added: [], skipped: [] };
   const sitesByWeb = new Map(items.map((i) => [i.web.toLowerCase(), i.siteTitle]));
+  const skip = (item: DepartmentItem, reason: string) => result.skipped.push({ item: item.id, reason });
   const ordered = [...items].sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || (b.modified ?? '').localeCompare(a.modified ?? ''));
   for (const item of ordered) {
     const title = clean(item.title);
     const pageTitle = clean(item.page ?? '');
-    // A list on a page about a minor or a track ("Core Courses" on "Minor in Applied Energy")
-    // is named after the page and belongs to that minor or track.
-    const heading = item.kind === 'list-item' && pageTitle && !norm(title).includes(norm(pageTitle)) ? `${pageTitle}: ${title}` : title;
-    const kind = [pageTitle, item.siteTitle].map((t) => classifySection(t)).find(isNamed) ?? classifySection(heading) ?? classifySection(title);
-    if (item.kind === 'document' && NOT_A_LIST.test(title)) {
-      result.skipped.push({ item: item.id, reason: 'a form, plan or rules document, not a list' });
+    const faculty = item.web.split('/')[1]?.toUpperCase();
+    const graduate = [item.siteTitle, pageTitle, title].find((t) => GRADUATE_TITLE.test(t)) ?? (/\bgraduate (?:students?|programs?|courses?)\b|\bGPHP\b/i.test(item.text.slice(0, 400)) ? 'its text' : undefined);
+    if (graduate) {
+      skip(item, `graduate program ("${graduate}")`);
       continue;
     }
+    if (item.kind === 'document' && NOT_A_LIST.test(title)) {
+      skip(item, 'a form, plan or rules document, not a list');
+      continue;
+    }
+    if (item.kind === 'list-item' && /^[A-Z]{2,4}\s?\d{3}/.test(title)) {
+      skip(item, 'one course, not a list');
+      continue;
+    }
+    // A list named after a minor or track ("Minor in Theater") keeps its name; a generic one ("Core
+    // Courses", "List C") is named after the page it is on ("Minor in Applied Energy: Core Courses").
+    const titleKind = classifySection(title);
+    const heading = item.kind === 'list-item' && pageTitle && !isNamed(titleKind) && !norm(title).includes(norm(pageTitle)) ? `${pageTitle}: ${title}` : title;
+    if (GENERIC.test(heading)) {
+      skip(item, `"${heading}" does not say which program it is for`);
+      continue;
+    }
+    // Majors are the catalogue's to describe; department pages about "Major and Minor" are left out.
+    const kind = /\bmajors?\b|\bdegree requirements\b/i.test(`${title} ${pageTitle}`)
+      ? 'requirements'
+      : ([pageTitle, item.siteTitle].map((t) => classifySection(t)).find(isNamed) ?? classifySection(heading) ?? titleKind);
     if (!kind || kind === 'requirements') {
-      result.skipped.push({ item: item.id, reason: 'not a list of electives, a minor, a track or general education' });
+      skip(item, 'not a list of electives, a minor, a track or general education');
       continue;
     }
     const refs = extractCourseRefs(item.text, knownSubjects);
     if (refs.courses.length + refs.patterns.length < 2) {
-      result.skipped.push({ item: item.id, reason: 'names fewer than two courses' });
+      skip(item, 'names fewer than two courses');
       continue;
     }
     if (item.kind === 'document' && refs.courses.length > 150) {
-      result.skipped.push({ item: item.id, reason: `names ${refs.courses.length} courses: a catalogue extract covering many programs, not one list` });
+      skip(item, `names ${refs.courses.length} courses: a catalogue extract covering many programs, not one list`);
       continue;
     }
 
-    // Which catalogue page and program. A minor or track is looked up by its own name first
-    // ("Minor in Applied Energy"); other lists by their site ("Bachelor of Engineering in ...").
+    // Candidate programs: the same faculty's only (MSFEA's "Entrepreneurship Track" is not OSB's).
+    const find = (q: string, n = 10) => store.findPrograms(q, n).filter((m) => m.page.faculty === faculty && m.score >= 60);
     const parentTitle = sitesByWeb.get(item.web.toLowerCase().split('/').slice(0, -1).join('/'));
-    const named = isNamed(kind);
-    const names = named ? [pageTitle, title].filter((n) => n && isNamed(classifySection(n))) : [];
-    const queries = [...names, item.siteTitle, siteSubject(item.siteTitle), ...(parentTitle ? [siteSubject(parentTitle)] : [])].filter(Boolean);
-    const match = queries.map((q) => store.findPrograms(q, 1)[0]).find((m) => m && m.score >= 60);
-    if (!match) {
-      result.skipped.push({ item: item.id, reason: `no catalogue program matches "${names[0] ?? item.siteTitle}"` });
-      continue;
-    }
-    const page = match.page;
+    const bySite = [item.siteTitle, siteSubject(item.siteTitle), ...(parentTitle ? [siteSubject(parentTitle)] : [])].map((q) => find(q, 1)[0]).find(Boolean);
+    let page: CataloguePage | undefined;
     let context: string | undefined;
-    if (named) {
-      // The minor or track on that page with this name, if the catalogue lists it.
-      const own = [...names, item.siteTitle]
-        .flatMap((q) => store.findPrograms(q, 10))
-        .find((m) => m.page.id === page.id && m.program && !IS_DEGREE.test(m.program) && m.score >= 60);
-      context = own?.program;
-    } else {
+    let program: string | undefined;
+    if (isNamed(kind)) {
+      // The catalogue's minor or track of the same name; failing that, a program of its own on its
+      // department's page, so that it is neither lost nor mixed up with a similar one.
+      const name = [pageTitle, title].find((n) => n && isNamed(classifySection(n)) && !GENERIC.test(n)) ?? heading.split(':')[0]!;
+      const exact = [name, title]
+        .flatMap((q) => find(q))
+        .flatMap((m) => m.page.programs.filter((p) => !IS_DEGREE.test(p) && sameProgramName(p, name, m.page.title)).map((p) => ({ page: m.page, program: p })))[0];
+      if (exact) {
+        page = exact.page;
+        context = exact.program;
+      } else if (bySite && refs.courses.length >= 4) {
+        page = bySite.page;
+        context = program = name;
+      } else if (bySite) {
+        skip(item, `"${name}" is not in the catalogue, and ${refs.courses.length} courses are too few to describe it`);
+        continue;
+      }
+    } else if (bySite) {
+      page = bySite.page;
       // Of the page's degrees, the ones whose requirements mention this kind of elective.
       const phrase = topicPhrase(heading);
       const degrees = page.programs.filter((p) => IS_DEGREE.test(p));
       const mentioning = phrase
-        ? degrees.filter((p) => page.sections.some((s) => s.context === p && s.kind === 'requirements' && norm(s.text).includes(phrase)))
+        ? degrees.filter((p) => page!.sections.some((s) => s.context === p && s.kind === 'requirements' && norm(s.text).includes(phrase)))
         : [];
-      context = mentioning.length === 1 ? mentioning[0] : mentioning.length > 1 ? undefined : match.program && IS_DEGREE.test(match.program) ? match.program : undefined;
+      context = mentioning.length === 1 ? mentioning[0] : mentioning.length > 1 ? undefined : bySite.program && IS_DEGREE.test(bySite.program) ? bySite.program : undefined;
     }
-    // Already in the catalogue (department sites often repeat it)?
-    const covering = page.sections.find((s) => !s.editorial && refs.courses.length > 0 && refs.courses.every((c) => s.courses.includes(c)));
-    if (covering) {
-      result.skipped.push({ item: item.id, reason: `already in the catalogue under "${covering.heading}"` });
+    if (!page) {
+      skip(item, `no ${faculty} catalogue program matches "${item.siteTitle}"`);
       continue;
     }
-    const version = result.added.find(
-      (a) => a.page === page.id && a.section.context === context && a.section.kind === kind && overlap(a.section.courses, refs.courses) >= 0.8,
-    );
+    // Already in the catalogue? Only the same program's own lists count (a minor's courses can all
+    // appear in some degree's requirements without the minor being listed).
+    const own = (s: CatalogueSection) =>
+      !s.editorial && (context ? s.context === context || s.heading === context || (kind === 'electives' && !s.context && s.kind === 'electives') : s.kind === kind);
+    const covering = program ? undefined : page.sections.find((s) => own(s) && refs.courses.length > 0 && refs.courses.every((c) => s.courses.includes(c)));
+    if (covering) {
+      skip(item, `already in the catalogue under "${covering.heading}"`);
+      continue;
+    }
+    const version = result.added.find((a) => a.page === page!.id && a.section.context === context && a.section.kind === kind && overlap(a.section.courses, refs.courses) >= 0.8);
     if (version) {
-      result.skipped.push({ item: item.id, reason: `an older or duplicate version of "${version.section.heading}"` });
+      skip(item, `an older or duplicate version of "${version.section.heading}"`);
       continue;
     }
     result.added.push({
       page: page.id,
+      ...(program ? { program } : {}),
       section: { id: '', heading: `${heading} (department website)`, context, kind, text: item.text, ...refs, source: item.url },
     });
   }

@@ -197,7 +197,8 @@ Students also ask what counts for their major: technical electives, tracks and c
 | AUB 2026–27 | |
 |---|---|
 | Program pages (all six faculties) | 42 |
-| Sections: requirements, electives, tracks/concentrations/focus areas, minors, GE | 347 |
+| Sections: requirements, electives, tracks/concentrations/focus areas, minors, GE | 377 |
+| …of which lists from department websites | 24 |
 | Course descriptions with credits and prerequisites | 1,967 |
 
 **AUB**
