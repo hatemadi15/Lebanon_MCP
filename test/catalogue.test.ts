@@ -118,6 +118,12 @@ describe('course descriptions from the faculty PDFs', () => {
   it('drops a following heading that pdftotext glued onto the description', () => {
     const [c] = parseCourseDescriptions('ENHL 245 Environmental Economics 3 cr.\nThe cost of pollution. Prerequisite: ENHL 220.\nModes of Analysis', 'FHS');
     expect(c!.description).toBe('The cost of pollution. Prerequisite: ENHL 220.');
+    // As GitHub's runner extracts it: one word per line, without the line of zero-width spaces.
+    const [d] = parseCourseDescriptions('ENHL 245 Environmental Economics 3 cr.\nThe cost of pollution. Prerequisite:\nENHL 220.\nModes\nof\nAnalysis', 'FHS');
+    expect(d!.description).toBe('The cost of pollution. Prerequisite: ENHL 220.');
+    // A description that simply wraps is left alone.
+    const [w] = parseCourseDescriptions('ENHL 246 Water 3 cr.\nStudents study water and\nits uses', 'FHS');
+    expect(w!.description).toBe('Students study water and its uses');
   });
 
   it('splits cross-listed headers', () => {
