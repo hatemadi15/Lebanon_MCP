@@ -1,10 +1,8 @@
-# Scheduled catalog ingestion. Does nothing unless the repository variable
-# BANNER_INGEST_ENABLED is "true" (see README "Data source and terms").
+# Manual Banner ingestion (kept off; see README "Data source and terms").
+# Does nothing unless the repository variable BANNER_INGEST_ENABLED is "true".
 name: ingest-catalog
 
 on:
-  schedule:
-    - cron: '17 1 * * *' # daily, 04:17 Asia/Beirut
   workflow_dispatch:
     inputs:
       term:

@@ -79,6 +79,9 @@ export type Config = z.infer<typeof EnvSchema> & {
 };
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
+  // The production Vercel project stores the Resend key as RESIS_MCP_RESEND (sensitive variables
+  // cannot be renamed in Vercel); accept it as an alias for RESEND_API_KEY.
+  if (!env.RESEND_API_KEY && env.RESIS_MCP_RESEND) env = { ...env, RESEND_API_KEY: env.RESIS_MCP_RESEND };
   const parsed = EnvSchema.safeParse(env);
   if (!parsed.success) {
     // Only report variable names, never values.

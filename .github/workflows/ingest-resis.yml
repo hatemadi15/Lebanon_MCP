@@ -1,13 +1,11 @@
-# Sync the newest AUB and LAU semesters from the Resis read-only API.
-# Does nothing unless the repository variable RESIS_INGEST_ENABLED is "true"
-# and the RESIS_API_KEY and INGEST_DATABASE_URL secrets are set.
+# Manual Resis sync (backup path). The scheduled sync runs daily as a Vercel
+# Cron job (/internal/cron). This workflow needs the repository variable
+# RESIS_INGEST_ENABLED = "true" plus RESIS_API_KEY and INGEST_DATABASE_URL secrets.
 # Each run makes 2 requests (semester lists) plus one per semester whose
 # Resis lastUpdate changed, paced under Resis's 5 requests/minute.
 name: ingest-resis
 
 on:
-  schedule:
-    - cron: '23 * * * *' # hourly
   workflow_dispatch:
     inputs:
       terms:

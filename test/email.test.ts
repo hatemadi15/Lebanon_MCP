@@ -47,3 +47,11 @@ describe('production config', () => {
     expect(() => loadConfig({ ...base, PUBLIC_BASE_URL: 'http://planner.example' } as NodeJS.ProcessEnv)).toThrow(/https/);
   });
 });
+
+describe('Resend key alias', () => {
+  it('accepts RESIS_MCP_RESEND when RESEND_API_KEY is absent', () => {
+    const c = loadConfig({ EMAIL_TRANSPORT: 'resend', EMAIL_FROM: 'a@b.example', RESIS_MCP_RESEND: 're_x' } as NodeJS.ProcessEnv);
+    expect(c.RESEND_API_KEY).toBe('re_x');
+    expect(loadConfig({ RESEND_API_KEY: 're_main', RESIS_MCP_RESEND: 're_alias' } as NodeJS.ProcessEnv).RESEND_API_KEY).toBe('re_main');
+  });
+});

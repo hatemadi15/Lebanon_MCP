@@ -42,8 +42,8 @@ Claude / ChatGPT ──HTTPS──▶ Vercel function (api/index.ts → Hono app
                               ├─ /.well-known/* .. RFC 9728 + RFC 8414 metadata
                               ├─ /authorize /token /register /revoke  (own OAuth 2.1 server)
                               └─ /auth/<provider>/*  pluggable sign-in (magic link; Resis stub)
-Supabase Postgres (private "planner" schema, RLS) ◀── ingestion (GitHub Actions, off by default):
-                                                       Resis read-only API (hourly, planned) | Banner (kept off)
+Supabase Postgres (private "planner" schema, RLS) ◀── /internal/cron (Vercel Cron, daily):
+                                                       Resis read-only API | Banner (kept off)
 ```
 
 | Path | Role |
@@ -163,8 +163,9 @@ What the data means for answers:
 
 1. **Data (implemented, waiting for a key).**
    - `src/sources/resis` turns Resis responses into the same `CatalogSnapshot` the Banner parser produces.
-   - `src/ingest/resis.ts` syncs the newest two semesters per university every hour. It refuses to replace stored data with a much smaller response unless forced.
-   - To turn it on: set the `RESIS_API_KEY` and `INGEST_DATABASE_URL` secrets and the `RESIS_INGEST_ENABLED` variable in GitHub. Confirm the final API URL (`RESIS_API_URL`; the URL shape is provisional).
+   - `src/ingest/resis.ts` syncs the newest two semesters per university. It runs daily from `/internal/cron` (Vercel Cron), downloads a semester only when its `lastUpdate` changed, and refuses to replace stored data with a much smaller response unless forced.
+   - The API is `POST https://resis.org/api/` with `{"method": "listSemesters" | "getSemester", "uniId", "semesterId"}` and an `X-API-Key` header. Limits are 5 requests a minute and 500 a day; a sync uses at most 6.
+   - `.github/workflows/ingest-resis.yml` is a manual backup that needs GitHub secrets.
    - Offline: `npm run ingest -- --source resis --from-dir <saved responses> --out snapshots.json`.
 2. **Student accounts (not available).** Resis has no OAuth and none is planned for now, so students cannot link their Resis accounts. `src/auth/providers/resis.ts` stays a disabled stub and documents the plan:
    - OAuth 2.0 with PKCE, with our server as the client.
