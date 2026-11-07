@@ -5,7 +5,7 @@ export const escapeHtml = (s: string) =>
 
 const BRAND = 'Lebanon Course Planner';
 /** Where students write with questions, problems or privacy requests (shown in every page footer). */
-export const SUPPORT_EMAIL = 'support@purpigal.com';
+export const SUPPORT_EMAIL = 'hbm07@mail.aub.edu';
 export const FONT_URL = '/fonts/plus-jakarta-sans-latin-v12.woff2';
 
 /** The cedar mark: three stacked timetable blocks and a trunk, on the brand tile. */

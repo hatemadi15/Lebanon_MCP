@@ -267,7 +267,7 @@ describe('public pages', () => {
     const app = makeApp();
     for (const path of ['/', '/privacy']) {
       const html = await (await app.fetch(new Request(`https://planner.test${path}`))).text();
-      expect(html).toContain('href="mailto:support@purpigal.com"');
+      expect(html).toContain('href="mailto:hbm07@mail.aub.edu"');
     }
     const privacy = await (await app.fetch(new Request('https://planner.test/privacy'))).text();
     expect(privacy).not.toMatch(/draft|not been reviewed/i);
