@@ -6,11 +6,14 @@ A remote [MCP](https://modelcontextprotocol.io) server that helps AUB and LAU st
 
 It is a **planning aid only**. It never registers anyone for courses, and every answer says so and shows where the data came from (`source`) and when it was fetched (`data_as_of`).
 
-**Status (2026-11-07):** deployed at **`https://lebanon-course-planner.vercel.app/mcp`** (Vercel, Frankfurt). It currently serves **fixture snapshots** of real data:
-- **AUB Spring 2026-27 and LAU Fall 2026:** a slice of Resis's sample responses (10 and 6 courses).
-- **AUB Fall 2026-27:** hand-saved Banner pages (3 courses).
+**Status (2026-11-07):** live at **`https://lebanon-course-planner.vercel.app/mcp`** (Vercel, Frankfurt), serving the full catalog from Supabase, synced daily from the Resis API:
 
-The Supabase database is set up. The live Resis sync and sign-in switch on once their secrets are in Vercel; see [Deployment](#deployment).
+| University | Terms | Sections |
+|---|---|---|
+| AUB | Spring 2026-27, Fall 2026-27 | 3,244 and 3,534 |
+| LAU | Fall 2026, Summer 2026 | 2,576 and 405 |
+
+Sign-in (saved schedules) switches on once the Resend key is added to Vercel; see [Deployment](#deployment). The bundled fixtures are used by tests, previews and local development.
 
 ## Tools
 
@@ -111,18 +114,16 @@ Use `npx @modelcontextprotocol/inspector` without `--cli` for the browser UI, wh
 
 | Piece | Where | State |
 |---|---|---|
-| App | Vercel project `lebanon-course-planner` (Hobby, functions in `fra1`), Hono zero-config entry `src/index.ts` | Live, production deployed from branch `claude/quirky-rubin-my3ucs` |
-| Database | Supabase project `lebanon-course-planner` (free, `eu-central-1`), migrations `0001`–`0003` | Applied; roles `planner_app` / `planner_ingest` can log in |
-| Data sync | `/internal/cron`, Vercel Cron daily at about 01:17 UTC (Hobby allows one run per day) | Off until `RESIS_API_KEY`, `INGEST_DATABASE_URL` and `CRON_SECRET` are set |
-| Sign-in | Magic link via Resend from `signin@planner.purpigal.com` | Off until `planner.purpigal.com` is verified in Resend and `RESEND_API_KEY` is set |
+| App | Vercel project `lebanon-course-planner` (Hobby, functions in `fra1`), Hono zero-config entry `src/index.ts` | Live; production deployed from branch `claude/quirky-rubin-my3ucs` |
+| Database | Supabase project `lebanon-course-planner` (free, `eu-central-1`), migrations `0001`–`0003` | Live; app connects as `planner_app` via the `aws-1-eu-central-1` transaction pooler with TLS verify-full |
+| Data sync | `/internal/cron`, Vercel Cron daily at about 01:17 UTC (Hobby allows one run per day) | Live; first run loaded 9,759 sections in 66 s with 6 Resis requests |
+| Sign-in | Magic link via Resend from `signin@planner.purpigal.com` | Sending verified; switches on when `RESEND_API_KEY` is added and `EMAIL_TRANSPORT=resend` |
 
 **Production environment variables:**
-- **Set (plain):** `PUBLIC_BASE_URL`, `CATALOG_SOURCE=fixture`, `EMAIL_TRANSPORT=disabled`, `EMAIL_FROM`, `RESIS_INGEST_ENABLED=false`.
-- **Still to add (sensitive):**
-  - `DATABASE_URL`, using the Supabase transaction pooler (port 6543) with user `planner_app.<project-ref>`.
-  - `INGEST_DATABASE_URL`, the same with `planner_ingest`.
-  - `HASH_SECRET`, `CRON_SECRET` and `RESIS_API_KEY`.
-- **Then flip:** `RESIS_INGEST_ENABLED=true` and `CATALOG_SOURCE=postgres`, and redeploy. Call `/internal/cron` once with the cron secret to load the data, then check `/healthz` (`"db":"ok"`).
+- **Plain:** `PUBLIC_BASE_URL`, `CATALOG_SOURCE=postgres` (previews: `fixture`), `EMAIL_TRANSPORT`, `EMAIL_FROM`, `RESIS_INGEST_ENABLED=true`.
+- **Sensitive, write-only in Vercel:** `DATABASE_URL`, `INGEST_DATABASE_URL`, `HASH_SECRET` (a separate one for previews), `CRON_SECRET`, `RESIS_API_KEY`.
+
+To rotate a database password, set a new one for the role in Supabase and update the matching variable in Vercel. `/healthz` reports `"db":"ok"` when the connection works.
 
 **Deployment Protection** is "standard": previews and per-deployment URLs need a Vercel login, but the production domain is public, which Claude and ChatGPT need.
 
