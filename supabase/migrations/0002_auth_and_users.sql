@@ -169,15 +169,5 @@ revoke all on function planner.upsert_user_by_email_hash(bytea, text) from publi
 grant execute on function planner.upsert_user_by_email_hash(bytea, text) to planner_app;
 grant execute on function planner.current_user_id() to planner_app;
 
--- Housekeeping: remove expired auth state (call from a scheduled job).
-create or replace function planner.purge_expired() returns void
-  language sql security definer set search_path = planner, pg_temp
-as $$
-  delete from planner.authorization_requests where expires_at < now() - interval '1 day';
-  delete from planner.auth_codes where expires_at < now() - interval '1 day';
-  delete from planner.access_tokens where expires_at < now() - interval '1 day';
-  delete from planner.refresh_tokens where expires_at < now() - interval '1 day';
-  delete from planner.rate_limits where window_start < now() - interval '1 hour';
-$$;
-revoke all on function planner.purge_expired() from public;
-grant execute on function planner.purge_expired() to planner_app;
+-- Expired auth state and old rate-limit windows are removed by the app's scheduled
+-- housekeeping (src/data/housekeeping.ts), running as planner_app.

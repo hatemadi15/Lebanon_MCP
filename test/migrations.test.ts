@@ -65,3 +65,21 @@ describe('Postgres rate limiter', () => {
     expect(errors).toBe(1);
   });
 });
+
+describe('housekeeping', () => {
+  it('removes expired auth state and old rate-limit windows as the app role', async () => {
+    const { purgeExpired } = await import('../src/data/housekeeping.js');
+    const { as, admin } = await createTestDb();
+    await admin.query(`insert into planner.rate_limits (bucket, window_start, count) values ('old', now() - interval '2 hours', 1), ('new', now(), 1)`);
+    await admin.query(`insert into planner.oauth_clients (client_id, kind, redirect_uris) values ('c', 'dcr', array['https://x.example/cb'])`);
+    await admin.query(
+      `insert into planner.authorization_requests (browser_binding_hash, client_id, redirect_uri, code_challenge, scope, resource, expires_at)
+       values ('\\x00', 'c', 'https://x.example/cb', 'x', 'schedules', 'r', now() - interval '2 days'),
+              ('\\x01', 'c', 'https://x.example/cb', 'x', 'schedules', 'r', now() + interval '10 minutes')`,
+    );
+    const counts = await purgeExpired(as('planner_app'));
+    expect(counts).toMatchObject({ rate_limits: 1, authorization_requests: 1 });
+    expect(await admin.query(`select bucket from planner.rate_limits`)).toEqual([{ bucket: 'new' }]);
+    expect(await admin.query(`select count(*)::int as n from planner.authorization_requests`)).toEqual([{ n: 1 }]);
+  });
+});

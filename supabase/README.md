@@ -16,7 +16,7 @@ Not done yet: this needs a Supabase project, which is your decision.
 3. **Set connection strings.** Use the transaction pooler (port 6543), with user `planner_app.<project-ref>`:
    - `DATABASE_URL` (Vercel) for `planner_app`.
    - `INGEST_DATABASE_URL` (GitHub Actions secret) for `planner_ingest`.
-4. **Schedule housekeeping:** `select planner.purge_expired();` hourly, using Supabase Cron (pg_cron).
+4. **Housekeeping** (expired sign-in state, old rate-limit rows) runs from the app's scheduled job (`src/data/housekeeping.ts`); nothing to schedule in Supabase.
 5. **Load the fixture** to try it before live data exists:
    ```bash
    INGEST_DATABASE_URL=... npm run ingest -- --from-fixture
