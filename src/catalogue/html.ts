@@ -5,7 +5,7 @@
  */
 import * as cheerio from 'cheerio';
 import type { AnyNode } from 'domhandler';
-import { extractCourseRefs } from './codes.js';
+import { type CourseRefs, extractCourseRefs } from './codes.js';
 import type { CatalogueSection, SectionKind } from './types.js';
 
 export interface Block {
@@ -171,7 +171,7 @@ export function blocksToSections(
       if (namesProgram(b.text) && /track|concentration|emphasis|minor/i.test(b.text) && !programs.includes(b.text)) programs.push(b.text);
     } else current.lines.push(b.text);
   }
-  const sections: CatalogueSection[] = [];
+  const base: CatalogueSection[] = [];
   for (const r of raw) {
     const kind = classifySection(r.heading, r.context);
     const text = r.lines.join('\n').trim();
@@ -183,28 +183,68 @@ export function blocksToSections(
       const lines = text.split('\n').filter((l) => l.trim());
       if (lines.every((l) => /^\s*-\s.{1,70}\bcourses\s*$/i.test(l))) continue;
     }
-    const section: CatalogueSection = { id: `${pageId}#${sections.length + 1}`, heading: r.heading, context: r.context, kind, text, ...refs };
-    sections.push(section);
-    for (const list of electiveLines(section, knownSubjects)) sections.push({ ...list, id: `${pageId}#${sections.length + 1}` });
+    base.push({ id: '', heading: r.heading, context: r.context, kind, text, ...refs });
   }
+  // Elective lists printed inside requirements, each right after its requirements section; a line
+  // that points to "the list of X" gets the courses of that list on this page.
+  const sections = base.flatMap((s) => [s, ...electiveLines(s, knownSubjects, (name) => namedListRefs(base, name))]);
+  sections.forEach((s, i) => (s.id = `${pageId}#${i + 1}`));
   return { sections, programs };
 }
 
+const words = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+/** The courses of the page's lists named like `name` ("CCE Focus Area courses" -> "List of CCE Focus Area Courses"). */
+function namedListRefs(sections: CatalogueSection[], name: string): CourseRefs | null {
+  const n = words(name);
+  if (n.split(' ').length < 2) return null; // "list of courses" names nothing in particular
+  const hits = sections.filter((s) => words(s.heading).includes(n));
+  if (!hits.length) return null;
+  const uniq = (xs: string[]) => [...new Set(xs)];
+  return {
+    courses: uniq(hits.flatMap((s) => s.courses)),
+    excluded: uniq(hits.flatMap((s) => s.excluded)),
+    patterns: uniq(hits.flatMap((s) => s.patterns)),
+  };
+}
+
 const ELECTIVE_LINE = /^\s*(?:-\s*)?([^:|]{3,70}?\belectives?\b[^:|]{0,40}):\s*(.+)$/i;
+/** "...from the list of CCE Focus Area courses with a minimum of...": the list's name. */
+const LIST_REF = /\b(?:from|in|on)\s+the\s+lists?\s+of\s+(.+?)(?=\s+(?:with|and|for|as|that|which|where|is|are|to)\b|[.;,(]|$)/i;
 
 /**
  * Elective lists printed inside a program's requirements ("- Technical Electives: CMPS 2xx...",
  * "Chemical Engineering Electives: CHEN 413, CHEN 490..."), as electives sections of their own so
  * that "what counts as an elective for X" finds them. The requirements section keeps the line too.
  */
-export function electiveLines(section: CatalogueSection, knownSubjects?: ReadonlySet<string>): CatalogueSection[] {
+export function electiveLines(
+  section: CatalogueSection,
+  knownSubjects?: ReadonlySet<string>,
+  /** Courses of a list the line refers to by name ("from the list of CCE Focus Area courses"). */
+  namedList?: (name: string) => CourseRefs | null,
+): CatalogueSection[] {
   if (section.kind !== 'requirements') return [];
   const out: CatalogueSection[] = [];
   for (const line of section.text.split('\n')) {
     const m = ELECTIVE_LINE.exec(line);
     if (!m) continue;
-    const refs = extractCourseRefs(m[2]!, knownSubjects);
-    if (refs.courses.length + refs.patterns.length < 2) continue;
+    let refs = extractCourseRefs(m[2]!, knownSubjects);
+    const name = namedList ? LIST_REF.exec(m[2]!)?.[1] : undefined;
+    const listed = name ? namedList!(name) : null;
+    if (listed) {
+      const uniq = (xs: string[]) => [...new Set(xs)];
+      refs = {
+        courses: uniq([...refs.courses, ...listed.courses]),
+        excluded: uniq([...refs.excluded, ...listed.excluded]),
+        patterns: uniq([...refs.patterns, ...listed.patterns]),
+      };
+    }
+    // A level pattern ("EECE 300+") is a list on its own; one named course is not.
+    if (!refs.patterns.length && refs.courses.length < 2) continue;
     out.push({ id: '', heading: m[1]!.trim(), context: section.context, kind: 'electives', text: line.trim().replace(/^-\s*/, ''), ...refs });
   }
   return out;

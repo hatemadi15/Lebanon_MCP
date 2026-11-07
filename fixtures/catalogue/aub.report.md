@@ -1,8 +1,8 @@
 # AUB catalogue 2026-27: build report
 
-Crawled 2026-11-07T15:16:09.965Z. 42 program pages, 377 sections, 1967 course descriptions.
+Crawled 2026-11-07T15:16:09.965Z. 42 program pages, 383 sections, 1967 course descriptions.
 
-Courses named in requirements but without a description (246): AGBU 292A, AGBU 292B, AGSC 215, AGSC 284, AGSC 295, AGSC 330, AHIS 222, ARAB 226, ARCH 022, ARCH 023, ARCH 039, ARCH 305B, ARCH 332, ARCH 344, ARDS 400, AROL 213, BIOL 267, BIOL 310, BIOL 370, BMEN 602, BMEN 798, BUSS 350D, CHEM 227, CHEM 470, CHEN 400, CHEN 471, CHEN 500, CHEN 531, CHEN 699, CHLA 211A, CHLA 214B, CIVE 350, CIVE 400, CIVE 450, CIVE 565, CMPS 200, CMPS 212, CMPS 256, CMPS 257, CMPS 272, CMPS 274, CMPS 276, CMPS 277, CMPS 281, CMPS 287, CMPS 297N, CMPS 314, CMPS 315, CMPS 316, CMPS 323, CMPS 332, CMPS 334, CMPS 345, CMPS 350, CMPS 351, CMPS 364, CMPS 365, CMPS 368, CMPS 371, CMPS 372, CMPS 373, CMPS 385, CMPS 422, CMPS 423, CMPS 433, CMPS 466, CMPS 491, CMPS 603, CMPS 623, CMPS 636, CMPS 644, CMPS 660, CMPS 661, CMPS 665, CMPS 694, CMPS 696, DCSN 310, DCSN 340, ECON 224, ECON 325, ECON 341, ECON 342, EDUC 267, EDUC 268, EECE 300, EECE 400, EECE 401, EECE 431L, EECE 434L, EECE 500, EECE 530, EECE 601, EECE 602, EECE 604, EECE 605, EECE 633, EECE 639, EECE 647, EECE 652, EECE 663, EECE 664, EECE 672, EECE 694, EECE 696, ENGL 100A, ENGL 100B, ENGL 201, ENGL 208, ENGL 241A, ENGL 244R, ENGL 245G, ENGL 254A, ENGL 254G, ENGL 256B, ENGL 258I, ENGL 284, ENHL 234A, ENMG 500, ENMG 604, ENMG 616, ENMG 622, ENMG 627, ENMG 654, ENMG 655, ENMG 656, ENMG 663, ENMG 698E, ENST 300, ENST 320, ENST 396, ENST 396D, ENTM 320, FEAA 500, FEAA 500A, GEOL 202, GEOL 211, GEOL 212, GEOL 214, GEOL 222, GEOL 290B, GEOL 319, GRDS 020, HIST 259, HIST 260, HPCH 202, INFO 205, INFO 220, LDEM 215, LDEM 301, LDEM 302, LDEM 630, LDEM 633, MATH 101I, MATH 303, MATH 304, MATH 305, MATH 306, MATH 314, MATH 315, MATH 341, MATH 344, MATH 350, MATH 351, MATH 358, MCOM 212I, MCOM 225, MCOM 230, MCOM 239, MCOM 241, MCOM 244, MCOM 245, MCOM 259, MCOM 290E, MCOM 291P, MCOM 293N, MECH 341L, MECH 500, MECH 656, MECH 705, MECH 768, MECH 798C, MEST 315M, MKTG 220, MKTG 234, MKTG 306, MKTG 311, MKTG 312, MNGT 226, MNGT 229, NFSC 225A, NFSC 225B, NFSC 284A, NFSC 284B, NFSC 298F, NFSC 298S, NFSC 298W, NFSC 306, PBHL 303, PHIL 208A, PHIL 259, PHIL 263A, PHYS 301, PHYS 302, PHYS 303, PHYS 305, PHYS 306, PHYS 307, PSPA 288F, PSPA 289G, PSPA 289T, PSPA 290A, PSPA 290B, PSPA 290C, PSPA 293B, PSPA 293C, PSPA 293D, PSPA 293F, PSPA 300, PSYC 202, PSYC 211, PSYC 213, PSYC 228, PSYC 240K, PSYC 305, SOAN 200, SOAN 231, SOAN 235, SOAN 241, SOAN 318, SOAN 323G, STAT 332, STAT 333, STAT 338, STAT 348, URDS 664, URPL 621, URPL 630, URPL 660, VIPP 201A, VIPP 201B, VIPP 202A, VIPP 202B, VIPP 301A, VIPP 301B, VIPP 401A, VIPP 401B
+Courses named in requirements but without a description (244): AGBU 292A, AGBU 292B, AGSC 215, AGSC 284, AGSC 295, AGSC 330, AHIS 222, ARAB 226, ARCH 022, ARCH 023, ARCH 039, ARCH 305B, ARCH 332, ARCH 344, ARDS 400, AROL 213, BIOL 267, BIOL 310, BIOL 370, BMEN 602, BMEN 798, BUSS 350D, CHEM 227, CHEM 470, CHEN 400, CHEN 471, CHEN 500, CHEN 531, CHEN 699, CHLA 211A, CHLA 214B, CIVE 350, CIVE 400, CIVE 450, CIVE 565, CMPS 200, CMPS 212, CMPS 256, CMPS 257, CMPS 272, CMPS 274, CMPS 276, CMPS 277, CMPS 281, CMPS 287, CMPS 297N, CMPS 314, CMPS 315, CMPS 316, CMPS 323, CMPS 332, CMPS 334, CMPS 345, CMPS 350, CMPS 351, CMPS 364, CMPS 365, CMPS 368, CMPS 371, CMPS 372, CMPS 373, CMPS 385, CMPS 422, CMPS 423, CMPS 433, CMPS 466, CMPS 491, CMPS 603, CMPS 623, CMPS 636, CMPS 644, CMPS 660, CMPS 661, CMPS 665, CMPS 694, CMPS 696, DCSN 310, DCSN 340, ECON 224, ECON 325, ECON 341, ECON 342, EDUC 267, EDUC 268, EECE 401, EECE 431L, EECE 434L, EECE 500, EECE 530, EECE 601, EECE 602, EECE 604, EECE 605, EECE 633, EECE 639, EECE 647, EECE 652, EECE 663, EECE 664, EECE 672, EECE 694, EECE 696, ENGL 100A, ENGL 100B, ENGL 201, ENGL 208, ENGL 241A, ENGL 244R, ENGL 245G, ENGL 254A, ENGL 254G, ENGL 256B, ENGL 258I, ENGL 284, ENHL 234A, ENMG 500, ENMG 604, ENMG 616, ENMG 622, ENMG 627, ENMG 654, ENMG 655, ENMG 656, ENMG 663, ENMG 698E, ENST 300, ENST 320, ENST 396, ENST 396D, ENTM 320, FEAA 500, FEAA 500A, GEOL 202, GEOL 211, GEOL 212, GEOL 214, GEOL 222, GEOL 290B, GEOL 319, GRDS 020, HIST 259, HIST 260, HPCH 202, INFO 205, INFO 220, LDEM 215, LDEM 301, LDEM 302, LDEM 630, LDEM 633, MATH 101I, MATH 303, MATH 304, MATH 305, MATH 306, MATH 314, MATH 315, MATH 341, MATH 344, MATH 350, MATH 351, MATH 358, MCOM 212I, MCOM 225, MCOM 230, MCOM 239, MCOM 241, MCOM 244, MCOM 245, MCOM 259, MCOM 290E, MCOM 291P, MCOM 293N, MECH 341L, MECH 500, MECH 656, MECH 705, MECH 768, MECH 798C, MEST 315M, MKTG 220, MKTG 234, MKTG 306, MKTG 311, MKTG 312, MNGT 226, MNGT 229, NFSC 225A, NFSC 225B, NFSC 284A, NFSC 284B, NFSC 298F, NFSC 298S, NFSC 298W, NFSC 306, PBHL 303, PHIL 208A, PHIL 259, PHIL 263A, PHYS 301, PHYS 302, PHYS 303, PHYS 305, PHYS 306, PHYS 307, PSPA 288F, PSPA 289G, PSPA 289T, PSPA 290A, PSPA 290B, PSPA 290C, PSPA 293B, PSPA 293C, PSPA 293D, PSPA 293F, PSPA 300, PSYC 202, PSYC 211, PSYC 213, PSYC 228, PSYC 240K, PSYC 305, SOAN 200, SOAN 231, SOAN 235, SOAN 241, SOAN 318, SOAN 323G, STAT 332, STAT 333, STAT 338, STAT 348, URDS 664, URPL 621, URPL 630, URPL 660, VIPP 201A, VIPP 201B, VIPP 202A, VIPP 202B, VIPP 301A, VIPP 301B, VIPP 401A, VIPP 401B
 
 Pages left out (no requirements, electives, tracks, minors or GE sections, or not a program page): administration, admissions, assessmenttestingcenter, boardoftrustees, ccc, cce, default, endowedfacultychairs, facultylist, fafs-agriacccoll, fafs-agriaeccoll, fafs-agriagcccoll, fafs-agriagrcccoll, fafs-agriatccoll, fafs-ldemlacccoll, fafs-ldemleccoll, fafs-nfscecnndcoll, fafs-nfscfsmcccoll, fafs-nfscndcccoll, fafs-nfscndcpcccoll, fafs, fas-ampl, fas-cames, fas-cameslcacoll, fas-camesmescoll, fas-camesmsacoll, fas-casarascoll, fas-celrt, fas-chlacrfscoll, fas-chlasscocoll, fas-danelcoll, fas-dbbccoll, fas-dcccoll, fas-dcsaidscoll, fas-dcscapccoll, fas-dcscscoll, fas-dcsggc, fas-dcsiccoll, fas-dcsplccoll, fas-dcsscoll, fas-dcssecoll, fas-dcssncoll, fas-dcstcscoll, fas-desescoll, fas-dfaahahcoll, fas-dfaahmcoll, fas-dfaahsacoll, fas-dhaacoll, fas-dhahcoll, fas-dhamsccoll, fas-doecoll, fas-doedmcoll, fas-doednmcoll, fas-doencscoll, fas-doenlccoll, fas-doenlcocoll, fas-doentccoll, fas-dommcoll, fas-domscoll, fas-dopcelcoll, fas-dophypcoll, fas-doppcoll, fas-dopsypcoll, fas-dsamsmccoll, fas-dsamssacoll, fas-pspapspacoll, fas-smec, fas-tcahmg, fas-upp, fas-uppcoll, fas-znpm, fas, feesetwi, fhs-crph, fhs-dehehccoll, fhs-deph, fhs-dephccoll, fhs-dhmp, fhs-dhmpccoll, fhs-dhpchccoll, fhs-k2p, fhs-masccoll, fhs-misccoll, fhs-mlsccoll, fhs-spark, fhs, financialaid, guai, hson-main, hson-nccoll, hson, medicalrecordnssfhip, msfea-bwbdcaececoll, msfea-bwbdcaegdppcoll, msfea-bwbdcaegecoll, msfea-dceeccoll, msfea-dceecemscoll, msfea-dceeescoll, msfea-dceegscoll, msfea-dceemgsecoll, msfea-dceemscoll, msfea-dceescoll, msfea-dceesscoll, msfea-dceetscoll, msfea-dceewrscoll, msfea-deceececoll, msfea-dmemecoll, msfea-ecctcoll, msfea-iemiemcoll, msfea-sadaccoll, msfea-sadappcoll, msfea-saddmcoll, msfea-sadeccacoll, msfea-sadeccbcoll, msfea-sadgdccoll, msfea-sadgdppcoll, msfea-sadtypocoll, msfea, notice, officeofstudentaffairs, oip, osb-main, osb-ubc, osb-ubcaccoll, osb-ubcbccoll, osb-ubcbdsccoll, osb-ubceccoll, osb-ubcfccoll, osb-ubcisccoll, osb-ubcmaccoll, osb-ubcmccoll, osb, theuniversity, thewritingcenter
 
@@ -140,7 +140,7 @@ Programs: BS in Food Science and Management; Minor in Food Science and Managemen
 - [requirements] Graduation Requirements (BS in Nutrition and Dietetics Coordinated Program (NDCP)): 0 courses
 - [electives] Elective Courses (BS in Nutrition and Dietetics Coordinated Program (NDCP)): 0 courses
 - [requirements] NDCP I (BS in Nutrition and Dietetics Coordinated Program (NDCP)): 9 courses
-- [requirements] NDCP II (Juniors) (BS in Nutrition and Dietetics Coordinated Program (NDCP)): 15 courses
+- [requirements] NDCP II (Juniors) (BS in Nutrition and Dietetics Coordinated Program (NDCP)): 15 courses, patterns ARAB 201+
 - [requirements] NDCP III (Seniors) (BS in Nutrition and Dietetics Coordinated Program (NDCP)): 15 courses
 - [requirements] NDCP IV (BS in Nutrition and Dietetics Coordinated Program (NDCP)): 5 courses
 
@@ -196,10 +196,10 @@ Programs: BS in Computer Science; BS/MS in Computer Science; Minor in Computer S
 - [minor] Minor in Gaming: 12 courses
 - [requirements] Degree Requirements (BS in Computer Science): 0 courses
 - [general-education] University General Education Requirements (BS in Computer Science): 0 courses
-- [requirements] Major Requirements (BS in Computer Science): 34 courses, 2 excluded
-- [electives] Technical Electives (BS in Computer Science): 19 courses, 2 excluded
+- [requirements] Major Requirements (BS in Computer Science): 34 courses, 2 excluded, patterns CMPS 214+
+- [electives] Technical Electives (BS in Computer Science): 19 courses, 2 excluded, patterns CMPS 214+
 - [track] Optional Focus Areas (BS in Computer Science): 11 courses
-- [requirements] 42 Credits in Computer Science (BS in Computer Science): 26 courses, 2 excluded
+- [requirements] 42 Credits in Computer Science (BS in Computer Science): 26 courses, 2 excluded, patterns CMPS 215+ CMPS 214+
 
 ### Department of Earth Sciences (FAS, fas-des)
 
@@ -308,10 +308,10 @@ Programs: BA or BS in Mathematics; Minor in Mathematics; BA or BS in Applied Mat
 
 - [requirements] BA or BS in Mathematics: 20 courses
 - [general-education] University General Education Requirements (BA or BS in Mathematics): 0 courses
-- [minor] Minor in Mathematics: 7 courses
-- [requirements] BA or BS in Applied Mathematics: 86 courses
+- [minor] Minor in Mathematics: 7 courses, patterns MATH 211+ STAT 230+
+- [requirements] BA or BS in Applied Mathematics: 86 courses, patterns STAT 234+
 - [general-education] University General Education Requirements (BA or BS in Applied Mathematics): 0 courses
-- [minor] Minor in Applied Mathematics: 10 courses
+- [minor] Minor in Applied Mathematics: 10 courses, patterns MATH 211+ STAT 230+
 - [requirements] BA or BS in Statistics: 60 courses
 - [general-education] University General Education Requirements (BA or BS in Statistics): 0 courses
 - [minor] Minor in Statistics and Data Analysis: 37 courses
@@ -393,7 +393,7 @@ Programs: Minor in Actuarial Science; Minor in American studies; Minor in Anthro
 - [minor] Minor in Actuarial Science: 7 courses
 - [minor] Minor in American studies: 30 courses
 - [minor] Minor in Anthropology: 20 courses
-- [minor] Minor in Applied mathematics: 6 courses
+- [minor] Minor in Applied mathematics: 6 courses, patterns MATH 211+
 - [minor] Minor in Arabic and Near Eastern languages: 26 courses
 - [minor] Minor in Archaeology: 6 courses
 - [minor] Minor in Art history: 19 courses
@@ -548,18 +548,24 @@ Programs: Bachelor of Engineering (BE) Major: Civil Engineering; Bachelor of Sci
 
 Programs: Bachelor of Engineering (BE) Major: Computer and Communications Engineering; Bachelor of Engineering (BE) Major: Electrical and Computer Engineering; Concentration and Minor in Artificial Intelligence; Concentration in Control and Robotics; Track and Minor in Artificial Intelligence; Minor in Biomedical Engineering
 
-- [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 49 courses, 1 excluded, patterns CHLA 2xx
-- [electives] Undergraduate Elective (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 2 courses
+- [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 47 courses, 1 excluded, patterns EECE 300+ CHLA 2xx EECE 3xx EECE 4xx
+- [electives] CCE Focus Area Electives (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 36 courses
+- [electives] Undergraduate Elective (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 0 courses, patterns EECE 3xx EECE 4xx
+- [electives] EECE Electives (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 0 courses, 1 excluded, patterns EECE 300+
+- [electives] Pre-Approved Electives (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 174 courses, 1 excluded, patterns EECE 300+ ENMG 600+ STAT 234+
 - [track] List of CCE Focus Area Courses (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 36 courses
 - [requirements] List of CCE Restricted Labs (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 9 courses
 - [electives] List of Pre-Approved Electives (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 0 courses
 - [electives] List of Science Electives (Bachelor of Engineering (BE) Major: Computer and Communications Engineering): 20 courses
-- [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 48 courses, 1 excluded, patterns CHLA 2xx
-- [electives] Undergraduate Electives (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 2 courses
+- [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 46 courses, 1 excluded, patterns EECE 300+ CHLA 2xx EECE 3xx EECE 4xx
+- [electives] ECE Focus Area Elective (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 22 courses
+- [electives] Undergraduate Electives (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 0 courses, patterns EECE 3xx EECE 4xx
+- [electives] EECE Electives (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 0 courses, 1 excluded, patterns EECE 300+
+- [electives] Pre-Approved Electives (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 174 courses, 1 excluded, patterns EECE 300+ ENMG 600+ STAT 234+
 - [track] List of ECE Focus Area Courses (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 22 courses
 - [requirements] List of ECE Restricted Labs (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 7 courses
 - [electives] List of Science Electives (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 20 courses
-- [electives] List of Pre-Approved Electives (CCE and ECE) (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 174 courses, 1 excluded
+- [electives] List of Pre-Approved Electives (CCE and ECE) (Bachelor of Engineering (BE) Major: Electrical and Computer Engineering): 174 courses, 1 excluded, patterns EECE 300+ ENMG 600+ STAT 234+
 - [minor] Concentration and Minor in Artificial Intelligence: 0 courses
 - [track] Concentration Requirements (for ECMP/ EECE) (Concentration and Minor in Artificial Intelligence): 2 courses
 - [electives] Concentration Elective courses (Concentration and Minor in Artificial Intelligence): 38 courses
@@ -577,7 +583,7 @@ Programs: Bachelor of Engineering (BE) Major: Mechanical Engineering; Track I: T
 
 - [requirements] Bachelor of Engineering (BE) Major: Mechanical Engineering: 0 courses
 - [requirements] Program Requirements (Bachelor of Engineering (BE) Major: Mechanical Engineering): 46 courses, 1 excluded, patterns CHLA 2xx
-- [electives] List of Pre-Approved Technical Electives (Bachelor of Engineering (BE) Major: Mechanical Engineering): 143 courses
+- [electives] List of Pre-Approved Technical Electives (Bachelor of Engineering (BE) Major: Mechanical Engineering): 143 courses, patterns MECH 500+
 - [track] Mechanical Engineering Optional Tracks (Bachelor of Engineering (BE) Major: Mechanical Engineering): 0 courses
 - [track] Tracks Requirements (Bachelor of Engineering (BE) Major: Mechanical Engineering): 83 courses
 - [track] Mechanical Engineering Concentration in Control and Robotics: 35 courses

@@ -211,7 +211,9 @@ Students also ask what counts for their major: technical electives, tracks and c
 - **What is left out on purpose.** Study plans (term-by-term curricula), academic rules (load, probation, residency), staff lists, mission statements and graduate programs.
 - **How answers use it.** Tools return the catalogue's own wording with the course codes it names.
   - Shorthand is expanded: "CHEN 314, 490", "MATH 218/219", "MATH/STAT 234" and "SOAN 240–242" each name several courses.
-  - Exclusions ("except CMPS 260") and level patterns ("EECE 4xx") are kept.
+  - Exclusions ("except CMPS 260") and levels are kept: "EECE 4xx", "EECE 300 or 400 level courses", and "CMPS elective numbered 214 or above" (stored as `CMPS 214+`). Placements such as "placed in ENGL 203 or above" are not read as course lists.
+  - Elective lists printed inside requirements ("Technical Electives: …") become elective lists of their own. A line pointing to "the list of CCE Focus Area courses" gets that list's courses. An exclusion applies only within its own list.
+  - `get_sections` also says which catalogue programs and lists a course counts toward. A search containing program words ("technical elective") points the assistant to `counts_for`.
   - Every answer names the catalogue year and tells students to confirm with their advisor, since they follow the catalogue of the year they entered.
   - The 2026–27 catalogue does not use "non-technical electives"; programs list General Education categories instead, and the tools say so.
 - **Notes we add.** Where the catalogue refers to a list that neither it nor the department publishes, `build-aub.ts` can add a note marked `editorial`; tools label it as not catalogue wording. There are none today: the Chemical Engineering science-electives note was replaced by the department's own approved list.
