@@ -6,7 +6,8 @@
 --   select set_config('planner.user_id', '<uuid>', true)
 create or replace function planner.current_user_id() returns uuid
   language sql stable
-  as $$ select nullif(current_setting('planner.user_id', true), '')::uuid $$;
+  set search_path = ''
+  as $$ select nullif(pg_catalog.current_setting('planner.user_id', true), '')::uuid $$;
 
 create table planner.users (
   id uuid primary key default gen_random_uuid(),
