@@ -6,11 +6,11 @@ A remote [MCP](https://modelcontextprotocol.io) server that helps AUB and LAU st
 
 It is a **planning aid only**. It never registers anyone for courses, and every answer says so and shows where the data came from (`source`) and when it was fetched (`data_as_of`).
 
-**Status:** runs on **fixture snapshots** of real data:
-- **AUB Spring 2026-27 and LAU Fall 2026:** a slice of the Resis API sample responses (10 and 6 courses).
+**Status (2026-11-07):** deployed at **`https://lebanon-course-planner.vercel.app/mcp`** (Vercel, Frankfurt). It currently serves **fixture snapshots** of real data:
+- **AUB Spring 2026-27 and LAU Fall 2026:** a slice of Resis's sample responses (10 and 6 courses).
 - **AUB Fall 2026-27:** hand-saved Banner pages (3 courses).
 
-The planned live source is the Resis read-only API. Its ingestion is built and tested, but stays off until Resis issues a key. See [Data source and terms](#data-source-and-terms).
+The Supabase database is set up. The live Resis sync and sign-in switch on once their secrets are in Vercel; see [Deployment](#deployment).
 
 ## Tools
 
@@ -106,6 +106,25 @@ npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport 
 Use `npx @modelcontextprotocol/inspector` without `--cli` for the browser UI, where you can also try the OAuth flow. `scripts/oauth-smoke.ts` runs the whole sign-in flow with the official MCP client SDK against a running local server; see the header of that file.
 
 **Production** needs Supabase (see [`supabase/README.md`](supabase/README.md)) and Vercel. Copy `.env.example` and set the values as Vercel environment variables. Secrets live only in environment variables. Then add the connector: [`docs/connectors.md`](docs/connectors.md). Nothing has been deployed yet.
+
+## Deployment
+
+| Piece | Where | State |
+|---|---|---|
+| App | Vercel project `lebanon-course-planner` (Hobby, functions in `fra1`), Hono zero-config entry `src/index.ts` | Live, production deployed from branch `claude/quirky-rubin-my3ucs` |
+| Database | Supabase project `lebanon-course-planner` (free, `eu-central-1`), migrations `0001`–`0003` | Applied; roles `planner_app` / `planner_ingest` can log in |
+| Data sync | `/internal/cron`, Vercel Cron daily at about 01:17 UTC (Hobby allows one run per day) | Off until `RESIS_API_KEY`, `INGEST_DATABASE_URL` and `CRON_SECRET` are set |
+| Sign-in | Magic link via Resend from `signin@planner.purpigal.com` | Off until `planner.purpigal.com` is verified in Resend and `RESEND_API_KEY` is set |
+
+**Production environment variables:**
+- **Set (plain):** `PUBLIC_BASE_URL`, `CATALOG_SOURCE=fixture`, `EMAIL_TRANSPORT=disabled`, `EMAIL_FROM`, `RESIS_INGEST_ENABLED=false`.
+- **Still to add (sensitive):**
+  - `DATABASE_URL`, using the Supabase transaction pooler (port 6543) with user `planner_app.<project-ref>`.
+  - `INGEST_DATABASE_URL`, the same with `planner_ingest`.
+  - `HASH_SECRET`, `CRON_SECRET` and `RESIS_API_KEY`.
+- **Then flip:** `RESIS_INGEST_ENABLED=true` and `CATALOG_SOURCE=postgres`, and redeploy. Call `/internal/cron` once with the cron secret to load the data, then check `/healthz` (`"db":"ok"`).
+
+**Deployment Protection** is "standard": previews and per-deployment URLs need a Vercel login, but the production domain is public, which Claude and ChatGPT need.
 
 ## Security and privacy
 

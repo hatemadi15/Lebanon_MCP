@@ -1,6 +1,6 @@
 # Adding the connector to Claude and ChatGPT
 
-You need the deployed HTTPS URL of the MCP endpoint, e.g. `https://<your-deployment>/mcp`. Nothing is deployed yet. Steps were checked against the vendors' docs on 2026-11-05; both products change often.
+The MCP endpoint is **`https://lebanon-course-planner.vercel.app/mcp`**. Steps were checked against the vendors' docs on 2026-11-05; both products change often. Until sign-in is configured, only the planning tools work; the saved-schedule tools say sign-in is not set up yet.
 
 ## Claude
 
