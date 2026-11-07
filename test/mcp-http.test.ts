@@ -275,4 +275,10 @@ describe('public pages', () => {
     expect(privacy).toContain('Resend');
     expect(privacy).toContain('delete_my_data');
   });
+
+  it('show students how to add the connector in Claude and ChatGPT', async () => {
+    const html = await (await makeApp().fetch(new Request('https://planner.test/'))).text();
+    expect(html).toContain('data-copy="https://planner.test/mcp"');
+    for (const step of ['Add custom connector', 'Sign in when needed', 'chatgpt.com/plugins', 'Add custom MCP server', 'OAuth', '6-digit code']) expect(html).toContain(step);
+  });
 });

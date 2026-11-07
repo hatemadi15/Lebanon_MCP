@@ -1,6 +1,7 @@
 // Sign-in forms: show progress and stop double submits. A second submit of the
 // code form would arrive after the first one used the code up, and replace the
-// "signed in" page with an error. The pages work without this script.
+// "signed in" page with an error. Copy buttons copy the connector URL.
+// The pages work without this script.
 (() => {
   document.addEventListener('submit', (e) => {
     const form = e.target;
@@ -26,6 +27,21 @@
         button.textContent = button.dataset.label;
         button.removeAttribute('aria-disabled');
       }
+    }
+  });
+  // Copy buttons stay hidden without this script; the URL can still be selected by hand.
+  for (const button of document.querySelectorAll('button[data-copy]')) button.hidden = false;
+  document.addEventListener('click', async (e) => {
+    const button = e.target instanceof Element ? e.target.closest('button[data-copy]') : null;
+    if (!button) return;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.textContent = 'Copied';
+      setTimeout(() => (button.textContent = 'Copy'), 1500);
+    } catch {
+      // No clipboard access: select the URL so it can be copied by hand.
+      const target = document.getElementById(button.getAttribute('aria-controls') || '');
+      if (target) getSelection().selectAllChildren(target);
     }
   });
 })();
