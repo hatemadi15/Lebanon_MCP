@@ -1,22 +1,26 @@
 # Lebanon Course Planner (MCP)
 
-A remote [MCP](https://modelcontextprotocol.io) server that helps university students in Lebanon plan conflict-free timetables from Claude or ChatGPT. It starts with AUB and is built to add LAU and other universities. A student adds it as a custom connector and asks things like:
+A remote [MCP](https://modelcontextprotocol.io) server that helps AUB and LAU students plan conflict-free timetables from Claude or ChatGPT. A student adds it as a custom connector and asks things like:
 
 > Build me a conflict-free Fall schedule with EECE 230, MATH 201 and ECON 212, no classes before 9, no Fridays.
 
 It is a **planning aid only**. It never registers anyone for courses, and every answer says so and shows where the data came from (`source`) and when it was fetched (`data_as_of`).
 
-**Status:** Phase 1, running on a **fixture snapshot** of real AUB Fall 2026-27 data (EECE 230, MATH 201, ECON 212). Live ingestion is built but switched off; see [Data source and terms](#data-source-and-terms).
+**Status:** runs on **fixture snapshots** of real data:
+- **AUB Spring 2026-27 and LAU Fall 2026:** a slice of the Resis API sample responses (10 and 6 courses).
+- **AUB Fall 2026-27:** hand-saved Banner pages (3 courses).
+
+The planned live source is the Resis read-only API. Its ingestion is built and tested, but stays off until Resis issues a key. See [Data source and terms](#data-source-and-terms).
 
 ## Tools
 
 | Tool | Auth | What it does |
 |---|---|---|
 | `list_terms` | none | Terms, which ones have data, `data_as_of` |
-| `search_courses` | none | Search by code/title/instructor; filter by days, time window, instructor, attribute, open seats |
-| `get_sections` | none | All sections of a course: CRNs, meetings (Asia/Beirut), instructors, seats, restrictions, required components |
-| `check_conflicts` | none | Time overlaps, TBA meetings, unknown CRNs, missing recitation/lab |
-| `generate_schedules` | none | Ranked conflict-free timetables with tradeoffs. Takes avoid days, earliest/latest, preferred/avoided instructors, max gap, max days, open seats, kept CRNs, and "pick N from this list" |
+| `search_courses` | none | Search by code/title/instructor; filter by days, time window, instructor, attribute, campus, open seats |
+| `get_sections` | none | All sections of a course: CRNs, meetings (Asia/Beirut), instructors, seats, restrictions, and which recitations/labs go with which lecture (`goes_with`) |
+| `check_conflicts` | none | Time overlaps, TBA meetings, unknown CRNs, missing or wrongly paired recitation/lab |
+| `generate_schedules` | none | Ranked conflict-free timetables with tradeoffs. Takes avoid days, earliest/latest, preferred/avoided instructors, max gap, max days, campuses, open seats, kept CRNs, and "pick N from this list" |
 | `save_schedule` | sign-in | Save a CRN set by name |
 | `get_saved_schedules` | sign-in | List saved schedules |
 | `delete_my_data` | sign-in | Delete the account and everything stored for it |
@@ -35,13 +39,16 @@ Claude / ChatGPT ──HTTPS──▶ Vercel function (api/index.ts → Hono app
                               ├─ /.well-known/* .. RFC 9728 + RFC 8414 metadata
                               ├─ /authorize /token /register /revoke  (own OAuth 2.1 server)
                               └─ /auth/<provider>/*  pluggable sign-in (magic link; Resis stub)
-Supabase Postgres (private "planner" schema, RLS) ◀── ingestion job (GitHub Actions, off by default)
+Supabase Postgres (private "planner" schema, RLS) ◀── ingestion (GitHub Actions, off by default):
+                                                       Resis read-only API (hourly, planned) | Banner (kept off)
 ```
 
 | Path | Role |
 |---|---|
 | `src/domain` | Types, time parsing, catalog building and link-rule inference |
+| `src/sources/resis` | Resis API parser (pure) and client (key in header, paced) |
 | `src/sources/banner` | Banner 8 HTML parsers (pure) and the polite HTTP client |
+| `src/ingest` | Per-term sync into Postgres (Resis: only when a semester's `lastUpdate` changes) |
 | `src/scheduler` | `findConflicts` and `generateSchedules`: pure, no I/O |
 | `src/data` | Repositories (memory/Postgres), account store, DB adapters |
 | `src/mcp` | Tool definitions and input validation |
@@ -112,34 +119,37 @@ Use `npx @modelcontextprotocol/inspector` without `--cli` for the browser UI, wh
 
 ## Data source and terms
 
-AUB publishes its class schedule through a public, login-free Ellucian Banner 8 page (`www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_dyn_sched`). Phase 0 research found:
+AUB and LAU both publish their class schedules through public, login-free Ellucian Banner 8 pages (`www-banner.aub.edu.lb/pls/weba/…`, `banweb.lau.edu.lb/prod/…`).
 
-- **robots.txt** on that host is `User-agent: * / Disallow: /`, which forbids automated access.
-- **AUB's [copyright terms](https://www.aub.edu.lb/Pages/CopyRight.aspx)** allow non-commercial copies that carry an AUB notice. Republishing needs written permission (contact: feedback@aub.edu.lb).
+**Planned source: the Resis read-only API.** René Adaimi (Resis) offered a read-only API with a key, covering AUB (`uni=1`) and LAU (`uni=2`). Resis scrapes the same Banner pages; he confirmed he has no agreement with either university. Using his feed means one scraper instead of two, and it adds LAU and the lecture–recitation links. It does not add university permission.
 
-So:
-- **Fixture.** The bundled fixture is a few pages saved by hand (about 8 requests), redacted, with notes in [`fixtures/README.md`](fixtures/README.md).
-- **Ingestion is off** (`BANNER_INGEST_ENABLED=false`, plus a repository variable gate on the workflow). Even when enabled, the client reads robots.txt and refuses disallowed paths unless `BANNER_ROBOTS_OVERRIDE` records the university's written permission.
-- **Politeness.** It identifies itself (`BANNER_USER_AGENT`), makes one request at a time with a 2 s minimum gap, backs off exponentially and caches every response. Seat counts need one request per section, so `--seats` is opt-in.
-- **Options.** Get AUB's permission or an official export, or use Resis as the data source if its author agrees (see below).
+What we follow:
+- **Rate limit:** about 5 requests per minute; the client paces at 13 s.
+- **Caching:** a semester is downloaded only when its `lastUpdate` changes. The key goes only in the `Authorization` header.
+- **Attribution:** every response names Resis as the source.
 
-**What the data shows** (Fall 2026-27):
-- Labs are sometimes a second meeting inside the same CRN (EECE 230).
-- Recitations are often separate 0-credit CRNs (MATH 201, ECON 212).
-- AUB does not publish which recitations go with which lecture. The generator always picks one of each and tells students to confirm the pairing.
+What the data means for answers:
+- **Freshness:** Resis refreshes about 100 sections per hour. `data_as_of` is the semester's `lastUpdate`, which is the *newest* data, so each Resis answer carries a note that sections, and seats especially, can be hours out of date. Per-section timestamps are a requested addition.
+- **Pairings:** Resis's `connected` field gives real lecture ↔ recitation/lab pairs. They are wrong to guess: MATH 201 L1 only goes with E1–E3. These are stored as explicit pairs, read in both directions, with links to missing CRNs dropped.
+- **LAU:** the samples have no `connected` field, so LAU labs are paired with any lecture *on the same campus*, plus a "confirm the pairing" note. LAU courses are split across Beirut and Byblos, so schedules can be limited by campus and are penalised for mixing them.
+- **Seats:** `seats.reserved` behaves like Banner's enrolled ("Actual") count in the LAU sample. In the AUB Spring sample it is 0 everywhere, probably because registration hasn't opened. This reading is unconfirmed.
+- **Timestamps:** `lastUpdate` is read as UTC. In the samples it sits exactly two hours behind the Beirut-local `time` field. Unconfirmed.
 
-**LAU** runs the same Banner 8 page at `banweb.lau.edu.lb/prod/`, so the parser should work unchanged. Its website terms have not been reviewed yet.
+**Our own Banner scraper stays off.** It is built and tested, but AUB's Banner host has `robots.txt` set to `User-agent: * / Disallow: /`. AUB's [copyright terms](https://www.aub.edu.lb/Pages/CopyRight.aspx) allow non-commercial copies that carry an AUB notice, and republishing needs written permission (contact: feedback@aub.edu.lb). Ingestion is gated twice: `BANNER_INGEST_ENABLED=false`, plus a workflow variable. Even when enabled, the client refuses robots.txt-disallowed paths unless `BANNER_ROBOTS_OVERRIDE` records the university's written permission.
 
-## How Resis integration would plug in
+**Still open:** written permission from AUB (and LAU) would make the whole chain official, whichever scraper is used.
 
-[Resis](https://resis.org) has no API or OAuth today. Its author has offered to discuss API access. Until an official method is agreed, nothing here talks to Resis: it is not scraped, and no Resis password is ever requested, stored or forwarded. There are two extension points.
+## How Resis integration plugs in
 
-1. **Data source.** A Resis adapter would produce the same `CatalogSnapshot` the Banner ingester produces and load it with `replaceTermSnapshot`. Tools, scheduler and schema stay as they are. If Resis knows the real lecture/recitation pairings, they go into `LinkRule.pairs` with `basis: 'resis'`, and the "confirm the pairing" notes go away.
-2. **Sign-in and personal data.** `src/auth/providers/resis.ts` (`ResisAuthProvider`, disabled) documents the plan:
-   - Resis runs OAuth 2.0 with PKCE, and our server is a client of it.
-   - The student clicks "Continue with Resis" on our sign-in page and approves on resis.org.
-   - We store Resis tokens encrypted at rest (`TOKEN_ENCRYPTION_KEY`, AES-256-GCM) under RLS.
-   - New tools such as `get_resis_schedules` call Resis server-side, so the AI client never sees a Resis token.
-   - `delete_my_data` also revokes the Resis grant.
+1. **Data (implemented, waiting for a key).**
+   - `src/sources/resis` turns Resis responses into the same `CatalogSnapshot` the Banner parser produces.
+   - `src/ingest/resis.ts` syncs the newest two semesters per university every hour. It refuses to replace stored data with a much smaller response unless forced.
+   - To turn it on: set the `RESIS_API_KEY` and `INGEST_DATABASE_URL` secrets and the `RESIS_INGEST_ENABLED` variable in GitHub. Confirm the final API URL (`RESIS_API_URL`; the URL shape is provisional).
+   - Offline: `npm run ingest -- --source resis --from-dir <saved responses> --out snapshots.json`.
+2. **Student accounts (not available).** Resis has no OAuth and none is planned for now, so students cannot link their Resis accounts. `src/auth/providers/resis.ts` stays a disabled stub and documents the plan:
+   - OAuth 2.0 with PKCE, with our server as the client.
+   - Tokens encrypted at rest (`TOKEN_ENCRYPTION_KEY`) under RLS.
+   - Server-side tools such as `get_resis_schedules`.
+   - `delete_my_data` revokes the Resis grant.
 
-   If Resis prefers to host the MCP endpoint itself, the scheduler and tools can move as a library.
+   Nothing in this repository asks for, stores or forwards a Resis password.

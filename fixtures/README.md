@@ -23,3 +23,14 @@ testing purposes. AUB's website terms (https://www.aub.edu.lb/Pages/CopyRight.as
 allow non-commercial copies that carry the AUB copyright notice; republishing
 requires AUB's written permission. Do not redistribute these files outside
 this private repository.
+
+## Resis samples
+
+`resis/raw/` holds a small slice of the sample API responses that René Adaimi (Resis, resis.org) shared on 2026-11-06:
+- **Semester lists** for AUB and LAU.
+- **AUB Spring 2026-27, 10 courses:** EECE 230, MATH 201, ECON 212, CHEM 101L, BIOL 200, MECH 421, CMPS 208, CMPS 214, ENGL 206, PHYS 211.
+- **LAU Fall 2026, 6 courses:** BIO 101, CHM 101, ENG 202, CSC 245, MTH 207, ECO 201.
+
+The courses were chosen to cover real lecture/recitation links, a one-sided link, links to missing CRNs, and LAU's Beirut/Byblos split. `scripts/trim-resis-sample.ts` regenerates the slice from the full responses, which are not committed. `npm run fixture:build` turns them into `resis/aub-202720.json` and `resis/lau-202710.json`.
+
+The data contains no e-mail addresses. It is Resis's parse of the universities' public schedules. Do not redistribute it outside this private repository.
