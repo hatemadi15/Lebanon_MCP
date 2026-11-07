@@ -2,11 +2,13 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 import { describe, expect, it } from 'vitest';
 import { BUNDLED_CATALOGUE } from '../src/catalogue/bundled.js';
 import { extractCourseRefs, matchesPattern } from '../src/catalogue/codes.js';
+import { type DepartmentItem, NOT_A_LIST, aubPath, departmentSections, documentText, sameProgramName, siteOf, siteSubject, titleFromFileName } from '../src/catalogue/depts.js';
 import { blocksToSections, htmlToBlocks } from '../src/catalogue/html.js';
 import { mainContent, parseLauCourses } from '../src/catalogue/lau.js';
 import { headerCodes, parseCourseDescriptions } from '../src/catalogue/pdf.js';
 import { candidateYears } from '../scripts/catalogue/common.js';
 import { CatalogueStore, coreName, initials } from '../src/catalogue/store.js';
+import type { CatalogueData, CataloguePage } from '../src/catalogue/types.js';
 import { loadConfig } from '../src/config.js';
 import { BUNDLED_FIXTURES } from '../src/data/fixtures.js';
 import { MemoryCatalog } from '../src/data/memory.js';
@@ -70,6 +72,18 @@ describe('catalogue page sections', () => {
     expect(te.text).toBe('Electives Within Major:\n- ENST 300\n- VIPP 201A, 202A');
     expect(te.courses).toEqual(['ENST 300', 'VIPP 201A', 'VIPP 202A']);
     expect(sections.find((s) => s.heading === 'Minor Requirements')!.context).toBe('Minor in Applied Energy');
+  });
+});
+
+describe('elective lists inside requirements', () => {
+  it('gives a list printed inside the requirements its own electives section', () => {
+    const html =
+      '<h3>BS in Computer Science</h3><h4>Program Requirements</h4><ul><li>Core: CMPS 201, CMPS 202</li><li>Technical Electives: CMPS 272, 276, 277</li><li>Free electives: 6 credits</li></ul>';
+    const { sections } = blocksToSections('fas-dcs', htmlToBlocks(html));
+    const lists = sections.filter((s) => s.kind === 'electives');
+    expect(lists).toHaveLength(1);
+    expect(lists[0]).toMatchObject({ heading: 'Technical Electives', context: 'BS in Computer Science', courses: ['CMPS 272', 'CMPS 276', 'CMPS 277'] });
+    expect(sections.find((s) => s.kind === 'requirements')!.courses).toContain('CMPS 272');
   });
 });
 
@@ -267,19 +281,167 @@ describe('catalogue refresh', () => {
   });
 });
 
-describe('notes where the catalogue does not publish a list', () => {
-  const store = new CatalogueStore(BUNDLED_CATALOGUE);
+describe('department websites', () => {
+  // pdftotext -layout output of the department's "Approved-Science-Electives-List.pdf" (abridged).
+  const layout = [
+    'The Natural Science Elective courses approved by our',
+    'program:',
+    '',
+    'BIOL 201       General Biology I                                4 cr.',
+    'CHEM 212       Organic Chemistry II                             3 cr.',
+    'PHYS 210       Introductory Physics II                          3 cr.',
+    '(optional PHYS 210L 1 cr.)',
+    'PHYS 211       Electricity and Magnetism                        3 cr.',
+    '',
+    '',
+    '',
+    '     American University of Beirut',
+    '     PO Box 11-0236, Riad El Solh, Beirut 1107 2020, Lebanon',
+    '     T +961 1 35 00 00 – Ext 3403 | chen@aub.edu.lb',
+    '     aub.edu.lb/MSFEA',
+  ].join('\n');
 
-  it('explains the Chemical Engineering science electives instead of inventing a list', () => {
-    expect(store.findPrograms('ChE', 1)[0]!.program).toMatch(/Chemical Engineering/);
-    expect(store.findPrograms('CE', 1)[0]!.program).toMatch(/Civil Engineering/);
-    const che = store.countsFor('ChE', 'electives')!;
-    const note = che.sections.find((s) => s.editorial)!;
-    expect(note.heading).toMatch(/approved list not published/);
-    expect(note.courses).toEqual([]);
-    expect(note.text).toMatch(/Natural Sciences/);
+  it('reads list documents as rows, without the letterhead', () => {
+    const text = documentText(layout);
+    expect(text).toContain('BIOL 201 | General Biology I | 4 cr.');
+    expect(text).not.toMatch(/PO Box|Riad El Solh|aub\.edu\.lb/);
+    expect(titleFromFileName('Approved-Science-Electives-List.pdf')).toBe('Approved Science Electives List');
+    expect(titleFromFileName('BS%20CHEN%20Curriculum2026.pdf')).toBe('BS CHEN Curriculum2026');
+    expect(NOT_A_LIST.test('CHEN BE Flow Chart')).toBe(true);
+    expect(NOT_A_LIST.test('Approved Science Electives List')).toBe(false);
+  });
+
+  it('reads undergraduate department and program sites only', () => {
+    expect(siteOf('/msfea/cpe/CHEN-BS-BE/Pages/default.aspx')).toMatchObject({ web: '/msfea/cpe/CHEN-BS-BE', depth: 2 });
+    expect(siteOf('/msfea/Pages/Entrepreneurship-Track.aspx')).toMatchObject({ web: '/msfea', depth: 0 });
+    expect(siteOf('/msfea/me/MECH-ME/Pages/default.aspx')).toBeNull();
+    expect(siteOf('/msfea/cpe/CHEN-ME-MS/Pages/default.aspx')).toBeNull();
+    expect(siteOf('/msfea/news/Pages/default.aspx')).toBeNull();
+    expect(siteOf('/Registrar/catalogue2026-27/ug/Pages/default.aspx')).toBeNull();
+    expect(aubPath('https://aub.edu.lb/msfea/cpe/Pages/default.aspx', 'https://www.aub.edu.lb/')).toBe('/msfea/cpe/Pages/default.aspx');
+    expect(aubPath('https://example.com/msfea/Pages/default.aspx', 'https://www.aub.edu.lb/')).toBeNull();
+  });
+
+  const page: CataloguePage = {
+    id: 'msfea-bwbdceae',
+    title: 'Baha and Walid Bassatne Department of Chemical Engineering and Advanced Energy',
+    faculty: 'MSFEA',
+    url: 'https://www.aub.edu.lb/Registrar/catalogue2026-27/ug/Pages/msfea-bwbdceae.aspx',
+    programs: ['Bachelor of Engineering (BE) Major: Chemical Engineering', 'Bachelor of Science (BS) Major: Chemical Engineering', 'Minor in Chemical Engineering'],
+    sections: [
+      {
+        id: 'msfea-bwbdceae#1',
+        heading: 'Program Requirements',
+        context: 'Bachelor of Engineering (BE) Major: Chemical Engineering',
+        kind: 'requirements',
+        text: '- Sciences: CHEM 204, CHEM 207, CHEM 219, and 6 credits of science electives (From the Approved List)',
+        ...extractCourseRefs('CHEM 204, CHEM 207, CHEM 219'),
+      },
+      {
+        id: 'msfea-bwbdceae#2',
+        heading: 'Program Requirements',
+        context: 'Bachelor of Science (BS) Major: Chemical Engineering',
+        kind: 'requirements',
+        text: '- Sciences: CHEM 204, CHEM 207, CHEM 219',
+        ...extractCourseRefs('CHEM 204, CHEM 207, CHEM 219'),
+      },
+    ],
+  };
+  const item = (over: Partial<DepartmentItem>): DepartmentItem => ({
+    id: 'msfea-cpe-chen-bs-be/doc/approved-science-electives-list',
+    web: '/msfea/cpe/CHEN-BS-BE',
+    siteTitle: "Bachelor's Degrees in Chemical Engineering (BS, BE)",
+    kind: 'document',
+    title: 'Approved Science Electives List',
+    url: 'https://www.aub.edu.lb/msfea/cpe/CHEN-BS-BE/Documents/Approved-Science-Electives-List.pdf',
+    text: documentText(layout),
+    ...over,
+  });
+
+  it('files a department list under the degree whose requirements refer to it', () => {
+    const { added, skipped } = departmentSections([page], [item({})]);
+    expect(skipped).toEqual([]);
+    expect(added).toHaveLength(1);
+    expect(added[0]!.page).toBe('msfea-bwbdceae');
+    expect(added[0]!.section).toMatchObject({
+      heading: 'Approved Science Electives List (department website)',
+      context: 'Bachelor of Engineering (BE) Major: Chemical Engineering',
+      kind: 'electives',
+      courses: ['BIOL 201', 'CHEM 212', 'PHYS 210', 'PHYS 210L', 'PHYS 211'],
+      source: 'https://www.aub.edu.lb/msfea/cpe/CHEN-BS-BE/Documents/Approved-Science-Electives-List.pdf',
+    });
+    expect(siteSubject("Bachelor's Degrees in Chemical Engineering (BS, BE)")).toBe('Chemical Engineering');
+  });
+
+  it('matches program names the way departments write them', () => {
+    expect(sameProgramName('Minor in Aquatic and Environmental Sciences', 'Minor in Environmental and aquatic sciences')).toBe(true);
+    expect(sameProgramName('Track in Control and Robotics', 'Concentration in Control and Robotics')).toBe(true);
+    expect(sameProgramName('Integrated Product Design Minor', 'Minor in Integrated Product Design')).toBe(true);
+    expect(sameProgramName('Minor in Literature', 'Minor in English Literature', 'Department of English')).toBe(true);
+    expect(sameProgramName('Minor in Biomedical Engineering', 'Minor in Biomedical Engineering Design (18 Credits)', 'Maroun Semaan Faculty of Engineering and Architecture')).toBe(false);
+    expect(sameProgramName('Minor in Literature', 'Minor in English Literature')).toBe(false);
+  });
+
+  it('files a minor under the minor of that name', () => {
+    const { added } = departmentSections([page], [item({ id: 'minor', kind: 'page', title: 'Minor in Chemical Engineering', text: 'CHEN 311, CHEN 314 and CHEN 351' })]);
+    expect(added[0]!.section).toMatchObject({ kind: 'minor', context: 'Minor in Chemical Engineering', courses: ['CHEN 311', 'CHEN 314', 'CHEN 351'] });
+  });
+
+  it('skips lists the catalogue already has, rules and unknown sites', () => {
+    const { added, skipped } = departmentSections(
+      [page],
+      [
+        item({ id: 'dup', title: 'Science Electives', text: 'CHEM 204, CHEM 207 and CHEM 219' }),
+        item({ id: 'rules', title: 'Graduation Requirements', text: 'CHEN 201 and CHEN 214' }),
+        item({ id: 'other', web: '/msfea/xyz', siteTitle: 'Underwater Basket Weaving', text: 'BIOL 201, BIOL 210' }),
+      ],
+    );
+    expect(added).toEqual([]);
+    expect(skipped.map((s) => s.item)).toEqual(['dup', 'rules', 'other']);
+    expect(skipped[0]!.reason).toMatch(/already in the catalogue/);
   });
 });
+
+describe('Chemical Engineering science electives (bundled data)', () => {
+  const store = new CatalogueStore(BUNDLED_CATALOGUE);
+
+  it("uses the department's approved list", () => {
+    expect(store.findPrograms('ChE', 1)[0]!.program).toMatch(/Chemical Engineering/);
+    expect(store.findPrograms('CE', 1)[0]!.program).toMatch(/Civil Engineering/);
+    const che = store.countsFor('ChE', 'electives', 'science')!;
+    expect(che.program).toBe('Bachelor of Engineering (BE) Major: Chemical Engineering');
+    expect(che.courses).toEqual(expect.arrayContaining(['BIOL 201', 'BIOL 210', 'BIOL 250', 'CHEM 209', 'CHEM 212', 'GEOL 201', 'GEOL 205', 'PHYS 210', 'PHYS 211', 'PHYS 212']));
+    expect(che.sections[0]!.source).toMatch(/\/msfea\/cpe\/CHEN-BS-BE\/Documents\/Approved-Science-Electives-List\.pdf$/);
+    expect(che.sections.some((s) => s.editorial)).toBe(false);
+  });
+});
+
+/** A catalogue whose only electives section is one of our notes (a list the university does not publish). */
+const NOTE_CATALOGUE: CatalogueData = {
+  ...BUNDLED_CATALOGUE,
+  pages: [
+    {
+      id: 'msfea-example',
+      title: 'Department of Example Engineering',
+      faculty: 'MSFEA',
+      url: 'https://www.aub.edu.lb/Registrar/catalogue2026-27/ug/Pages/msfea-example.aspx',
+      programs: ['Bachelor of Engineering (BE) Major: Example Engineering'],
+      sections: [
+        {
+          id: 'msfea-example#1',
+          heading: 'Science electives: approved list not published',
+          context: 'Bachelor of Engineering (BE) Major: Example Engineering',
+          kind: 'electives',
+          text: 'Note from Lebanon Course Planner, not catalogue wording.',
+          courses: [],
+          excluded: [],
+          patterns: [],
+          editorial: true,
+        },
+      ],
+    },
+  ],
+};
 
 describe('catalogue tools: notes and universities without a catalogue', () => {
   const config = loadConfig({ NODE_ENV: 'test', PUBLIC_BASE_URL: 'https://planner.test' } as NodeJS.ProcessEnv);
@@ -287,7 +449,7 @@ describe('catalogue tools: notes and universities without a catalogue', () => {
     config: { ...config, RATE_LIMIT_PER_MINUTE_IP: 1000 },
     catalog: MemoryCatalog.fromFixtures(BUNDLED_FIXTURES),
     rateLimiter: new MemoryRateLimiter(),
-    catalogues: { AUB: new CatalogueStore(BUNDLED_CATALOGUE) },
+    catalogues: { AUB: new CatalogueStore(NOTE_CATALOGUE) },
   });
   const call = async (name: string, args: Record<string, unknown>) => {
     const client = new Client({ name: 'test', version: '1.0.0' });
@@ -297,14 +459,14 @@ describe('catalogue tools: notes and universities without a catalogue', () => {
   };
 
   it('says when a program\'s list names no courses, and why', async () => {
-    const r = await call('search_courses', { term: '202720', query: '', counts_for: { program: 'ChE', kind: 'electives' } });
+    const r = await call('search_courses', { term: '202720', query: '', counts_for: { program: 'Example Engineering', kind: 'electives' } });
     expect(r.isError).toBe(true);
     expect(r.data.lists[0].heading).toMatch(/approved list not published/);
     expect(r.data.lists[0].editorial).toBe(true);
   });
 
   it('marks our notes as editorial in program requirements', async () => {
-    const r = await call('get_program_requirements', { program: 'chemical engineering', kind: 'electives' });
+    const r = await call('get_program_requirements', { program: 'example engineering', kind: 'electives' });
     expect(r.data.sections[0].editorial).toMatch(/not catalogue wording/);
   });
 

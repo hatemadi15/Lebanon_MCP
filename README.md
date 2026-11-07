@@ -197,27 +197,26 @@ Students also ask what counts for their major: technical electives, tracks and c
 | AUB 2026–27 | |
 |---|---|
 | Program pages (all six faculties) | 42 |
-| Sections: requirements, electives, tracks/concentrations/focus areas, minors, GE | 347 |
+| Sections: requirements, electives, tracks/concentrations/focus areas, minors, GE | 377 |
+| …of which lists from department websites | 24 |
 | Course descriptions with credits and prerequisites | 1,967 |
 
 **AUB**
 - **Where it comes from.**
   - Program pages: the catalogue on `www.aub.edu.lb/Registrar/catalogue<year>/ug/`.
   - Course descriptions: the six faculty catalogue PDFs. The web pages load descriptions through a `/_layouts/` service that robots.txt disallows, so the published PDFs are used instead.
-  - Industrial Engineering: its approved technical-elective list is only on the department's site, so that page is added and labelled as such.
+  - Department websites: lists that departments publish beside the catalogue, such as approved science and technical electives, minors and focus areas. `crawl-aub-depts.ts` reads department and program pages, the lists those pages load in the browser, and their document libraries. `build-aub.ts` files each list under the catalogue program it belongs to, labelled "(department website)" with its URL, and only where the catalogue does not already list the same courses. For example, Chemical Engineering's approved science electives are a PDF that is linked only from a QR code on the department's curriculum chart.
 - **What is left out on purpose.** Study plans (term-by-term curricula), academic rules (load, probation, residency), staff lists, mission statements and graduate programs.
 - **How answers use it.** Tools return the catalogue's own wording with the course codes it names.
   - Shorthand is expanded: "CHEN 314, 490", "MATH 218/219", "MATH/STAT 234" and "SOAN 240–242" each name several courses.
   - Exclusions ("except CMPS 260") and level patterns ("EECE 4xx") are kept.
   - Every answer names the catalogue year and tells students to confirm with their advisor, since they follow the catalogue of the year they entered.
   - The 2026–27 catalogue does not use "non-technical electives"; programs list General Education categories instead, and the tools say so.
-- **Notes we add.** Where the catalogue refers to a list it does not publish, `build-aub.ts` adds a note marked `editorial`; tools label it as not catalogue wording. The only one today is Chemical Engineering's science electives ("from the approved list").
-  - What was checked: the 2016–17, 2018–19, 2021–22, 2025–26 and 2026–27 catalogues, the MSFEA PDF and the department site (7 November 2026). None publishes the list.
-  - What the note says: the 2016–17 catalogue defined a science elective as "an approved GE science course", which today means the "Natural Sciences" attribute; other programs' science lists are given for reference; and students should confirm with the department.
+- **Notes we add.** Where the catalogue refers to a list that neither it nor the department publishes, `build-aub.ts` can add a note marked `editorial`; tools label it as not catalogue wording. There are none today: the Chemical Engineering science-electives note was replaced by the department's own approved list.
 - **Known gaps.**
   - Graduate courses named in elective lists (e.g. EECE 6xx, CMPS 3xx) have no description; they are in the graduate catalogue.
   - Architecture electives are described by number pattern ("ARCH 01"), not as a list.
-- **Permission.** AUB's [copyright terms](https://www.aub.edu.lb/Pages/CopyRight.aspx) allow non-commercial copying with an AUB notice, which every answer carries. Republishing needs written permission, which has been requested.
+- **Permission.** AUB gave permission by email, to the project owner in November 2026, to collect its catalogue and department websites. That covers the content department pages load from their SharePoint lists and document libraries. Every answer still carries AUB's copyright notice ([terms](https://www.aub.edu.lb/Pages/CopyRight.aspx)).
 
 **LAU.** The current catalogue (2026–2027) is on `catalog.lau.edu.lb/<year>/`. Program pages are under `/undergraduate/programs/`, and there is one course-description page per subject under `/courses/`. Its robots.txt allows crawling, but LAU's Cloudflare firewall refuses this project's cloud server (HTTP 403 on every page, whatever the User-Agent), so `fixtures/catalogue/lau.json` is still empty and the tools say LAU's catalogue is not loaded yet.
 - `scripts/catalogue/crawl-lau.ts` and `build-lau.ts` are ready. The parsers are tested on pages shaped like LAU's.
@@ -225,19 +224,22 @@ Students also ask what counts for their major: technical electives, tracks and c
   - run the two LAU scripts from a home connection;
   - ask LAU to allow the crawler, at provost.office@lau.edu.lb, which is also where to ask about reuse.
 
-**Collection rules (both).** The crawlers follow robots.txt, send an identifying User-Agent, and make one request at a time with a 2.5 s pause. They store page content under `.cache/`, which is not committed. A firewall refusal stops the crawl with a message rather than being worked around.
+**Collection rules (both).** The crawlers send an identifying User-Agent and make one request at a time with a 2.5 s pause. They store page content under `.cache/`, which is not committed. A firewall refusal stops the crawl with a message rather than being worked around.
+- The catalogue crawlers follow robots.txt.
+- The AUB department-site crawler also reads, read-only, the lists and libraries that department pages load in the browser. Those reads go through SharePoint's REST API, whose query-string URLs robots.txt asks crawlers to avoid; AUB's permission covers them. It reads public pages only, nothing behind a login, and skips news, events, research centres and graduate programs.
 
 **Keeping it current.** `.github/workflows/catalogue.yml` runs monthly (and on demand from the Actions tab).
 - It picks the newest published catalogue year by itself. A new year appears over the summer, so from July the next year is tried first.
-- It re-crawls both universities, rebuilds, and runs the tests.
+- It re-crawls both universities and the AUB department websites, rebuilds, and runs the tests. A full run takes about an hour.
 - It opens or updates a "Refresh course catalogue data" pull request only when content changed, with a summary of what changed and any warnings. Warnings include failing tests and notes written for an older catalogue year.
 - Review the summary and the `*.report.md` diff before merging, since a changed page can parse differently.
-- It needs Settings › Actions › General › Workflow permissions › "Allow GitHub Actions to create and approve pull requests".
+- It needs Settings › Actions › General › Workflow permissions › "Allow GitHub Actions to create and approve pull requests" (enabled).
 
 By hand:
 
 ```bash
 NODE_USE_ENV_PROXY=1 npx tsx scripts/catalogue/crawl-aub.ts --year auto   # NODE_USE_ENV_PROXY only behind an HTTPS proxy
+NODE_USE_ENV_PROXY=1 npx tsx scripts/catalogue/crawl-aub-depts.ts        # department websites; --faculty msfea for one faculty
 npx tsx scripts/catalogue/build-aub.ts --year auto                       # needs pdftotext (poppler)
 ```
 

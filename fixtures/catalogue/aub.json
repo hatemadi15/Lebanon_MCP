@@ -1360,6 +1360,39 @@
     },
     {
      "id": "fas-dcs#11",
+     "heading": "Technical Electives",
+     "context": "BS in Computer Science",
+     "kind": "electives",
+     "text": "Technical Electives: Three credits to be chosen from the following: CMPS elective numbered 214 or above (except CMPS 260 and CMPS 269), BIOL 251, ECON 214, ECON 217, EECE 421, EECE 422, EECE 423, EECE 425, FINA 210, MATH 210, MATH 261, MATH/STAT 234, MATH/STAT 238, PHYS 222, PHYS 228, PHYS 235, PSYC 222, PSYC 229.",
+     "courses": [
+      "BIOL 251",
+      "ECON 214",
+      "ECON 217",
+      "EECE 421",
+      "EECE 422",
+      "EECE 423",
+      "EECE 425",
+      "FINA 210",
+      "MATH 210",
+      "MATH 261",
+      "MATH 234",
+      "STAT 234",
+      "MATH 238",
+      "STAT 238",
+      "PHYS 222",
+      "PHYS 228",
+      "PHYS 235",
+      "PSYC 222",
+      "PSYC 229"
+     ],
+     "excluded": [
+      "CMPS 260",
+      "CMPS 269"
+     ],
+     "patterns": []
+    },
+    {
+     "id": "fas-dcs#12",
      "heading": "Optional Focus Areas",
      "context": "BS in Computer Science",
      "kind": "track",
@@ -1381,7 +1414,7 @@
      "patterns": []
     },
     {
-     "id": "fas-dcs#12",
+     "id": "fas-dcs#13",
      "heading": "42 Credits in Computer Science",
      "context": "BS in Computer Science",
      "kind": "requirements",
@@ -2732,6 +2765,48 @@
      "courses": [],
      "excluded": [],
      "patterns": []
+    },
+    {
+     "id": "fas-doen#20",
+     "heading": "Minor in Theater (department website)",
+     "context": "Minor in Theater",
+     "kind": "minor",
+     "text": "A Minor in Theater requires 15 credits.\nOne of the following options, representing 6 credits, is required:\n• THTR 259 Workshop in Theater Production\n• THTR 250 Workshop in Stage Directing & THTR 258 Theater Production Practices\nRemaining credits may be taken from among the following courses:\n• All courses with the THTR prefix\n• ARAB 240 Modern Arabic Drama\n• CHLA 212 Modern and Contemporary World Theater\n• ENGL 212 Shakespeare\n• ENGL 216 Drama\n• ENGL 251 Playwriting\n• ENGL 297 Theatrics of Gaming\n• Any course that significantly addresses theater, performance, or dramatic literature, with approval of the chair",
+     "courses": [
+      "THTR 259",
+      "THTR 250",
+      "THTR 258",
+      "ARAB 240",
+      "CHLA 212",
+      "ENGL 212",
+      "ENGL 216",
+      "ENGL 251",
+      "ENGL 297"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fas/english/Pages/minors.aspx"
+    },
+    {
+     "id": "fas-doen#21",
+     "heading": "Minor in Creative Writing (department website)",
+     "context": "Minor in Creative Writing",
+     "kind": "minor",
+     "text": "A Minor in Creative Writing requires 15 credits.\nThree Courses chosen from:\n- ENGL 239 Screenwriting\n- ENGL 249 Fiction\n- ENGL 250 Poetry\n- ENGL 251 Playwriting\n- ENGL 252 (formerly 237) Non Fiction\n- ENGL 253 Cultural Writing\n- ENGL 254A Short Video Writing and Production\n- ENGL 254 (any letter) Special Topics in Creative Writing\nTwo 200-level courses chosen from the offerings in Literature, including ENGL 236 (Creative Writing) or any course in creative writing offered by the Department of Arabic.\nNote: ENGL 236 can qualify as one of the two required 200-level courses.\nHowever, ENGL 236 is not required to complete the CW Minor.\nAlso, ENGL 236 does not qualify as a replacement for either ENGL 239, 249, 250, 251, 252, or 254.",
+     "courses": [
+      "ENGL 239",
+      "ENGL 249",
+      "ENGL 250",
+      "ENGL 251",
+      "ENGL 252",
+      "ENGL 253",
+      "ENGL 254A",
+      "ENGL 254",
+      "ENGL 236"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fas/english/Pages/minors.aspx"
     }
    ]
   },
@@ -3284,6 +3359,28 @@
      ],
      "excluded": [],
      "patterns": []
+    },
+    {
+     "id": "fas-dom#17",
+     "heading": "Minor in Actuarial Science (department website)",
+     "context": "Minor in Actuarial Science",
+     "kind": "minor",
+     "text": "Actuarial Science is an interdisciplinary field that applies statistics, mathematics, economics, accounting, finance, investments, and law to assess and manage financial risk. Actuaries analyze survival data and mortality tables and develop predictive models used to determine insurance premiums, calculate reserves, and design pension plans. Applications of actuarial science include life insurance, health insurance, automobile insurance, retirement planning, and many other areas involving risk management. Actuarial science is consistently ranked among the most rewarding professions, offering competitive salaries, low stress levels, and strong job security.\nOur Minor in Actuarial Science is the first step on your journey to becoming an actuary.\nThe minor in actuarial science is a joint minor between the departments of Mathematics and Economics. It requires 18 credits distributed as follows:\nTwo core actuarial courses: MATH 273, MATH 274\nTwo mathematics courses: MATH 272, STAT233 or STAT230\nTwo economics courses: ECON 211 and ECON 212\nNote that students planning to pursue a career as an actuary have to pass a sequence of professional exams and complete VEE credits (Validation for Educational Experience). Thus, they are also advised to take the following courses in addition to the minor courses: BUSS 211, ACTN 210, FINA 210, FINA 220.\nFor more information, please contact Professor Abbas Alhakim (aa145@aub.edu.lb, Bliss Hall 321).",
+     "courses": [
+      "MATH 273",
+      "MATH 274",
+      "MATH 272",
+      "STAT 233",
+      "STAT 230",
+      "ECON 211",
+      "ECON 212",
+      "BUSS 211",
+      "FINA 210",
+      "FINA 220"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fas/math/Pages/minor_actuarial_sciences.aspx"
     }
    ]
   },
@@ -5563,6 +5660,145 @@
      ],
      "excluded": [],
      "patterns": []
+    },
+    {
+     "id": "fas-main#57",
+     "heading": "Minor in Aquatic and Environmental Sciences (department website)",
+     "context": "Minor in Environmental and aquatic sciences",
+     "kind": "minor",
+     "text": "Students from any field can minor in Aquatic and Environmental Sciences by completing, in addition to BIOL 202 or BIOL 200, a total of 15 credits chosen as follows:\n- List 1: One course from BIOL 252, BIOL 250, BIOL 256\n- List 2: One course from BIOL 266, BIOL 246, BIOL 267, BIOL 255\n- List 3: The remaining credits are completed by choosing from the following:\nCHEM 202, PHIL 209, PSPA 288F, BIOL 240, BIOL 241, BIOL 245, BIOL 246,\nBIOL 250, BIOL 252, BIOL 254, BIOL 255, BIOL 256, BIOL 258, BIOL 259,\nBIOL 266, BIOL 267, BIOL 281\n- Land and Water Resources: AGSC 215, LDEM 230\n- Plant Sciences: AGSC 284, AGSC 295\n- Landscape: LDEM 211, LDEM 215\n- Ecosystem Management: LDEM 203\n- Environmental Health: ENHL 220\n- Civil Engineering: CIVE 451, CIVE 550.\nA minimum of three courses should be taken outside the student’s major field of study and should be chosen from two different disciplines.\nFor further details, please consult AUB catalogue.",
+     "courses": [
+      "BIOL 202",
+      "BIOL 200",
+      "BIOL 252",
+      "BIOL 250",
+      "BIOL 256",
+      "BIOL 266",
+      "BIOL 246",
+      "BIOL 267",
+      "BIOL 255",
+      "CHEM 202",
+      "PHIL 209",
+      "PSPA 288F",
+      "BIOL 240",
+      "BIOL 241",
+      "BIOL 245",
+      "BIOL 254",
+      "BIOL 258",
+      "BIOL 259",
+      "BIOL 281",
+      "AGSC 215",
+      "LDEM 230",
+      "AGSC 284",
+      "AGSC 295",
+      "LDEM 211",
+      "LDEM 215",
+      "LDEM 203",
+      "ENHL 220",
+      "CIVE 451",
+      "CIVE 550"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fas/biology/Pages/MinorAquatic.aspx"
+    },
+    {
+     "id": "fas-main#58",
+     "heading": "Women and Gender Studies Minor (department website)",
+     "context": "Minor in Women and gender studies",
+     "kind": "minor",
+     "text": "Women & Gender Studies at AUB is an interdisciplinary initiative that fosters cross-disciplinary teaching and research on the role of gender in society and its intersection with other social forces and identities. Through a variety of courses, students learn how different academic fields and disciplines view the operation of gender in the labor market, social movements, the family, healthcare, political systems, and cultural productions and representations. Undergraduate students across the University can receive a minor in Women & Gender Studies by completing these requirements.\nHow to Declare a Minor?:\nProcedure for Completing a Minor\n- Student meets with the Adviser to discuss option and plan for completing a minor\n- Student then fills the form, Intention to Fulfill a Minor, and sends it to lknio@aub.edu.lb\n- After finishing all the courses with an average of 70 or higher the student must fulfill the form Certificate of Fulfillment of the Requirements of a Minor. This form is specific for every minor\n- The form is then signed by the Adviser and sent to the FAS Student Services Officer in the Deans office\n- The form is then approved by the Dean and sent to the Registrar, Adviser and the student's department\nFrequently Asked Questions:\nWhat careers do WGS minors pursue?\nThe career opportunities for WGS minors, like the career opportunities for liberal arts degree holders, are vast. Writing, communications, critical thinking, research, and interpersonal skills equip the WGS minor with the ability to articulate and defend positions, work in teams with different personalities and opinions, empathize with radically different perspectives, negotiate differences and recognize others' subconscious assumptions, as well as to interpret and better understand different audiences.\nFor WGS minors interested to pursue a career in related fields, career opportunities are available in government and community organizations, international non-profit agencies, corporate human resources departments, human rights organizations, marketing and public relations, corporate communications departments and others. Examples of possible jobs include:\n- Advocate for Social Justice NGOs\n- Artist\n- Assistant at Mental Health Clinics\n- Counselor for Students\n- Director of Human Resources at an International Corporation\n- Journalist\n- Policy Analyst at a Governmental Institution\n- Psychotherapist\n- Public Relations Executive for a Private Company\n- Researcher\n- Social Worker\n- Teacher\nWhat other BA/MA programs are available to WGS minors?\nA WGS minor would complement BA/MA programs in:\n- Anthropology\n- Arabic Literature\n- Art History\n- BiologyEconomics\n- Engineering\n- English Literature\n- Fine Arts\n- Health Sciences\n- History\n- Mathematics\n- Media Studies\n- Philosophy\n- Political Science\n- Psychology\n- Public Administration\n- Sociology\nHow many courses are required for the WGS minors?\nFive Courses.\nHow do I get a course counted that I took at another university?\nVisit AUB's Office of International Programs website and fill out the Study Abroad Course Approval Application before the deadline in order to pre-approve your courses.\nCourses:\nSPRING SEMESTER 2020-21:\n- ENGL 256B: Introduction to Digital Humanities (Humanities)\n- ENGL258I: Feminist Poetics (Humanities)\n- PSYC 240K: S.T. Psychology of Gender (Social Sciences)\n- PHIL249: Philosophy of Feminism (Humanities)\n- NSFC215: Gender, Food, and Nutrition (Natural Sciences)\n- PSPA 202: Introduction to Public Administration (Social Sciences) - only the section with Dr Haddad\n- PSPA 289T: ST: Gender, Conflict, and Peacebuilding (Social Sciences)\n- MCOM 212I: Sp T Gender and Communication (Social Sciences)\n- STAT203: Statistics for Gender Studies (Quantitative Thought)\n- SOAN 217: Anthropology of the Body (Social Sciences)",
+     "courses": [
+      "ENGL 256B",
+      "ENGL 258I",
+      "PSYC 240K",
+      "PHIL 249",
+      "PSPA 202",
+      "PSPA 289T",
+      "MCOM 212I",
+      "STAT 203",
+      "SOAN 217"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fas/wgs/Pages/Women-Gender-Studies-Minor.aspx"
+    },
+    {
+     "id": "fas-main#59",
+     "heading": "Minor in Human Rights and Transitional Justice (department website)",
+     "context": "Minor in Human rights and transitional justice",
+     "kind": "minor",
+     "text": "This minor requires 15 credits (i.e. 5 courses, with an average of at least 2.2 or 70)\n- Core course\n- SOAN 245\n- SOAN 240 or PSPA 235\n- Three electives from the following:\n- SOAN 221\n- MCOM 250,\n- MCOM 251\n- SOAN 232\n- PSYC 211\n- PHIL 216\n- PHIL 252\n- PSPA 222\n- PSPA 232\n- Any special topics course in SOAN, PSYC, PHIL, PSPA, which will fit with the minor topic, upon the approval of the respective department chair and the coordinator of the minor program. Students majoring in sociology-anthropology should take at least three courses from other than the SOAN courses.\nDr. Sari Hanafi (sh41@aub.edu.lb) is the coordinator for this minor.",
+     "courses": [
+      "SOAN 245",
+      "SOAN 240",
+      "PSPA 235",
+      "SOAN 221",
+      "MCOM 250",
+      "MCOM 251",
+      "SOAN 232",
+      "PSYC 211",
+      "PHIL 216",
+      "PHIL 252",
+      "PSPA 222",
+      "PSPA 232"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fas/soam/Pages/Minors.aspx"
+    },
+    {
+     "id": "fas-main#60",
+     "heading": "Minor in Film and Visual Culture (department website)",
+     "context": "Minor in Film and visual culture",
+     "kind": "minor",
+     "text": "This minor requires 15 (i.e. 5 courses, with an average of at least 2.2 or 70)\n- Two core courses:\n- ENGL 219\n- MCOM 206\n- MCOM 222\n- Two courses from the following list:\n- ENGL 241A\n- ENGL 257 –any letter\n- MCOM 219\n- MCOM 220\n- MCOM 223\n- MCOM 224\n- MCOM 225\n- MCOM 230\n- SOAN 236\n- SOAN 250\n- Otherclasses/special topics courses approved by the coordinator of the minor program\n- One course from the following list:\n- ENGL 239\n- ENGL 254A\n- MCOM 245\n- MCOM 246\n- MCOM 250\n- Special topics courses approved by the coordinator of the minor program\nDr. May Farah (mf15@aub.edu.lb) is the coordinator for this minor.",
+     "courses": [
+      "ENGL 219",
+      "MCOM 206",
+      "MCOM 222",
+      "ENGL 241A",
+      "ENGL 257",
+      "MCOM 219",
+      "MCOM 220",
+      "MCOM 223",
+      "MCOM 224",
+      "MCOM 225",
+      "MCOM 230",
+      "SOAN 236",
+      "SOAN 250",
+      "ENGL 239",
+      "ENGL 254A",
+      "MCOM 245",
+      "MCOM 246",
+      "MCOM 250"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fas/soam/Pages/Minors.aspx"
+    },
+    {
+     "id": "fas-main#61",
+     "heading": "Minor in Reporting in the Digital Age (department website)",
+     "context": "Minor in Reporting in the digital age",
+     "kind": "minor",
+     "text": "This minor requires 15 credits (i.e. 5 courses, with an average of at least 2.2 or 70)\n- Three core courses:\n- MCOM 226\n- MCOM 240\n- MCOM 246\n- Two courses from the following list:\n- MCOM 215\n- MCOM 225\n- MCOM 241\n- MCOM 244 –any letter\n- MCOM 245\n- MCOM 247\n- MCOM 250\n- MCOM 251\n- Any new or relatedspecial topics courses as approved by the MCOM Program\nDr. May Farah (mf15@aub.edu.lb) is the coordinator for this minor.",
+     "courses": [
+      "MCOM 226",
+      "MCOM 240",
+      "MCOM 246",
+      "MCOM 215",
+      "MCOM 225",
+      "MCOM 241",
+      "MCOM 244",
+      "MCOM 245",
+      "MCOM 247",
+      "MCOM 250",
+      "MCOM 251"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fas/soam/Pages/Minors.aspx"
     }
    ]
   },
@@ -6135,6 +6371,45 @@
      ],
      "excluded": [],
      "patterns": []
+    },
+    {
+     "id": "fhs-main#6",
+     "heading": "Minor in Environmental Health (department website)",
+     "context": "Minor in Environmental Health",
+     "kind": "minor",
+     "text": "- Academic Calendar\n- Degree Requirements\n- AUB Undergraduate Catalogue\n- General Education Requirements\nThe minor in Environmental Health introduces students to the environmental system and the interactive processes that affect human health, environmental protection, and development.\nThe minor in Environmental Health requires 15 credits, including the following: HPCH 200 [1] , ENHL 220 [2], plus a minimum of 9 credits selected from the following ENHL courses: ENHL 221, ENHL 227, ENHL 231, ENHL 234A, ENHL 235; ENHL 238 and ENHL 239.\nUniversity minimum requirements for a minor are as follows:\nA student must attain a cumulative average of 70 or more in courses taken to satisfy the requirements of that minor.\nA minimum of 15 credit hours earned on the basis of regular graded courses (not tutorial or special project type courses) is required for a minor (refer to the requirements of various faculties/schools).\nAt least 9 credit hours of course work must be completed at AUB.\nNo more than 9 credit hours taken in the major field of study may be used to satisfy a requirement for another minor.\nMinor courses may not be taken on a pass-fail basis at AUB.\nMore about the minor in Environmental Health\n[1]This is not required of FHS students. The course could be replaced by a course from the above list of courses for the minor.\n[2] Satisfies the General Education requirements in natural sciences",
+     "courses": [
+      "HPCH 200",
+      "ENHL 220",
+      "ENHL 221",
+      "ENHL 227",
+      "ENHL 231",
+      "ENHL 234A",
+      "ENHL 235",
+      "ENHL 238",
+      "ENHL 239"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fhs/Pages/minor-in-environment-health.aspx"
+    },
+    {
+     "id": "fhs-main#7",
+     "heading": "Minor in Public Health (department website)",
+     "context": "Minor in Public Health",
+     "kind": "minor",
+     "text": "- Academic Calendar\n- Degree Requirements\n- AUB Undergraduate Catalogue\n- General Education Requirements\n- FHS Course Syllabi\nThe minor in Public Health introduces students to the public health field through exposure to the contemporary issues in public health.\nStudents are given a general overview of the field in HPCH 200 and subsequently get more in–depth knowledge by choosing one course from each of the public health disciplines. A minor in public health allows students to become more aware of the factors influencing health and hence more capable of making choices that influence their own health and that of their communities. In addition, a minor in public health expands students’ career options by exposing them to an increasingly important and expanding profession.\nThe minor in Public Health requires 15 credits, including the following:\nHPCH 200\nOne of the following courses from the Department of Environmental Health: ENHL 2202, ENHL 221, ENHL 231, ENHL 234, ENHL 235, and ENHL 238\nOne of the following courses from the Department of Epidemiology and Biostatistics: EPBS 2031, EPBS 2131\nOne of the following courses from the Department of Health Promotion and Community Health: HPCH 2012, HPCH 2022, HPCH 2032 , HPCH 2372\nOne of the following courses from the Department of Health Management and Policy: HMPD 2042, HMPD 2512\nThe remaining credits can be taken from courses listed above in any of the departments or from other courses in the faculty, with permission of the instructor\n[1] This is not required of FHS students. The course could be replaced by a course from the above list of courses for the minor\n[2] Satisfies the General Education requirements in natural sciences\nThe university minimum requirements for a minor are as follows:\nA student must attain a cumulative average of 70 or more in courses taken to satisfy the requirements of that minor\nA minimum of 15 credit hours earned on the basis of regular graded courses (not tutorial or special project type courses) is required for a minor (refer to the requirements of various faculties/schools)\nAt least 9 credit hours of course work must be completed at AUB\nNo more than 9 credit hours taken in the major field of study may be used to satisfy a requirement for another minor. Minor courses may not be taken on a pass-fail basis at AUB",
+     "courses": [
+      "HPCH 200",
+      "ENHL 221",
+      "ENHL 231",
+      "ENHL 234",
+      "ENHL 235",
+      "ENHL 238"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/fhs/Pages/minor_ph.aspx"
     }
    ]
   },
@@ -6315,6 +6590,52 @@
     },
     {
      "id": "msfea-bwbdceae#2",
+     "heading": "Chemical Engineering Electives",
+     "context": "Bachelor of Engineering (BE) Major: Chemical Engineering",
+     "kind": "electives",
+     "text": "Chemical Engineering Electives: CHEN 413, CHEN 490, CHEN 499, CHEN 590, CHEN 591, CHEN 592, CHEN 593, CHEN 594, CHEN 595, CHEN 6XX, CHEN 610, CHEN 611, CHEN 612, CHEN 613, CHEN 614, CHEN 615, CHEN 617, CHEN 618, CHEN 619, CHEN 620, CHEN 630, CHEN 632, CHEN 633, CHEN 651, CHEN 670, CHEN 672, CHEN 673, CHEN 674, CHEN 675, CHEN 690, CHEN 691, CHEN 696, CHEN 697, CHEN 798A, VIPP xxx",
+     "courses": [
+      "CHEN 413",
+      "CHEN 490",
+      "CHEN 499",
+      "CHEN 590",
+      "CHEN 591",
+      "CHEN 592",
+      "CHEN 593",
+      "CHEN 594",
+      "CHEN 595",
+      "CHEN 610",
+      "CHEN 611",
+      "CHEN 612",
+      "CHEN 613",
+      "CHEN 614",
+      "CHEN 615",
+      "CHEN 617",
+      "CHEN 618",
+      "CHEN 619",
+      "CHEN 620",
+      "CHEN 630",
+      "CHEN 632",
+      "CHEN 633",
+      "CHEN 651",
+      "CHEN 670",
+      "CHEN 672",
+      "CHEN 673",
+      "CHEN 674",
+      "CHEN 675",
+      "CHEN 690",
+      "CHEN 691",
+      "CHEN 696",
+      "CHEN 697",
+      "CHEN 798A"
+     ],
+     "excluded": [],
+     "patterns": [
+      "CHEN 6xx"
+     ]
+    },
+    {
+     "id": "msfea-bwbdceae#3",
      "heading": "Program Requirements",
      "context": "Bachelor of Science (BS) Major: Chemical Engineering",
      "kind": "requirements",
@@ -6362,7 +6683,7 @@
      ]
     },
     {
-     "id": "msfea-bwbdceae#3",
+     "id": "msfea-bwbdceae#4",
      "heading": "Minor in Chemical Engineering",
      "kind": "minor",
      "text": "The minor in chemical engineering is open to engineering students in majors other than chemical engineering who have finished their first two academic years in engineering. Only students who have a GPA of 2.3 or more are eligible to apply for the minor.",
@@ -6371,7 +6692,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-bwbdceae#4",
+     "id": "msfea-bwbdceae#5",
      "heading": "Program Requirements (21 credits)",
      "context": "Minor in Chemical Engineering",
      "kind": "minor",
@@ -6398,7 +6719,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-bwbdceae#5",
+     "id": "msfea-bwbdceae#6",
      "heading": "Program Requirements (18 Credits)",
      "context": "Minor in Petroleum Engineering",
      "kind": "minor",
@@ -6432,16 +6753,93 @@
      "patterns": []
     },
     {
-     "id": "msfea-bwbdceae#6",
-     "heading": "Science electives: approved list not published",
-     "context": "Bachelor of Engineering (BE) Major: Chemical Engineering",
-     "kind": "electives",
-     "text": "Note from Lebanon Course Planner, not catalogue wording (checked 7 November 2026).\nThe BE in chemical engineering requires 6 credits of science electives \"from the approved list\". The list itself is not published: not in the 2021-22 to 2026-27 catalogues, the MSFEA catalogue PDF, or the department website.\n- The 2016-17 catalogue defined a science elective as \"an approved GE science course\". In the current General Education program, science courses carry the \"Natural Sciences\" attribute (part of \"Understanding the World\"); search_courses with attribute \"Natural Sciences\" lists the ones offered in a term.\n- For reference only, other engineering programs' published science-elective lists show what MSFEA usually accepts: Mechanical Engineering (List of Pre-Approved Technical Electives, Science Electives) and CCE/ECE (List of Science Electives).\n- Confirm with the Baha and Walid Bassatne Department of Chemical Engineering and Advanced Energy, or your advisor, before registering.",
-     "courses": [],
+     "id": "msfea-bwbdceae#7",
+     "heading": "Minor in Petroleum Engineering: Core Courses (department website)",
+     "context": "Minor in Petroleum Engineering",
+     "kind": "minor",
+     "text": "The student should take 9 credits from this list.\nPETR 200 | Introduction to Petroleum Engineering | (3 cr.)\nTwo courses from the following list:\nPETR 322 / CHEN 595 | Drilling Engineering I | (3 cr.)\nPETR 421 / CHEN 690 | Reservoir Engineering | (3 cr.)\nPETR 432 / CHEN 592 | Production Engineering | (3 cr.)\nPETR 312 / CHEN 593 | Reservoir Petrophysics | (3 cr.)",
+     "courses": [
+      "PETR 200",
+      "PETR 322",
+      "CHEN 595",
+      "PETR 421",
+      "CHEN 690",
+      "PETR 432",
+      "CHEN 592",
+      "PETR 312",
+      "CHEN 593"
+     ],
      "excluded": [],
      "patterns": [],
-     "source": "https://www.aub.edu.lb/registrar/Documents/catalogue/undergraduate16-17/cpe.pdf",
-     "editorial": true
+     "source": "https://www.aub.edu.lb/msfea/cpe/PETR/Pages/default.aspx"
+    },
+    {
+     "id": "msfea-bwbdceae#8",
+     "heading": "Minor in Chemical Engineering: Elective Courses (department website)",
+     "context": "Minor in Chemical Engineering",
+     "kind": "minor",
+     "text": "The student should take 6 credits from this list.\nCHEN 314 | Chemical Engineering Thermodynamics II | (3 cr.)\nCHEN 415 | Mechanical Unit Operations | (3 cr.)\nCHEN 451 | Process Control | (3 cr.)\nCHEN 470 | Chemical Process Design | (3 cr.)\nCHEN 471 | Chemical Product Design | (3 cr.)\nCHEN 480 | Safety and Loss Prevention | (3 cr.)\nCHEN 490/PETR 200 | Fundamentals of Petroleum Eng'g. | (3 cr.)\nCHEN 531 | Principles of Corrosion | (3 cr.)\nCHEN 570 | Process Synthesis and Optimization | (3 cr.)\nCHEN 612 | Desalination | (3 cr.)\nCHEN 672 | Polymer Science | (3 cr.)\nCHEN 673 | Engineering of Drug Delivery Systems | (3 cr.)",
+     "courses": [
+      "CHEN 314",
+      "CHEN 415",
+      "CHEN 451",
+      "CHEN 470",
+      "CHEN 471",
+      "CHEN 480",
+      "CHEN 490",
+      "PETR 200",
+      "CHEN 531",
+      "CHEN 570",
+      "CHEN 612",
+      "CHEN 672",
+      "CHEN 673"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/cpe/CHEN-Minor/Pages/default.aspx"
+    },
+    {
+     "id": "msfea-bwbdceae#9",
+     "heading": "Minor in Chemical Engineering: Core Courses (department website)",
+     "context": "Minor in Chemical Engineering",
+     "kind": "minor",
+     "text": "The student should take 15 credits from this list.\nCHEN 214/MECH 310 | Thermodynamics I | (3 cr.)\nCHEN 311/MECH 314 | Introduction to fluids Engineering | (3 cr.)\nCHEN 312 | Separation Processes | (3 cr.)\nCHEN 411/MECH 412 | Heat and Mass Transfer Operations | (3 cr.)\nCHEN 417 | Reactor Engineering and Reactor Design | (3 cr.)",
+     "courses": [
+      "CHEN 214",
+      "MECH 310",
+      "CHEN 311",
+      "MECH 314",
+      "CHEN 312",
+      "CHEN 411",
+      "MECH 412",
+      "CHEN 417"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/cpe/CHEN-Minor/Pages/default.aspx"
+    },
+    {
+     "id": "msfea-bwbdceae#10",
+     "heading": "Approved Science Electives List (department website)",
+     "context": "Bachelor of Engineering (BE) Major: Chemical Engineering",
+     "kind": "electives",
+     "text": "The Natural Science Elective courses approved by our\nprogram:\n\nBIOL 201 | General Biology I | 4 cr.\nBIOL 210 | Human Biology | 3 cr.\nBIOL 250 | Biosphere | 3 cr.\nCHEM 209 | Introductory Organic Laboratory | 2 cr.\nCHEM 212 | Organic Chemistry II | 3 cr.\nGEOL 201 | Physical Geology | 3 cr.\nGEOL 205 | Earth Resources and Energy | 3 cr.\nPHYS 210 | Introductory Physics II | 3 cr.\n(optional PHYS 210L 1 cr.)\nPHYS 211 | Electricity and Magnetism | 3 cr.\nPHYS 212 | Modern Physics | 3 cr.",
+     "courses": [
+      "BIOL 201",
+      "BIOL 210",
+      "BIOL 250",
+      "CHEM 209",
+      "CHEM 212",
+      "GEOL 201",
+      "GEOL 205",
+      "PHYS 210",
+      "PHYS 210L",
+      "PHYS 211",
+      "PHYS 212"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/cpe/CHEN-BS-BE/Documents/Approved-Science-Electives-List.pdf"
     }
    ]
   },
@@ -6521,6 +6919,59 @@
     },
     {
      "id": "msfea-dcee#2",
+     "heading": "Construction Electives",
+     "context": "Bachelor of Engineering (BE) Major: Civil Engineering",
+     "kind": "electives",
+     "text": "Construction Electives: CIVE 422, CIVE 423",
+     "courses": [
+      "CIVE 422",
+      "CIVE 423"
+     ],
+     "excluded": [],
+     "patterns": []
+    },
+    {
+     "id": "msfea-dcee#3",
+     "heading": "Geology Electives",
+     "context": "Bachelor of Engineering (BE) Major: Civil Engineering",
+     "kind": "electives",
+     "text": "Geology Electives: CIVE 330, GEOL 201, GEOL 211",
+     "courses": [
+      "CIVE 330",
+      "GEOL 201",
+      "GEOL 211"
+     ],
+     "excluded": [],
+     "patterns": []
+    },
+    {
+     "id": "msfea-dcee#4",
+     "heading": "Hydrology Electives",
+     "context": "Bachelor of Engineering (BE) Major: Civil Engineering",
+     "kind": "electives",
+     "text": "Hydrology Electives: CIVE 541, CIVE 542",
+     "courses": [
+      "CIVE 541",
+      "CIVE 542"
+     ],
+     "excluded": [],
+     "patterns": []
+    },
+    {
+     "id": "msfea-dcee#5",
+     "heading": "Structural Elective",
+     "context": "Bachelor of Engineering (BE) Major: Civil Engineering",
+     "kind": "electives",
+     "text": "Structural Elective: CIVE 412, CIVE 414",
+     "courses": [
+      "CIVE 412",
+      "CIVE 414"
+     ],
+     "excluded": [],
+     "patterns": []
+    },
+    {
+     "id": "msfea-dcee#6",
      "heading": "Program Requirements",
      "context": "Bachelor of Science (BS) Major: Construction Engineering",
      "kind": "requirements",
@@ -6583,7 +7034,9 @@
     "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
     "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
     "Concentration and Minor in Artificial Intelligence",
-    "Concentration in Control and Robotics"
+    "Concentration in Control and Robotics",
+    "Track and Minor in Artificial Intelligence",
+    "Minor in Biomedical Engineering"
    ],
    "sections": [
     {
@@ -6652,6 +7105,19 @@
     },
     {
      "id": "msfea-dece#2",
+     "heading": "Undergraduate Elective",
+     "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
+     "kind": "electives",
+     "text": "Undergraduate Elective: 3 credits of EECE 300 or 400 level courses",
+     "courses": [
+      "EECE 300",
+      "EECE 400"
+     ],
+     "excluded": [],
+     "patterns": []
+    },
+    {
+     "id": "msfea-dece#3",
      "heading": "List of CCE Focus Area Courses",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "track",
@@ -6698,7 +7164,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#3",
+     "id": "msfea-dece#4",
      "heading": "List of CCE Restricted Labs",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "requirements",
@@ -6718,7 +7184,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#4",
+     "id": "msfea-dece#5",
      "heading": "List of Pre-Approved Electives",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "electives",
@@ -6728,7 +7194,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#5",
+     "id": "msfea-dece#6",
      "heading": "List of Science Electives",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "electives",
@@ -6759,7 +7225,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#6",
+     "id": "msfea-dece#7",
      "heading": "Program Requirements",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "requirements",
@@ -6822,7 +7288,20 @@
      ]
     },
     {
-     "id": "msfea-dece#7",
+     "id": "msfea-dece#8",
+     "heading": "Undergraduate Electives",
+     "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
+     "kind": "electives",
+     "text": "Undergraduate Electives: 6 credits of EECE 300 or 400 level courses",
+     "courses": [
+      "EECE 300",
+      "EECE 400"
+     ],
+     "excluded": [],
+     "patterns": []
+    },
+    {
+     "id": "msfea-dece#9",
      "heading": "List of ECE Focus Area Courses",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "track",
@@ -6855,7 +7334,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#8",
+     "id": "msfea-dece#10",
      "heading": "List of ECE Restricted Labs",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "requirements",
@@ -6873,7 +7352,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#9",
+     "id": "msfea-dece#11",
      "heading": "List of Science Electives",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "electives",
@@ -6904,7 +7383,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#10",
+     "id": "msfea-dece#12",
      "heading": "List of Pre-Approved Electives (CCE and ECE)",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "electives",
@@ -7091,7 +7570,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#11",
+     "id": "msfea-dece#13",
      "heading": "Concentration and Minor in Artificial Intelligence",
      "kind": "minor",
      "text": "The concentration in artificial intelligence can be pursued by all ECMP/EECE students in the ECE department, and the minor in artificial intelligence can be pursued by all other AUB undergraduate students. Only students who have a cumulative GPA of 2.3 or more are eligible to apply for the minor.",
@@ -7100,7 +7579,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#12",
+     "id": "msfea-dece#14",
      "heading": "Concentration Requirements (for ECMP/ EECE)",
      "context": "Concentration and Minor in Artificial Intelligence",
      "kind": "track",
@@ -7113,7 +7592,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#13",
+     "id": "msfea-dece#15",
      "heading": "Concentration Elective courses",
      "context": "Concentration and Minor in Artificial Intelligence",
      "kind": "electives",
@@ -7162,7 +7641,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#14",
+     "id": "msfea-dece#16",
      "heading": "Minor Requirements (for all AUB students)",
      "context": "Concentration and Minor in Artificial Intelligence",
      "kind": "minor",
@@ -7177,7 +7656,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#15",
+     "id": "msfea-dece#17",
      "heading": "Minor Elective courses",
      "context": "Concentration and Minor in Artificial Intelligence",
      "kind": "electives",
@@ -7208,7 +7687,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#16",
+     "id": "msfea-dece#18",
      "heading": "Concentration in Control and Robotics",
      "kind": "track",
      "text": "The ECE concentration in control and robotics provides a coherent academic framework between the ECE and ME departments in the areas of control, instrumentation, and robotics. This concentration supports interested undergraduate ECE and ME students in pursuing additional control system modeling and design as given in either department based on their individual preferences. This concentration is open to all undergraduate ECE and ME students and will be indicated, upon its completion, on the transcript of participating students.\nECE students interested in taking the control and robotics concentration must satisfy the following course requirements.\n- EECE 460 (3 cr.)\n- EECE 461 (3 cr.)\n- EECE 460L (1 cr.)\n- One elective from list A (Control)\n- One elective from list B (Robotics)\n- One elective from either list A, B, or C\n- Total number of credits: 16",
@@ -7221,7 +7700,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#17",
+     "id": "msfea-dece#19",
      "heading": "Elective Courses",
      "context": "Concentration in Control and Robotics",
      "kind": "electives",
@@ -7257,6 +7736,127 @@
      ],
      "excluded": [],
      "patterns": []
+    },
+    {
+     "id": "msfea-dece#20",
+     "heading": "Track and Minor in Artificial Intelligence (department website)",
+     "context": "Track and Minor in Artificial Intelligence",
+     "kind": "minor",
+     "text": "The Track in Artificial Intelligence can be pursued by all ECMP/EECE students in the ECE department, and the Minor in Artificial Intelligence can be pursued by all AUB undergraduate students. Only students who have a cumulative average of 70 (GPA: 2.2) or more are eligible to apply for the minor.\nTrack Requirements (for ECMP/ EECE):\nIn order to satisfy the requirements of the track, a student must earn 18 credits of coursework from the courses listed below:\n- EECE 490 (required)\n- EECE 693 (required)\n- One of the following PSYC courses: 220, 222, 224, 226 or 229\n- One elective from List A\n- One elective from List A or List B\n- One elective from either List A, B, or C\nElective courses:\n- List A: EECE 463, EECE 633, EECE 639, EECE 664, EECE 668, EECE 699, CMPS 276/262, STAT 239.\n- List B: CMPS 351, EECE 634, EECE 641, EECE 669, EECE 692, ENMG 604, ENMG 616, MATH 234, MATH 351, MECH 691, STAT 234, STAT 235.\n- List C: EECE 331, EECE 334, EECE 422, EECE 423/623, EECE 433, EECE 491, EECE 603, EECE 636, EECE 644, EECE 660, EECE 661, EECE 665, EECE 694, EECE 696.\nAt least THREE courses must be EECE courses taken in the ECE Department.\nAt least one course from List A or List B must be an EECE course.\nRequired EECE courses cannot be replaced by equivalent courses taken outside the Department.\nTrack open only for ECMP and EECE majors.\nTrack cannot be claimed together with Minor in AI in the ECE Department or Minor in Data Science in the CMPS Department.\nMinor Requirements (for all AUB students):\nIn order to satisfy the requirements of the minor, a student must earn 18 credits of course work from the courses listed below.\n- EECE 230, EECE 231 or CMPS 200/201\n- EECE 490 (required)\n- One of the following STAT courses: 201, 210, 230, or 233\n- One of the following PSYC courses: 220, 222, 224, 226 or 229\n- One elective from List A\n- One elective from List A or List B\nElective courses:\n- List A: EECE 633, EECE 639, EECE 664, EECE 668, EECE 692, EECE 693, EECE 699, CMPS 276/262, MECH 642\n- List B: CMPS 200/201, CMPS 212/202, EECE 330, EECE 433, EECE 634, EECE 636, EECE 641, EECE 663, EECE 694, EECE 696, MATH 234, STAT 234.\nAt least TWO courses must be EECE courses taken in the ECE Department. At least one course from List A or List B must be an EECE course. Required EECE courses cannot be replaced by equivalent courses taken outside the Department.\nMinor cannot be claimed together with the Track in AI in the ECE Department or Minor in Data Science in the CMPS Department.\nNo more than 9 credit hours taken in the major field of study may be used to satisfy a requirement for another minor.",
+     "courses": [
+      "EECE 490",
+      "EECE 693",
+      "EECE 463",
+      "EECE 633",
+      "EECE 639",
+      "EECE 664",
+      "EECE 668",
+      "EECE 699",
+      "CMPS 276",
+      "CMPS 262",
+      "STAT 239",
+      "CMPS 351",
+      "EECE 634",
+      "EECE 641",
+      "EECE 669",
+      "EECE 692",
+      "ENMG 604",
+      "ENMG 616",
+      "MATH 234",
+      "MATH 351",
+      "MECH 691",
+      "STAT 234",
+      "STAT 235",
+      "EECE 331",
+      "EECE 334",
+      "EECE 422",
+      "EECE 423",
+      "EECE 623",
+      "EECE 433",
+      "EECE 491",
+      "EECE 603",
+      "EECE 636",
+      "EECE 644",
+      "EECE 660",
+      "EECE 661",
+      "EECE 665",
+      "EECE 694",
+      "EECE 696",
+      "EECE 230",
+      "EECE 231",
+      "CMPS 200",
+      "CMPS 201",
+      "MECH 642",
+      "CMPS 212",
+      "CMPS 202",
+      "EECE 330",
+      "EECE 663"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/ece/Pages/artificial-intelligence.aspx"
+    },
+    {
+     "id": "msfea-dece#21",
+     "heading": "Minor in Biomedical Engineering (department website)",
+     "context": "Minor in Biomedical Engineering",
+     "kind": "minor",
+     "text": "The minor in Biomedical Engineering is open to all AUB students. Students who have completed at least 60 credits at the sophomore level and higher, and who have a cumulative average of 70 (GPA: 2.2) or more, may apply by completing the minor application form available in the ECE department. The minor will be indicated on the transcript of the student who completes all the requirements described below and obtains an average in the minor courses of 70 (GPA: 2.2) or more.\nThe minor requirements are divided into a set of core courses and a set of elective courses.\nFor engineering students, the requirements are as follows:\n- EECE 401 [1 cr.]\n- BIOL 201 [4 cr.]\n- BIOL 202 or PHYL 246 [4 cr.]\n- One core course [3 cr.] chosen from EECE 601, EECE 603, or MECH 633 depending on the chosen track of Biomedical Equipment, Neuro-engineering or Biomechanical, respectively.\n- One elective course from list A below [3 cr.]\n- One elective course from list A, B, or C below [3 cr.]\n- Minimum number of credits: 18\nFor biology students, the requirements are as follows:\n- EECE 401 [1 cr.]\n- BIOL 201 [4 cr.]\n- BIOL 202 [4 cr.]\n- EECE 210 [3 cr.] or equivalent, such as PHYS 228 and PHYS 228L and EECE 601 [3 cr.] for the Biomedical Equipment and Neuro-engineering track; or CIVE 210 [3 cr.] (or equivalent) and MECH 634 [3 cr.] for the Biomechanics track\n- One elective course from list A or B below [3 cr.]\n- Minimum number of credits: 18\nFor other students, the requirements are as follows:\n- EECE 401 [1 cr.]\n- BIOL 201 [4 cr.]\n- BIOL 202 or PHYL 246 [4 cr.]\n- EECE 210 [3 cr.] or equivalent such as PHYS 228 and PHYS 228L, and EECE 601 [3 cr.] for the Biomedical Equipment and Neuro-engineering tracks; or CIVE 210 [3 cr.] or equivalent, and MECH 634 [3 cr.] for the Biomechanics track\n- One elective course from list A, B, or C below [3 cr.]\n- Minimum number of credits: 18\nElective Courses:\nList A: EECE 601, EECE 603 (unless the student takes EECE 694, in which case either EECE 694 or EECE 603 counts toward the minor), EECE 604, EECE 605, MECH 633, MECH 634\n- List B: BMEN 603, BMEN 604, BMEN 609, MECH 606, MECH 607, MECH 624, MECH 631, MECH 641/EECE 661, EECE 633, EECE 667, EECE 693, MECH 705, EECE 694 (unless the student takes EECE 603, in which case either EECE 694 or EECE 603 counts toward the minor)\n- List C: BIOL 202, BIOL 223, BIOL 225, BIOL 244, BIOL 263, BIOL 268, PHYL 202, PHYL 246",
+     "courses": [
+      "EECE 401",
+      "BIOL 201",
+      "BIOL 202",
+      "EECE 601",
+      "EECE 603",
+      "MECH 633",
+      "EECE 210",
+      "PHYS 228",
+      "PHYS 228L",
+      "CIVE 210",
+      "MECH 634",
+      "EECE 694",
+      "EECE 604",
+      "EECE 605",
+      "BMEN 603",
+      "BMEN 604",
+      "BMEN 609",
+      "MECH 606",
+      "MECH 607",
+      "MECH 624",
+      "MECH 631",
+      "MECH 641",
+      "EECE 661",
+      "EECE 633",
+      "EECE 667",
+      "EECE 693",
+      "MECH 705",
+      "BIOL 223",
+      "BIOL 225",
+      "BIOL 244",
+      "BIOL 263",
+      "BIOL 268"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/ece/Pages/minor-biomedical.aspx"
+    },
+    {
+     "id": "msfea-dece#22",
+     "heading": "Track in Control and Robotics: List C – Others (department website)",
+     "context": "Concentration in Control and Robotics",
+     "kind": "track",
+     "text": "- EECE 463 / MECH 555\n- EECE 692 / MECH 642\n- MECH 647\n- EECE 490",
+     "courses": [
+      "EECE 463",
+      "MECH 555",
+      "EECE 692",
+      "MECH 642",
+      "MECH 647",
+      "EECE 490"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/ece/Pages/control-robotics.aspx"
     }
    ]
   },
@@ -7795,6 +8395,145 @@
      ],
      "excluded": [],
      "patterns": []
+    },
+    {
+     "id": "msfea-dme#12",
+     "heading": "Integrated Product Design Minor: Elective Courses (department website)",
+     "context": "Minor in Integrated Product Design",
+     "kind": "minor",
+     "text": "The student must take 6 credits From at least two categories (A-D).\nCategory A:\nINDE 412 | Engineering Entrepreneurship | 3 cr.\nARCH 068 | Design Innovation and Entrepreneurship | 3 cr.\nENMG 654 | Technology-Based Entrepreneurship | 3 cr.\nENMG 655 | Management of Technology | 3 cr.\nENMG 656 | Management of Technological Innovations | 3 cr.\nMKTG 312 | Consumer BehaviorPre-requisite: MKTG 306 | 3 cr.\nMKTG 311 | Applied Market Research | 3 cr.\nDCSN 310 | Operations and Process Management | 3 cr.\nDCSN 340 | Supply Chain ManagementPre-requisite: DCSN 310 | 3 cr.\nEMBA 521 | Digital Marketing | 3 cr.\nENTM 320 | Social Entrepreneurship | 3 cr.\nENTM 220 | Entrepreneurship and Business Planning | 3 cr.\nINFO 220/MKTG 220 | Electronic MarketingPre-requisites: MKTG 210, INFO 200 | 3 cr.\nFINA 211 | Introduction to Finance for EngineersPre-requisite: ACCT 210 | 3 cr.\nINFO 227/MKTG 227 | Social Media in Digital ManagementPre-requisite: MKTG 210, Permission of the instructor for non-OSB students | 3 cr.\nENTM 230 | Decision-Making Skills for EntrepreneursPre-requisite: MNGT 215 | 3 cr.\nMKTG 234 | Marketing for Social ChangePre-requisite: MKTG 210 (or equivalent). Permission of instructor for non-OSB students | 3 cr.\nENTM 270 | Launching a New VenturePre-requisite: MNGT 215, FINA 210 | 3 cr.\nCategory B:\nMECH 617 | Smart Materials and Structures | 3 cr.\nMECH 631 | Micro Electro Mechanical Systems (MEMS)Pre-requisite: MECH 430 | 3 cr.\nMECH 632 | Structural Health MonitoringPre-requisites: MECH 320, MECH 430 | 3 cr.\nMECH 798C | Sustainable Materials | 3 cr.\nMECH 634/BMEN 608 | Biomaterial and Medical DevicesPre-requisite: MECH 340 or consent of instructor | 3 cr.\nARCH 040 | “Making It”: Models and Prototypes of Complex Structures | 3 cr.\nARCH 060 | Algorithm an Iteration | 3 cr.\nARCH 063 | Do It, Then Fix It As You Go | 3 cr.\nARCH 069 | New Territories | 3 cr.\nGRDS 040 | 3D Animation | 3 cr.\nGRDS 043 | Advanced Digital Animation | 3 cr.\nEECE 625/425 | Embedded and IOT SystemsPre-requisite: EECE 321 | 3 cr.\nEECE 652 | Web Server Design and Programming | 3 cr.\nEECE 680 | Antennas for Wireless CommunicationsPre-requisite: EECE 380 | 3 cr.\nEECE 684 | Microwave Engineering | 3 cr.\nEECE 487/687 | Radio-Frequency Integrated Circuit (RFIC) DesignPre-requisites: EECE 380, EECE 311 | 3 cr.\nEECE 685 | Radio Frequency (RF) Circuits DesignPre-requisites: ECE 311, EECE 340, EECE 380 | 3 cr.\nEECE 686 | Radio-Frequency (RF) Transceiver DesignPre-requisites: EECE 311, EECE 380 | 3 cr.\nEECE 687/487 | Radio-Frequency Integrated Circuit (RFIC) DesignPre-requisites: ECE 380, EECE 311 | 3 cr.\nEECE 697/MECH 646 | Wheeled Mobile Robotics | 3 cr.\nEECE 698/ MECH 650 | Autonomous Mobile RoboticsPre-requisites: EECE 230, EECE 312, and MECH 436; or EECE 230 and EECE 460 | 3 cr.\nCHEN 619 | Sustainability Science: Human and Environment Interaction | 3 cr.\nCategory C:\nGRDS 062 | Brand Inc. | 3 cr.\nMKTG 225 | Strategic Brand ManagementPre-requisites: MKTG 210. Students cannot receive credit for both SOAN 231 and MKTG 225 or both SOAN 235 and MKTG 225 | 3 cr.\nMKTG 210 | Principles of MarketingCo-requisite ENGL 204 | 3 cr.\nCategory D\nGRDS 033 | Pre-Brand: A History of Identity Design | 3 cr.\nGRDS 331 | Introduction to Visual Theory | 3 cr.",
+     "courses": [
+      "INDE 412",
+      "ARCH 068",
+      "ENMG 654",
+      "ENMG 655",
+      "ENMG 656",
+      "MKTG 312",
+      "MKTG 306",
+      "MKTG 311",
+      "DCSN 310",
+      "DCSN 340",
+      "ENTM 320",
+      "ENTM 220",
+      "INFO 220",
+      "MKTG 220",
+      "MKTG 210",
+      "INFO 200",
+      "FINA 211",
+      "ACCT 210",
+      "INFO 227",
+      "MKTG 227",
+      "ENTM 230",
+      "MNGT 215",
+      "MKTG 234",
+      "ENTM 270",
+      "FINA 210",
+      "MECH 617",
+      "MECH 631",
+      "MECH 430",
+      "MECH 632",
+      "MECH 320",
+      "MECH 798C",
+      "MECH 634",
+      "BMEN 608",
+      "MECH 340",
+      "ARCH 040",
+      "ARCH 060",
+      "ARCH 063",
+      "ARCH 069",
+      "GRDS 040",
+      "GRDS 043",
+      "EECE 625",
+      "EECE 425",
+      "EECE 321",
+      "EECE 652",
+      "EECE 680",
+      "EECE 380",
+      "EECE 684",
+      "EECE 487",
+      "EECE 687",
+      "EECE 311",
+      "EECE 685",
+      "EECE 340",
+      "EECE 686",
+      "EECE 697",
+      "MECH 646",
+      "EECE 698",
+      "MECH 650",
+      "EECE 230",
+      "EECE 312",
+      "MECH 436",
+      "EECE 460",
+      "CHEN 619",
+      "GRDS 062",
+      "MKTG 225",
+      "SOAN 231",
+      "SOAN 235",
+      "ENGL 204",
+      "GRDS 033",
+      "GRDS 331"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/Pages/integrated-product-design-minor.aspx"
+    },
+    {
+     "id": "msfea-dme#13",
+     "heading": "Integrated Product Design Minor: Foundational Courses (department website)",
+     "context": "Minor in Integrated Product Design",
+     "kind": "minor",
+     "text": "The student should take 6 credits from this list.\nENMG 664 | Introduction to Human-Centered Design | 3 cr\nARCH 100 | Basic Design | 6 cr\nMECH 201 | Computer-Aided Drawing and Design (CADD) | 3 cr\nMECH 421 | Manufacturing Processes IPre-requisites: MECH 320, MECH 340 | 3 cr\nMECH 522 | Mechanical CAD/CAE/CAMPre-requisites: MECH 320, MECH 420 and MECH 432 | 3 cr\nARCH 111 | Drawing I | 3 cr\nARCH 112 | Drawing IIPre-requisite: ARCH 111 | 3 cr\nARCH 313 | Digital ToolsPre-requisite: ARCH 112 | 3 cr\nGRDS 111 | Drawing | 3 cr\nGRDS 141 | Computer Graphics | 3 cr",
+     "courses": [
+      "ENMG 664",
+      "ARCH 100",
+      "MECH 201",
+      "MECH 421",
+      "MECH 320",
+      "MECH 340",
+      "MECH 522",
+      "MECH 420",
+      "MECH 432",
+      "ARCH 111",
+      "ARCH 112",
+      "ARCH 313",
+      "GRDS 111",
+      "GRDS 141"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/Pages/integrated-product-design-minor.aspx"
+    },
+    {
+     "id": "msfea-dme#14",
+     "heading": "Integrated Product Design Minor: Core Courses (department website)",
+     "context": "Minor in Integrated Product Design",
+     "kind": "minor",
+     "text": "The student should take 6 credits from this list.\nMECH 525 | Product Design and DevelopmentPre-requisites: MECH 332, MECH 420 | 3 cr.\nMECH 510 | Design of Thermal SystemsPre-requisites: MECH 410L, MECH 412 and MATH 251 | 3 cr.\nARDS 400 | Systems ThinkingPre-requisite: ENMG 698E | 3 cr.\nENMG 663 | Product Design and Development | 3 cr.\nBMEN 501 | Bioengineering Design Fundamentals | 3 cr.\nCHEN 571 | Chemical Product DesignPre-requisite: CHEM 470 | 3 cr.\nGRDS 305 | Graphic Design VPre-requisite: GRDS 304 | 6 cr.\nMECH 502, EECE 502, INDE 502, CHEN 502, CIVE 402 | Approval of advisor | 3 cr.",
+     "courses": [
+      "MECH 525",
+      "MECH 332",
+      "MECH 420",
+      "MECH 510",
+      "MECH 410L",
+      "MECH 412",
+      "MATH 251",
+      "ARDS 400",
+      "ENMG 698E",
+      "ENMG 663",
+      "BMEN 501",
+      "CHEN 571",
+      "CHEM 470",
+      "GRDS 305",
+      "GRDS 304",
+      "MECH 502",
+      "EECE 502",
+      "INDE 502",
+      "CHEN 502",
+      "CIVE 402"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/Pages/integrated-product-design-minor.aspx"
     }
    ]
   },
@@ -7974,6 +8713,42 @@
      ],
      "patterns": [],
      "source": "https://www.aub.edu.lb/msfea/iem/IE-BE/Pages/technical-electives.aspx"
+    },
+    {
+     "id": "msfea-iem#6",
+     "heading": "List of Approved Science Electives for Industrial Engineering Students (department website)",
+     "context": "Bachelor of Engineering (BE) Major: Industrial Engineering",
+     "kind": "electives",
+     "text": "Prerequisites are in parentheses:\nBiology:\n- BIOL 201: General Biology I\n- BIOL 209: Concepts and Connections\n- BIOL 243: Behavioral Neuroscience (PSYCH 202)\n- BIO 28S: Molecular Genetics and Biotechnology Syllabus\nChemistry:\n- CHEM 201: Chemical Principles (if 202 taken as the required course)\n- CHEM 202: Introduction to Environmental Chemistry (if 201 taken as the required course)\n- CHEM 211: Organic Chemistry (CHEM 201)\n- CHEM 217: Thermodynamics and Chemical Dynamics (CHEM 201)\nGeology:\n- GEOL 201: Physical Geology\n- GEOL 205: Earth Resources and Energy\n- GEOL 211: Crystallography and Physical Mineralogy\nMath:\n- MATH 210: Introduction to Analysis (MATH 201)\n- MATH 211: Discrete Structures\n- MATH 212: Introductory Partial Differential Equations (MATH 201, MATH 202)\n- MATH 213: Higher Geometry\n- MATH 241: Introduction to Abstract Algebra (MATH 218)\n- MATH 281: Numerical Linear Algebra\nPhysics:\n- PHYS 212: Modern Physics (MATH 201)\n- PHYS 217: Mechanics (MATH 202)\n- PHYS 223: Physical Optics\n- PHYS 235: Statistical Physics (PHYS 210)",
+     "courses": [
+      "BIOL 201",
+      "BIOL 209",
+      "BIOL 243",
+      "CHEM 201",
+      "CHEM 202",
+      "CHEM 211",
+      "CHEM 217",
+      "GEOL 201",
+      "GEOL 205",
+      "GEOL 211",
+      "MATH 210",
+      "MATH 201",
+      "MATH 211",
+      "MATH 212",
+      "MATH 202",
+      "MATH 213",
+      "MATH 241",
+      "MATH 218",
+      "MATH 281",
+      "PHYS 212",
+      "PHYS 217",
+      "PHYS 223",
+      "PHYS 235",
+      "PHYS 210"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/iem/IE-BE/Pages/Science-Technical-Electives.aspx"
     }
    ]
   },
@@ -8417,6 +9192,69 @@
      "courses": [],
      "excluded": [],
      "patterns": []
+    },
+    {
+     "id": "msfea-sad#10",
+     "heading": "Minor in Urban Studies: Special-Topics Theory courses (department website)",
+     "context": "Minor in Urban Studies",
+     "kind": "minor",
+     "text": "At least one of the special-topics theory courses (3 credits) that intersect directly with the study of the city in the Department of Architecture and Design.\nURPL 621 | Urban Form and its Formation | 3 cr.\nURPL 637/ARCH 036 | Illegal Cities | 3 cr.\nURPL 664 | Urban Land Use Planning | 3 cr.\nURPL 665/ARCH 065 | Development and Planning Policies | 3 cr.\nARCH 065/URPL 669 | Building and Planning Codes | 3 cr.\nURDS 624 | Hybrid Beirut: Morphogenesis of the Contemporary City | 3 cr.\nURDS 632/ARCH 039N | Theories and Practices of Urban Design | 3 cr.\nURDS 634 | The Contested Urban Heritage of Cities in the Arab World | 3 cr.\nARCH 015 | Micro Infrastructures | 3 cr.\nURPL638/ARDS 030 | Politics of/in Design | 3 cr.\nARCH 020 | Interwar Urban History | 3 cr.\nARCH 031 | Istanbul: Imperial to Metropolis | 3 cr.\nARCH 022N | The Politics of Arab Modernism | 3 cr.\nARCH 305B | Territorial Imaginaries | 3 cr.\nLDEM 260 | Contemporary Issues in Landscape Architecture | 3 cr.",
+     "courses": [
+      "URPL 621",
+      "URPL 637",
+      "ARCH 036",
+      "URPL 664",
+      "URPL 665",
+      "ARCH 065",
+      "URPL 669",
+      "URDS 624",
+      "URDS 632",
+      "ARCH 039N",
+      "URDS 634",
+      "ARCH 015",
+      "URPL 638",
+      "ARDS 030",
+      "ARCH 020",
+      "ARCH 031",
+      "ARCH 022N",
+      "ARCH 305B",
+      "LDEM 260"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/ard/Pages/minor-UrbanStudies.aspx"
+    },
+    {
+     "id": "msfea-sad#11",
+     "heading": "Minor in Urban Studies: Urban Studies Courses (department website)",
+     "context": "Minor in Urban Studies",
+     "kind": "minor",
+     "text": "At least one course about the interaction of urban studies with a professional field is required.\nDesign & Landscape\nURDS 632/ARCH 039N | Theories and Practices of Urban Design | 3 cr.\nLDEM 301 | Urban Greening | 3 cr.\nLDEM 302 | Green Infrastructure for Resilient Landscapes and Cities | 3 cr.\nARCH 305B | Territorial Imaginaries | 3 cr.\nLDEM 260 | Contemporary Issues in Landscape Architecture | 3 cr.\nUrban Planning/Policy/Development Studies\nURPL 631 / ARCH 038N | Introduction to Planning Theory and Policy | 3 cr.\nPPIA 301 | Public Policy and Practice | 3 cr.\nURPL 665 / ARCH 065 | Development and Planning Policies | 3 cr.\nPPIA 310K | Making of Global Development Policies | 3 cr.\nEnvironmental Studies and Management\nCIVE 656 | Environmental Impact Assessment | 3 cr.\nLDEM 630 | Natural Resources Management | 3 cr.\nUrban Transportation/Infrastructure\nCIVE 661 | Urban Transportation Planning I | 3 cr.\nCIVE 666 | Public Transportation | 3 cr.\nCIVE 686/RCH 073 | Environmentally Responsive Buildings and Environments | 3 cr.\nSOAN 323G | Infrastructures and Materiality in the Middle East | 3 cr.\nARCH 015 | Micro Infrastructures | 3 cr.\nData Sciences\nCIVE 601 | GIS and Geospatial Data Modeling | 3 cr.\nLDEM 251 | GIS | 3 cr.\nARCH 067D | Becoming Computational | 3 cr.",
+     "courses": [
+      "URDS 632",
+      "ARCH 039N",
+      "LDEM 301",
+      "LDEM 302",
+      "ARCH 305B",
+      "LDEM 260",
+      "URPL 631",
+      "ARCH 038N",
+      "URPL 665",
+      "ARCH 065",
+      "CIVE 656",
+      "LDEM 630",
+      "CIVE 661",
+      "CIVE 666",
+      "CIVE 686",
+      "SOAN 323G",
+      "ARCH 015",
+      "CIVE 601",
+      "LDEM 251",
+      "ARCH 067D"
+     ],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/msfea/ard/Pages/minor-UrbanStudies.aspx"
     }
    ]
   },

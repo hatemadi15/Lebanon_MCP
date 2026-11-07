@@ -62,7 +62,7 @@ const KindInput = z
   .enum(SECTION_KINDS)
   .describe('requirements (major/degree), electives (technical, science, approved lists), track (tracks, concentrations, focus areas), minor, general-education.');
 const CATALOGUE_NOTE =
-  "Official wording from the university's undergraduate catalogue (sections marked editorial are our notes). Students follow the catalogue of the year they entered and departments can approve exceptions, so confirm with your advisor.";
+  "Official wording from the university's undergraduate catalogue, or from a department's website where a section is labelled so and gives its source (sections marked editorial are our notes). Students follow the catalogue of the year they entered and departments can approve exceptions, so confirm with your advisor.";
 const NO_NTE_NOTE =
   " The 2026–27 catalogue does not use the term 'non-technical electives': programs list General Education categories instead (kind general-education); " +
   'find offered GE courses with search_courses(attribute=...) and list_course_attributes.';
@@ -102,7 +102,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         'check_conflicts to validate a set of CRNs, and generate_schedules to build conflict-free timetables. Data is a snapshot: every result ' +
         'includes source and data_as_of; mention them when relevant. For AUB program questions (technical electives, tracks, concentrations, ' +
         'focus areas, minors, General Education, course descriptions and prerequisites) use find_programs, get_program_requirements, ' +
-        'get_course_info and search_catalogue (undergraduate catalogues), and search_courses with counts_for to see what is offered. ' +
+        'get_course_info and search_catalogue (undergraduate catalogues and department websites), and search_courses with counts_for to see what is offered. ' +
         'Course data comes from Resis, but this connector is Lebanon Course Planner, ' +
         "not Resis, and it cannot see or change anyone's Resis or university account. Schedules saved with save_schedule are kept by this " +
         'planner only and do not show up in Resis or AUBsis. ' +
