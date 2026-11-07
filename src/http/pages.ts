@@ -119,7 +119,8 @@ export function landingPage(config: Config): string {
 <p>A connector for Claude and ChatGPT. Tell it the courses you need and when you'd rather not have class, and it finds section combinations that fit.</p>
 <h2>Connector URL</h2>
 <code class="url">${escapeHtml(config.mcpUrl)}</code>
-<p>In Claude, go to <strong>Customize → Connectors → Add custom connector</strong>, paste the URL and choose <strong>Sign in when needed</strong>. You only sign in if you want to save schedules.</p>
+<p>In Claude, go to <strong>Customize → Connectors → Add custom connector</strong>, name it <strong>Lebanon Course Planner</strong>, paste the URL and choose <strong>Sign in when needed</strong>. You only sign in if you want to save schedules.</p>
+<p>Course data comes from Resis. Schedules you save are kept here, not in your Resis or AUBsis account.</p>
 <p>Always check sections, times and seats on your university's system before you register.</p>`,
     { wide: true },
   );
