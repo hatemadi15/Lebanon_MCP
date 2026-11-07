@@ -75,7 +75,8 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
         run: async (): Promise<Record<string, unknown>> => {
           const out: Record<string, unknown> = {};
           if (config.RESIS_INGEST_ENABLED && config.RESIS_API_KEY && config.INGEST_DATABASE_URL) {
-            const ingestDb = await createPgDb(config.INGEST_DATABASE_URL, config.DATABASE_SSL);
+            // Bulk writes: a longer per-query limit than requests get.
+            const ingestDb = await createPgDb(config.INGEST_DATABASE_URL, config.DATABASE_SSL, { queryTimeoutMs: 120_000 });
             try {
               const client = new ResisClient({ baseUrl: config.RESIS_API_URL, apiKey: config.RESIS_API_KEY, minDelayMs: config.RESIS_MIN_DELAY_MS });
               out.resis = await ingestResis(client, postgresSnapshotStore(ingestDb), {
