@@ -38,3 +38,12 @@ describe('Postgres TLS options', async () => {
     expect(pgConnectionOptions('postgresql://localhost/x', 'disable').ssl).toBe(false);
   });
 });
+
+describe('production config', () => {
+  it('needs HASH_SECRET only when a database is configured', () => {
+    const base = { NODE_ENV: 'production', PUBLIC_BASE_URL: 'https://planner.example' };
+    expect(() => loadConfig(base as NodeJS.ProcessEnv)).not.toThrow();
+    expect(() => loadConfig({ ...base, DATABASE_URL: 'postgresql://x' } as NodeJS.ProcessEnv)).toThrow(/HASH_SECRET/);
+    expect(() => loadConfig({ ...base, PUBLIC_BASE_URL: 'http://planner.example' } as NodeJS.ProcessEnv)).toThrow(/https/);
+  });
+});

@@ -87,7 +87,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   const c = parsed.data;
   if (c.NODE_ENV === 'production') {
-    if (!c.HASH_SECRET) throw new Error('HASH_SECRET is required in production');
+    // Hashes are only persisted when a database is configured; without one, rate-limit buckets live in memory.
+    if (c.DATABASE_URL && !c.HASH_SECRET) throw new Error('HASH_SECRET is required in production when DATABASE_URL is set');
     if (c.EMAIL_TRANSPORT === 'dev-console') throw new Error('EMAIL_TRANSPORT=dev-console is not allowed in production');
     if (!c.PUBLIC_BASE_URL.startsWith('https://')) throw new Error('PUBLIC_BASE_URL must be https in production');
   }
