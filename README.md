@@ -13,7 +13,7 @@ It is a **planning aid only**. It never registers anyone for courses, and every 
 | AUB | Spring 2026-27, Fall 2026-27 | 3,244 and 3,534 |
 | LAU | Fall 2026, Summer 2026 | 2,576 and 405 |
 
-Sign-in (saved schedules) switches on once the Resend key is added to Vercel; see [Deployment](#deployment). The bundled fixtures are used by tests, previews and local development.
+Sign-in for saved schedules is live: a magic link or code is e-mailed from `signin@planner.purpigal.com`. The bundled fixtures are used by tests, previews and local development.
 
 ## Tools
 
@@ -114,14 +114,14 @@ Use `npx @modelcontextprotocol/inspector` without `--cli` for the browser UI, wh
 
 | Piece | Where | State |
 |---|---|---|
-| App | Vercel project `lebanon-course-planner` (Hobby, functions in `fra1`), Hono zero-config entry `src/index.ts` | Live; production deployed from branch `claude/quirky-rubin-my3ucs` |
+| App | Vercel project `lebanon-course-planner` (Hobby, functions in `fra1`), Hono zero-config entry `src/index.ts` | Live; pushes to `main` deploy production |
 | Database | Supabase project `lebanon-course-planner` (free, `eu-central-1`), migrations `0001`–`0003` | Live; app connects as `planner_app` via the `aws-1-eu-central-1` transaction pooler with TLS verify-full |
 | Data sync | `/internal/cron`, Vercel Cron daily at about 01:17 UTC (Hobby allows one run per day) | Live; first run loaded 9,759 sections in 66 s with 6 Resis requests |
-| Sign-in | Magic link via Resend from `signin@planner.purpigal.com` | Sending verified; switches on when `RESEND_API_KEY` is added and `EMAIL_TRANSPORT=resend` |
+| Sign-in | Magic link via Resend from `signin@planner.purpigal.com` | Live (`EMAIL_TRANSPORT=resend`; the key is stored as `RESIS_MCP_RESEND`, an accepted alias) |
 
 **Production environment variables:**
-- **Plain:** `PUBLIC_BASE_URL`, `CATALOG_SOURCE=postgres` (previews: `fixture`), `EMAIL_TRANSPORT`, `EMAIL_FROM`, `RESIS_INGEST_ENABLED=true`.
-- **Sensitive, write-only in Vercel:** `DATABASE_URL`, `INGEST_DATABASE_URL`, `HASH_SECRET` (a separate one for previews), `CRON_SECRET`, `RESIS_API_KEY`.
+- **Plain:** `PUBLIC_BASE_URL`, `CATALOG_SOURCE=postgres` (previews: `fixture`), `EMAIL_TRANSPORT=resend` (previews: `disabled`), `EMAIL_FROM`, `RESIS_INGEST_ENABLED=true`.
+- **Sensitive, write-only in Vercel:** `DATABASE_URL`, `INGEST_DATABASE_URL`, `HASH_SECRET` (a separate one for previews), `CRON_SECRET`, `RESIS_API_KEY`, `RESIS_MCP_RESEND` (Resend key).
 
 To rotate a database password, set a new one for the role in Supabase and update the matching variable in Vercel. `/healthz` reports `"db":"ok"` when the connection works.
 
