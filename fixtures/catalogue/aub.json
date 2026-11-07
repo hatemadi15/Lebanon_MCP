@@ -3,7 +3,7 @@
  "year": "2026-27",
  "title": "AUB Undergraduate Catalogue 2026–27",
  "url": "https://www.aub.edu.lb/Registrar/catalogue2026-27/ug/Pages/default.aspx",
- "fetchedAt": "2026-11-07T15:16:09.965Z",
+ "fetchedAt": "2026-11-07T17:19:41.309Z",
  "notice": "© 2026 American University of Beirut. Copied for non-commercial student use under AUB's website copyright terms (https://www.aub.edu.lb/Pages/CopyRight.aspx).",
  "pages": [
   {
@@ -17400,7 +17400,7 @@
    "code": "ENHL 245",
    "title": "Environmental Economics",
    "credits": "3",
-   "description": "A course that introduces the principles of economics and its use as a tool to analyze and value the environment by providing a quantitative measure that can guide policy. The course focuses on the cost of environmental pollution and degradation in contrast to the economic value of conservation, environmental amenities (such as clean water, air, and soil) and environmental mitigation and remediation. Prerequisite: ENHL 220.",
+   "description": "A course that introduces the principles of economics and its use as a tool to analyze and value the environment by providing a quantitative measure that can guide policy. The course focuses on the cost of environmental pollution and degradation in contrast to the economic value of conservation, environmental amenities (such as clean water, air, and soil) and environmental mitigation and remediation. Prerequisite: ENHL 220. Modes of Analysis",
    "prerequisites": "ENHL 220",
    "faculty": "FHS"
   },

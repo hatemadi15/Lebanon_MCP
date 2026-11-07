@@ -1,6 +1,6 @@
 # AUB catalogue 2026-27: build report
 
-Crawled 2026-11-07T15:16:09.965Z. 42 program pages, 377 sections, 1967 course descriptions.
+Crawled 2026-11-07T17:19:41.309Z. 42 program pages, 377 sections, 1967 course descriptions.
 
 Courses named in requirements but without a description (246): AGBU 292A, AGBU 292B, AGSC 215, AGSC 284, AGSC 295, AGSC 330, AHIS 222, ARAB 226, ARCH 022, ARCH 023, ARCH 039, ARCH 305B, ARCH 332, ARCH 344, ARDS 400, AROL 213, BIOL 267, BIOL 310, BIOL 370, BMEN 602, BMEN 798, BUSS 350D, CHEM 227, CHEM 470, CHEN 400, CHEN 471, CHEN 500, CHEN 531, CHEN 699, CHLA 211A, CHLA 214B, CIVE 350, CIVE 400, CIVE 450, CIVE 565, CMPS 200, CMPS 212, CMPS 256, CMPS 257, CMPS 272, CMPS 274, CMPS 276, CMPS 277, CMPS 281, CMPS 287, CMPS 297N, CMPS 314, CMPS 315, CMPS 316, CMPS 323, CMPS 332, CMPS 334, CMPS 345, CMPS 350, CMPS 351, CMPS 364, CMPS 365, CMPS 368, CMPS 371, CMPS 372, CMPS 373, CMPS 385, CMPS 422, CMPS 423, CMPS 433, CMPS 466, CMPS 491, CMPS 603, CMPS 623, CMPS 636, CMPS 644, CMPS 660, CMPS 661, CMPS 665, CMPS 694, CMPS 696, DCSN 310, DCSN 340, ECON 224, ECON 325, ECON 341, ECON 342, EDUC 267, EDUC 268, EECE 300, EECE 400, EECE 401, EECE 431L, EECE 434L, EECE 500, EECE 530, EECE 601, EECE 602, EECE 604, EECE 605, EECE 633, EECE 639, EECE 647, EECE 652, EECE 663, EECE 664, EECE 672, EECE 694, EECE 696, ENGL 100A, ENGL 100B, ENGL 201, ENGL 208, ENGL 241A, ENGL 244R, ENGL 245G, ENGL 254A, ENGL 254G, ENGL 256B, ENGL 258I, ENGL 284, ENHL 234A, ENMG 500, ENMG 604, ENMG 616, ENMG 622, ENMG 627, ENMG 654, ENMG 655, ENMG 656, ENMG 663, ENMG 698E, ENST 300, ENST 320, ENST 396, ENST 396D, ENTM 320, FEAA 500, FEAA 500A, GEOL 202, GEOL 211, GEOL 212, GEOL 214, GEOL 222, GEOL 290B, GEOL 319, GRDS 020, HIST 259, HIST 260, HPCH 202, INFO 205, INFO 220, LDEM 215, LDEM 301, LDEM 302, LDEM 630, LDEM 633, MATH 101I, MATH 303, MATH 304, MATH 305, MATH 306, MATH 314, MATH 315, MATH 341, MATH 344, MATH 350, MATH 351, MATH 358, MCOM 212I, MCOM 225, MCOM 230, MCOM 239, MCOM 241, MCOM 244, MCOM 245, MCOM 259, MCOM 290E, MCOM 291P, MCOM 293N, MECH 341L, MECH 500, MECH 656, MECH 705, MECH 768, MECH 798C, MEST 315M, MKTG 220, MKTG 234, MKTG 306, MKTG 311, MKTG 312, MNGT 226, MNGT 229, NFSC 225A, NFSC 225B, NFSC 284A, NFSC 284B, NFSC 298F, NFSC 298S, NFSC 298W, NFSC 306, PBHL 303, PHIL 208A, PHIL 259, PHIL 263A, PHYS 301, PHYS 302, PHYS 303, PHYS 305, PHYS 306, PHYS 307, PSPA 288F, PSPA 289G, PSPA 289T, PSPA 290A, PSPA 290B, PSPA 290C, PSPA 293B, PSPA 293C, PSPA 293D, PSPA 293F, PSPA 300, PSYC 202, PSYC 211, PSYC 213, PSYC 228, PSYC 240K, PSYC 305, SOAN 200, SOAN 231, SOAN 235, SOAN 241, SOAN 318, SOAN 323G, STAT 332, STAT 333, STAT 338, STAT 348, URDS 664, URPL 621, URPL 630, URPL 660, VIPP 201A, VIPP 201B, VIPP 202A, VIPP 202B, VIPP 301A, VIPP 301B, VIPP 401A, VIPP 401B
 
@@ -33,7 +33,7 @@ Added (23):
 - fas-main: [minor] Minor in Reporting in the Digital Age (department website) (Minor in Reporting in the digital age): 11 courses, https://www.aub.edu.lb/fas/soam/Pages/Minors.aspx
 - msfea-bwbdceae: [electives] Approved Science Electives List (department website) (Bachelor of Engineering (BE) Major: Chemical Engineering): 11 courses, https://www.aub.edu.lb/msfea/cpe/CHEN-BS-BE/Documents/Approved-Science-Electives-List.pdf
 
-Not added (43):
+Not added (41):
 - fas-biology/page/minor: already in the catalogue under "Minor in Biology"
 - fas-philosophy/page/undergraduate: not a list of electives, a minor, a track or general education
 - msfea-bme/page/bme-minor: "Minor in Bioengineering Design" is not in the catalogue, and 2 courses are too few to describe it
@@ -73,9 +73,7 @@ Not added (43):
 - fas-gpcs/list/gpcs-computational-mechanics/mech-550-computer-application-in-mechanical-engineering-application-of-ansys-to-cfd-and-fea-stress-analysis: graduate program ("Graduate Program in Computational Science (GPCS)")
 - fas-english/list/englishminors/minor-in-gender-studies: already in the catalogue under "Minor in Gender Studies"
 - fas-english/list/englishminors/minor-in-literature: already in the catalogue under "Minor in English Literature"
-- msfea-cpe/doc/curriculum-and-list-of-courses-gr: graduate program ("Curriculum and list of courses GR")
 - fhs/doc/approved-electives-september6-2021: graduate program ("its text")
-- fafs-esdu/doc/electives-msc-rcode-2018: graduate program ("Electives MSC RCODE 2018")
 - fhs/doc/student-resources-approved-electives: graduate program ("its text")
 
 ## Pages
