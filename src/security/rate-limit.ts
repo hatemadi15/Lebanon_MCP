@@ -21,17 +21,29 @@ export class MemoryRateLimiter implements RateLimiter {
   }
 }
 
-/** Shared limiter across serverless instances, backed by planner.rate_limits. Bucket names must already be hashed. */
+/**
+ * Shared limiter across serverless instances, backed by planner.rate_limits. Bucket names must already be hashed.
+ * Fails open: if the database is unavailable, requests are allowed rather than taking the public tools down.
+ */
 export class PostgresRateLimiter implements RateLimiter {
-  constructor(private readonly db: Db) {}
+  constructor(
+    private readonly db: Db,
+    private readonly onError: (e: unknown) => void = () => console.error(JSON.stringify({ t: new Date().toISOString(), event: 'rate_limit_db_error' })),
+  ) {}
   async hit(bucket: string, limit: number, windowSec = 60) {
     const w = windowStart(Date.now(), windowSec);
-    const [row] = await this.db.query<{ count: number }>(
-      `insert into planner.rate_limits (bucket, window_start, count) values ($1, to_timestamp($2), 1)
-       on conflict (bucket, window_start) do update set count = planner.rate_limits.count + 1
-       returning count`,
-      [bucket, w],
-    );
-    return { allowed: (row?.count ?? 0) <= limit, retryAfterSec: w + windowSec - Math.floor(Date.now() / 1000) };
+    const retryAfterSec = w + windowSec - Math.floor(Date.now() / 1000);
+    try {
+      const [row] = await this.db.query<{ count: number }>(
+        `insert into planner.rate_limits (bucket, window_start, count) values ($1, to_timestamp($2), 1)
+         on conflict (bucket, window_start) do update set count = planner.rate_limits.count + 1
+         returning count`,
+        [bucket, w],
+      );
+      return { allowed: (row?.count ?? 0) <= limit, retryAfterSec };
+    } catch (e) {
+      this.onError(e);
+      return { allowed: true, retryAfterSec };
+    }
   }
 }

@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import type { CatalogSnapshot, Term } from '../domain/types.js';
 import type { CatalogRepository, Institution, TermInfo } from './repository.js';
 import { searchCatalog } from './search.js';
@@ -9,23 +7,12 @@ export interface FixtureFile {
   snapshot: CatalogSnapshot;
 }
 
-const FIXTURES = join(import.meta.dirname, '..', '..', 'fixtures');
-
-/** Snapshot files served in fixture mode (and seeded into local PGlite). */
-export const FIXTURE_FILES = [join(FIXTURES, 'aub', '202710.json'), join(FIXTURES, 'resis', 'aub-202720.json'), join(FIXTURES, 'resis', 'lau-202710.json')];
-
-export const readFixture = (path: string): FixtureFile => JSON.parse(readFileSync(path, 'utf8'));
-
 /** Catalog served from in-memory snapshots (the bundled fixtures, or tests). */
 export class MemoryCatalog implements CatalogRepository {
   constructor(
     private readonly terms: TermInfo[],
     private readonly snapshots: CatalogSnapshot[],
   ) {}
-
-  static fromFixtureFiles(paths: string[] = FIXTURE_FILES): MemoryCatalog {
-    return MemoryCatalog.fromFixtures(paths.map(readFixture));
-  }
 
   static fromSnapshot(snapshot: CatalogSnapshot, allTerms: Term[] = [snapshot.term]): MemoryCatalog {
     return MemoryCatalog.fromFixtures([{ terms: allTerms, snapshot }]);

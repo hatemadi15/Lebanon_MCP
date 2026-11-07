@@ -2,6 +2,7 @@ import { createMcpHandler, originValidationResponse, type AuthInfo } from '@mode
 import { Hono, type Context } from 'hono';
 import type { Config } from '../config.js';
 import type { CatalogRepository } from '../data/repository.js';
+import type { Db } from '../data/db.js';
 import { buildServer, PROTECTED_TOOLS, USER_SCOPE, type AccountStore } from '../mcp/server.js';
 import { hmac } from '../security/crypto.js';
 import type { RateLimiter } from '../security/rate-limit.js';
@@ -20,6 +21,8 @@ export interface AppDeps {
   rateLimiter: RateLimiter;
   accounts?: AccountStore;
   auth?: AuthIntegration;
+  /** Used only by /healthz to report database reachability. */
+  db?: Db;
 }
 
 const MAX_BODY_BYTES = 256 * 1024;
@@ -84,7 +87,19 @@ export function createApp(deps: AppDeps): Hono {
 
   app.get('/', (c) => c.html(landingPage(config)));
   app.get('/privacy', (c) => c.html(privacyPage(config)));
-  app.get('/healthz', (c) => c.json({ ok: true }));
+  app.get('/healthz', async (c) => {
+    let db: 'ok' | 'error' | 'none' = 'none';
+    if (deps.db) {
+      try {
+        await deps.db.query('select 1');
+        db = 'ok';
+      } catch {
+        db = 'error';
+      }
+    }
+    c.header('Cache-Control', 'no-store');
+    return c.json({ ok: db !== 'error', db, catalog: config.CATALOG_SOURCE, signIn: Boolean(deps.auth) }, db === 'error' ? 503 : 200);
+  });
 
   if (deps.auth) app.route('/', deps.auth.routes);
 

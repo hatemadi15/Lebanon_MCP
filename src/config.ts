@@ -19,6 +19,8 @@ const EnvSchema = z.object({
   /** "fixture" serves the bundled snapshot; "postgres" reads the ingested catalog. */
   CATALOG_SOURCE: z.enum(['fixture', 'postgres']).default('fixture'),
   DATABASE_URL: z.string().optional(),
+  /** TLS for Postgres: verify-full (default), require (encrypt without verification), disable (local only). */
+  DATABASE_SSL: z.enum(['verify-full', 'require', 'disable']).default('verify-full'),
 
   /** Comma-separated allowlist of university email domains for magic-link sign-in. */
   AUTH_EMAIL_DOMAINS: z.string().default('mail.aub.edu,aub.edu.lb,lau.edu,lau.edu.lb'),

@@ -27,3 +27,14 @@ describe('Resend email sender', () => {
     expect(() => loadConfig({ EMAIL_TRANSPORT: 'resend', RESEND_API_KEY: 'k', EMAIL_FROM: 'a@b.example' } as NodeJS.ProcessEnv)).not.toThrow();
   });
 });
+
+describe('Postgres TLS options', async () => {
+  const { pgConnectionOptions } = await import('../src/data/db.js');
+  it('verifies certificates by default and strips sslmode from the URL', () => {
+    const o = pgConnectionOptions('postgresql://u:p@aws-0-eu-central-1.pooler.supabase.com:6543/postgres?sslmode=require');
+    expect(o.connectionString).toBe('postgresql://u:p@aws-0-eu-central-1.pooler.supabase.com:6543/postgres');
+    expect(o.ssl).toMatchObject({ rejectUnauthorized: true });
+    expect((o.ssl as { ca: string[] }).ca.some((c) => c.includes('BEGIN CERTIFICATE'))).toBe(true);
+    expect(pgConnectionOptions('postgresql://localhost/x', 'disable').ssl).toBe(false);
+  });
+});

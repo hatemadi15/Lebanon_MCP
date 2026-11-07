@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config.js';
 import { MemoryCatalog } from '../src/data/memory.js';
+import { BUNDLED_FIXTURES } from '../src/data/fixtures.js';
 import { createApp, type AuthIntegration } from '../src/http/app.js';
 import { MemoryRateLimiter } from '../src/security/rate-limit.js';
 import { loadFixture } from './helpers.js';
@@ -166,7 +167,7 @@ describe('auth challenges for protected tools', () => {
 });
 
 describe('MCP tools on Resis data (AUB Spring, LAU Fall)', () => {
-  const app = () => createApp({ config, catalog: MemoryCatalog.fromFixtureFiles(), rateLimiter: new MemoryRateLimiter() });
+  const app = () => createApp({ config, catalog: MemoryCatalog.fromFixtures(BUNDLED_FIXTURES), rateLimiter: new MemoryRateLimiter() });
 
   it('lists AUB and LAU terms from both sources with provenance', async () => {
     const client = await connect(app());

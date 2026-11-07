@@ -1,6 +1,7 @@
 import { loadConfig, type Config } from './config.js';
 import { createPgDb, type Db } from './data/db.js';
-import { FIXTURE_FILES, MemoryCatalog, readFixture } from './data/memory.js';
+import { MemoryCatalog } from './data/memory.js';
+import { BUNDLED_FIXTURES } from './data/fixtures.js';
 import { PostgresCatalog } from './data/postgres.js';
 import type { CatalogRepository } from './data/repository.js';
 import { createApp, type AuthIntegration } from './http/app.js';
@@ -19,13 +20,15 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
   if (config.DATABASE_URL?.startsWith('pglite:')) {
     // Local development only: in-process Postgres with the real migrations, seeded with the fixture.
     if (config.NODE_ENV === 'production') throw new Error('pglite: databases are for local development only');
-    const { createTestDb } = await import('./data/pglite.js');
+    // Variable specifier: keeps PGlite (a dev dependency with a large WASM payload) out of production bundles.
+    const pgliteModule = './data/pglite.js';
+    const { createTestDb } = (await import(pgliteModule)) as typeof import('./data/pglite.js');
     const { replaceTermSnapshot } = await import('./data/postgres.js');
     const local = await createTestDb(config.DATABASE_URL.slice('pglite:'.length) || undefined);
-    for (const f of FIXTURE_FILES.map(readFixture)) await replaceTermSnapshot(local.as('planner_ingest'), f.snapshot, f.terms);
+    for (const f of BUNDLED_FIXTURES) await replaceTermSnapshot(local.as('planner_ingest'), f.snapshot, f.terms);
     db = local.as('planner_app');
   } else if (config.DATABASE_URL) {
-    db = await createPgDb(config.DATABASE_URL);
+    db = await createPgDb(config.DATABASE_URL, config.DATABASE_SSL);
   }
 
   let catalog: CatalogRepository;
@@ -33,7 +36,7 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     if (!db) throw new Error('CATALOG_SOURCE=postgres requires DATABASE_URL');
     catalog = new PostgresCatalog(db);
   } else {
-    catalog = MemoryCatalog.fromFixtureFiles();
+    catalog = MemoryCatalog.fromFixtures(BUNDLED_FIXTURES);
   }
   const rateLimiter: RateLimiter = db ? new PostgresRateLimiter(db) : new MemoryRateLimiter();
 
@@ -54,6 +57,6 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     auth = createAuthServer({ config, db, rateLimiter, providers, hashSecret: config.HASH_SECRET });
     accounts = new PostgresAccountStore(db);
   }
-  const app = createApp({ config, catalog, rateLimiter, auth, accounts });
+  const app = createApp({ config, catalog, rateLimiter, auth, accounts, db });
   return { app, config, db };
 }

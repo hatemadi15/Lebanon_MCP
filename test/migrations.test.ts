@@ -49,3 +49,19 @@ describe('migrations and row-level security', () => {
     );
   });
 });
+
+describe('Postgres rate limiter', () => {
+  it('counts per bucket and window, and fails open when the database errors', async () => {
+    const { PostgresRateLimiter } = await import('../src/security/rate-limit.js');
+    const { as } = await createTestDb();
+    const rl = new PostgresRateLimiter(as('planner_app'));
+    expect((await rl.hit('ip:a', 2)).allowed).toBe(true);
+    expect((await rl.hit('ip:a', 2)).allowed).toBe(true);
+    expect((await rl.hit('ip:a', 2)).allowed).toBe(false);
+    expect((await rl.hit('ip:b', 2)).allowed).toBe(true);
+    let errors = 0;
+    const broken = new PostgresRateLimiter({ query: async () => { throw new Error('down'); }, transaction: async () => { throw new Error('down'); } }, () => errors++);
+    expect((await broken.hit('ip:a', 1)).allowed).toBe(true);
+    expect(errors).toBe(1);
+  });
+});

@@ -18,7 +18,7 @@ import { parseArgs } from 'node:util';
 import { loadConfig } from '../src/config.js';
 import { createPgDb } from '../src/data/db.js';
 import { replaceTermSnapshot } from '../src/data/postgres.js';
-import { FIXTURE_FILES, readFixture } from '../src/data/memory.js';
+import { BUNDLED_FIXTURES } from '../src/data/fixtures.js';
 import type { CatalogSnapshot, Term } from '../src/domain/types.js';
 import { ingestBannerTerm } from '../src/ingest/banner.js';
 import { BannerClient } from '../src/sources/banner/client.js';
@@ -82,7 +82,7 @@ if (values.source === 'resis' && !values['from-fixture']) {
 let results: { terms: Term[]; snapshot: CatalogSnapshot }[];
 
 if (values['from-fixture']) {
-  results = FIXTURE_FILES.map(readFixture);
+  results = BUNDLED_FIXTURES;
 } else {
   if (values.source !== 'banner') {
     console.error('--source must be "resis" or "banner"');
