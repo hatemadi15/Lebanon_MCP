@@ -19,8 +19,10 @@ export interface SectionFilters {
   campus?: string;
   /** Only these courses ("EECE 412"), e.g. a program's elective list from the catalogue. */
   onlyCourses?: string[];
-  /** ...or courses matching these level patterns ("MECH 5xx"). */
+  /** ...or courses matching these level patterns ("MECH 5xx", "EECE 300+"). */
   onlyPatterns?: string[];
+  /** Never these courses ("except EECE 312" in a list). */
+  excludeCourses?: string[];
 }
 
 export interface CourseHit {
@@ -77,6 +79,7 @@ export function searchCatalog(courses: Course[], sections: Section[], query: str
   const only = filters.onlyCourses || filters.onlyPatterns ? new Set(filters.onlyCourses ?? []) : null;
   for (const c of courses) {
     if (only && !only.has(c.key) && !(filters.onlyPatterns ?? []).some((p) => matchesPattern(c.key, p))) continue;
+    if (filters.excludeCourses?.includes(c.key)) continue;
     const secs = byCourse.get(c.key) ?? [];
     const score = courseMatchScore(c, query, secs);
     if (score === 0) continue;

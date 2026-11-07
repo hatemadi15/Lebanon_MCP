@@ -651,7 +651,9 @@
       "NFSC 225B"
      ],
      "excluded": [],
-     "patterns": []
+     "patterns": [
+      "ARAB 201+"
+     ]
     },
     {
      "id": "fafs-nfsc#23",
@@ -1356,7 +1358,9 @@
       "CMPS 260",
       "CMPS 269"
      ],
-     "patterns": []
+     "patterns": [
+      "CMPS 214+"
+     ]
     },
     {
      "id": "fas-dcs#11",
@@ -1389,7 +1393,9 @@
       "CMPS 260",
       "CMPS 269"
      ],
-     "patterns": []
+     "patterns": [
+      "CMPS 214+"
+     ]
     },
     {
      "id": "fas-dcs#12",
@@ -1451,7 +1457,10 @@
       "CMPS 260",
       "CMPS 269"
      ],
-     "patterns": []
+     "patterns": [
+      "CMPS 215+",
+      "CMPS 214+"
+     ]
     }
    ]
   },
@@ -2886,7 +2895,10 @@
       "STAT 230"
      ],
      "excluded": [],
-     "patterns": []
+     "patterns": [
+      "MATH 211+",
+      "STAT 230+"
+     ]
     },
     {
      "id": "fas-dom#4",
@@ -2982,7 +2994,9 @@
       "INDE 303"
      ],
      "excluded": [],
-     "patterns": []
+     "patterns": [
+      "STAT 234+"
+     ]
     },
     {
      "id": "fas-dom#5",
@@ -3012,7 +3026,10 @@
       "STAT 230"
      ],
      "excluded": [],
-     "patterns": []
+     "patterns": [
+      "MATH 211+",
+      "STAT 230+"
+     ]
     },
     {
      "id": "fas-dom#7",
@@ -4452,7 +4469,9 @@
       "MATH 211"
      ],
      "excluded": [],
-     "patterns": []
+     "patterns": [
+      "MATH 211+"
+     ]
     },
     {
      "id": "fas-main#6",
@@ -7086,8 +7105,6 @@
       "EECE 310L",
       "EECE 321L",
       "EECE 410L",
-      "EECE 300",
-      "EECE 400",
       "EECE 500",
       "FEAA 500",
       "FEAA 500A",
@@ -7100,24 +7117,279 @@
       "EECE 312"
      ],
      "patterns": [
-      "CHLA 2xx"
+      "EECE 300+",
+      "CHLA 2xx",
+      "EECE 3xx",
+      "EECE 4xx"
      ]
     },
     {
      "id": "msfea-dece#2",
-     "heading": "Undergraduate Elective",
+     "heading": "CCE Focus Area Electives",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "electives",
-     "text": "Undergraduate Elective: 3 credits of EECE 300 or 400 level courses",
+     "text": "CCE Focus Area Electives: Four restricted elective courses from the list of CCE Focus Area courses with a minimum of two courses from one area and no more than three courses from any given area.",
      "courses": [
-      "EECE 300",
-      "EECE 400"
+      "EECE 480",
+      "EECE 481",
+      "EECE 482",
+      "EECE 484",
+      "EECE 485",
+      "EECE 486",
+      "EECE 487",
+      "EECE 488",
+      "EECE 411",
+      "EECE 412",
+      "EECE 420",
+      "EECE 421",
+      "EECE 422",
+      "EECE 423",
+      "EECE 425",
+      "EECE 440",
+      "EECE 444",
+      "EECE 446",
+      "EECE 451",
+      "EECE 454",
+      "EECE 455",
+      "EECE 491",
+      "EECE 331",
+      "CMPS 214",
+      "EECE 338",
+      "CMPS 215",
+      "EECE 332",
+      "EECE 334",
+      "EECE 430",
+      "EECE 432",
+      "EECE 433",
+      "EECE 435",
+      "EECE 437",
+      "EECE 438",
+      "EECE 439",
+      "EECE 490"
      ],
      "excluded": [],
      "patterns": []
     },
     {
      "id": "msfea-dece#3",
+     "heading": "Undergraduate Elective",
+     "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
+     "kind": "electives",
+     "text": "Undergraduate Elective: 3 credits of EECE 300 or 400 level courses",
+     "courses": [],
+     "excluded": [],
+     "patterns": [
+      "EECE 3xx",
+      "EECE 4xx"
+     ]
+    },
+    {
+     "id": "msfea-dece#4",
+     "heading": "EECE Electives",
+     "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
+     "kind": "electives",
+     "text": "EECE Electives: 6 credits of EECE with a number equal to, or greater than, 300 (except EECE 312)",
+     "courses": [],
+     "excluded": [
+      "EECE 312"
+     ],
+     "patterns": [
+      "EECE 300+"
+     ]
+    },
+    {
+     "id": "msfea-dece#5",
+     "heading": "Pre-Approved Electives",
+     "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
+     "kind": "electives",
+     "text": "Pre-Approved Electives: 9 credits of coursework from the list of pre-approved electives.",
+     "courses": [
+      "CMPS 232",
+      "CMPS 332",
+      "CMPS 262",
+      "CMPS 279",
+      "CMPS 280",
+      "CMPS 285",
+      "CMPS 385",
+      "CMPS 288",
+      "CMPS 314",
+      "CMPS 315",
+      "CMPS 316",
+      "CMPS 323",
+      "CMPS 345",
+      "CMPS 351",
+      "CMPS 365",
+      "CMPS 371",
+      "FEAA 500A",
+      "VIPP 201A",
+      "VIPP 202A",
+      "VIPP 301A",
+      "VIPP 401A",
+      "ACCT 211",
+      "ACCT 215",
+      "ARDS 400",
+      "BIOL 201",
+      "BIOL 202",
+      "BIOL 210",
+      "BIOL 223",
+      "BIOL 224",
+      "BIOL 225",
+      "BIOL 243",
+      "BIOL 244",
+      "BIOL 247",
+      "BIOL 260",
+      "BIOL 268",
+      "BIOL 290",
+      "BIOL 370",
+      "BMEN 501",
+      "BMEN 502",
+      "BMEN 600",
+      "BMEN 601",
+      "BMEN 603",
+      "BMEN 605",
+      "BMEN 606",
+      "BMEN 607",
+      "BMEN 608",
+      "BMEN 609",
+      "BMEN 610",
+      "BMEN 611",
+      "CHEM 200",
+      "CHEM 201",
+      "CHEM 202",
+      "CHEM 206",
+      "CHEM 208",
+      "CHEM 211",
+      "CHEM 212",
+      "CHEM 215",
+      "CHEM 217",
+      "CHEM 218",
+      "CHEM 227",
+      "CHEM 228",
+      "CHEM 229",
+      "CHEN 490",
+      "CHEN 675",
+      "CIVE 460",
+      "CIVE 461",
+      "CIVE 553",
+      "CIVE 601",
+      "CIVE 602",
+      "CIVE 655",
+      "CIVE 661",
+      "CIVE 662",
+      "CIVE 663",
+      "CIVE 664",
+      "CIVE 665",
+      "DCSN 200",
+      "DCSN 210",
+      "DCSN 211",
+      "DCSN 216",
+      "ECON 214",
+      "ECON 215",
+      "ECON 217",
+      "ECON 218",
+      "ECON 222",
+      "ECON 223",
+      "ECON 224",
+      "ECON 226",
+      "ECON 227",
+      "ECON 228",
+      "ECON 230",
+      "ECON 232",
+      "ECON 235",
+      "ECON 236",
+      "ECON 237",
+      "ECON 239",
+      "ECON 240",
+      "ECON 241",
+      "ECON 242",
+      "ECON 243",
+      "ECON 333",
+      "ECON 341",
+      "ENST 300",
+      "ENTM 225",
+      "ENTM 235",
+      "FEAA 520",
+      "FINA 211",
+      "FINA 220",
+      "GEOL 201",
+      "GEOL 204",
+      "GEOL 205",
+      "GEOL 206",
+      "GEOL 211",
+      "GEOL 212",
+      "GEOL 213",
+      "GEOL 219",
+      "GEOL 221",
+      "INDE 302",
+      "INDE 303",
+      "INDE 412",
+      "MATH 210",
+      "MATH 212",
+      "MATH 213",
+      "MATH 214",
+      "MATH 220",
+      "MATH 223",
+      "MATH 224",
+      "MATH 227",
+      "MATH 234",
+      "MATH 238",
+      "MATH 241",
+      "MATH 242",
+      "MATH 251",
+      "MATH 261",
+      "MATH 271",
+      "MATH 281",
+      "MATH 303",
+      "MATH 304",
+      "MATH 306",
+      "MATH 314",
+      "MATH 315",
+      "MATH 341",
+      "MATH 344",
+      "MATH 351",
+      "MECH 310",
+      "MECH 314",
+      "MECH 320",
+      "MECH 340",
+      "MECH 550",
+      "MECH 631",
+      "MECH 633",
+      "MECH 634",
+      "MECH 641",
+      "MECH 642",
+      "MECH 674",
+      "MKTG 210",
+      "MKTG 225",
+      "MNGT 218",
+      "MNGT 220",
+      "MNGT 229",
+      "MNGT 230",
+      "PHYS 212",
+      "PHYS 217",
+      "PHYS 223",
+      "PHYS 225",
+      "PHYS 226",
+      "PHYS 235",
+      "PHYS 236",
+      "PHYS 249",
+      "PSYC 226",
+      "PSYC 229",
+      "VIPP 201B",
+      "VIPP 202B",
+      "VIPP 301B",
+      "VIPP 401B"
+     ],
+     "excluded": [
+      "EECE 312"
+     ],
+     "patterns": [
+      "EECE 300+",
+      "ENMG 600+",
+      "STAT 234+"
+     ]
+    },
+    {
+     "id": "msfea-dece#6",
      "heading": "List of CCE Focus Area Courses",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "track",
@@ -7164,7 +7436,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#4",
+     "id": "msfea-dece#7",
      "heading": "List of CCE Restricted Labs",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "requirements",
@@ -7184,7 +7456,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#5",
+     "id": "msfea-dece#8",
      "heading": "List of Pre-Approved Electives",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "electives",
@@ -7194,7 +7466,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#6",
+     "id": "msfea-dece#9",
      "heading": "List of Science Electives",
      "context": "Bachelor of Engineering (BE) Major: Computer and Communications Engineering",
      "kind": "electives",
@@ -7225,7 +7497,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#7",
+     "id": "msfea-dece#10",
      "heading": "Program Requirements",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "requirements",
@@ -7270,8 +7542,6 @@
       "EECE 310L",
       "EECE 321L",
       "EECE 410L",
-      "EECE 300",
-      "EECE 400",
       "EECE 500",
       "FEAA 500",
       "FEAA 500A",
@@ -7284,24 +7554,265 @@
       "EECE 312"
      ],
      "patterns": [
-      "CHLA 2xx"
+      "EECE 300+",
+      "CHLA 2xx",
+      "EECE 3xx",
+      "EECE 4xx"
      ]
     },
     {
-     "id": "msfea-dece#8",
-     "heading": "Undergraduate Electives",
+     "id": "msfea-dece#11",
+     "heading": "ECE Focus Area Elective",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "electives",
-     "text": "Undergraduate Electives: 6 credits of EECE 300 or 400 level courses",
+     "text": "ECE Focus Area Elective: Four restricted elective courses from the list of ECE Focus Area courses with a minimum of two courses from one area and no more than three courses from any given area.",
      "courses": [
-      "EECE 300",
-      "EECE 400"
+      "EECE 480",
+      "EECE 481",
+      "EECE 482",
+      "EECE 484",
+      "EECE 485",
+      "EECE 486",
+      "EECE 487",
+      "EECE 488",
+      "EECE 411",
+      "EECE 412",
+      "EECE 420",
+      "EECE 421",
+      "EECE 422",
+      "EECE 423",
+      "EECE 425",
+      "EECE 471",
+      "EECE 473",
+      "EECE 474",
+      "EECE 476",
+      "EECE 460",
+      "EECE 461",
+      "EECE 466"
      ],
      "excluded": [],
      "patterns": []
     },
     {
-     "id": "msfea-dece#9",
+     "id": "msfea-dece#12",
+     "heading": "Undergraduate Electives",
+     "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
+     "kind": "electives",
+     "text": "Undergraduate Electives: 6 credits of EECE 300 or 400 level courses",
+     "courses": [],
+     "excluded": [],
+     "patterns": [
+      "EECE 3xx",
+      "EECE 4xx"
+     ]
+    },
+    {
+     "id": "msfea-dece#13",
+     "heading": "EECE Electives",
+     "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
+     "kind": "electives",
+     "text": "EECE Electives: 6 credits of EECE with a number equal to, or greater than, 300 (except EECE 312)",
+     "courses": [],
+     "excluded": [
+      "EECE 312"
+     ],
+     "patterns": [
+      "EECE 300+"
+     ]
+    },
+    {
+     "id": "msfea-dece#14",
+     "heading": "Pre-Approved Electives",
+     "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
+     "kind": "electives",
+     "text": "Pre-Approved Electives: 9 credits of coursework from the list of pre-approved electives.",
+     "courses": [
+      "CMPS 232",
+      "CMPS 332",
+      "CMPS 262",
+      "CMPS 279",
+      "CMPS 280",
+      "CMPS 285",
+      "CMPS 385",
+      "CMPS 288",
+      "CMPS 314",
+      "CMPS 315",
+      "CMPS 316",
+      "CMPS 323",
+      "CMPS 345",
+      "CMPS 351",
+      "CMPS 365",
+      "CMPS 371",
+      "FEAA 500A",
+      "VIPP 201A",
+      "VIPP 202A",
+      "VIPP 301A",
+      "VIPP 401A",
+      "ACCT 211",
+      "ACCT 215",
+      "ARDS 400",
+      "BIOL 201",
+      "BIOL 202",
+      "BIOL 210",
+      "BIOL 223",
+      "BIOL 224",
+      "BIOL 225",
+      "BIOL 243",
+      "BIOL 244",
+      "BIOL 247",
+      "BIOL 260",
+      "BIOL 268",
+      "BIOL 290",
+      "BIOL 370",
+      "BMEN 501",
+      "BMEN 502",
+      "BMEN 600",
+      "BMEN 601",
+      "BMEN 603",
+      "BMEN 605",
+      "BMEN 606",
+      "BMEN 607",
+      "BMEN 608",
+      "BMEN 609",
+      "BMEN 610",
+      "BMEN 611",
+      "CHEM 200",
+      "CHEM 201",
+      "CHEM 202",
+      "CHEM 206",
+      "CHEM 208",
+      "CHEM 211",
+      "CHEM 212",
+      "CHEM 215",
+      "CHEM 217",
+      "CHEM 218",
+      "CHEM 227",
+      "CHEM 228",
+      "CHEM 229",
+      "CHEN 490",
+      "CHEN 675",
+      "CIVE 460",
+      "CIVE 461",
+      "CIVE 553",
+      "CIVE 601",
+      "CIVE 602",
+      "CIVE 655",
+      "CIVE 661",
+      "CIVE 662",
+      "CIVE 663",
+      "CIVE 664",
+      "CIVE 665",
+      "DCSN 200",
+      "DCSN 210",
+      "DCSN 211",
+      "DCSN 216",
+      "ECON 214",
+      "ECON 215",
+      "ECON 217",
+      "ECON 218",
+      "ECON 222",
+      "ECON 223",
+      "ECON 224",
+      "ECON 226",
+      "ECON 227",
+      "ECON 228",
+      "ECON 230",
+      "ECON 232",
+      "ECON 235",
+      "ECON 236",
+      "ECON 237",
+      "ECON 239",
+      "ECON 240",
+      "ECON 241",
+      "ECON 242",
+      "ECON 243",
+      "ECON 333",
+      "ECON 341",
+      "ENST 300",
+      "ENTM 225",
+      "ENTM 235",
+      "FEAA 520",
+      "FINA 211",
+      "FINA 220",
+      "GEOL 201",
+      "GEOL 204",
+      "GEOL 205",
+      "GEOL 206",
+      "GEOL 211",
+      "GEOL 212",
+      "GEOL 213",
+      "GEOL 219",
+      "GEOL 221",
+      "INDE 302",
+      "INDE 303",
+      "INDE 412",
+      "MATH 210",
+      "MATH 212",
+      "MATH 213",
+      "MATH 214",
+      "MATH 220",
+      "MATH 223",
+      "MATH 224",
+      "MATH 227",
+      "MATH 234",
+      "MATH 238",
+      "MATH 241",
+      "MATH 242",
+      "MATH 251",
+      "MATH 261",
+      "MATH 271",
+      "MATH 281",
+      "MATH 303",
+      "MATH 304",
+      "MATH 306",
+      "MATH 314",
+      "MATH 315",
+      "MATH 341",
+      "MATH 344",
+      "MATH 351",
+      "MECH 310",
+      "MECH 314",
+      "MECH 320",
+      "MECH 340",
+      "MECH 550",
+      "MECH 631",
+      "MECH 633",
+      "MECH 634",
+      "MECH 641",
+      "MECH 642",
+      "MECH 674",
+      "MKTG 210",
+      "MKTG 225",
+      "MNGT 218",
+      "MNGT 220",
+      "MNGT 229",
+      "MNGT 230",
+      "PHYS 212",
+      "PHYS 217",
+      "PHYS 223",
+      "PHYS 225",
+      "PHYS 226",
+      "PHYS 235",
+      "PHYS 236",
+      "PHYS 249",
+      "PSYC 226",
+      "PSYC 229",
+      "VIPP 201B",
+      "VIPP 202B",
+      "VIPP 301B",
+      "VIPP 401B"
+     ],
+     "excluded": [
+      "EECE 312"
+     ],
+     "patterns": [
+      "EECE 300+",
+      "ENMG 600+",
+      "STAT 234+"
+     ]
+    },
+    {
+     "id": "msfea-dece#15",
      "heading": "List of ECE Focus Area Courses",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "track",
@@ -7334,7 +7845,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#10",
+     "id": "msfea-dece#16",
      "heading": "List of ECE Restricted Labs",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "requirements",
@@ -7352,7 +7863,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#11",
+     "id": "msfea-dece#17",
      "heading": "List of Science Electives",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "electives",
@@ -7383,7 +7894,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#12",
+     "id": "msfea-dece#18",
      "heading": "List of Pre-Approved Electives (CCE and ECE)",
      "context": "Bachelor of Engineering (BE) Major: Electrical and Computer Engineering",
      "kind": "electives",
@@ -7567,10 +8078,14 @@
      "excluded": [
       "EECE 312"
      ],
-     "patterns": []
+     "patterns": [
+      "EECE 300+",
+      "ENMG 600+",
+      "STAT 234+"
+     ]
     },
     {
-     "id": "msfea-dece#13",
+     "id": "msfea-dece#19",
      "heading": "Concentration and Minor in Artificial Intelligence",
      "kind": "minor",
      "text": "The concentration in artificial intelligence can be pursued by all ECMP/EECE students in the ECE department, and the minor in artificial intelligence can be pursued by all other AUB undergraduate students. Only students who have a cumulative GPA of 2.3 or more are eligible to apply for the minor.",
@@ -7579,7 +8094,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#14",
+     "id": "msfea-dece#20",
      "heading": "Concentration Requirements (for ECMP/ EECE)",
      "context": "Concentration and Minor in Artificial Intelligence",
      "kind": "track",
@@ -7592,7 +8107,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#15",
+     "id": "msfea-dece#21",
      "heading": "Concentration Elective courses",
      "context": "Concentration and Minor in Artificial Intelligence",
      "kind": "electives",
@@ -7641,7 +8156,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#16",
+     "id": "msfea-dece#22",
      "heading": "Minor Requirements (for all AUB students)",
      "context": "Concentration and Minor in Artificial Intelligence",
      "kind": "minor",
@@ -7656,7 +8171,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#17",
+     "id": "msfea-dece#23",
      "heading": "Minor Elective courses",
      "context": "Concentration and Minor in Artificial Intelligence",
      "kind": "electives",
@@ -7687,7 +8202,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#18",
+     "id": "msfea-dece#24",
      "heading": "Concentration in Control and Robotics",
      "kind": "track",
      "text": "The ECE concentration in control and robotics provides a coherent academic framework between the ECE and ME departments in the areas of control, instrumentation, and robotics. This concentration supports interested undergraduate ECE and ME students in pursuing additional control system modeling and design as given in either department based on their individual preferences. This concentration is open to all undergraduate ECE and ME students and will be indicated, upon its completion, on the transcript of participating students.\nECE students interested in taking the control and robotics concentration must satisfy the following course requirements.\n- EECE 460 (3 cr.)\n- EECE 461 (3 cr.)\n- EECE 460L (1 cr.)\n- One elective from list A (Control)\n- One elective from list B (Robotics)\n- One elective from either list A, B, or C\n- Total number of credits: 16",
@@ -7700,7 +8215,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#19",
+     "id": "msfea-dece#25",
      "heading": "Elective Courses",
      "context": "Concentration in Control and Robotics",
      "kind": "electives",
@@ -7738,7 +8253,7 @@
      "patterns": []
     },
     {
-     "id": "msfea-dece#20",
+     "id": "msfea-dece#26",
      "heading": "Track and Minor in Artificial Intelligence (department website)",
      "context": "Track and Minor in Artificial Intelligence",
      "kind": "minor",
@@ -7797,7 +8312,7 @@
      "source": "https://www.aub.edu.lb/msfea/ece/Pages/artificial-intelligence.aspx"
     },
     {
-     "id": "msfea-dece#21",
+     "id": "msfea-dece#27",
      "heading": "Minor in Biomedical Engineering (department website)",
      "context": "Minor in Biomedical Engineering",
      "kind": "minor",
@@ -7841,7 +8356,7 @@
      "source": "https://www.aub.edu.lb/msfea/ece/Pages/minor-biomedical.aspx"
     },
     {
-     "id": "msfea-dece#22",
+     "id": "msfea-dece#28",
      "heading": "Track in Control and Robotics: List C – Others (department website)",
      "context": "Concentration in Control and Robotics",
      "kind": "track",
@@ -8097,7 +8612,9 @@
       "MNGT 230"
      ],
      "excluded": [],
-     "patterns": []
+     "patterns": [
+      "MECH 500+"
+     ]
     },
     {
      "id": "msfea-dme#4",

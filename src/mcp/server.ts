@@ -10,6 +10,7 @@ import { formatMinutes } from '../domain/time.js';
 import { compactSection, NOT_REGISTRATION, provenance, STORED_HERE } from './format.js';
 import { CourseInput, CrnInput, DayInput, InstitutionInput, NameInput, TermInput, TimeInput } from './inputs.js';
 import { snippet, type CatalogueStore, type ProgramMatch } from '../catalogue/store.js';
+import { matchesPattern } from '../catalogue/codes.js';
 import type { CataloguePage } from '../catalogue/types.js';
 
 export const USER_SCOPE = 'schedules';
@@ -58,6 +59,8 @@ const fail = (message: string, extra: Record<string, unknown> = {}): CallToolRes
 });
 
 const SECTION_KINDS = ['requirements', 'electives', 'track', 'minor', 'general-education'] as const;
+/** Words in a free-text course query that signal a question about what counts for a program. */
+const PROGRAM_WORDS = /\b(?:electives?|technical|major|minor|track|concentration|focus|program|requirements?|counts?|approved)\b/i;
 const KindInput = z
   .enum(SECTION_KINDS)
   .describe('requirements (major/degree), electives (technical, science, approved lists), track (tracks, concentrations, focus areas), minor, general-education.');
@@ -146,7 +149,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         'Find courses in a term by code, subject, title words or instructor, optionally filtered to sections that meet only on given days, ' +
         'start/end within a time window, are taught by an instructor, carry an attribute such as a General Education category ' +
         '(e.g. "Societies and Individuals"; see list_course_attributes), or have open seats. For AUB, counts_for limits results to ' +
-        'courses that count for a major, minor, track or concentration (e.g. technical electives for CCE) per the 2026–27 catalogue.',
+        'courses that count for a major, minor, track or concentration (e.g. technical electives for CCE) per the 2026–27 catalogue. ' +
+        'Free-text queries only match codes, titles and instructors: for "does X count for my major" or "which electives count", use ' +
+        'counts_for (with courses to check specific ones) or get_course_info, not words like "elective" or a program name in query.',
       inputSchema: z.object({
         term: TermInput,
         query: z.string().max(80).default('').describe('e.g. "EECE 230", "MATH", "calculus", or an instructor name. Empty matches all.'),
@@ -177,6 +182,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       if (typeof term === 'string') return fail(term);
       let onlyCourses = a.courses?.map(normalizeCourseKey);
       let onlyPatterns: string[] | undefined;
+      let excludeCourses: string[] | undefined;
       let countsFor: Record<string, unknown> | undefined;
       let preferred: string[] = [];
       if (a.counts_for) {
@@ -195,8 +201,11 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
             lists: cf.sections.map((x) => ({ heading: x.heading, text: x.text.slice(0, 1500), editorial: x.editorial || undefined })),
           });
         }
-        onlyCourses = onlyCourses ? onlyCourses.filter((c) => cf.courses.includes(c)) : cf.courses;
+        // A course counts if a list names it or a level pattern covers it ("EECE 300+"), unless excluded.
+        const counts = (c: string) => !cf.excluded.includes(c) && (cf.courses.includes(c) || cf.patterns.some((p) => matchesPattern(c, p)));
+        onlyCourses = onlyCourses ? onlyCourses.filter(counts) : cf.courses;
         onlyPatterns = a.courses ? undefined : cf.patterns;
+        excludeCourses = cf.excluded;
         // With no query, show the department's own courses first (EECE before ACCT and BIOL for CCE).
         if (!a.query.trim()) preferred = store.primarySubjects(cf.page.id);
         countsFor = {
@@ -225,6 +234,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           campus: a.campus,
           onlyCourses,
           onlyPatterns,
+          excludeCourses,
         },
         countsFor ? 1000 : a.limit,
       );
@@ -251,6 +261,11 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           sections: h.matchingSections.slice(0, 8).map((s) => compactSection(s)),
         })),
         note: hits.length === 0 ? 'No matches. Only some courses are loaded in this data snapshot; try list_terms or a broader query.' : undefined,
+        hint:
+          hits.length === 0 && !a.counts_for && PROGRAM_WORDS.test(a.query)
+            ? 'The query only matches course codes, titles and instructors. To find courses that count for a program, use counts_for ' +
+              '(e.g. {program: "CCE", kind: "electives"}, with courses: [...] to check specific ones), or get_course_info for one course.'
+            : undefined,
       });
     },
   );
@@ -261,7 +276,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       title: 'Get sections',
       description:
         'All sections of one course in a term: CRNs, meeting days/times (Asia/Beirut), locations, instructors, seats (when known), restrictions, ' +
-        'and which components (e.g. lecture + recitation) must be taken together.',
+        'and which components (e.g. lecture + recitation) must be taken together. For AUB, counts_toward lists the catalogue programs and ' +
+        'lists the course counts for (electives, focus areas, minors...). Section attributes are registrar tags such as General Education ' +
+        'categories; an empty list does not mean the course counts for nothing.',
       inputSchema: z.object({ term: TermInput, course: CourseInput, institution: InstitutionInput }),
       annotations: READ_ONLY,
       _meta: PUBLIC_META,
@@ -277,11 +294,21 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       ]);
       if (!course) return fail(`${key} is not offered in ${term.name}, or is not in the loaded data. Try search_courses.`);
       const rule = rules[0];
+      const store = deps.catalogues?.[a.institution];
+      const countsToward = store?.listedIn(key).map((x) => ({ program: x.section.context ?? x.page.title, list: x.section.heading, kind: x.section.kind }));
       const pairs = pairingMap(rule);
       const crnOf = new Map(sections.map((s) => [s.id, s.crn]));
       return json({
         ...provenance(term),
         course: { code: course.key, title: course.title, credits: course.credits, attributes: course.attributes },
+        counts_toward: countsToward
+          ? {
+              lists: countsToward.slice(0, 15),
+              note:
+                `Programs and lists in the ${store!.meta.title} that name this course or its level. Departments can approve others; ` +
+                'get_course_info has details, get_program_requirements the full rules.',
+            }
+          : undefined,
         required_components: rule
           ? {
               components: rule.components.map((c) => (c === PRIMARY_COMPONENT ? 'Lecture (credit-bearing section)' : c)),
@@ -605,7 +632,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       title: 'Get course info',
       description:
         'A course\'s catalogue description, credits and prerequisites (AUB; LAU once loaded), which programs list it (e.g. as a technical ' +
-        'elective or in a track or minor), and in which loaded terms it is offered, with its General Education categories there.',
+        'elective or in a track or minor), and in which loaded terms it is offered, with its General Education categories there. ' +
+        'Use it to answer "does this course count for my major/minor/track?".',
       inputSchema: z.object({
         course: CourseInput,
         term: TermInput.optional().describe('Limit offerings to this term.'),

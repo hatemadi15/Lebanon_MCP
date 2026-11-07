@@ -188,7 +188,10 @@ export class CatalogueStore {
       sections = sections.filter((s) => words.every((w) => norm(`${s.heading} ${s.context ?? ''}`).includes(w)));
     }
     if (!sections.length) return null;
-    const excluded = [...new Set(sections.flatMap((s) => s.excluded))];
+    // An exclusion belongs to its own list: EECE 312 is not an "EECE elective (except EECE 312)" but
+    // is still an "undergraduate elective (EECE 3xx)". Excluded means no list takes the course.
+    const takes = (c: string, s: CatalogueSection) => !s.excluded.includes(c) && (s.courses.includes(c) || s.patterns.some((p) => matchesPattern(c, p)));
+    const excluded = [...new Set(sections.flatMap((s) => s.excluded))].filter((c) => !sections.some((s) => takes(c, s)));
     const courses = [...new Set(sections.flatMap((s) => s.courses))].filter((c) => !excluded.includes(c));
     const patterns = [...new Set(sections.flatMap((s) => s.patterns))];
     return { page: match.page, program: match.program, kind, sections, courses, patterns, excluded };

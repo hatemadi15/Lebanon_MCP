@@ -37,6 +37,22 @@ describe('course references in catalogue prose', () => {
     expect(b.courses).toEqual(['BIOL 251', 'ECON 214']);
   });
 
+  it('reads levels and "numbered N or above" as patterns, but not placements', () => {
+    expect(extractCourseRefs('3 credits of EECE 300 or 400 level courses')).toEqual({ courses: [], excluded: [], patterns: ['EECE 3xx', 'EECE 4xx'] });
+    expect(extractCourseRefs('6 credits of EECE with a number equal to, or greater than, 300 (except EECE 312)')).toEqual({
+      courses: [],
+      excluded: ['EECE 312'],
+      patterns: ['EECE 300+'],
+    });
+    expect(extractCourseRefs('CMPS elective numbered 214 or above (except CMPS 260), BIOL 251').patterns).toEqual(['CMPS 214+']);
+    expect(extractCourseRefs('to be chosen from CMPS courses above 214').patterns).toEqual(['CMPS 215+']);
+    expect(extractCourseRefs('any 300- or 400-level HIST course').patterns).toEqual(['HIST 3xx', 'HIST 4xx']);
+    expect(extractCourseRefs('skills which placed them in ENGL 203 or above').patterns).toEqual([]);
+    expect(matchesPattern('EECE 338', 'EECE 300+')).toBe(true);
+    expect(matchesPattern('EECE 299', 'EECE 300+')).toBe(false);
+    expect(matchesPattern('EECE 798', 'EECE 300+')).toBe(false); // theses and research
+  });
+
   it('keeps level patterns', () => {
     const r = extractCourseRefs('Any EECE 4xx or 5XX course');
     expect(r.patterns).toEqual(['EECE 4xx', 'EECE 5xx']);
@@ -76,6 +92,18 @@ describe('catalogue page sections', () => {
 });
 
 describe('elective lists inside requirements', () => {
+  it('links "from the list of X" to that list on the page, and keeps "numbered N or above"', () => {
+    const html =
+      '<h3>BE in Example Engineering</h3><h4>Program Requirements</h4><ul>' +
+      '<li>Focus Area Electives: Four courses from the list of Example Focus Area courses with at least two from one area.</li>' +
+      '<li>EECE Electives: 6 credits of EECE with a number equal to, or greater than, 300 (except EECE 312)</li></ul>' +
+      '<h4>List of Example Focus Area Courses</h4><ul><li>Area 1: EECE 338, EECE 430</li></ul>';
+    const { sections } = blocksToSections('msfea-x', htmlToBlocks(html));
+    expect(sections.find((s) => s.heading === 'Focus Area Electives')).toMatchObject({ kind: 'electives', context: 'BE in Example Engineering', courses: ['EECE 338', 'EECE 430'] });
+    expect(sections.find((s) => s.heading === 'EECE Electives')).toMatchObject({ kind: 'electives', patterns: ['EECE 300+'], excluded: ['EECE 312'] });
+    expect(sections.map((s) => s.id)).toEqual(sections.map((_, i) => `msfea-x#${i + 1}`));
+  });
+
   it('gives a list printed inside the requirements its own electives section', () => {
     const html =
       '<h3>BS in Computer Science</h3><h4>Program Requirements</h4><ul><li>Core: CMPS 201, CMPS 202</li><li>Technical Electives: CMPS 272, 276, 277</li><li>Free electives: 6 credits</li></ul>';
@@ -189,6 +217,25 @@ describe('catalogue tools over MCP', () => {
     const r = await (await connect()).callTool({ name, arguments: args });
     return { isError: r.isError, data: r.structuredContent as Record<string, any> };
   };
+
+  it('says in get_sections which programs a course counts toward', async () => {
+    const { data } = await call('get_sections', { term: '202720', course: 'EECE 230' });
+    expect(data.counts_toward.lists.some((l: any) => /Computer and Communications Engineering/.test(l.program))).toBe(true);
+    expect(data.counts_toward.note).toMatch(/get_course_info/);
+  });
+
+  it('points a search for "technical elective" to counts_for', async () => {
+    const { data } = await call('search_courses', { term: '202720', query: 'technical elective' });
+    expect(data.results).toEqual([]);
+    expect(data.hint).toMatch(/counts_for/);
+  });
+
+  it('applies a list\'s exclusions to level patterns', async () => {
+    const catalog = MemoryCatalog.fromFixtures(BUNDLED_FIXTURES);
+    const keys = async (f: Record<string, unknown>) => (await catalog.searchCourses('AUB', '202720', '', f)).map((h) => h.course.key);
+    expect(await keys({ onlyPatterns: ['EECE 2xx'] })).toContain('EECE 230');
+    expect(await keys({ onlyPatterns: ['EECE 2xx'], excludeCourses: ['EECE 230'] })).not.toContain('EECE 230');
+  });
 
   it('returns requirements with the official text, course codes and an advisor note', async () => {
     const { data } = await call('get_program_requirements', { program: 'CCE', kind: 'electives' });
@@ -409,6 +456,21 @@ describe('department websites', () => {
 });
 
 describe('Chemical Engineering science electives (bundled data)', () => {
+  const CCE = 'Bachelor of Engineering (BE) Major: Computer and Communications Engineering';
+  const cceLists = (course: string) =>
+    new CatalogueStore(BUNDLED_CATALOGUE)
+      .listedIn(course)
+      .filter((x) => x.section.context === CCE)
+      .map((x) => x.section.heading);
+
+  it('counts EECE 338 for CCE: focus areas, EECE electives, undergraduate and pre-approved electives', () => {
+    expect(cceLists('EECE 338')).toEqual(expect.arrayContaining(['CCE Focus Area Electives', 'EECE Electives', 'Undergraduate Elective', 'Pre-Approved Electives']));
+    // "EECE electives (except EECE 312)", but EECE 312 is still an "undergraduate elective (EECE 3xx)".
+    expect(cceLists('EECE 312')).toContain('Undergraduate Elective');
+    expect(cceLists('EECE 312')).not.toContain('EECE Electives');
+    expect(new CatalogueStore(BUNDLED_CATALOGUE).countsFor('CCE', 'electives')!.excluded).not.toContain('EECE 312');
+  });
+
   const store = new CatalogueStore(BUNDLED_CATALOGUE);
 
   it("uses the department's approved list", () => {
