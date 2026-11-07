@@ -74,6 +74,11 @@ button[aria-disabled=true]{cursor:progress;opacity:.8}
 .status.bad{background:var(--err-bg);color:var(--err)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
 .url{display:block;margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--tint);color:var(--ink);font-size:14px}
+.copy-row{display:flex;gap:8px;margin:0 0 16px}
+.copy-row .url{flex:1;margin:0}
+button.copy{width:auto;min-height:0;margin:0;padding:0 16px;font-size:14px}
+[hidden]{display:none!important}
+.hint+ol,.hint+ul{margin-top:8px}
 @media (max-width:480px){.shell{padding:24px 16px 20px}.panel{padding:24px 20px;border-radius:16px}h1{font-size:25px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
@@ -114,16 +119,41 @@ ${body}
 }
 
 export function landingPage(config: Config): string {
+  const url = escapeHtml(config.mcpUrl);
   return page(
     BRAND,
     `<p class="eyebrow">For AUB and LAU students</p>
 <h1>Plan a timetable that doesn't clash</h1>
-<p>A connector for Claude and ChatGPT. Tell it the courses you need and when you'd rather not have class, and it finds section combinations that fit.</p>
+<p>A connector for Claude and ChatGPT. Tell it the courses you need and when you'd rather not have class, and it finds section combinations that fit. It also knows the AUB catalogue: electives for your major, prerequisites, and what a course covers.</p>
 <h2>Connector URL</h2>
-<code class="url">${escapeHtml(config.mcpUrl)}</code>
-<p>In Claude, go to <strong>Customize → Connectors → Add custom connector</strong>, name it <strong>Lebanon Course Planner</strong>, paste the URL and choose <strong>Sign in when needed</strong>. You only sign in if you want to save schedules.</p>
-<p>Course data comes from Resis. Schedules you save are kept here, not in your Resis or AUBsis account.</p>
-<p>Always check sections, times and seats on your university's system before you register.</p>`,
+<div class="copy-row"><code class="url" id="connector-url">${url}</code><button type="button" class="copy" data-copy="${url}" aria-controls="connector-url" hidden>Copy</button></div>
+<h2>Add it to Claude</h2>
+<p class="hint">The free plan works.</p>
+<ol>
+<li>In Claude, go to <strong>Customize → Connectors</strong>.</li>
+<li>Click <strong>Add custom connector</strong>.</li>
+<li>Name: <strong>Lebanon Course Planner</strong>. URL: the connector URL above.</li>
+<li>Choose <strong>Sign in when needed</strong> (not "No sign-in").</li>
+<li>Click <strong>Add</strong>, start a new chat, and ask away.</li>
+</ol>
+<p class="hint">If you only see Name and URL fields, fill those in and click Add.</p>
+<h2>Add it to ChatGPT</h2>
+<p class="hint">On plans that allow custom connectors.</p>
+<ol>
+<li>Go to <strong>chatgpt.com/plugins</strong>, click <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+<li>Name: <strong>Lebanon Course Planner</strong>. URL: the connector URL above.</li>
+<li>Choose <strong>OAuth</strong>, accept the warning and create it.</li>
+<li>In a chat, type <strong>@</strong> and pick <strong>Lebanon Course Planner</strong>.</li>
+</ol>
+<h2>Try asking</h2>
+<ul>
+<li>"Make me a Spring schedule with CMPS 202, MATH 218 and ENGL 206, no classes before 10"</li>
+<li>"Which technical electives count for CCE, and which ones are offered this term?"</li>
+<li>"What are the prerequisites for EECE 338?"</li>
+</ul>
+<h2>Saving schedules</h2>
+<p>You don't need an account to plan. To save schedules, sign in with your university email and type the 6-digit code it sends you (check Junk if you don't see it). It never asks for your AUBsis or Resis password, and saved schedules are kept here, not in your Resis or AUBsis account.</p>
+<p>Course data comes from Resis and the AUB catalogue. Always check sections, times and seats on your university's system before you register.</p>`,
     { wide: true },
   );
 }
