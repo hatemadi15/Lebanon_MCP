@@ -1,0 +1,307 @@
+import { describe, expect, it } from 'vitest';
+import { loadConfig } from '../src/config.js';
+import { MemoryCatalog } from '../src/data/memory.js';
+import { PostgresAccountStore } from '../src/data/accounts.js';
+import { createApp } from '../src/http/app.js';
+import { createAuthServer } from '../src/auth/server.js';
+import { ClientRegistry, isCimdClientId, redirectUriMatches, validRedirectUri } from '../src/auth/clients.js';
+import { MagicLinkProvider } from '../src/auth/providers/magic-link.js';
+import { ResisAuthProvider } from '../src/auth/providers/resis.js';
+import { MemoryEmailSender } from '../src/auth/email.js';
+import { MemoryRateLimiter } from '../src/security/rate-limit.js';
+import { pkceChallenge, randomToken } from '../src/security/crypto.js';
+import { createTestDb } from '../src/data/pglite.js';
+import { loadFixture } from './helpers.js';
+
+const BASE = 'https://planner.test';
+const CLAUDE_CLIENT = 'https://claude.ai/oauth/mcp-oauth-client-metadata';
+const CLAUDE_CB = 'https://claude.ai/api/mcp/auth_callback';
+const SECRET = 'test-hash-secret-0123456789-0123456789-abcdef';
+
+async function setup() {
+  const config = loadConfig({ NODE_ENV: 'test', PUBLIC_BASE_URL: BASE, HASH_SECRET: SECRET } as NodeJS.ProcessEnv);
+  const { as, admin } = await createTestDb();
+  const db = as('planner_app');
+  const email = new MemoryEmailSender();
+  const rateLimiter = new MemoryRateLimiter();
+  const clients = new ClientRegistry(db, async (url) => ({
+    client_id: url,
+    client_name: 'Claude',
+    redirect_uris: [CLAUDE_CB],
+    token_endpoint_auth_method: 'none',
+  }));
+  const providers = [
+    new MagicLinkProvider({ db, email, rateLimiter, hashSecret: SECRET, baseUrl: BASE, allowedDomains: ['mail.aub.edu'] }),
+    new ResisAuthProvider(),
+  ];
+  const auth = createAuthServer({ config, db, rateLimiter, providers, clients, hashSecret: SECRET });
+  const { terms, snapshot } = loadFixture();
+  const app = createApp({
+    config,
+    catalog: MemoryCatalog.fromSnapshot(snapshot, terms),
+    rateLimiter,
+    auth,
+    accounts: new PostgresAccountStore(db),
+  });
+  return { app, email, admin };
+}
+
+type App = Awaited<ReturnType<typeof setup>>['app'];
+
+const form = (data: Record<string, string>) => ({
+  method: 'POST',
+  headers: { 'content-type': 'application/x-www-form-urlencoded' },
+  body: new URLSearchParams(data).toString(),
+});
+
+function authorizeUrl(params: Record<string, string>) {
+  const u = new URL(`${BASE}/authorize`);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  return u.toString();
+}
+
+/** Run /authorize -> e-mail -> code -> redirect. Returns the authorization code. */
+async function signIn(app: App, email: MemoryEmailSender, opts: { clientId?: string; redirectUri?: string; via?: 'code' | 'link' } = {}) {
+  const verifier = randomToken(32);
+  const clientId = opts.clientId ?? CLAUDE_CLIENT;
+  const redirectUri = opts.redirectUri ?? CLAUDE_CB;
+  const res = await app.fetch(
+    new Request(
+      authorizeUrl({
+        response_type: 'code',
+        client_id: clientId,
+        redirect_uri: redirectUri,
+        code_challenge: pkceChallenge(verifier),
+        code_challenge_method: 'S256',
+        scope: 'schedules',
+        state: 'st8',
+        resource: `${BASE}/mcp`,
+      }),
+    ),
+  );
+  expect(res.status).toBe(200);
+  const page = await res.text();
+  const ar = /name="ar" value="([^"]+)"/.exec(page)![1]!;
+  const cookie = res.headers.get('set-cookie')!.split(';')[0]!;
+  const start = await app.fetch(new Request(`${BASE}/auth/magic-link/start`, { ...form({ ar, email: 'Student@Mail.AUB.edu' }), headers: { ...form({}).headers, cookie } }));
+  expect(start.status).toBe(200);
+  const msg = email.sent.at(-1)!;
+  const otp = /code is (\d{6})/.exec(msg.text)![1]!;
+  const link = /(https:\/\/\S+verify\?t=\S+)/.exec(msg.text)![1]!;
+  let done: Response;
+  if (opts.via === 'link') {
+    const t = new URL(link).searchParams.get('t')!;
+    // A mail scanner pre-fetching the link only gets a confirmation page.
+    const scan = await app.fetch(new Request(link));
+    expect(scan.status).toBe(200);
+    expect(await scan.text()).toContain('method="post"');
+    done = await app.fetch(new Request(`${BASE}/auth/magic-link/verify`, { ...form({ t }), headers: { ...form({}).headers, cookie } }));
+  } else {
+    done = await app.fetch(new Request(`${BASE}/auth/magic-link/code`, { ...form({ ar, code: otp }), headers: { ...form({}).headers, cookie } }));
+  }
+  expect(done.status).toBe(302);
+  const loc = new URL(done.headers.get('location')!);
+  return { loc, verifier, ar, cookie, otp, link, page, clientId, redirectUri };
+}
+
+async function exchange(app: App, params: Record<string, string>) {
+  const res = await app.fetch(new Request(`${BASE}/token`, form(params)));
+  return { status: res.status, body: (await res.json()) as Record<string, any>, headers: res.headers };
+}
+
+async function mcpCall(app: App, token: string | null, name: string, args: Record<string, unknown> = {}) {
+  const res = await app.fetch(
+    new Request(`${BASE}/mcp`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+        'user-agent': 'Claude-User',
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
+    }),
+  );
+  const text = await res.text();
+  const json = text.startsWith('{') ? JSON.parse(text) : JSON.parse(/data: (.*)/.exec(text)![1]!);
+  return { status: res.status, result: json.result, headers: res.headers };
+}
+
+describe('OAuth discovery', () => {
+  it('publishes protected-resource and authorization-server metadata', async () => {
+    const { app } = await setup();
+    const pr = await (await app.fetch(new Request(`${BASE}/.well-known/oauth-protected-resource/mcp`))).json();
+    expect(pr).toMatchObject({ resource: `${BASE}/mcp`, authorization_servers: [BASE], scopes_supported: ['schedules'] });
+    const as = await (await app.fetch(new Request(`${BASE}/.well-known/oauth-authorization-server`))).json();
+    expect(as).toMatchObject({
+      issuer: BASE,
+      code_challenge_methods_supported: ['S256'],
+      token_endpoint_auth_methods_supported: ['none'],
+      client_id_metadata_document_supported: true,
+      authorization_response_iss_parameter_supported: true,
+    });
+  });
+});
+
+describe('magic-link sign-in and tokens', () => {
+  it('completes the full flow and lets the user save and list schedules', async () => {
+    const { app, email, admin } = await setup();
+    const anon = await mcpCall(app, null, 'get_saved_schedules');
+    expect(anon.status).toBe(401);
+
+    const s = await signIn(app, email);
+    expect(s.page).toContain('claude.ai'); // consent names the CIMD host
+    expect(s.loc.origin + s.loc.pathname).toBe(CLAUDE_CB);
+    expect(s.loc.searchParams.get('state')).toBe('st8');
+    expect(s.loc.searchParams.get('iss')).toBe(BASE);
+
+    const tok = await exchange(app, { grant_type: 'authorization_code', code: s.loc.searchParams.get('code')!, code_verifier: s.verifier, redirect_uri: CLAUDE_CB, client_id: CLAUDE_CLIENT, resource: `${BASE}/mcp` });
+    expect(tok.status).toBe(200);
+    expect(tok.headers.get('cache-control')).toBe('no-store');
+    expect(tok.body).toMatchObject({ token_type: 'Bearer', expires_in: 3600, scope: 'schedules' });
+
+    const saved = await mcpCall(app, tok.body.access_token, 'save_schedule', { term: '202710', name: 'Plan A', crns: ['11341', '12175', '12153'] });
+    expect(saved.status).toBe(200);
+    expect(saved.result.structuredContent.saved.name).toBe('Plan A');
+    const list = await mcpCall(app, tok.body.access_token, 'get_saved_schedules');
+    expect(list.result.structuredContent.schedules.map((x: any) => x.name)).toEqual(['Plan A']);
+
+    // Nothing sensitive is stored in plaintext.
+    const dump = JSON.stringify(await admin.query(`select * from planner.users`)) + JSON.stringify(await admin.query(`select * from planner.magic_links`)) + JSON.stringify(await admin.query(`select * from planner.access_tokens`));
+    expect(dump).not.toMatch(/student@/i);
+    expect(dump).not.toContain(tok.body.access_token);
+  });
+
+  it('works through the e-mailed link, and a scanner GET does not sign anyone in', async () => {
+    const { app, email } = await setup();
+    const s = await signIn(app, email, { via: 'link' });
+    expect(s.loc.searchParams.get('code')).toBeTruthy();
+  });
+
+  it('refuses the link or code in a different browser (no binding cookie)', async () => {
+    const { app, email } = await setup();
+    const verifier = randomToken(32);
+    const res = await app.fetch(new Request(authorizeUrl({ response_type: 'code', client_id: CLAUDE_CLIENT, redirect_uri: CLAUDE_CB, code_challenge: pkceChallenge(verifier), code_challenge_method: 'S256' })));
+    const ar = /name="ar" value="([^"]+)"/.exec(await res.text())![1]!;
+    const cookie = res.headers.get('set-cookie')!.split(';')[0]!;
+    await app.fetch(new Request(`${BASE}/auth/magic-link/start`, { ...form({ ar, email: 'student@mail.aub.edu' }), headers: { ...form({}).headers, cookie } }));
+    const t = new URL(/(https:\/\/\S+verify\?t=\S+)/.exec(email.sent.at(-1)!.text)![1]!).searchParams.get('t')!;
+    const otp = /code is (\d{6})/.exec(email.sent.at(-1)!.text)![1]!;
+    expect((await app.fetch(new Request(`${BASE}/auth/magic-link/verify`, form({ t })))).status).toBe(400);
+    expect((await app.fetch(new Request(`${BASE}/auth/magic-link/code`, form({ ar, code: otp })))).status).toBe(400);
+  });
+
+  it('only accepts allowlisted university domains', async () => {
+    const { app, email } = await setup();
+    const res = await app.fetch(new Request(authorizeUrl({ response_type: 'code', client_id: CLAUDE_CLIENT, redirect_uri: CLAUDE_CB, code_challenge: pkceChallenge(randomToken()), code_challenge_method: 'S256' })));
+    const ar = /name="ar" value="([^"]+)"/.exec(await res.text())![1]!;
+    const cookie = res.headers.get('set-cookie')!.split(';')[0]!;
+    const r = await app.fetch(new Request(`${BASE}/auth/magic-link/start`, { ...form({ ar, email: 'someone@gmail.com' }), headers: { ...form({}).headers, cookie } }));
+    expect(r.status).toBe(400);
+    expect(email.sent).toHaveLength(0);
+  });
+
+  it('locks out a sign-in after too many wrong codes', async () => {
+    const { app, email } = await setup();
+    const res = await app.fetch(new Request(authorizeUrl({ response_type: 'code', client_id: CLAUDE_CLIENT, redirect_uri: CLAUDE_CB, code_challenge: pkceChallenge(randomToken()), code_challenge_method: 'S256' })));
+    const ar = /name="ar" value="([^"]+)"/.exec(await res.text())![1]!;
+    const cookie = res.headers.get('set-cookie')!.split(';')[0]!;
+    const headers = { ...form({}).headers, cookie };
+    await app.fetch(new Request(`${BASE}/auth/magic-link/start`, { ...form({ ar, email: 'student@mail.aub.edu' }), headers }));
+    const otp = /code is (\d{6})/.exec(email.sent.at(-1)!.text)![1]!;
+    const wrong = otp === '000000' ? '111111' : '000000';
+    for (let i = 0; i < 5; i++) await app.fetch(new Request(`${BASE}/auth/magic-link/code`, { ...form({ ar, code: wrong }), headers }));
+    const r = await app.fetch(new Request(`${BASE}/auth/magic-link/code`, { ...form({ ar, code: otp }), headers }));
+    expect(r.status).toBe(400);
+  });
+
+  it('rejects bad PKCE, replayed codes (revoking issued tokens), and wrong resources', async () => {
+    const { app, email } = await setup();
+    const s = await signIn(app, email);
+    const code = s.loc.searchParams.get('code')!;
+    const bad = await exchange(app, { grant_type: 'authorization_code', code, code_verifier: randomToken(32), redirect_uri: CLAUDE_CB, client_id: CLAUDE_CLIENT });
+    expect(bad.body.error).toBe('invalid_grant');
+
+    const s2 = await signIn(app, email);
+    const code2 = s2.loc.searchParams.get('code')!;
+    const ok = await exchange(app, { grant_type: 'authorization_code', code: code2, code_verifier: s2.verifier, redirect_uri: CLAUDE_CB, client_id: CLAUDE_CLIENT });
+    expect(ok.status).toBe(200);
+    const replay = await exchange(app, { grant_type: 'authorization_code', code: code2, code_verifier: s2.verifier, redirect_uri: CLAUDE_CB, client_id: CLAUDE_CLIENT });
+    expect(replay.body.error).toBe('invalid_grant');
+    expect((await mcpCall(app, ok.body.access_token, 'get_saved_schedules')).status).toBe(401);
+
+    const wrongResource = await app.fetch(
+      new Request(authorizeUrl({ response_type: 'code', client_id: CLAUDE_CLIENT, redirect_uri: CLAUDE_CB, code_challenge: pkceChallenge(randomToken()), code_challenge_method: 'S256', resource: 'https://other.example/mcp' })),
+    );
+    expect(wrongResource.status).toBe(302);
+    expect(new URL(wrongResource.headers.get('location')!).searchParams.get('error')).toBe('invalid_target');
+
+    const noPkce = await app.fetch(new Request(authorizeUrl({ response_type: 'code', client_id: CLAUDE_CLIENT, redirect_uri: CLAUDE_CB })));
+    expect(new URL(noPkce.headers.get('location')!).searchParams.get('error')).toBe('invalid_request');
+
+    const evilRedirect = await app.fetch(new Request(authorizeUrl({ response_type: 'code', client_id: CLAUDE_CLIENT, redirect_uri: 'https://evil.example/cb', code_challenge: pkceChallenge(randomToken()), code_challenge_method: 'S256' })));
+    expect(evilRedirect.status).toBe(400); // never redirect to an unregistered URI
+  });
+
+  it('rotates refresh tokens and revokes the grant when an old one is reused', async () => {
+    const { app, email } = await setup();
+    const s = await signIn(app, email);
+    const t1 = await exchange(app, { grant_type: 'authorization_code', code: s.loc.searchParams.get('code')!, code_verifier: s.verifier, redirect_uri: CLAUDE_CB, client_id: CLAUDE_CLIENT });
+    const t2 = await exchange(app, { grant_type: 'refresh_token', refresh_token: t1.body.refresh_token, client_id: CLAUDE_CLIENT });
+    expect(t2.status).toBe(200);
+    expect(t2.body.refresh_token).not.toBe(t1.body.refresh_token);
+    expect((await mcpCall(app, t2.body.access_token, 'get_saved_schedules')).status).toBe(200);
+    const reuse = await exchange(app, { grant_type: 'refresh_token', refresh_token: t1.body.refresh_token, client_id: CLAUDE_CLIENT });
+    expect(reuse.body.error).toBe('invalid_grant');
+    expect((await mcpCall(app, t2.body.access_token, 'get_saved_schedules')).status).toBe(401);
+  });
+
+  it('supports Dynamic Client Registration with loopback redirects on any port', async () => {
+    const { app, email } = await setup();
+    const reg = await app.fetch(
+      new Request(`${BASE}/register`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_name: 'Inspector', redirect_uris: ['http://localhost/callback'], token_endpoint_auth_method: 'client_secret_basic' }) }),
+    );
+    expect(reg.status).toBe(201);
+    const client = (await reg.json()) as Record<string, any>;
+    expect(client.token_endpoint_auth_method).toBe('none');
+    const s = await signIn(app, email, { clientId: client.client_id, redirectUri: 'http://localhost:6274/callback' });
+    expect(s.loc.origin).toBe('http://localhost:6274');
+    const bad = await app.fetch(new Request(`${BASE}/register`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ redirect_uris: ['http://evil.example/cb'] }) }));
+    expect(bad.status).toBe(400);
+  });
+
+  it('deletes all of a user\'s data and invalidates their sessions', async () => {
+    const { app, email, admin } = await setup();
+    const s = await signIn(app, email);
+    const t = await exchange(app, { grant_type: 'authorization_code', code: s.loc.searchParams.get('code')!, code_verifier: s.verifier, redirect_uri: CLAUDE_CB, client_id: CLAUDE_CLIENT });
+    await mcpCall(app, t.body.access_token, 'save_schedule', { term: '202710', name: 'X', crns: ['11341'] });
+    const del = await mcpCall(app, t.body.access_token, 'delete_my_data', { confirm: true });
+    expect(del.result.structuredContent).toMatchObject({ deleted: true, savedSchedulesDeleted: 1 });
+    for (const table of ['users', 'saved_schedules', 'access_tokens', 'refresh_tokens', 'auth_codes', 'magic_links'])
+      expect(await admin.query(`select 1 from planner.${table}`)).toEqual([]);
+    expect((await mcpCall(app, t.body.access_token, 'get_saved_schedules')).status).toBe(401);
+    expect((await exchange(app, { grant_type: 'refresh_token', refresh_token: t.body.refresh_token, client_id: CLAUDE_CLIENT })).body.error).toBe('invalid_grant');
+  });
+
+  it('keeps the Resis provider disabled', async () => {
+    const { app } = await setup();
+    expect((await app.fetch(new Request(`${BASE}/auth/resis/start`))).status).toBe(501);
+  });
+});
+
+describe('client validation helpers', () => {
+  it('validates redirect URIs and loopback port matching', () => {
+    expect(validRedirectUri('https://claude.ai/api/mcp/auth_callback')).toBe(true);
+    expect(validRedirectUri('http://127.0.0.1/cb')).toBe(true);
+    expect(validRedirectUri('http://example.com/cb')).toBe(false);
+    expect(validRedirectUri('https://x.example/cb#frag')).toBe(false);
+    expect(redirectUriMatches('http://127.0.0.1:5555/cb', ['http://127.0.0.1/cb'])).toBe(true);
+    expect(redirectUriMatches('https://claude.ai:444/api/mcp/auth_callback', [CLAUDE_CB])).toBe(false);
+    expect(redirectUriMatches('http://127.0.0.1:5555/other', ['http://127.0.0.1/cb'])).toBe(false);
+  });
+  it('recognises CIMD client ids', () => {
+    expect(isCimdClientId(CLAUDE_CLIENT)).toBe(true);
+    expect(isCimdClientId('https://claude.ai')).toBe(false);
+    expect(isCimdClientId('dcr_abc')).toBe(false);
+  });
+});

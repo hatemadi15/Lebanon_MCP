@@ -1,0 +1,287 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/transitional.dtd">
+<HTML lang="en">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Pragma" name="Cache-Control" content="no-cache">
+<meta http-equiv="Cache-Control" name="Cache-Control" content="no-cache">
+<LINK REL="stylesheet" HREF="/css/web_defaultapp.css" TYPE="text/css">
+<LINK REL="stylesheet" HREF="/css/web_defaultprint.css" TYPE="text/css" media="print">
+<link rel="stylesheet" type="text/css" href="/css/app-overrides.css">
+<link rel="stylesheet" type="text/css" href="/css/common-platform.css">
+<link rel="stylesheet" type="text/css" href="/css/common-controls.css">
+<LINK REL="stylesheet" type="text/css" href="/css/jquery/jquery.autocomplete.css">
+<LINK REL="stylesheet" type="text/css" href="/css/cascade.css">
+<!--[if IE 6]><link href="/css/ie6.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if IE 7]><link href="/css/ie7.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if IE 8]><link href="/css/ie8.css" rel="stylesheet" type="text/css"><![endif]-->
+<LINK REL="stylesheet" type="text/css" href="/css/cascade-print.css" media="print">
+<script type="text/javascript" src="/js/jquery-1.6.1.min.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.includeMany-1.2.0.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.history.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery-ui-personalized-1.5.3.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.colorpicker.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.autocomplete.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.form.js"></script>
+<script type="text/javascript" src="/js/jquery/json2xml.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.jsonp-2.1.3.min.js"></script>
+<script type="text/javascript" src="/js/serviceProperties.js"></script>
+<script type="text/javascript" src="/js/common-controls-min.js"></script>
+<script type="text/javascript" src="/js/common-integrate-min.js"></script>
+<script type="text/javascript" src="/js/common-navigation-min.js"></script>
+<script type="text/javascript" src="/js/common-platform-min.js"></script>
+<script type="text/javascript" src="/js/cascade-utils-min.js"></script>
+<script type="text/javascript" src="/js/cascade-controls-min.js"></script>
+<script type="text/javascript" src="/js/udcxml-service-min.js"></script>
+<script type="text/javascript" src="/js/cascade-parser-min.js"></script>
+<script type="text/javascript" src="/js/cascade-ext-min.js"></script>
+<title>Dynamic Schedule</title>
+<meta http-equiv="Content-Script-Type" name="Default_Script_Language" content="text/javascript">
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+window.onunload = function() {submitcount=0;}
+var submitcount=0;
+function checkSubmit() {
+if (submitcount == 0)
+   {
+   submitcount++;
+   return true;
+   }
+else
+   {
+alert("Your changes have already been submitted.");
+   return false;
+   }
+}
+//  End script hiding -->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+//  Function to open a window
+function windowOpen(window_url) {
+   helpWin = window.open(window_url,'','toolbar=yes,status=no,scrollbars=yes,menubar=yes,resizable=yes,directories=no,location=no,width=350,height=400');
+   if (document.images) { 
+       if (helpWin) helpWin.focus()
+   }
+}
+//  End script hiding -->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+var level_depth = "0";
+var userDetails = "";
+var wcMessage = "";
+var locale_val = "AMERICAN_AMERICA";
+var locale_lang = "en_US";
+var help_width= "450";
+var help_height = "500";
+//  End script hiding -->
+</SCRIPT>
+</head>
+<body>
+<div class="headerwrapperdiv">
+<div class="pageheaderdiv1">
+<a href="#main_content" onMouseover="window.status='Go to Main Content'; return true" onMouseout="window.status=''; return true" OnFocus="window.status='Go to Main Content'; return true" onBlur="window.status=''; return true" class="skiplinks">Go to Main Content</a>
+<h1>AUB - TRNG - 08-03-2004</h1></DIV><div class="headerlinksdiv">
+</DIV>
+<table  CLASS="plaintable" SUMMARY="This table displays Menu Items and Banner Search textbox." WIDTH="100%">
+<tr>
+<TD CLASS="pldefault">
+<div class="headerlinksdiv2">
+&nbsp;
+</div>
+</TD>
+<TD CLASS="pldefault"><p class="rightaligntext" /p>
+<SPAN class="pageheaderlinks">
+<a href="/wtlhelp/twbhhelp.htm" accesskey="H" onClick="popup = window.open('/wtlhelp/twbhhelp.htm', 'PopupPage','height=500,width=450,scrollbars=yes,resizable=yes'); return false" target="_blank" onMouseOver="window.status='';  return true" onMouseOut="window.status=''; return true"onFocus="window.status='';  return true" onBlur="window.status=''; return true"  class="submenulinktext2">HELP</a>
+|
+<a href="twbkwbis.P_Logout" accesskey="3" class="submenulinktext2">EXIT</a>
+</span>
+</TD>
+</tr>
+</table>
+</DIV>
+<div class="pagetitlediv">
+<table  CLASS="plaintable" SUMMARY="This table displays title and static header displays." WIDTH="100%">
+<tr>
+<TD CLASS="pldefault">
+<h2>Dynamic Schedule</h2>
+</TD>
+<TD CLASS="pldefault">
+&nbsp;
+</TD>
+<TD CLASS="pldefault"><p class="rightaligntext" /p>
+<div class="staticheaders">
+</div>
+</TD>
+</tr>
+<tr>
+<TD class="bg3" width="100%" colSpan=3><img src="/wtlgifs/web_transparent.gif" alt="Transparent Image" CLASS="headerImg" TITLE="Transparent Image"  NAME="web_transparent" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=3 WIDTH=10 /></TD>
+</tr>
+</table>
+<a name="main_content"></a>
+</DIV>
+<div class="pagebodydiv">
+<!--  ** END OF twbkwbis.P_OpenDoc **  -->
+
+<form action="/pls/weba/bwckgens.p_proc_term_date" method="post" onSubmit="return checkSubmit()">
+<input type="hidden" name="p_calling_proc" value="bwckschd.p_disp_dyn_sched" />
+<table  CLASS="dataentrytable" summary="This layout table is used for term selection." width="100%"><caption class="captiontext">Search by Term: </caption>
+<tr>
+<TD CLASS="dedefault"><LABEL for=term_input_id><SPAN class="fieldlabeltextinvisible">Term</SPAN></LABEL>
+<select name="p_term" size="1"  BYPASS_ESC=>"Y" ID="term_input_id">
+<OPTION VALUE="">None</OPTION>
+<OPTION VALUE="202795">Clubs 2026-2027</OPTION>
+<OPTION VALUE="202772">Online Fall 2 2026-2027 (View only)</OPTION>
+<OPTION VALUE="202771">Online Fall 1 2026-2027 (View only)</OPTION>
+<OPTION VALUE="202720">Spring 2026-2027 (View only)</OPTION>
+<OPTION VALUE="202710">Fall 2026-2027</OPTION>
+<OPTION VALUE="202699">Executive 2026-2028 (View only)</OPTION>
+<OPTION VALUE="202695">Clubs 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202675">Online Summer 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202674">Online Spring 2 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202673">Online Spring 1 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202672">Online Fall 2 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202671">Online Fall 1 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202630">Summer 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202620">Spring 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202615">Winter Session 2026 (View only)</OPTION>
+<OPTION VALUE="202611">Med I:Aug 11,2025- Jun 26,2026 (View only)</OPTION>
+<OPTION VALUE="202610">Fall 2025-2026 (View only)</OPTION>
+<OPTION VALUE="202599">Executive 2025-2027 (View only)</OPTION>
+<OPTION VALUE="202575">Online Summer 2024-2025 (View only)</OPTION>
+<OPTION VALUE="202574">Online Spring 2 2024-2025 (View only)</OPTION>
+<OPTION VALUE="202573">Online Spring 1 2024-2025 (View only)</OPTION>
+<OPTION VALUE="202572">Online Fall 2 2024-2025 (View only)</OPTION>
+<OPTION VALUE="202571">Online Fall 1 2024-2025 (View only)</OPTION>
+<OPTION VALUE="202530">Summer 2024-2025 (View only)</OPTION>
+<OPTION VALUE="202520">Spring 2024-2025 (View only)</OPTION>
+<OPTION VALUE="202515">Winter Session 2025 (View only)</OPTION>
+<OPTION VALUE="202510">Fall 2024-2025 (View only)</OPTION>
+<OPTION VALUE="202499">Executive 2024-2026 (View only)</OPTION>
+<OPTION VALUE="202475">Online Summer 2023-2024 (View only)</OPTION>
+<OPTION VALUE="202474">Online Spring 2 2023-2024 (View only)</OPTION>
+<OPTION VALUE="202473">Online Spring 1 2023-2024 (View only)</OPTION>
+<OPTION VALUE="202472">Online Fall 2 2023-2024 (View only)</OPTION>
+<OPTION VALUE="202471">Online Fall 1 2023-2024 (View only)</OPTION>
+<OPTION VALUE="202450">CEC Spring Term 2023 - 2024 (View only)</OPTION>
+<OPTION VALUE="202430">Summer 2023-2024 (View only)</OPTION>
+<OPTION VALUE="202420">Spring 2023-2024 (View only)</OPTION>
+<OPTION VALUE="202415">Winter Session 2024 (View only)</OPTION>
+<OPTION VALUE="202410">Fall 2023-2024 (View only)</OPTION>
+<OPTION VALUE="202399">Executive 2023-2025 (View only)</OPTION>
+<OPTION VALUE="202392">Progreen Spring 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202391">Progreen Fall 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202375">Online Summer 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202374">Online Spring 2 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202373">Online Spring 1 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202372">Online Fall 2 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202371">Online Fall 1 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202330">Summer 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202320">Spring 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202315">Winter Session 2023 (View only)</OPTION>
+<OPTION VALUE="202310">Fall 2022-2023 (View only)</OPTION>
+<OPTION VALUE="202299">Executive 2022-2024 (View only)</OPTION>
+<OPTION VALUE="202292">Progreen Spring 2021-2022 (View only)</OPTION>
+<OPTION VALUE="202291">Progreen Fall 2021-2022 (View only)</OPTION>
+<OPTION VALUE="202260">CEC Summer Term 2021 - 2022 (View only)</OPTION>
+<OPTION VALUE="202250">CEC Spring Term 2021 - 2022 (View only)</OPTION>
+<OPTION VALUE="202240">CEC Fall Term 2021 - 2022 (View only)</OPTION>
+<OPTION VALUE="202230">Summer 2021-2022 (View only)</OPTION>
+<OPTION VALUE="202220">Spring 2021-2022 (View only)</OPTION>
+<OPTION VALUE="202210">Fall 2021-2022 (View only)</OPTION>
+<OPTION VALUE="202195">Clubs 2020-2021 (View only)</OPTION>
+<OPTION VALUE="202115">Winter Session 2021 (View only)</OPTION>
+<OPTION VALUE="202110">Fall 2020-2021 (View only)</OPTION>
+<OPTION VALUE="202095">Clubs 2019-2020 (View only)</OPTION>
+<OPTION VALUE="202093">Progreen Summer 2019-2020 (View only)</OPTION>
+<OPTION VALUE="202060">CEC Summer Term 2019 - 2020 (View only)</OPTION>
+<OPTION VALUE="202050">CEC Spring Term 2019 - 2020 (View only)</OPTION>
+<OPTION VALUE="202031">Freshman Boost Camp 2019-2020 (View only)</OPTION>
+<OPTION VALUE="202030">Summer 2019-2020 (View only)</OPTION>
+<OPTION VALUE="202020">Spring 2019-2020(*) (View only)</OPTION>
+<OPTION VALUE="202015">Winter Session 2020 (View only)</OPTION>
+<OPTION VALUE="202010">Fall 2019-2020 (View only)</OPTION>
+<OPTION VALUE="201995">Clubs 2018-2019 (View only)</OPTION>
+<OPTION VALUE="201993">Progreen Summer 2018-2019 (View only)</OPTION>
+<OPTION VALUE="201992">Progreen Spring 2018-2019 (View only)</OPTION>
+<OPTION VALUE="201960">CEC Summer Term 2018 - 2019 (View only)</OPTION>
+<OPTION VALUE="201950">CEC Spring Term 2018 - 2019 (View only)</OPTION>
+<OPTION VALUE="201930">Summer 2018-2019 (View only)</OPTION>
+<OPTION VALUE="201929">Executive 2019-2020 (View only)</OPTION>
+<OPTION VALUE="201920">Spring 2018-2019 (View only)</OPTION>
+<OPTION VALUE="201915">Winter Session 2019 (View only)</OPTION>
+<OPTION VALUE="201913">Med III:June 4, 2018-May 25,19 (View only)</OPTION>
+<OPTION VALUE="201910">Fall 2018-2019 (View only)</OPTION>
+<OPTION VALUE="201899">Executive 2018-2019 (View only)</OPTION>
+<OPTION VALUE="201895">Clubs 2017-2018 (View only)</OPTION>
+<OPTION VALUE="201893">Progreen Summer 2017-2018 (View only)</OPTION>
+<OPTION VALUE="201860">CEC Summer Term 2017 - 2018 (View only)</OPTION>
+<OPTION VALUE="201850">CEC Spring Term 2017 - 2018 (View only)</OPTION>
+<OPTION VALUE="201840">CEC Fall Term 2017 - 2018 (View only)</OPTION>
+<OPTION VALUE="201830">Summer 2017-2018 (View only)</OPTION>
+<OPTION VALUE="201829">Executive 2018 - 2019 (View only)</OPTION>
+<OPTION VALUE="201820">Spring 2017- 2018 (View only)</OPTION>
+<OPTION VALUE="201815">Winter Session 2018 (View only)</OPTION>
+<OPTION VALUE="201810">Fall 2017-2018 (View only)</OPTION>
+<OPTION VALUE="201795">Clubs 2016-2017 (View only)</OPTION>
+<OPTION VALUE="201793">Progreen Summer 2016-2017 (View only)</OPTION>
+<OPTION VALUE="201792">Progreen Spring 2016-2017 (View only)</OPTION>
+<OPTION VALUE="201760">CEC Summer Term 2016 - 2017 (View only)</OPTION>
+<OPTION VALUE="201750">CEC Spring Term 2016 - 2017 (View only)</OPTION>
+<OPTION VALUE="201740">CEC Fall Term 2016 - 2017 (View only)</OPTION>
+<OPTION VALUE="201730">Summer 2016-2017 (View only)</OPTION>
+<OPTION VALUE="201720">Spring 2016-2017 (View only)</OPTION>
+<OPTION VALUE="201714">Med IV: Jun.6,16 -May 30,2017 (View only)</OPTION>
+<OPTION VALUE="201713">Med III: Jun.6, 16-May 30,2017 (View only)</OPTION>
+<OPTION VALUE="201712">Med II:Aug.12,16- Apr.28,2017 (View only)</OPTION>
+<OPTION VALUE="201711">Med I:Aug.16,2016- Jul.3,2017 (View only)</OPTION>
+<OPTION VALUE="201710">Fall 2016-2017 (View only)</OPTION>
+<OPTION VALUE="201660">CEC Summer Term 2015 -2016 (View only)</OPTION>
+<OPTION VALUE="201650">CEC Spring Term 2015 - 2016 (View only)</OPTION>
+<OPTION VALUE="201640">CEC Fall Term 2015 - 2016 (View only)</OPTION>
+<OPTION VALUE="201630">Summer 2015-2016 (View only)</OPTION>
+<OPTION VALUE="201620">Spring 2015-2016 (View only)</OPTION>
+<OPTION VALUE="201610">Fall 2015-2016 (View only)</OPTION>
+<OPTION VALUE="201599">Executive 2015 - 2017 (View only)</OPTION>
+<OPTION VALUE="200930">Summer 2008-2009 (View only)</OPTION>
+<OPTION VALUE="200910">Fall 2008-2009 (View only)</OPTION>
+<OPTION VALUE="200810">Fall 2007-2008 (View only)</OPTION>
+<OPTION VALUE="200530">Summer 2004 - 2005 (View only)</OPTION>
+<OPTION VALUE="200210">Fall 2001 - 2002 (View only)</OPTION>
+</select>
+</TD>
+</tr>
+</table>
+<br />
+<br />
+<input type="submit" value="Submit" />
+<input type="reset" VALUE="Reset" />
+</form>
+
+<!--  ** START OF twbkwbis.P_CloseDoc **  -->
+<table  CLASS="plaintable" SUMMARY="This is table displays line separator at end of the page." WIDTH="100%" cellSpacing=0 cellPadding=0 border=0><tr><TD class="bgtabon" width="100%" colSpan=2><img src="/wtlgifs/web_transparent.gif" alt="Transparent Image" CLASS="headerImg" TITLE="Transparent Image"  NAME="web_transparent" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=3 WIDTH=10 /></TD></tr></table>
+<a href="#top" onMouseover="window.status='Skip to top of page'; return true" onMouseout="window.status=''; return true" OnFocus="window.status='Skip to top of page'; return true" onBlur="window.status=''; return true" class="skiplinks">Skip to top of page</a>
+</DIV>
+<div class="footerafterdiv">
+
+</DIV>
+<div class="globalafterdiv">
+
+</DIV>
+<div class="globalfooterdiv">
+
+</DIV>
+<div class="pagefooterdiv">
+<SPAN class="releasetext">Release: 8.7.2.6</SPAN>
+</DIV>
+<div class="poweredbydiv">
+</DIV>
+<DIV class="div1"></DIV>
+<DIV class="div2"></DIV>
+<DIV class="div3"></DIV>
+<DIV class="div4"></DIV>
+<DIV class="div5"></DIV>
+<DIV class="div6"></DIV>
+<div class="banner_copyright"> <br><h5>© 2026 Ellucian Company L.P. and its affiliates.<br></h5></div>
+</body>
+</html>

@@ -1,0 +1,5419 @@
+{
+ "terms": [
+  {
+   "code": "202720",
+   "name": "Spring 2026-2027",
+   "viewOnly": null
+  },
+  {
+   "code": "202710",
+   "name": "Fall 2026-2027",
+   "viewOnly": null
+  },
+  {
+   "code": "202630",
+   "name": "Summer 2025-2026",
+   "viewOnly": null
+  },
+  {
+   "code": "202620",
+   "name": "Spring 2025-2026",
+   "viewOnly": null
+  },
+  {
+   "code": "202610",
+   "name": "Fall 2025-2026",
+   "viewOnly": null
+  },
+  {
+   "code": "202530",
+   "name": "Summer 2024-2025",
+   "viewOnly": null
+  },
+  {
+   "code": "202520",
+   "name": "Spring 2024-2025",
+   "viewOnly": null
+  },
+  {
+   "code": "202510",
+   "name": "Fall 2024-2025",
+   "viewOnly": null
+  },
+  {
+   "code": "202430",
+   "name": "Summer 2023-2024",
+   "viewOnly": null
+  },
+  {
+   "code": "202420",
+   "name": "Spring 2023-2024",
+   "viewOnly": null
+  }
+ ],
+ "snapshot": {
+  "institution": "AUB",
+  "source": "Resis (resis.org), parsed from the AUB Banner class schedule (fixture snapshot)",
+  "sourceUrl": "https://resis.org",
+  "term": {
+   "code": "202720",
+   "name": "Spring 2026-2027",
+   "viewOnly": null
+  },
+  "fetchedAt": "2026-11-06T18:15:25Z",
+  "courses": [
+   {
+    "key": "BIOL 200",
+    "subject": "BIOL",
+    "number": "200",
+    "title": "Diversity of Life",
+    "credits": 4,
+    "attributes": [
+     "Natural Sciences",
+     "Understanding the World"
+    ]
+   },
+   {
+    "key": "CHEM 101L",
+    "subject": "CHEM",
+    "number": "101L",
+    "title": "General Chemistry Laboratory I",
+    "credits": 1,
+    "attributes": [
+     "Natural Sc. Freshman Course"
+    ]
+   },
+   {
+    "key": "CMPS 208",
+    "subject": "CMPS",
+    "number": "208",
+    "title": "Computing for Business",
+    "credits": 3,
+    "attributes": []
+   },
+   {
+    "key": "CMPS 214",
+    "subject": "CMPS",
+    "number": "214",
+    "title": "Design &Analysis of Algorithms",
+    "credits": 3,
+    "attributes": []
+   },
+   {
+    "key": "ECON 212",
+    "subject": "ECON",
+    "number": "212",
+    "title": "Element. Macroeconomic Theory",
+    "credits": 3,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ]
+   },
+   {
+    "key": "EECE 230",
+    "subject": "EECE",
+    "number": "230",
+    "title": "Intro to Computation& Program.",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ]
+   },
+   {
+    "key": "ENGL 206",
+    "subject": "ENGL",
+    "number": "206",
+    "title": "Technical English",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ]
+   },
+   {
+    "key": "MATH 201",
+    "subject": "MATH",
+    "number": "201",
+    "title": "Calculus & Analytical Geom.III",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ]
+   },
+   {
+    "key": "MECH 421",
+    "subject": "MECH",
+    "number": "421",
+    "title": "Manufacturing Processes I",
+    "credits": 3,
+    "attributes": []
+   },
+   {
+    "key": "PHYS 211",
+    "subject": "PHYS",
+    "number": "211",
+    "title": "Electricity & Magnetism",
+    "credits": 3,
+    "attributes": [
+     "Natural Sciences",
+     "Understanding the World"
+    ]
+   }
+  ],
+  "sections": [
+   {
+    "id": "202720:20248",
+    "termCode": "202720",
+    "crn": "20248",
+    "subject": "BIOL",
+    "courseNumber": "200",
+    "courseKey": "BIOL 200",
+    "section": "B1",
+    "title": "Diversity of Life",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Natural Sciences",
+     "Understanding the World"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 660,
+      "end": 830,
+      "location": "Biology Building 108",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Mohammad Al-Zein"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mohammad Al-Zein"
+    ],
+    "seats": {
+     "capacity": 10,
+     "enrolled": 0,
+     "remaining": 10,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Biology",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20249",
+    "termCode": "202720",
+    "crn": "20249",
+    "subject": "BIOL",
+    "courseNumber": "200",
+    "courseKey": "BIOL 200",
+    "section": "B2",
+    "title": "Diversity of Life",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Natural Sciences",
+     "Understanding the World"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 1010,
+      "location": "Biology Building 108",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Mohammad Al-Zein"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mohammad Al-Zein"
+    ],
+    "seats": {
+     "capacity": 10,
+     "enrolled": 0,
+     "remaining": 10,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Biology",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20250",
+    "termCode": "202720",
+    "crn": "20250",
+    "subject": "BIOL",
+    "courseNumber": "200",
+    "courseKey": "BIOL 200",
+    "section": "L1",
+    "title": "Diversity of Life",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Natural Sciences",
+     "Understanding the World"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Biology Building 004",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Hind Dunya Rizkallah"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hind Dunya Rizkallah"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 0,
+     "remaining": 20,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Biology",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20550",
+    "termCode": "202720",
+    "crn": "20550",
+    "subject": "CHEM",
+    "courseNumber": "101L",
+    "courseKey": "CHEM 101L",
+    "section": "B1",
+    "title": "General Chemistry Laboratory I",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Natural Sc. Freshman Course"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 810,
+      "end": 989,
+      "location": "Elemer &Mamdouha Bobst Chem.Bg 107",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 10,
+     "enrolled": 0,
+     "remaining": 10,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Classifications: Freshman",
+     "Prerequisites: CHEM 101"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20551",
+    "termCode": "202720",
+    "crn": "20551",
+    "subject": "CHEM",
+    "courseNumber": "101L",
+    "courseKey": "CHEM 101L",
+    "section": "B2",
+    "title": "General Chemistry Laboratory I",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Natural Sc. Freshman Course"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 780,
+      "end": 959,
+      "location": "Elemer &Mamdouha Bobst Chem.Bg 205",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 10,
+     "enrolled": 0,
+     "remaining": 10,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Classifications: Freshman",
+     "Prerequisites: CHEM 101"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20552",
+    "termCode": "202720",
+    "crn": "20552",
+    "subject": "CHEM",
+    "courseNumber": "101L",
+    "courseKey": "CHEM 101L",
+    "section": "BL1",
+    "title": "General Chemistry Laboratory I",
+    "scheduleType": "Lab Lecture",
+    "credits": 1,
+    "attributes": [
+     "Natural Sc. Freshman Course"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Elemer &Mamdouha Bobst Chem.Bg 101",
+      "scheduleType": "Lab Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Hana Deeb"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hana Deeb"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 0,
+     "remaining": 20,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Classifications: Freshman",
+     "Prerequisites: CHEM 101"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20847",
+    "termCode": "202720",
+    "crn": "20847",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B1",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 600,
+      "end": 719,
+      "location": "Bliss Hall 134",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20851",
+    "termCode": "202720",
+    "crn": "20851",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B2",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 600,
+      "end": 719,
+      "location": "Bliss Hall 133",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20852",
+    "termCode": "202720",
+    "crn": "20852",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B3",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 720,
+      "end": 839,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20853",
+    "termCode": "202720",
+    "crn": "20853",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B4",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 480,
+      "end": 599,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20854",
+    "termCode": "202720",
+    "crn": "20854",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B5",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 480,
+      "end": 599,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20855",
+    "termCode": "202720",
+    "crn": "20855",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B6",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 600,
+      "end": 719,
+      "location": "Bliss Hall 111",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20856",
+    "termCode": "202720",
+    "crn": "20856",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B7",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 600,
+      "end": 719,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20857",
+    "termCode": "202720",
+    "crn": "20857",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B8",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 720,
+      "end": 839,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20858",
+    "termCode": "202720",
+    "crn": "20858",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B9",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 720,
+      "end": 839,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20848",
+    "termCode": "202720",
+    "crn": "20848",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B10",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 600,
+      "end": 719,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20849",
+    "termCode": "202720",
+    "crn": "20849",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B11",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 600,
+      "end": 719,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20850",
+    "termCode": "202720",
+    "crn": "20850",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "B12",
+    "title": "Computing for Business",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 600,
+      "end": 719,
+      "location": "Bliss Hall M011",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 12,
+     "enrolled": 0,
+     "remaining": 12,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20859",
+    "termCode": "202720",
+    "crn": "20859",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "L1",
+    "title": "Computing for Business",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Nicely Hall 102",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 36,
+     "enrolled": 0,
+     "remaining": 36,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20860",
+    "termCode": "202720",
+    "crn": "20860",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "L2",
+    "title": "Computing for Business",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Nicely Hall 103",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 36,
+     "enrolled": 0,
+     "remaining": 36,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20861",
+    "termCode": "202720",
+    "crn": "20861",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "L3",
+    "title": "Computing for Business",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Nicely Hall 102",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 36,
+     "enrolled": 0,
+     "remaining": 36,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20862",
+    "termCode": "202720",
+    "crn": "20862",
+    "subject": "CMPS",
+    "courseNumber": "208",
+    "courseKey": "CMPS 208",
+    "section": "L4",
+    "title": "Computing for Business",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 102",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 36,
+     "enrolled": 0,
+     "remaining": 36,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Majors: Computer Science",
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20873",
+    "termCode": "202720",
+    "crn": "20873",
+    "subject": "CMPS",
+    "courseNumber": "214",
+    "courseKey": "CMPS 214",
+    "section": "E1",
+    "title": "Design &Analysis of Algorithms",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Bliss Hall 205",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 0,
+     "remaining": 40,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: ( CMPS 211 or MATH 211 ) and ( CMPS 202 or CMPS 212 or EECE 330 )"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:20875",
+    "termCode": "202720",
+    "crn": "20875",
+    "subject": "CMPS",
+    "courseNumber": "214",
+    "courseKey": "CMPS 214",
+    "section": "L1",
+    "title": "Design &Analysis of Algorithms",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Nicely Hall 320",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 0,
+     "remaining": 40,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: ( CMPS 211 or MATH 211 ) and ( CMPS 202 or CMPS 212 or EECE 330 )"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21067",
+    "termCode": "202720",
+    "crn": "21067",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E1",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 412",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21077",
+    "termCode": "202720",
+    "crn": "21077",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E2",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 1020,
+      "end": 1070,
+      "location": "Nicely Hall 412",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21078",
+    "termCode": "202720",
+    "crn": "21078",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E3",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Physics Building 329",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21079",
+    "termCode": "202720",
+    "crn": "21079",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E4",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 1020,
+      "end": 1070,
+      "location": "Nicely Hall 318",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21080",
+    "termCode": "202720",
+    "crn": "21080",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E5",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Nicely Hall 410",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21081",
+    "termCode": "202720",
+    "crn": "21081",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E6",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 416",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21082",
+    "termCode": "202720",
+    "crn": "21082",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E7",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Nicely Hall 412",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21083",
+    "termCode": "202720",
+    "crn": "21083",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E8",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 416",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21084",
+    "termCode": "202720",
+    "crn": "21084",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E9",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Physics Building 215",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21068",
+    "termCode": "202720",
+    "crn": "21068",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E10",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 101",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21069",
+    "termCode": "202720",
+    "crn": "21069",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E11",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicely Hall 214",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21070",
+    "termCode": "202720",
+    "crn": "21070",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E12",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Nicely Hall 214",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21071",
+    "termCode": "202720",
+    "crn": "21071",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E13",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 570,
+      "end": 620,
+      "location": "Nicely Hall 211",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21072",
+    "termCode": "202720",
+    "crn": "21072",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E14",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 1020,
+      "end": 1070,
+      "location": "Nicely Hall 321",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21073",
+    "termCode": "202720",
+    "crn": "21073",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E15",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Nicely Hall 416",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21074",
+    "termCode": "202720",
+    "crn": "21074",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E16",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Nicely Hall 417",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21075",
+    "termCode": "202720",
+    "crn": "21075",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E17",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 327",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21076",
+    "termCode": "202720",
+    "crn": "21076",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "E18",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Fisk Hall 312",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 0,
+     "remaining": 25,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21085",
+    "termCode": "202720",
+    "crn": "21085",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "L1",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 620,
+      "location": "Charles Hostler Student Center AUDITORIUM",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ranim Assi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ranim Assi"
+    ],
+    "seats": {
+     "capacity": 150,
+     "enrolled": 0,
+     "remaining": 150,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21086",
+    "termCode": "202720",
+    "crn": "21086",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "L2",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Charles Hostler Student Center AUDITORIUM",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ramzi Karam"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ramzi Karam"
+    ],
+    "seats": {
+     "capacity": 150,
+     "enrolled": 0,
+     "remaining": 150,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21087",
+    "termCode": "202720",
+    "crn": "21087",
+    "subject": "ECON",
+    "courseNumber": "212",
+    "courseKey": "ECON 212",
+    "section": "L3",
+    "title": "Element. Macroeconomic Theory",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Societies and Individuals",
+     "Social Sciences I"
+    ],
+    "levels": [
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Charles Hostler Student Center AUDITORIUM",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ramzi Karam"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ramzi Karam"
+    ],
+    "seats": {
+     "capacity": 150,
+     "enrolled": 0,
+     "remaining": 150,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21275",
+    "termCode": "202720",
+    "crn": "21275",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "1",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Bechtel Engineering Building 208",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 201",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21277",
+    "termCode": "202720",
+    "crn": "21277",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "2",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Bechtel Engineering Building 208",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 203",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21278",
+    "termCode": "202720",
+    "crn": "21278",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "3",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Ray Irani Oxy Eng'g Complex 312",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rayan Al Sayed Ali",
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 201",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Rayan Al Sayed Ali",
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21279",
+    "termCode": "202720",
+    "crn": "21279",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "4",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Ray Irani Oxy Eng'g Complex 312",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rayan Al Sayed Ali",
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 217",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Rayan Al Sayed Ali",
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21280",
+    "termCode": "202720",
+    "crn": "21280",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "5",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Bechtel Engineering Building 211",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rosette Maria Bichara",
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "Ray Irani Oxy Eng'g Complex 312",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Rosette Maria Bichara",
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21281",
+    "termCode": "202720",
+    "crn": "21281",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "6",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Bechtel Engineering Building 211",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rosette Maria Bichara",
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "F"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 201",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Rosette Maria Bichara",
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21282",
+    "termCode": "202720",
+    "crn": "21282",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "7",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "Bechtel Engineering Building 209",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Saeed Raheel",
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 203",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Saeed Raheel",
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21283",
+    "termCode": "202720",
+    "crn": "21283",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "8",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "Bechtel Engineering Building 209",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Saeed Raheel",
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 203",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Saeed Raheel",
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21284",
+    "termCode": "202720",
+    "crn": "21284",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "9",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Bechtel Engineering Building 204",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Imad Moukadem",
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "F"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "CCC Science Research Blg.(SRB) 203",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Imad Moukadem",
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21276",
+    "termCode": "202720",
+    "crn": "21276",
+    "subject": "EECE",
+    "courseNumber": "230",
+    "courseKey": "EECE 230",
+    "section": "10",
+    "title": "Intro to Computation& Program.",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Doctor of Philosophy",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Bechtel Engineering Building 204",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Imad Moukadem",
+       "Ibrahim Issa"
+      ]
+     },
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 945,
+      "location": "Ray Irani Oxy Eng'g Complex 312",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [
+     "Imad Moukadem",
+     "Ibrahim Issa"
+    ],
+    "seats": {
+     "capacity": 18,
+     "enrolled": 0,
+     "remaining": 18,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Computer & Communications Eng.; Electrical & Computer Eng'g",
+     "Must be enrolled in one of the following Classifications: Sophomore"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21539",
+    "termCode": "202720",
+    "crn": "21539",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "1",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Nicely Hall 415",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rima Iskandarani"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rima Iskandarani"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21550",
+    "termCode": "202720",
+    "crn": "21550",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "2",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Physics Building 333",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Hassan Zreik"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Zreik"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21551",
+    "termCode": "202720",
+    "crn": "21551",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "3",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Bliss Hall 105",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rima Iskandarani"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rima Iskandarani"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21552",
+    "termCode": "202720",
+    "crn": "21552",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "4",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Hariri School of Nursing 102",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Jad Tabet"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jad Tabet"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21553",
+    "termCode": "202720",
+    "crn": "21553",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "5",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 415",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rima Deeb"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rima Deeb"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21554",
+    "termCode": "202720",
+    "crn": "21554",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "6",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicely Hall 416",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rima Deeb"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rima Deeb"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21555",
+    "termCode": "202720",
+    "crn": "21555",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "7",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Bliss Hall 205",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Tamara Sleiman"
+      ]
+     }
+    ],
+    "instructors": [
+     "Tamara Sleiman"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21556",
+    "termCode": "202720",
+    "crn": "21556",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "8",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicely Hall 202",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21557",
+    "termCode": "202720",
+    "crn": "21557",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "9",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Agriculture &Food Sciences Blg 310",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "May Mikati"
+      ]
+     }
+    ],
+    "instructors": [
+     "May Mikati"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21540",
+    "termCode": "202720",
+    "crn": "21540",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "10",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 840,
+      "end": 915,
+      "location": "Agriculture &Food Sciences Blg 211",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21541",
+    "termCode": "202720",
+    "crn": "21541",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "11",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Physics Building 217",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Hassan Zreik"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Zreik"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21542",
+    "termCode": "202720",
+    "crn": "21542",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "12",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Fisk Hall 336",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21543",
+    "termCode": "202720",
+    "crn": "21543",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "13",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Fisk Hall 312",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21544",
+    "termCode": "202720",
+    "crn": "21544",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "14",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Fisk Hall 312",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21545",
+    "termCode": "202720",
+    "crn": "21545",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "15",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Hariri School of Nursing 103",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Jad Tabet"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jad Tabet"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21546",
+    "termCode": "202720",
+    "crn": "21546",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "16",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 930,
+      "end": 1005,
+      "location": "Physics Building 331",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21547",
+    "termCode": "202720",
+    "crn": "21547",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "17",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Physics Building 331",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "May Mikati"
+      ]
+     }
+    ],
+    "instructors": [
+     "May Mikati"
+    ],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21548",
+    "termCode": "202720",
+    "crn": "21548",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "18",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Physics Building 331",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:21549",
+    "termCode": "202720",
+    "crn": "21549",
+    "subject": "ENGL",
+    "courseNumber": "206",
+    "courseKey": "ENGL 206",
+    "section": "19",
+    "title": "Technical English",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "English Communication Skills",
+     "Understanding Communication"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Nicely Hall 108",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 23,
+     "enrolled": 0,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22012",
+    "termCode": "202720",
+    "crn": "22012",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E1",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicely Hall 414",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 0,
+     "remaining": 20,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: MATH 102"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22013",
+    "termCode": "202720",
+    "crn": "22013",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E2",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 750,
+      "end": 800,
+      "location": "Nicely Hall 410",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 0,
+     "remaining": 20,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: MATH 102"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22014",
+    "termCode": "202720",
+    "crn": "22014",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E3",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 930,
+      "end": 980,
+      "location": "Nicely Hall 105",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 0,
+     "remaining": 20,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: MATH 102"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22015",
+    "termCode": "202720",
+    "crn": "22015",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E4",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Nicely Hall 108",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 0,
+     "remaining": 20,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: MATH 102"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22016",
+    "termCode": "202720",
+    "crn": "22016",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E5",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Elemer &Mamdouha Bobst Chem.Bg 101",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 0,
+     "remaining": 20,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: MATH 102"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22017",
+    "termCode": "202720",
+    "crn": "22017",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "E6",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Nicely Hall 414",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": []
+     }
+    ],
+    "instructors": [],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 0,
+     "remaining": 20,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: MATH 102"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22018",
+    "termCode": "202720",
+    "crn": "22018",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L1",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicely Hall 415",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Bassam Shayya"
+      ]
+     }
+    ],
+    "instructors": [
+     "Bassam Shayya"
+    ],
+    "seats": {
+     "capacity": 60,
+     "enrolled": 0,
+     "remaining": 60,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: MATH 102"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22019",
+    "termCode": "202720",
+    "crn": "22019",
+    "subject": "MATH",
+    "courseNumber": "201",
+    "courseKey": "MATH 201",
+    "section": "L2",
+    "title": "Calculus & Analytical Geom.III",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Quantitative Thought",
+     "Quantitative Reasoning"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Graduate",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicely Hall 211",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Farouk Abi Khuzam"
+      ]
+     }
+    ],
+    "instructors": [
+     "Farouk Abi Khuzam"
+    ],
+    "seats": {
+     "capacity": 60,
+     "enrolled": 0,
+     "remaining": 60,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman",
+     "Prerequisites: MATH 102"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22250",
+    "termCode": "202720",
+    "crn": "22250",
+    "subject": "MECH",
+    "courseNumber": "421",
+    "courseKey": "MECH 421",
+    "section": "1",
+    "title": "Manufacturing Processes I",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Bechtel Engineering Building 201",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ahmad Baydoun",
+       "Mohammad S Harb"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 203",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 116",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 104A",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 104",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 107",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 103",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 205",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 104A",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 104",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 107",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     },
+     {
+      "days": [
+       "M"
+      ],
+      "start": 900,
+      "end": 1005,
+      "location": "CCC Science Research Blg.(SRB) 116",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Abed Alkader Alsaidi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ahmad Baydoun",
+     "Mohammad S Harb",
+     "Abed Alkader Alsaidi"
+    ],
+    "seats": {
+     "capacity": 14,
+     "enrolled": 0,
+     "remaining": 14,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Levels: Undergraduate",
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Mechanical Engineering",
+     "Must be enrolled in one of the following Departments: Mechanical Engineering",
+     "Must be enrolled in one of the following Classifications: Senior",
+     "Prerequisites: MECH 340 and MECH 320"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22251",
+    "termCode": "202720",
+    "crn": "22251",
+    "subject": "MECH",
+    "courseNumber": "421",
+    "courseKey": "MECH 421",
+    "section": "2",
+    "title": "Manufacturing Processes I",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Bechtel Engineering Building 211",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ahmad Baydoun",
+       "Mohammad S Harb"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 205",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 116",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 104A",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 104",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 107",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 103",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 205",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 104A",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 104",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 107",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 765,
+      "location": "CCC Science Research Blg.(SRB) 116",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ahmad Baydoun",
+     "Mohammad S Harb",
+     "Elie Kfoury"
+    ],
+    "seats": {
+     "capacity": 14,
+     "enrolled": 0,
+     "remaining": 14,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Levels: Undergraduate",
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Mechanical Engineering",
+     "Must be enrolled in one of the following Departments: Mechanical Engineering",
+     "Must be enrolled in one of the following Classifications: Senior",
+     "Prerequisites: MECH 340 and MECH 320"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22252",
+    "termCode": "202720",
+    "crn": "22252",
+    "subject": "MECH",
+    "courseNumber": "421",
+    "courseKey": "MECH 421",
+    "section": "3",
+    "title": "Manufacturing Processes I",
+    "scheduleType": "Multiple Sessions",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Ray Irani Oxy Eng'g Complex 518",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ahmad Baydoun",
+       "Mohammad S Harb"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 413",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 116",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 104A",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 104",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 107",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 103",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 213",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 104A",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 104",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 107",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     },
+     {
+      "days": [
+       "W"
+      ],
+      "start": 780,
+      "end": 885,
+      "location": "CCC Science Research Blg.(SRB) 116",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Elie Kfoury"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ahmad Baydoun",
+     "Mohammad S Harb",
+     "Elie Kfoury"
+    ],
+    "seats": {
+     "capacity": 14,
+     "enrolled": 0,
+     "remaining": 14,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "Must be enrolled in one of the following Levels: Undergraduate",
+     "Must be enrolled in one of the following Colleges: Maroun Semaan Fac of Eng&Arch",
+     "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): Mechanical Engineering",
+     "Must be enrolled in one of the following Departments: Mechanical Engineering",
+     "Must be enrolled in one of the following Classifications: Senior",
+     "Prerequisites: MECH 340 and MECH 320"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22812",
+    "termCode": "202720",
+    "crn": "22812",
+    "subject": "PHYS",
+    "courseNumber": "211",
+    "courseKey": "PHYS 211",
+    "section": "E1",
+    "title": "Electricity & Magnetism",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Natural Sciences",
+     "Understanding the World"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Physics Building 219",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ghassan Antar"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ghassan Antar"
+    ],
+    "seats": {
+     "capacity": 30,
+     "enrolled": 0,
+     "remaining": 30,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: MATH 201"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22813",
+    "termCode": "202720",
+    "crn": "22813",
+    "subject": "PHYS",
+    "courseNumber": "211",
+    "courseKey": "PHYS 211",
+    "section": "E2",
+    "title": "Electricity & Magnetism",
+    "scheduleType": "Recitation",
+    "credits": 0,
+    "attributes": [
+     "Natural Sciences",
+     "Understanding the World"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Physics Building 333",
+      "scheduleType": "Recitation",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ghassan Antar"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ghassan Antar"
+    ],
+    "seats": {
+     "capacity": 30,
+     "enrolled": 0,
+     "remaining": 30,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: MATH 201"
+    ],
+    "updatedAt": null
+   },
+   {
+    "id": "202720:22814",
+    "termCode": "202720",
+    "crn": "22814",
+    "subject": "PHYS",
+    "courseNumber": "211",
+    "courseKey": "PHYS 211",
+    "section": "L1",
+    "title": "Electricity & Magnetism",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Natural Sciences",
+     "Understanding the World"
+    ],
+    "levels": [
+     "Undeclared",
+     "Audit",
+     "Undergraduate"
+    ],
+    "campus": "Main Campus",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Elemer &Mamdouha Bobst Chem.Bg 001",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ghassan Antar"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ghassan Antar"
+    ],
+    "seats": {
+     "capacity": 60,
+     "enrolled": 0,
+     "remaining": 60,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled as the following Classifications: Freshman; Intensive English",
+     "Prerequisites: MATH 201"
+    ],
+    "updatedAt": null
+   }
+  ],
+  "linkRules": [
+   {
+    "courseKey": "BIOL 200",
+    "components": [
+     "Primary",
+     "Lab"
+    ],
+    "pairs": {
+     "202720:20250": [
+      "202720:20248",
+      "202720:20249"
+     ]
+    },
+    "basis": "resis"
+   },
+   {
+    "courseKey": "CHEM 101L",
+    "components": [
+     "Primary",
+     "Lab"
+    ],
+    "pairs": {
+     "202720:20552": [
+      "202720:20550",
+      "202720:20551"
+     ]
+    },
+    "basis": "resis"
+   },
+   {
+    "courseKey": "CMPS 208",
+    "components": [
+     "Primary",
+     "Lab"
+    ],
+    "pairs": {
+     "202720:20859": [
+      "202720:20847",
+      "202720:20851",
+      "202720:20852"
+     ],
+     "202720:20862": [
+      "202720:20848",
+      "202720:20849",
+      "202720:20850"
+     ],
+     "202720:20860": [
+      "202720:20853",
+      "202720:20854",
+      "202720:20855"
+     ],
+     "202720:20861": [
+      "202720:20856",
+      "202720:20857",
+      "202720:20858"
+     ]
+    },
+    "basis": "resis"
+   },
+   {
+    "courseKey": "CMPS 214",
+    "components": [
+     "Primary",
+     "Recitation"
+    ],
+    "pairs": {
+     "202720:20875": [
+      "202720:20873"
+     ]
+    },
+    "basis": "resis"
+   },
+   {
+    "courseKey": "ECON 212",
+    "components": [
+     "Primary",
+     "Recitation"
+    ],
+    "pairs": {
+     "202720:21085": [
+      "202720:21067",
+      "202720:21077",
+      "202720:21078",
+      "202720:21079",
+      "202720:21080",
+      "202720:21081"
+     ],
+     "202720:21086": [
+      "202720:21068",
+      "202720:21069",
+      "202720:21070",
+      "202720:21082",
+      "202720:21083",
+      "202720:21084"
+     ],
+     "202720:21087": [
+      "202720:21071",
+      "202720:21072",
+      "202720:21073",
+      "202720:21074",
+      "202720:21075",
+      "202720:21076"
+     ]
+    },
+    "basis": "resis"
+   },
+   {
+    "courseKey": "MATH 201",
+    "components": [
+     "Primary",
+     "Recitation"
+    ],
+    "pairs": {
+     "202720:22018": [
+      "202720:22012",
+      "202720:22013",
+      "202720:22014"
+     ],
+     "202720:22019": [
+      "202720:22015",
+      "202720:22016",
+      "202720:22017"
+     ]
+    },
+    "basis": "resis"
+   },
+   {
+    "courseKey": "PHYS 211",
+    "components": [
+     "Primary",
+     "Recitation"
+    ],
+    "pairs": {
+     "202720:22814": [
+      "202720:22812",
+      "202720:22813"
+     ]
+    },
+    "basis": "resis"
+   }
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+# Manual Banner ingestion (kept off; see README "Data source and terms").
+# Does nothing unless the repository variable BANNER_INGEST_ENABLED is "true".
+name: ingest-catalog
+
+on:
+  workflow_dispatch:
+    inputs:
+      term:
+        description: 'Banner term code (e.g. 202720)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-catalog
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: vars.BANNER_INGEST_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: .cache/banner
+          key: banner-${{ github.event.inputs.term || vars.INGEST_TERM }}-${{ github.run_id }}
+          restore-keys: banner-${{ github.event.inputs.term || vars.INGEST_TERM }}-
+      - run: npm run ingest -- --term "${TERM}" ${{ vars.INGEST_WITH_SEATS == 'true' && '--seats' || '' }}
+        env:
+          TERM: ${{ github.event.inputs.term || vars.INGEST_TERM }}
+          BANNER_INGEST_ENABLED: 'true'
+          BANNER_ROBOTS_OVERRIDE: ${{ vars.BANNER_ROBOTS_OVERRIDE }}
+          BANNER_USER_AGENT: ${{ vars.BANNER_USER_AGENT }}
+          INGEST_DATABASE_URL: ${{ secrets.INGEST_DATABASE_URL }}

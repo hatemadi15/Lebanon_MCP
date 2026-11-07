@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "hono",
+  "regions": [
+    "fra1"
+  ],
+  "crons": [
+    {
+      "path": "/internal/cron",
+      "schedule": "17 1 * * *"
+    }
+  ]
+}

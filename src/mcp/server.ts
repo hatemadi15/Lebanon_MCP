@@ -1,0 +1,430 @@
+import { McpServer, type AuthInfo, type CallToolResult } from '@modelcontextprotocol/server';
+import { z } from 'zod';
+import { PRIMARY_COMPONENT } from '../domain/catalog.js';
+import { DAY_NAMES } from '../domain/types.js';
+import type { CatalogRepository, Institution, TermInfo } from '../data/repository.js';
+import { findConflicts, unscheduledMeetings } from '../scheduler/conflicts.js';
+import { checkComponents, pairingMap } from '../scheduler/components.js';
+import { generateSchedules, normalizeCourseKey } from '../scheduler/generate.js';
+import { formatMinutes } from '../domain/time.js';
+import { compactSection, NOT_REGISTRATION, provenance } from './format.js';
+import { CourseInput, CrnInput, DayInput, InstitutionInput, NameInput, TermInput, TimeInput } from './inputs.js';
+
+export const USER_SCOPE = 'schedules';
+
+/** Tools that act on a signed-in user's data. The HTTP layer challenges for auth before these run. */
+export const PROTECTED_TOOLS = new Set(['save_schedule', 'get_saved_schedules', 'delete_my_data']);
+
+export interface SavedSchedule {
+  id: string;
+  institution: string;
+  termCode: string;
+  name: string;
+  crns: string[];
+  createdAt: string;
+}
+
+/** User-data operations. Every call runs under that user's row-level-security context. */
+export interface AccountStore {
+  saveSchedule(userId: string, s: { institution: string; termCode: string; name: string; crns: string[] }): Promise<SavedSchedule>;
+  listSchedules(userId: string, termCode?: string): Promise<SavedSchedule[]>;
+  deleteAllData(userId: string): Promise<{ savedSchedulesDeleted: number }>;
+}
+
+export interface ServerDeps {
+  catalog: CatalogRepository;
+  accounts?: AccountStore;
+  /** Builds the `WWW-Authenticate` challenge returned inside tool results (ChatGPT's linking trigger). */
+  authChallenge?: () => string;
+}
+
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
+const PUBLIC_META = { securitySchemes: [{ type: 'noauth' }] };
+const PRIVATE_META = { securitySchemes: [{ type: 'oauth2', scopes: [USER_SCOPE] }] };
+
+const json = (data: unknown): CallToolResult => ({
+  content: [{ type: 'text', text: JSON.stringify(data) }],
+  structuredContent: data as Record<string, unknown>,
+});
+
+const fail = (message: string, extra: Record<string, unknown> = {}): CallToolResult => ({
+  isError: true,
+  content: [{ type: 'text', text: message }],
+  structuredContent: { error: message, ...extra },
+});
+
+async function resolveTerm(catalog: CatalogRepository, institution: Institution, term: string): Promise<TermInfo | string> {
+  const all = await catalog.listTerms(institution);
+  const q = term.trim().toLowerCase();
+  const exact = all.find((t) => t.code === q || t.name.toLowerCase() === q);
+  const fuzzy = exact ? [exact] : all.filter((t) => q.split(/\s+/).every((w) => t.name.toLowerCase().includes(w)));
+  if (fuzzy.length !== 1) {
+    const hint = fuzzy.length > 1 ? `"${term}" matches several terms: ${fuzzy.map((t) => `${t.code} (${t.name})`).join(', ')}.` : `Unknown term "${term}".`;
+    return `${hint} Call list_terms to see valid term codes.`;
+  }
+  const t = fuzzy[0]!;
+  if (!t.fetchedAt) return `No course data has been loaded for ${t.name} (${t.code}) yet. Terms with data: ${all.filter((x) => x.fetchedAt).map((x) => `${x.code} (${x.name})`).join(', ') || 'none'}.`;
+  return t;
+}
+
+const userIdOf = (auth: AuthInfo | undefined) => (typeof auth?.extra?.userId === 'string' ? auth.extra.userId : null);
+
+export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {}): McpServer {
+  const { catalog } = deps;
+  const server = new McpServer(
+    { name: 'lebanon-course-planner', version: '0.1.0' },
+    {
+      instructions:
+        'Course timetable planner for AUB and LAU students. Use list_terms to find a term, search_courses and get_sections to explore, ' +
+        'check_conflicts to validate a set of CRNs, and generate_schedules to build conflict-free timetables. Data is a snapshot: every result ' +
+        'includes source and data_as_of; mention them when relevant. ' +
+        NOT_REGISTRATION,
+    },
+  );
+
+  server.registerTool(
+    'list_terms',
+    {
+      title: 'List terms',
+      description: 'List academic terms (semesters) with their codes, whether course data is loaded, and when that data was fetched.',
+      inputSchema: z.object({ institution: InstitutionInput }),
+      annotations: READ_ONLY,
+      _meta: PUBLIC_META,
+    },
+    async ({ institution }) => {
+      const terms = await catalog.listTerms(institution);
+      return json({
+        institution,
+        terms: terms.map((t) => ({
+          code: t.code,
+          name: t.name,
+          registration_open: t.viewOnly === null ? null : !t.viewOnly,
+          has_data: Boolean(t.fetchedAt),
+          source: t.source,
+          data_as_of: t.fetchedAt,
+        })),
+        source: terms.find((t) => t.source)?.source ?? 'none',
+        data_as_of: terms.map((t) => t.fetchedAt).filter(Boolean).sort().at(-1) ?? null,
+        notice: NOT_REGISTRATION,
+      });
+    },
+  );
+
+  server.registerTool(
+    'search_courses',
+    {
+      title: 'Search courses',
+      description:
+        'Find courses in a term by code, subject, title words or instructor, optionally filtered to sections that meet only on given days, ' +
+        'start/end within a time window, are taught by an instructor, carry an attribute (e.g. "Quantitative Reasoning"), or have open seats.',
+      inputSchema: z.object({
+        term: TermInput,
+        query: z.string().max(80).default('').describe('e.g. "EECE 230", "MATH", "calculus", or an instructor name. Empty matches all.'),
+        institution: InstitutionInput,
+        days: z.array(DayInput).max(7).optional().describe('Only sections meeting exclusively on these days, e.g. ["Monday","Wednesday"].'),
+        start_after: TimeInput.optional().describe('Only sections starting at or after this time, e.g. "09:00".'),
+        end_before: TimeInput.optional().describe('Only sections ending at or before this time, e.g. "16:00".'),
+        instructor: z.string().max(60).optional(),
+        attribute: z.string().max(60).optional().describe('Course attribute substring, e.g. "Quantitative".'),
+        open_seats_only: z.boolean().default(false).describe('Exclude sections known to be full (seat data may be missing or hours old).'),
+        campus: z.string().max(40).optional().describe('Only sections on this campus, e.g. "Byblos" or "Beirut" (LAU), "Online".'),
+        limit: z.number().int().min(1).max(50).default(20),
+      }),
+      annotations: READ_ONLY,
+      _meta: PUBLIC_META,
+    },
+    async (a) => {
+      const term = await resolveTerm(catalog, a.institution, a.term);
+      if (typeof term === 'string') return fail(term);
+      const hits = await catalog.searchCourses(
+        a.institution,
+        term.code,
+        a.query,
+        {
+          days: a.days,
+          startAfter: a.start_after,
+          endBefore: a.end_before,
+          instructor: a.instructor,
+          attribute: a.attribute,
+          openSeatsOnly: a.open_seats_only,
+          campus: a.campus,
+        },
+        a.limit,
+      );
+      return json({
+        ...provenance(term),
+        results: hits.map((h) => ({
+          course: h.course.key,
+          title: h.course.title,
+          credits: h.course.credits,
+          attributes: h.course.attributes,
+          matching_sections: h.matchingSections.length,
+          total_sections: h.totalSections,
+          sections: h.matchingSections.slice(0, 8).map((s) => compactSection(s)),
+        })),
+        note: hits.length === 0 ? 'No matches. Only some courses are loaded in this data snapshot; try list_terms or a broader query.' : undefined,
+      });
+    },
+  );
+
+  server.registerTool(
+    'get_sections',
+    {
+      title: 'Get sections',
+      description:
+        'All sections of one course in a term: CRNs, meeting days/times (Asia/Beirut), locations, instructors, seats (when known), restrictions, ' +
+        'and which components (e.g. lecture + recitation) must be taken together.',
+      inputSchema: z.object({ term: TermInput, course: CourseInput, institution: InstitutionInput }),
+      annotations: READ_ONLY,
+      _meta: PUBLIC_META,
+    },
+    async (a) => {
+      const term = await resolveTerm(catalog, a.institution, a.term);
+      if (typeof term === 'string') return fail(term);
+      const key = normalizeCourseKey(a.course);
+      const [course, sections, rules] = await Promise.all([
+        catalog.getCourse(a.institution, term.code, key),
+        catalog.getSections(a.institution, term.code, [key]),
+        catalog.getLinkRules(a.institution, term.code, [key]),
+      ]);
+      if (!course) return fail(`${key} is not offered in ${term.name}, or is not in the loaded data. Try search_courses.`);
+      const rule = rules[0];
+      const pairs = pairingMap(rule);
+      const crnOf = new Map(sections.map((s) => [s.id, s.crn]));
+      return json({
+        ...provenance(term),
+        course: { code: course.key, title: course.title, credits: course.credits, attributes: course.attributes },
+        required_components: rule
+          ? {
+              components: rule.components.map((c) => (c === PRIMARY_COMPONENT ? 'Lecture (credit-bearing section)' : c)),
+              rule: 'Choose one section of each component.',
+              pairing: rule.pairs
+                ? 'Only the pairings listed in each section\'s goes_with are allowed.'
+                : 'The university does not publish which companion sections go with which lecture; pick one on the same campus and confirm before registering.',
+            }
+          : { components: ['Single section (any labs are included in the same CRN)'] },
+        sections: sections.map((s) => ({
+          ...compactSection(s, true),
+          ...(rule?.pairs ? { goes_with: (pairs.get(s.id) ?? []).map((id) => crnOf.get(id)).filter(Boolean) } : {}),
+        })),
+      });
+    },
+  );
+
+  server.registerTool(
+    'check_conflicts',
+    {
+      title: 'Check conflicts',
+      description:
+        'Check whether a set of sections (by CRN) can be taken together: reports time overlaps, meetings with no published time, unknown CRNs, ' +
+        'and courses missing a required companion section (e.g. a lecture without its recitation).',
+      inputSchema: z.object({
+        term: TermInput,
+        crns: z.array(CrnInput).min(1).max(15),
+        institution: InstitutionInput,
+      }),
+      annotations: READ_ONLY,
+      _meta: PUBLIC_META,
+    },
+    async (a) => {
+      const term = await resolveTerm(catalog, a.institution, a.term);
+      if (typeof term === 'string') return fail(term);
+      const crns = [...new Set(a.crns)];
+      const sections = await catalog.getSectionsByCrn(a.institution, term.code, crns);
+      const unknown = crns.filter((c) => !sections.some((s) => s.crn === c));
+      const byId = new Map(sections.map((s) => [s.id, s]));
+      const conflicts = findConflicts(sections).map((c) => ({
+        a: { crn: byId.get(c.a)!.crn, course: byId.get(c.a)!.courseKey },
+        b: { crn: byId.get(c.b)!.crn, course: byId.get(c.b)!.courseKey },
+        day: DAY_NAMES[c.day],
+        overlap: `${formatMinutes(c.start)}-${formatMinutes(c.end)}`,
+      }));
+      const keys = [...new Set(sections.map((s) => s.courseKey))];
+      const [rules, courseSections] = await Promise.all([
+        catalog.getLinkRules(a.institution, term.code, keys),
+        catalog.getSections(a.institution, term.code, keys),
+      ]);
+      const { missing, mismatched } = checkComponents(sections, rules, courseSections);
+      const duplicates = keys.filter((k) => sections.filter((s) => s.courseKey === k && (s.credits ?? 0) > 0).length > 1).map((k) => `More than one credit-bearing section of ${k} selected.`);
+      return json({
+        ...provenance(term),
+        conflict_free: conflicts.length === 0,
+        valid_combination: conflicts.length === 0 && missing.length === 0 && mismatched.length === 0 && unknown.length === 0,
+        conflicts,
+        unknown_crns: unknown,
+        missing_components: missing,
+        wrong_pairings: mismatched,
+        warnings: [
+          ...duplicates,
+          ...unscheduledMeetings(sections).map((u) => `CRN ${byId.get(u.sectionId)!.crn} has a ${u.scheduleType} meeting with no published time; it was not checked.`),
+          ...sections.filter((s) => s.seats && s.seats.remaining <= 0).map((s) => `CRN ${s.crn} (${s.courseKey}) is full as of data_as_of.`),
+        ],
+        sections: sections.map((s) => compactSection(s)),
+      });
+    },
+  );
+
+  server.registerTool(
+    'generate_schedules',
+    {
+      title: 'Generate schedules',
+      description:
+        'Build ranked, conflict-free timetables for required courses (optionally choosing N more from a list, and keeping sections the student already has). ' +
+        'Lectures are always paired with their required recitations/labs. Constraints: avoid days, earliest start, latest end, preferred or avoided ' +
+        'instructors, max gap between classes, max days on campus, campuses, open seats only. Returns the top options with a short explanation of tradeoffs.',
+      inputSchema: z.object({
+        term: TermInput,
+        required_courses: z.array(CourseInput).max(8).default([]),
+        choose_from: z.array(CourseInput).max(20).optional().describe('Candidate courses to pick additional ones from, e.g. electives.'),
+        choose_count: z.number().int().min(0).max(4).default(0).describe('How many courses to pick from choose_from.'),
+        keep_crns: z.array(CrnInput).max(10).optional().describe('Sections already chosen/registered that must be kept.'),
+        avoid_days: z.array(DayInput).max(7).optional(),
+        earliest_start: TimeInput.optional().describe('No class before this time, e.g. "09:00".'),
+        latest_end: TimeInput.optional().describe('No class after this time, e.g. "17:00".'),
+        preferred_instructors: z.array(z.string().max(60)).max(10).optional(),
+        avoided_instructors: z.array(z.string().max(60)).max(10).optional(),
+        max_gap_minutes: z.number().int().min(0).max(600).optional(),
+        max_days_on_campus: z.number().int().min(1).max(7).optional(),
+        open_seats_only: z.boolean().default(false),
+        campuses: z.array(z.string().max(40)).max(5).optional().describe('Allowed campuses, e.g. ["Byblos", "Online"] for an LAU Byblos student.'),
+        limit: z.number().int().min(1).max(10).default(5),
+        institution: InstitutionInput,
+      }),
+      annotations: READ_ONLY,
+      _meta: PUBLIC_META,
+    },
+    async (a) => {
+      const term = await resolveTerm(catalog, a.institution, a.term);
+      if (typeof term === 'string') return fail(term);
+      if (a.required_courses.length === 0 && !(a.choose_count > 0 && a.choose_from?.length)) {
+        return fail('Give required_courses, or choose_from with choose_count > 0.');
+      }
+      const required = a.required_courses.map(normalizeCourseKey);
+      const optional = (a.choose_from ?? []).map(normalizeCourseKey);
+      const keys = [...new Set([...required, ...optional])];
+      const [sections, rules, fixed] = await Promise.all([
+        catalog.getSections(a.institution, term.code, keys),
+        catalog.getLinkRules(a.institution, term.code, keys),
+        a.keep_crns?.length ? catalog.getSectionsByCrn(a.institution, term.code, a.keep_crns) : Promise.resolve([]),
+      ]);
+      const missingKeep = (a.keep_crns ?? []).filter((c) => !fixed.some((s) => s.crn === c));
+      if (missingKeep.length) return fail(`Unknown CRN(s) in keep_crns for ${term.name}: ${missingKeep.join(', ')}.`);
+
+      const result = generateSchedules({
+        sections,
+        linkRules: rules,
+        requiredCourses: required,
+        chooseFrom: a.choose_count > 0 ? { courses: optional, count: a.choose_count } : undefined,
+        fixedSections: fixed,
+        constraints: {
+          avoidDays: a.avoid_days,
+          earliestStart: a.earliest_start,
+          latestEnd: a.latest_end,
+          preferredInstructors: a.preferred_instructors,
+          avoidedInstructors: a.avoided_instructors,
+          maxGapMinutes: a.max_gap_minutes,
+          maxDaysOnCampus: a.max_days_on_campus,
+          onlyOpenSeats: a.open_seats_only,
+          campuses: a.campuses,
+        },
+        limit: a.limit,
+      });
+      return json({
+        ...provenance(term),
+        found: result.options.length,
+        options: result.options.map((o) => ({
+          option: o.rank,
+          score: o.score,
+          summary: o.summary,
+          crns: o.courses.flatMap((c) => c.sections.map((s) => s.crn)),
+          courses: o.courses.map((c) => ({ course: c.courseKey, sections: c.sections.map((s) => compactSection(s)) })),
+          same_timetable_alternatives: o.alternativeCount,
+          example_alternative_crns: o.alternatives[0] ?? null,
+        })),
+        tradeoffs: result.tradeoffs,
+        why_none: result.options.length === 0 ? result.diagnostics : undefined,
+        diagnostics: result.options.length > 0 && result.diagnostics.length ? result.diagnostics : undefined,
+        notes: result.notes,
+        search: { schedules_evaluated: result.leavesEvaluated, truncated: result.truncated },
+        ranking:
+          'Fewer days on campus and shorter gaps rank higher; preferred instructors and a later first class add points; full sections, TBA meetings and splitting classes across campuses lose points.',
+      });
+    },
+  );
+
+  // ---- Signed-in tools (user data) -------------------------------------------------
+  const requireUser = (): string | CallToolResult => {
+    if (!deps.accounts) {
+      return {
+        isError: true,
+        content: [{ type: 'text', text: 'Saved schedules are not available on this server yet (sign-in is not set up). The planning tools work without an account.' }],
+      };
+    }
+    const uid = userIdOf(ctx.authInfo);
+    if (uid) return uid;
+    const challenge = deps.authChallenge?.();
+    return {
+      isError: true,
+      content: [{ type: 'text', text: 'Sign in with your university e-mail to use saved schedules.' }],
+      ...(challenge ? { _meta: { 'mcp/www_authenticate': [challenge] } } : {}),
+    };
+  };
+
+  server.registerTool(
+    'save_schedule',
+    {
+      title: 'Save schedule',
+      description: 'Save a set of CRNs as a named schedule to your account (requires sign-in). This does not register you for anything.',
+      inputSchema: z.object({ term: TermInput, name: NameInput, crns: z.array(CrnInput).min(1).max(15), institution: InstitutionInput }),
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      _meta: PRIVATE_META,
+    },
+    async (a) => {
+      const uid = requireUser();
+      if (typeof uid !== 'string') return uid;
+      const term = await resolveTerm(catalog, a.institution, a.term);
+      if (typeof term === 'string') return fail(term);
+      const found = await catalog.getSectionsByCrn(a.institution, term.code, a.crns);
+      const unknown = a.crns.filter((c) => !found.some((s) => s.crn === c));
+      if (unknown.length) return fail(`Unknown CRN(s) for ${term.name}: ${unknown.join(', ')}.`);
+      const saved = await deps.accounts!.saveSchedule(uid, { institution: a.institution, termCode: term.code, name: a.name, crns: [...new Set(a.crns)] });
+      return json({ saved, notice: NOT_REGISTRATION });
+    },
+  );
+
+  server.registerTool(
+    'get_saved_schedules',
+    {
+      title: 'Get saved schedules',
+      description: 'List the schedules you saved (requires sign-in), optionally for one term.',
+      inputSchema: z.object({ term: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), z.string().regex(/^\d{6}$/)).optional().describe('Term code to filter by.') }),
+      annotations: READ_ONLY,
+      _meta: PRIVATE_META,
+    },
+    async (a) => {
+      const uid = requireUser();
+      if (typeof uid !== 'string') return uid;
+      return json({ schedules: await deps.accounts!.listSchedules(uid, a.term), notice: NOT_REGISTRATION });
+    },
+  );
+
+  server.registerTool(
+    'delete_my_data',
+    {
+      title: 'Delete my data',
+      description:
+        'Permanently delete your account and everything stored for it (saved schedules, sign-in sessions). Requires sign-in and confirm=true. Cannot be undone.',
+      inputSchema: z.object({ confirm: z.literal(true).describe('Must be true.') }),
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+      _meta: PRIVATE_META,
+    },
+    async () => {
+      const uid = requireUser();
+      if (typeof uid !== 'string') return uid;
+      const r = await deps.accounts!.deleteAllData(uid);
+      return json({ deleted: true, ...r, note: 'Your account, saved schedules and all sign-in sessions were deleted. You can sign in again later to start fresh.' });
+    },
+  );
+
+  return server;
+}

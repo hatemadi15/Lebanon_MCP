@@ -1,1 +1,176 @@
-# Lebanon_MCP
+# Lebanon Course Planner (MCP)
+
+A remote [MCP](https://modelcontextprotocol.io) server that helps AUB and LAU students plan conflict-free timetables from Claude or ChatGPT. A student adds it as a custom connector and asks things like:
+
+> Build me a conflict-free Fall schedule with EECE 230, MATH 201 and ECON 212, no classes before 9, no Fridays.
+
+It is a **planning aid only**. It never registers anyone for courses, and every answer says so and shows where the data came from (`source`) and when it was fetched (`data_as_of`).
+
+**Status (2026-11-07):** live at **`https://lebanon-course-planner.vercel.app/mcp`** (Vercel, Frankfurt), serving the full catalog from Supabase, synced daily from the Resis API:
+
+| University | Terms | Sections |
+|---|---|---|
+| AUB | Spring 2026-27, Fall 2026-27 | 3,244 and 3,534 |
+| LAU | Fall 2026, Summer 2026 | 2,576 and 405 |
+
+Sign-in (saved schedules) switches on once the Resend key is added to Vercel; see [Deployment](#deployment). The bundled fixtures are used by tests, previews and local development.
+
+## Tools
+
+| Tool | Auth | What it does |
+|---|---|---|
+| `list_terms` | none | Terms, which ones have data, `data_as_of` |
+| `search_courses` | none | Search by code/title/instructor; filter by days, time window, instructor, attribute, campus, open seats |
+| `get_sections` | none | All sections of a course: CRNs, meetings (Asia/Beirut), instructors, seats, restrictions, and which recitations/labs go with which lecture (`goes_with`) |
+| `check_conflicts` | none | Time overlaps, TBA meetings, unknown CRNs, missing or wrongly paired recitation/lab |
+| `generate_schedules` | none | Ranked conflict-free timetables with tradeoffs. Takes avoid days, earliest/latest, preferred/avoided instructors, max gap, max days, campuses, open seats, kept CRNs, and "pick N from this list" |
+| `save_schedule` | sign-in | Save a CRN set by name |
+| `get_saved_schedules` | sign-in | List saved schedules |
+| `delete_my_data` | sign-in | Delete the account and everything stored for it |
+
+Catalog tools are annotated `readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false`, which is what both the Claude and ChatGPT directories check.
+
+## Architecture
+
+```
+Claude / ChatGPT ──HTTPS──▶ Vercel function (api/index.ts → Hono app)
+                              ├─ /mcp ............ MCP Streamable HTTP (SDK v2, stateless)
+                              │    ├─ Origin allowlist, per-IP + per-user rate limits
+                              │    ├─ optional Bearer token → AuthInfo
+                              │    └─ tools ──▶ CatalogRepository ──▶ fixture | Postgres (cached per instance)
+                              │                └▶ scheduler (pure: conflicts + backtracking generator)
+                              ├─ /.well-known/* .. RFC 9728 + RFC 8414 metadata
+                              ├─ /authorize /token /register /revoke  (own OAuth 2.1 server)
+                              └─ /auth/<provider>/*  pluggable sign-in (magic link; Resis stub)
+Supabase Postgres (private "planner" schema, RLS) ◀── /internal/cron (Vercel Cron, daily):
+                                                       Resis read-only API | Banner (kept off)
+```
+
+| Path | Role |
+|---|---|
+| `src/domain` | Types, time parsing, catalog building and link-rule inference |
+| `src/sources/resis` | Resis API parser (pure) and client (key in header, paced) |
+| `src/sources/banner` | Banner 8 HTML parsers (pure) and the polite HTTP client |
+| `src/ingest` | Per-term sync into Postgres (Resis: only when a semester's `lastUpdate` changes) |
+| `src/scheduler` | `findConflicts` and `generateSchedules`: pure, no I/O |
+| `src/data` | Repositories (memory/Postgres), account store, DB adapters |
+| `src/mcp` | Tool definitions and input validation |
+| `src/auth` | Authorization server, client registry (CIMD + DCR), providers |
+| `src/http` | Hono app, security middleware, HTML pages |
+| `supabase/migrations` | Schema, roles and RLS policies |
+
+**Key decisions**
+- **MCP TypeScript SDK v2** (`@modelcontextprotocol/server`), not v1. v1 is a maintenance line capped at the 2025-11-25 spec. v2's stateless `createMcpHandler` serves the current 2026-07-28 revision and 2025-era clients, which is what Claude and ChatGPT still document.
+- **Our own authorization server.** The SDK only ships resource-server helpers now, so we implement the AS. It supports PKCE S256 only, public clients, Client ID Metadata Documents (preferred by both Claude and ChatGPT) with Dynamic Client Registration as a fallback, RFC 8707 audience binding, and the RFC 9207 `iss` parameter. Tokens are opaque and stored only as SHA-256 hashes. Refresh tokens rotate, and reuse revokes the whole grant.
+- **Mixed auth.** Catalog tools work anonymously. For signed-in tools, Claude only starts sign-in on an HTTP 401 sent before the MCP SDK runs, while ChatGPT expects a tool result carrying `_meta["mcp/www_authenticate"]`. `/mcp` sends the 401, except for clients whose User-Agent matches `CHATGPT_UA_PATTERN`. That pattern is a best guess and needs checking against live ChatGPT.
+- **Magic link plus code.** The e-mail has both a link and a 6-digit code, and both only work in the browser that started sign-in (a secret cookie binds them). This stops "sign in with someone else's address" attacks. Opening the link shows a confirm button, because mail scanners such as Outlook Safe Links pre-fetch links. Domains come from an allowlist (`AUTH_EMAIL_DOMAINS`).
+- **Ingestion runs outside Vercel.** A polite crawl of a full term, one request every 2 s, takes longer than a Vercel function may run.
+
+## Setup
+
+Requires Node 20+.
+
+```bash
+npm install
+```
+
+```bash
+npm test
+```
+
+```bash
+npm run typecheck
+```
+
+**Run locally on the fixture, catalog tools only, no database:**
+
+```bash
+npm run dev
+```
+
+The MCP endpoint is `http://localhost:3000/mcp`.
+
+**Run locally with sign-in.** This uses in-process Postgres (PGlite) with the real migrations and prints magic-link e-mails to the terminal:
+
+```bash
+NODE_ENV=development HASH_SECRET=$(openssl rand -base64 48) EMAIL_TRANSPORT=dev-console DATABASE_URL=pglite: CATALOG_SOURCE=postgres npm run start
+```
+
+**Test with the MCP Inspector** (verified with `@modelcontextprotocol/inspector` 2.14.0):
+
+```bash
+npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport http --method tools/list
+```
+
+```bash
+npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport http --method tools/call --tool-name generate_schedules --tool-arg term=202710 --tool-arg 'required_courses=["EECE 230","MATH 201","ECON 212"]' --tool-arg 'avoid_days=["Friday"]' --tool-arg earliest_start=09:00
+```
+
+Use `npx @modelcontextprotocol/inspector` without `--cli` for the browser UI, where you can also try the OAuth flow. `scripts/oauth-smoke.ts` runs the whole sign-in flow with the official MCP client SDK against a running local server; see the header of that file.
+
+**Production** needs Supabase (see [`supabase/README.md`](supabase/README.md)) and Vercel. Copy `.env.example` and set the values as Vercel environment variables. Secrets live only in environment variables. Then add the connector: [`docs/connectors.md`](docs/connectors.md). Nothing has been deployed yet.
+
+## Deployment
+
+| Piece | Where | State |
+|---|---|---|
+| App | Vercel project `lebanon-course-planner` (Hobby, functions in `fra1`), Hono zero-config entry `src/index.ts` | Live; production deployed from branch `claude/quirky-rubin-my3ucs` |
+| Database | Supabase project `lebanon-course-planner` (free, `eu-central-1`), migrations `0001`–`0003` | Live; app connects as `planner_app` via the `aws-1-eu-central-1` transaction pooler with TLS verify-full |
+| Data sync | `/internal/cron`, Vercel Cron daily at about 01:17 UTC (Hobby allows one run per day) | Live; first run loaded 9,759 sections in 66 s with 6 Resis requests |
+| Sign-in | Magic link via Resend from `signin@planner.purpigal.com` | Sending verified; switches on when `RESEND_API_KEY` is added and `EMAIL_TRANSPORT=resend` |
+
+**Production environment variables:**
+- **Plain:** `PUBLIC_BASE_URL`, `CATALOG_SOURCE=postgres` (previews: `fixture`), `EMAIL_TRANSPORT`, `EMAIL_FROM`, `RESIS_INGEST_ENABLED=true`.
+- **Sensitive, write-only in Vercel:** `DATABASE_URL`, `INGEST_DATABASE_URL`, `HASH_SECRET` (a separate one for previews), `CRON_SECRET`, `RESIS_API_KEY`.
+
+To rotate a database password, set a new one for the role in Supabase and update the matching variable in Vercel. `/healthz` reports `"db":"ok"` when the connection works.
+
+**Deployment Protection** is "standard": previews and per-deployment URLs need a Vercel login, but the production domain is public, which Claude and ChatGPT need.
+
+## Security and privacy
+
+- **No passwords anywhere.** E-mail addresses are stored only as an HMAC (`HASH_SECRET`) plus the domain. Tokens, codes and magic links are stored only as hashes.
+- **Row-level security.** User tables are protected per user (`planner.current_user_id()`, set per transaction). The app connects as a least-privilege `planner_app` role, and one narrow `SECURITY DEFINER` function handles find-or-create at sign-in. The schema is private, so Supabase's REST API does not expose it.
+- **Input validation.** Every tool input is validated with zod (lengths, formats, enums). Request bodies are capped at 256 KB.
+- **Rate limits.** There are per-IP limits (hashed bucket keys) and per-user limits on `/mcp`, plus separate limits on `/authorize`, `/token`, `/register`, magic-link sends (per address and per IP) and code attempts (5 per link).
+- **Logs** carry path, status, JSON-RPC method, tool name and timing. They never contain IPs, e-mails, tokens, query strings or bodies.
+- **`delete_my_data`** deletes the user row. Saved schedules, codes and tokens cascade, and the user's magic-link records are removed.
+- **Headers.** Origin allowlist on `/mcp`; `frame-ancestors 'none'`, `no-referrer` and `no-store` on auth pages.
+
+## Data source and terms
+
+AUB and LAU both publish their class schedules through public, login-free Ellucian Banner 8 pages (`www-banner.aub.edu.lb/pls/weba/…`, `banweb.lau.edu.lb/prod/…`).
+
+**Planned source: the Resis read-only API.** René Adaimi (Resis) offered a read-only API with a key, covering AUB (`uni=1`) and LAU (`uni=2`). Resis scrapes the same Banner pages; he confirmed he has no agreement with either university. Using his feed means one scraper instead of two, and it adds LAU and the lecture–recitation links. It does not add university permission.
+
+What we follow:
+- **Rate limit:** about 5 requests per minute; the client paces at 13 s.
+- **Caching:** a semester is downloaded only when its `lastUpdate` changes. The key goes only in the `Authorization` header.
+- **Attribution:** every response names Resis as the source.
+
+What the data means for answers:
+- **Freshness:** Resis refreshes about 100 sections per hour. `data_as_of` is the semester's `lastUpdate`, which is the *newest* data, so each Resis answer carries a note that sections, and seats especially, can be hours out of date. Per-section timestamps are a requested addition.
+- **Pairings:** Resis's `connected` field gives real lecture ↔ recitation/lab pairs. They are wrong to guess: MATH 201 L1 only goes with E1–E3. These are stored as explicit pairs, read in both directions, with links to missing CRNs dropped.
+- **LAU:** the samples have no `connected` field, so LAU labs are paired with any lecture *on the same campus*, plus a "confirm the pairing" note. LAU courses are split across Beirut and Byblos, so schedules can be limited by campus and are penalised for mixing them.
+- **Seats:** `seats.reserved` behaves like Banner's enrolled ("Actual") count in the LAU sample. In the AUB Spring sample it is 0 everywhere, probably because registration hasn't opened. This reading is unconfirmed.
+- **Timestamps:** `lastUpdate` is read as UTC. In the samples it sits exactly two hours behind the Beirut-local `time` field. Unconfirmed.
+
+**Our own Banner scraper stays off.** It is built and tested, but AUB's Banner host has `robots.txt` set to `User-agent: * / Disallow: /`. AUB's [copyright terms](https://www.aub.edu.lb/Pages/CopyRight.aspx) allow non-commercial copies that carry an AUB notice, and republishing needs written permission (contact: feedback@aub.edu.lb). Ingestion is gated twice: `BANNER_INGEST_ENABLED=false`, plus a workflow variable. Even when enabled, the client refuses robots.txt-disallowed paths unless `BANNER_ROBOTS_OVERRIDE` records the university's written permission.
+
+**Still open:** written permission from AUB (and LAU) would make the whole chain official, whichever scraper is used.
+
+## How Resis integration plugs in
+
+1. **Data (implemented, waiting for a key).**
+   - `src/sources/resis` turns Resis responses into the same `CatalogSnapshot` the Banner parser produces.
+   - `src/ingest/resis.ts` syncs the newest two semesters per university. It runs daily from `/internal/cron` (Vercel Cron), downloads a semester only when its `lastUpdate` changed, and refuses to replace stored data with a much smaller response unless forced.
+   - The API is `POST https://resis.org/api/` with `{"method": "listSemesters" | "getSemester", "uniId", "semesterId"}` and an `X-API-Key` header. Limits are 5 requests a minute and 500 a day; a sync uses at most 6.
+   - `.github/workflows/ingest-resis.yml` is a manual backup that needs GitHub secrets.
+   - Offline: `npm run ingest -- --source resis --from-dir <saved responses> --out snapshots.json`.
+2. **Student accounts (not available).** Resis has no OAuth and none is planned for now, so students cannot link their Resis accounts. `src/auth/providers/resis.ts` stays a disabled stub and documents the plan:
+   - OAuth 2.0 with PKCE, with our server as the client.
+   - Tokens encrypted at rest (`TOKEN_ENCRYPTION_KEY`) under RLS.
+   - Server-side tools such as `get_resis_schedules`.
+   - `delete_my_data` revokes the Resis grant.
+
+   Nothing in this repository asks for, stores or forwards a Resis password.

@@ -1,0 +1,44 @@
+# Manual Resis sync (backup path). The scheduled sync runs daily as a Vercel
+# Cron job (/internal/cron). This workflow needs the repository variable
+# RESIS_INGEST_ENABLED = "true" plus RESIS_API_KEY and INGEST_DATABASE_URL secrets.
+# Each run makes 2 requests (semester lists) plus one per semester whose
+# Resis lastUpdate changed, paced under Resis's 5 requests/minute.
+name: ingest-resis
+
+on:
+  workflow_dispatch:
+    inputs:
+      terms:
+        description: 'Comma-separated term codes (blank = newest per university)'
+        required: false
+      force:
+        description: 'Replace even if the new data is much smaller'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-resis
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: vars.RESIS_INGEST_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run ingest -- --source resis --uni AUB,LAU ${TERMS:+--terms "$TERMS"} ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+        env:
+          TERMS: ${{ github.event.inputs.terms }}
+          RESIS_INGEST_ENABLED: 'true'
+          RESIS_API_KEY: ${{ secrets.RESIS_API_KEY }}
+          RESIS_API_URL: ${{ vars.RESIS_API_URL || 'https://resis.org/api/' }}
+          INGEST_DATABASE_URL: ${{ secrets.INGEST_DATABASE_URL }}
