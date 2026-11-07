@@ -42,32 +42,45 @@ export function sectionMatches(s: Section, f: SectionFilters): boolean {
   return true;
 }
 
-/** Does the free-text query match a course (by key, subject, number or title words)? */
-export function courseMatchesQuery(c: Course, query: string, sections: Section[]): boolean {
+/**
+ * How well a free-text query matches a course: 0 = no match. Exact course codes rank
+ * above subject matches, which rank above code fragments, title words and instructors.
+ */
+export function courseMatchScore(c: Course, query: string, sections: Section[]): number {
   const q = query.trim();
-  if (!q) return true;
-  const key = normalizeCourseKey(q);
-  if (key === c.key) return true;
+  if (!q) return 1;
+  if (normalizeCourseKey(q) === c.key) return 100;
   const nq = norm(q).replace(/\s+/g, ' ');
-  if (norm(c.key).replace(' ', '').includes(nq.replace(/\s+/g, ''))) return true;
-  if (/^[a-z]{2,5}$/.test(nq) && norm(c.subject) === nq) return true;
+  if (/^[a-z]{2,5}$/.test(nq) && norm(c.subject) === nq) return 50;
+  if (norm(c.key).replace(' ', '').includes(nq.replace(/\s+/g, ''))) return 30;
   const words = nq.split(' ').filter((w) => w.length > 1);
   const title = norm(c.title);
-  if (words.length && words.every((w) => title.includes(w))) return true;
+  if (words.length && words.every((w) => title.includes(w))) return 20;
   // Instructor name in the free text.
-  return sections.some((s) => s.instructors.some((n) => norm(n).includes(nq)));
+  return sections.some((s) => s.instructors.some((n) => norm(n).includes(nq))) ? 10 : 0;
+}
+
+/** Does the free-text query match a course (by key, subject, number, title words or instructor)? */
+export function courseMatchesQuery(c: Course, query: string, sections: Section[]): boolean {
+  return courseMatchScore(c, query, sections) > 0;
 }
 
 export function searchCatalog(courses: Course[], sections: Section[], query: string, filters: SectionFilters, limit = 25): CourseHit[] {
   const byCourse = new Map<string, Section[]>();
   for (const s of sections) byCourse.set(s.courseKey, [...(byCourse.get(s.courseKey) ?? []), s]);
-  const hits: CourseHit[] = [];
+  const scored: { hit: CourseHit; score: number }[] = [];
   for (const c of courses) {
     const secs = byCourse.get(c.key) ?? [];
-    if (!courseMatchesQuery(c, query, secs)) continue;
+    const score = courseMatchScore(c, query, secs);
+    if (score === 0) continue;
     const matching = secs.filter((s) => sectionMatches(s, filters));
     if (matching.length === 0) continue;
-    hits.push({ course: c, matchingSections: matching, totalSections: secs.length });
+    scored.push({ hit: { course: c, matchingSections: matching, totalSections: secs.length }, score });
   }
-  return hits.slice(0, limit);
+  // Best matches first; ties keep catalog (course code) order.
+  return scored
+    .map((x, i) => ({ ...x, i }))
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, limit)
+    .map((x) => x.hit);
 }

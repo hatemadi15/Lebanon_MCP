@@ -149,3 +149,17 @@ describe('checkComponents', () => {
     expect(r.mismatched[0]).toMatch(/is on the Byblos campus but .* is on Beirut/);
   });
 });
+
+describe('search ranking', () => {
+  it('ranks subject and exact-code matches above title and instructor matches', async () => {
+    const { searchCatalog } = await import('../src/data/search.js');
+    const courses = [
+      { key: 'BCH 201', subject: 'BCH', number: '201', title: 'Biochemistry I', credits: 3, attributes: [] },
+      { key: 'BIO 101', subject: 'BIO', number: '101', title: 'Intro to Biological Sciences', credits: 4, attributes: [] },
+      { key: 'BIO 201', subject: 'BIO', number: '201', title: 'Cell Biology', credits: 3, attributes: [] },
+    ];
+    const sections = courses.map((c, i) => ({ ...lau.sections[0]!, id: `x:${i}`, crn: String(10000 + i), courseKey: c.key, subject: c.subject, courseNumber: c.number }));
+    expect(searchCatalog(courses, sections, 'BIO', {}).map((h) => h.course.key)).toEqual(['BIO 101', 'BIO 201', 'BCH 201']);
+    expect(searchCatalog(courses, sections, 'bio 201', {}).map((h) => h.course.key)[0]).toBe('BIO 201');
+  });
+});
