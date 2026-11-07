@@ -220,9 +220,9 @@ Students also ask what counts for their major: technical electives, tracks and c
 
 **LAU.** The current catalogue (2026–2027) is on `catalog.lau.edu.lb/<year>/`. Program pages are under `/undergraduate/programs/`, and there is one course-description page per subject under `/courses/`. Its robots.txt allows crawling, but LAU's Cloudflare firewall refuses this project's cloud server (HTTP 403 on every page, whatever the User-Agent), so `fixtures/catalogue/lau.json` is still empty and the tools say LAU's catalogue is not loaded yet.
 - `scripts/catalogue/crawl-lau.ts` and `build-lau.ts` are ready. The parsers are tested on pages shaped like LAU's.
-- The scheduled refresh tries LAU from GitHub's servers. If those are refused too, the options are:
-  - run the two LAU scripts from a home connection;
-  - ask LAU to allow the crawler, at provost.office@lau.edu.lb, which is also where to ask about reuse.
+- The scheduled refresh tries LAU from GitHub's servers, which are refused too.
+- **To do:** run the LAU crawl once from a home connection. The steps are in [docs/lau-catalogue.md](docs/lau-catalogue.md).
+- Another option is to ask LAU to allow the crawler, at provost.office@lau.edu.lb, which is also where to ask about reuse.
 
 **Collection rules (both).** The crawlers send an identifying User-Agent and make one request at a time with a 2.5 s pause. They store page content under `.cache/`, which is not committed. A firewall refusal stops the crawl with a message rather than being worked around.
 - The catalogue crawlers follow robots.txt.
