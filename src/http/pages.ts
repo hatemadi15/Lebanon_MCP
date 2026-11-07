@@ -4,6 +4,8 @@ export const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
 
 const BRAND = 'Lebanon Course Planner';
+/** Where students write with questions, problems or privacy requests (shown in every page footer). */
+export const SUPPORT_EMAIL = 'hbm07@mail.aub.edu';
 export const FONT_URL = '/fonts/plus-jakarta-sans-latin-v12.woff2';
 
 /** The cedar mark: three stacked timetable blocks and a trunk, on the brand tile. */
@@ -105,7 +107,7 @@ ${opts.head ?? ''}
 <main class="panel${opts.wide ? ' wide' : ''}">
 ${body}
 </main>
-<footer class="foot">Planning aid only. It can't register you for courses. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></footer>
+<footer class="foot">Planning aid only. It can't register you for courses. <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></footer>
 </div>
 </body>
 </html>`;
@@ -127,18 +129,41 @@ export function landingPage(config: Config): string {
 }
 
 export function privacyPage(_config: Config): string {
+  const mail = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
   return page(
     'Privacy',
-    `<p class="eyebrow">Draft</p>
+    `<p class="eyebrow">Last updated 7 November 2026</p>
 <h1>Privacy</h1>
+<p>${BRAND} helps AUB and LAU students plan conflict-free timetables in Claude and ChatGPT. It is an independent project, not an official AUB or LAU service. Questions, problems or privacy requests: ${mail}.</p>
+<h2>What we store</h2>
+<p>Planning tools work without signing in, and then we keep nothing that identifies you. If you sign in to save schedules, we store:</p>
 <ul>
-<li>Course data shown by this service is public timetable data.</li>
-<li>If you sign in, we store a keyed hash of your university email address (not the address itself), your email domain, and the schedules you choose to save.</li>
-<li>We never ask for or store passwords. Sign-in tokens are stored only as hashes.</li>
-<li>Logs contain no email addresses, IP addresses, tokens or schedule contents.</li>
-<li>You can delete everything stored about you at any time with the <code>delete_my_data</code> tool.</li>
+<li>a keyed hash of your university email address (not the address itself) and its domain, such as mail.aub.edu;</li>
+<li>when you first and last signed in;</li>
+<li>the schedules you save: their names, terms and section numbers.</li>
 </ul>
-<p class="hint">This is a draft and has not been reviewed.</p>`,
+<h2>What we don't store</h2>
+<ul>
+<li>Passwords: we never ask for them, and we never connect to your Resis or AUBsis account.</li>
+<li>Your email address in readable form. Sign-in tokens are stored only as hashes.</li>
+<li>Personal details in logs: no email addresses, IP addresses, tokens or schedule contents.</li>
+</ul>
+<h2>Who else handles your data</h2>
+<ul>
+<li>Resend, our email provider, receives your address to send the sign-in email.</li>
+<li>The service runs on Vercel, and its database on Supabase, both in Frankfurt, Germany.</li>
+<li>Your conversations are handled by Claude or ChatGPT under their own privacy policies. This service only receives the requests their tools send, such as course codes and terms.</li>
+</ul>
+<h2>How long we keep it</h2>
+<ul>
+<li>Sign-in codes and links expire after 10 minutes, and a sign-in ends after 30 days without use. Expired sign-in data is deleted daily.</li>
+<li>Saved schedules stay until you delete them.</li>
+<li>To prevent abuse, we keep short-lived request counts keyed by a one-way hash of your network address, deleted within a day.</li>
+</ul>
+<h2>Deleting your data</h2>
+<p>Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${mail}.</p>
+<h2>Course information</h2>
+<p>Timetables come from Resis; program and course descriptions come from AUB's catalogue and department websites, used with AUB's permission. Always check sections, times and seats on your university's system before you register.</p>`,
     { wide: true },
   );
 }
