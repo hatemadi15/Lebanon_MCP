@@ -43,7 +43,7 @@ const PUBLIC_META = { securitySchemes: [{ type: 'noauth' }] };
 const PRIVATE_META = { securitySchemes: [{ type: 'oauth2', scopes: [USER_SCOPE] }] };
 
 const json = (data: unknown): CallToolResult => ({
-  content: [{ type: 'text', text: JSON.stringify(data, null, 1) }],
+  content: [{ type: 'text', text: JSON.stringify(data) }],
   structuredContent: data as Record<string, unknown>,
 });
 
