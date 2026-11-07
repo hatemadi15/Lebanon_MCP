@@ -1,24 +1,38 @@
 /**
- * Per-term catalog ingestion.
+ * Catalog ingestion.
  *
- *   npm run ingest -- --term 202720 [--subjects EECE,MATH] [--seats] [--out snapshot.json]
- *   npm run ingest -- --from-fixture            # load the bundled fixture into Postgres
+ * Resis read-only API (the planned data source):
+ *   npm run ingest -- --source resis [--uni AUB,LAU] [--terms 202720,202710] [--force]
+ *   npm run ingest -- --source resis --from-dir <dir with saved responses> [--out snapshots.json]
  *
- * Live Banner access is OFF unless BANNER_INGEST_ENABLED=true, and the client
- * refuses robots.txt-disallowed paths unless BANNER_ROBOTS_OVERRIDE records
- * the university's written permission. See README "Data source and terms".
+ * Banner (built, kept off; see README "Data source and terms"):
+ *   npm run ingest -- --source banner --term 202720 [--subjects EECE,MATH] [--seats] [--out snapshot.json]
+ *
+ * Bundled fixtures into Postgres:
+ *   npm run ingest -- --from-fixture
+ *
+ * Writes go to INGEST_DATABASE_URL (the planner_ingest role), or DATABASE_URL.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { loadConfig } from '../src/config.js';
 import { createPgDb } from '../src/data/db.js';
 import { replaceTermSnapshot } from '../src/data/postgres.js';
+import { FIXTURE_FILES, readFixture } from '../src/data/memory.js';
 import type { CatalogSnapshot, Term } from '../src/domain/types.js';
 import { ingestBannerTerm } from '../src/ingest/banner.js';
 import { BannerClient } from '../src/sources/banner/client.js';
+import { ResisClient, ResisFileSource, type ResisSource } from '../src/sources/resis/client.js';
+import type { ResisInstitution } from '../src/sources/resis/parse.js';
+import { ingestResis, postgresSnapshotStore, type SnapshotStore } from '../src/ingest/resis.js';
 
 const { values } = parseArgs({
   options: {
+    source: { type: 'string', default: 'banner' },
+    uni: { type: 'string', default: 'AUB,LAU' },
+    terms: { type: 'string' },
+    'from-dir': { type: 'string' },
+    force: { type: 'boolean', default: false },
     term: { type: 'string' },
     subjects: { type: 'string' },
     seats: { type: 'boolean', default: false },
@@ -28,11 +42,52 @@ const { values } = parseArgs({
 });
 
 const config = loadConfig();
-let result: { terms: Term[]; snapshot: CatalogSnapshot };
+const dbUrl = process.env.INGEST_DATABASE_URL ?? config.DATABASE_URL;
+
+if (values.source === 'resis' && !values['from-fixture']) {
+  const institutions = values.uni!.split(',').map((s) => s.trim().toUpperCase()) as ResisInstitution[];
+  if (!institutions.every((i) => i === 'AUB' || i === 'LAU')) throw new Error('--uni must list AUB and/or LAU');
+  let source: ResisSource;
+  if (values['from-dir']) {
+    source = new ResisFileSource(values['from-dir']);
+  } else {
+    if (!config.RESIS_INGEST_ENABLED) {
+      console.error('Resis ingestion is disabled (RESIS_INGEST_ENABLED=false).');
+      process.exit(2);
+    }
+    source = new ResisClient({ baseUrl: config.RESIS_API_URL, apiKey: config.RESIS_API_KEY ?? '', minDelayMs: config.RESIS_MIN_DELAY_MS });
+  }
+  const saved: { terms: Term[]; snapshot: CatalogSnapshot }[] = [];
+  const db = values.out ? null : dbUrl ? await createPgDb(dbUrl) : null;
+  if (!values.out && !db) {
+    console.error('Set INGEST_DATABASE_URL (or DATABASE_URL) or pass --out');
+    process.exit(2);
+  }
+  const store: SnapshotStore = db
+    ? postgresSnapshotStore(db)
+    : { current: async () => ({ fetchedAt: null, sections: 0 }), save: async (snapshot, terms) => void saved.push({ snapshot, terms }) };
+  const results = await ingestResis(source, store, {
+    institutions,
+    terms: values.terms?.split(',').map((s) => s.trim()),
+    termsPerUni: config.RESIS_TERMS_PER_UNI,
+    force: values.force,
+    log: console.log,
+  });
+  console.log(`${source.requests} Resis request(s); ${results.filter((r) => r.status === 'updated').length} term(s) updated`);
+  if (values.out) writeFileSync(values.out, JSON.stringify(saved, null, 1));
+  await db?.close?.();
+  process.exit(results.some((r) => r.status === 'refused-shrink' || r.status === 'error') ? 1 : 0);
+}
+
+let results: { terms: Term[]; snapshot: CatalogSnapshot }[];
 
 if (values['from-fixture']) {
-  result = JSON.parse(readFileSync(new URL('../fixtures/aub/202710.json', import.meta.url), 'utf8'));
+  results = FIXTURE_FILES.map(readFixture);
 } else {
+  if (values.source !== 'banner') {
+    console.error('--source must be "resis" or "banner"');
+    process.exit(2);
+  }
   if (!config.BANNER_INGEST_ENABLED) {
     console.error('Banner ingestion is disabled (BANNER_INGEST_ENABLED=false). See README "Data source and terms".');
     process.exit(2);
@@ -49,29 +104,30 @@ if (values['from-fixture']) {
     minDelayMs: config.BANNER_MIN_DELAY_MS,
     robotsOverride: override,
   });
-  result = await ingestBannerTerm(client, {
-    termCode: values.term,
-    subjects: values.subjects?.split(',').map((s) => s.trim().toUpperCase()),
-    withSeats: values.seats,
-    log: console.log,
-  });
+  results = [
+    await ingestBannerTerm(client, {
+      termCode: values.term,
+      subjects: values.subjects?.split(',').map((s) => s.trim().toUpperCase()),
+      withSeats: values.seats,
+      log: console.log,
+    }),
+  ];
   console.log(`${client.requests} HTTP requests`);
 }
 
-const { snapshot, terms } = result;
-console.log(`${snapshot.term.name}: ${snapshot.courses.length} courses, ${snapshot.sections.length} sections`);
+for (const { snapshot } of results)
+  console.log(`${snapshot.institution} ${snapshot.term.name}: ${snapshot.courses.length} courses, ${snapshot.sections.length} sections`);
 if (values.out) {
-  writeFileSync(values.out, JSON.stringify({ terms, snapshot }, null, 1));
+  writeFileSync(values.out, JSON.stringify(results.length === 1 ? results[0] : results, null, 1));
   console.log(`wrote ${values.out}`);
 } else {
   // Use the ingestion role's connection string here, not the app's.
-  const url = process.env.INGEST_DATABASE_URL ?? config.DATABASE_URL;
-  if (!url) {
+  if (!dbUrl) {
     console.error('Set INGEST_DATABASE_URL (or DATABASE_URL) or pass --out');
     process.exit(2);
   }
-  const db = await createPgDb(url);
-  await replaceTermSnapshot(db, snapshot, terms);
+  const db = await createPgDb(dbUrl);
+  for (const { snapshot, terms } of results) await replaceTermSnapshot(db, snapshot, terms);
   await db.close?.();
   console.log('saved to Postgres');
 }

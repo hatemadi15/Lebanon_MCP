@@ -47,6 +47,19 @@ const EnvSchema = z.object({
   BANNER_BASE_URL: z.string().url().default('https://www-banner.aub.edu.lb/pls/weba'),
   BANNER_USER_AGENT: z.string().default('LebanonCoursePlannerBot/0.1 (+contact: see README)'),
   BANNER_MIN_DELAY_MS: z.coerce.number().int().min(500).default(2000),
+
+  /** Resis read-only API (data source agreed with Resis's author). Off until a key is issued. */
+  RESIS_INGEST_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
+  RESIS_API_URL: z.string().url().default('https://resis.org/api/'),
+  /** Secret. Sent only in the Authorization header, never in URLs or logs. */
+  RESIS_API_KEY: z.string().optional(),
+  /** Resis allows about 5 requests per minute; stay safely under it. */
+  RESIS_MIN_DELAY_MS: z.coerce.number().int().min(1000).default(13_000),
+  /** How many of the newest semesters per university to keep in sync. */
+  RESIS_TERMS_PER_UNI: z.coerce.number().int().min(1).max(6).default(2),
 });
 
 export type Config = z.infer<typeof EnvSchema> & {
