@@ -19,8 +19,8 @@ export interface Term {
   /** Banner term code, e.g. "202710" = Fall 2026-2027 at AUB. */
   code: string;
   name: string;
-  /** Banner marks terms that are not open for registration as "(View only)". */
-  viewOnly: boolean;
+  /** Banner marks terms that are not open for registration as "(View only)". Null when the source does not say. */
+  viewOnly: boolean | null;
 }
 
 export interface Meeting {

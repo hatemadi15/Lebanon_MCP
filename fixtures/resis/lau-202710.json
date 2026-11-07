@@ -1,0 +1,5288 @@
+{
+ "terms": [
+  {
+   "code": "202710",
+   "name": "Fall 2026",
+   "viewOnly": null
+  },
+  {
+   "code": "202630",
+   "name": "Summer 2026",
+   "viewOnly": null
+  },
+  {
+   "code": "202620",
+   "name": "Spring 2026",
+   "viewOnly": null
+  },
+  {
+   "code": "202610",
+   "name": "Fall 2025",
+   "viewOnly": null
+  },
+  {
+   "code": "202530",
+   "name": "Summer 2025",
+   "viewOnly": null
+  },
+  {
+   "code": "202520",
+   "name": "Spring 2025",
+   "viewOnly": null
+  },
+  {
+   "code": "202510",
+   "name": "Fall 2024",
+   "viewOnly": null
+  },
+  {
+   "code": "202430",
+   "name": "Summer 2024",
+   "viewOnly": null
+  },
+  {
+   "code": "202420",
+   "name": "Spring 2024",
+   "viewOnly": null
+  },
+  {
+   "code": "202410",
+   "name": "Fall 2023",
+   "viewOnly": null
+  }
+ ],
+ "snapshot": {
+  "institution": "LAU",
+  "source": "Resis (resis.org), parsed from the LAU Banner class schedule (fixture snapshot)",
+  "sourceUrl": "https://resis.org",
+  "term": {
+   "code": "202710",
+   "name": "Fall 2026",
+   "viewOnly": null
+  },
+  "fetchedAt": "2026-11-06T21:00:54Z",
+  "courses": [
+   {
+    "key": "BIO 101",
+    "subject": "BIO",
+    "number": "101",
+    "title": "Introd. to Biological Sci.",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ]
+   },
+   {
+    "key": "CHM 101",
+    "subject": "CHM",
+    "number": "101",
+    "title": "General Chemistry",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ]
+   },
+   {
+    "key": "CSC 245",
+    "subject": "CSC",
+    "number": "245",
+    "title": "Objects & Data Abstraction",
+    "credits": 3,
+    "attributes": []
+   },
+   {
+    "key": "ECO 201",
+    "subject": "ECO",
+    "number": "201",
+    "title": "Micro Economics",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ]
+   },
+   {
+    "key": "ENG 202",
+    "subject": "ENG",
+    "number": "202",
+    "title": "Advanced Academic English",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ]
+   },
+   {
+    "key": "MTH 207",
+    "subject": "MTH",
+    "number": "207",
+    "title": "Discrete Structures I",
+    "credits": 3,
+    "attributes": []
+   }
+  ],
+  "sections": [
+   {
+    "id": "202710:12479",
+    "termCode": "202710",
+    "crn": "12479",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "11",
+    "title": "Introd. to Biological Sci.",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "Safadi Fine Arts 603",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rola Halabi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rola Halabi"
+    ],
+    "seats": {
+     "capacity": 44,
+     "enrolled": 43,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12480",
+    "termCode": "202710",
+    "crn": "12480",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "12",
+    "title": "Introd. to Biological Sci.",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Safadi Fine Arts 602",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Mayada Mohammed Hamed"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mayada Mohammed Hamed"
+    ],
+    "seats": {
+     "capacity": 44,
+     "enrolled": 42,
+     "remaining": 2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12481",
+    "termCode": "202710",
+    "crn": "12481",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "13",
+    "title": "Introd. to Biological Sci. Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Sage Hall 205",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Amale Ahmad Mcheik"
+      ]
+     }
+    ],
+    "instructors": [
+     "Amale Ahmad Mcheik"
+    ],
+    "seats": {
+     "capacity": 22,
+     "enrolled": 22,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12482",
+    "termCode": "202710",
+    "crn": "12482",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "14",
+    "title": "Introd. to Biological Sci. Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Sage Hall 307",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Lemir Malek Lemir Rustom Chehab"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lemir Malek Lemir Rustom Chehab"
+    ],
+    "seats": {
+     "capacity": 22,
+     "enrolled": 22,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12483",
+    "termCode": "202710",
+    "crn": "12483",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "15",
+    "title": "Introd. to Biological Sci. Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Sage Hall 307",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Amale Ahmad Mcheik"
+      ]
+     }
+    ],
+    "instructors": [
+     "Amale Ahmad Mcheik"
+    ],
+    "seats": {
+     "capacity": 22,
+     "enrolled": 21,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12484",
+    "termCode": "202710",
+    "crn": "12484",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "16",
+    "title": "Introd. to Biological Sci. Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "F"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Sage Hall 307",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Lemir Malek Lemir Rustom Chehab"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lemir Malek Lemir Rustom Chehab"
+    ],
+    "seats": {
+     "capacity": 22,
+     "enrolled": 20,
+     "remaining": 2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:14871",
+    "termCode": "202710",
+    "crn": "14871",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "17",
+    "title": "Introd. to Biological Sci.",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Nicol Hall 313",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Saad Omar Omais"
+      ]
+     }
+    ],
+    "instructors": [
+     "Saad Omar Omais"
+    ],
+    "seats": {
+     "capacity": 44,
+     "enrolled": 45,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:14872",
+    "termCode": "202710",
+    "crn": "14872",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "18",
+    "title": "Introd. to Biological Sci. Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Sage Hall 205",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Saad Omar Omais"
+      ]
+     }
+    ],
+    "instructors": [
+     "Saad Omar Omais"
+    ],
+    "seats": {
+     "capacity": 22,
+     "enrolled": 23,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:14876",
+    "termCode": "202710",
+    "crn": "14876",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "19",
+    "title": "Introd. to Biological Sci. Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 660,
+      "end": 830,
+      "location": "Sage Hall 307",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Louna Kamal Karam"
+      ]
+     }
+    ],
+    "instructors": [
+     "Louna Kamal Karam"
+    ],
+    "seats": {
+     "capacity": 22,
+     "enrolled": 22,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12485",
+    "termCode": "202710",
+    "crn": "12485",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "31",
+    "title": "Introd. to Biological Sci.",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 900,
+      "end": 950,
+      "location": "Zakhem Hall 0406",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Wassim Nasri Shebaby"
+      ]
+     }
+    ],
+    "instructors": [
+     "Wassim Nasri Shebaby"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 42,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:12486",
+    "termCode": "202710",
+    "crn": "12486",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "32",
+    "title": "Introd. to Biological Sci.Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Block A Building 404",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Marianne Rachid El Khoury"
+      ]
+     }
+    ],
+    "instructors": [
+     "Marianne Rachid El Khoury"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 19,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:12487",
+    "termCode": "202710",
+    "crn": "12487",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "33",
+    "title": "Introd. to Biological Sci.Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Block A Building 404",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Patricia Iskandar Ghafari"
+      ]
+     }
+    ],
+    "instructors": [
+     "Patricia Iskandar Ghafari"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 20,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:14873",
+    "termCode": "202710",
+    "crn": "14873",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "34",
+    "title": "Introd. to Biological Sci.",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 960,
+      "end": 1010,
+      "location": "Science Building 0406",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Wassim Nasri Shebaby"
+      ]
+     }
+    ],
+    "instructors": [
+     "Wassim Nasri Shebaby"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 33,
+     "remaining": 7,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:14874",
+    "termCode": "202710",
+    "crn": "14874",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "35",
+    "title": "Introd. to Biological Sci.Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Science Building 0307",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Theresa Elias Gerges"
+      ]
+     }
+    ],
+    "instructors": [
+     "Theresa Elias Gerges"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 19,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:14875",
+    "termCode": "202710",
+    "crn": "14875",
+    "subject": "BIO",
+    "courseNumber": "101",
+    "courseKey": "BIO 101",
+    "section": "36",
+    "title": "Introd. to Biological Sci.Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 480,
+      "end": 650,
+      "location": "Science Building 0307",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Michelle Gaby El Khoury"
+      ]
+     }
+    ],
+    "instructors": [
+     "Michelle Gaby El Khoury"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 17,
+     "remaining": 3,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Remedial: BIO101; Remedial: CHM101+BIO101; Remedial:PSY+PHL+MTH+BIO (101)",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:12658",
+    "termCode": "202710",
+    "crn": "12658",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "11",
+    "title": "General Chemistry",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "AKSOB 1004",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Hanan Nadim Arnous"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hanan Nadim Arnous"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 42,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12659",
+    "termCode": "202710",
+    "crn": "12659",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "12",
+    "title": "General Chemistry",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Safadi Fine Arts 606",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Banan Mouhamad Soukarieh"
+      ]
+     }
+    ],
+    "instructors": [
+     "Banan Mouhamad Soukarieh"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12660",
+    "termCode": "202710",
+    "crn": "12660",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "13",
+    "title": "General Chemistry Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M"
+      ],
+      "start": 660,
+      "end": 830,
+      "location": "Sage Hall 404",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rania Nehme Mansour"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rania Nehme Mansour"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 20,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12661",
+    "termCode": "202710",
+    "crn": "12661",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "14",
+    "title": "General Chemistry Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 660,
+      "end": 830,
+      "location": "Sage Hall 404",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rania Nehme Mansour"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rania Nehme Mansour"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 21,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12662",
+    "termCode": "202710",
+    "crn": "12662",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "15",
+    "title": "General Chemistry Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 660,
+      "end": 830,
+      "location": "Sage Hall 404",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rania Nehme Mansour"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rania Nehme Mansour"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 21,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:14882",
+    "termCode": "202710",
+    "crn": "14882",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "16",
+    "title": "General Chemistry Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 660,
+      "end": 830,
+      "location": "Sage Hall 404",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ali Hussein Youssef"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ali Hussein Youssef"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 20,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:12663",
+    "termCode": "202710",
+    "crn": "12663",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "31",
+    "title": "General Chemistry",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "Zakhem Hall 0505",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Eliana Edward Haidar"
+      ]
+     }
+    ],
+    "instructors": [
+     "Eliana Edward Haidar"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 34,
+     "remaining": 6,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:12664",
+    "termCode": "202710",
+    "crn": "12664",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "32",
+    "title": "General Chemistry Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T"
+      ],
+      "start": 570,
+      "end": 740,
+      "location": "Science Building 0508",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Syntia Gerges Fayad"
+      ]
+     }
+    ],
+    "instructors": [
+     "Syntia Gerges Fayad"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 20,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:12665",
+    "termCode": "202710",
+    "crn": "12665",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "33",
+    "title": "General Chemistry Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "R"
+      ],
+      "start": 570,
+      "end": 740,
+      "location": "Science Building 0508",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Syntia Gerges Fayad"
+      ]
+     }
+    ],
+    "instructors": [
+     "Syntia Gerges Fayad"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 21,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:15065",
+    "termCode": "202710",
+    "crn": "15065",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "34",
+    "title": "General Chemistry Lab",
+    "scheduleType": "Lab",
+    "credits": 0,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "W"
+      ],
+      "start": 540,
+      "end": 710,
+      "location": "Science Building 0508",
+      "scheduleType": "Lab",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Eliana Edward Haidar"
+      ]
+     }
+    ],
+    "instructors": [
+     "Eliana Edward Haidar"
+    ],
+    "seats": {
+     "capacity": 20,
+     "enrolled": 10,
+     "remaining": 10,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:15066",
+    "termCode": "202710",
+    "crn": "15066",
+    "subject": "CHM",
+    "courseNumber": "101",
+    "courseKey": "CHM 101",
+    "section": "35",
+    "title": "General Chemistry",
+    "scheduleType": "Lecture",
+    "credits": 4,
+    "attributes": [
+     "Freshman Arts Requirement",
+     "Freshman Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "Zakhem Hall 0508",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Layal Mostafa Hariss"
+      ]
+     }
+    ],
+    "instructors": [
+     "Layal Mostafa Hariss"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 17,
+     "remaining": 23,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be assigned one of the following Student Attributes: New Freshman Arts Student; New Freshman Science Student; Rem.Crse.for Biology ES Stud.; Rem.Crse.Bio/Chm/Eng' LH Stud.; Rem.Crse.for Comp./Econ. Stud.; Remedial: CHM101+BIO101",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:12929",
+    "termCode": "202710",
+    "crn": "12929",
+    "subject": "CSC",
+    "courseNumber": "245",
+    "courseKey": "CSC 245",
+    "section": "11",
+    "title": "Objects & Data Abstraction",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Nicol Hall 218",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Khaleel Wafiq Mershad"
+      ]
+     }
+    ],
+    "instructors": [
+     "Khaleel Wafiq Mershad"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 25,
+     "remaining": 15,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: ( CSC 243 D and CSC 243B D or BIF 243 D) and CSC 245B D"
+    ]
+   },
+   {
+    "id": "202710:15093",
+    "termCode": "202710",
+    "crn": "15093",
+    "subject": "CSC",
+    "courseNumber": "245",
+    "courseKey": "CSC 245",
+    "section": "12",
+    "title": "Objects & Data Abstraction",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 930,
+      "end": 1005,
+      "location": "Safadi Fine Arts 606",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rasha Mohammad Al Khansa"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rasha Mohammad Al Khansa"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 14,
+     "remaining": 26,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: ( CSC 243 D and CSC 243B D or BIF 243 D) and CSC 245B D"
+    ]
+   },
+   {
+    "id": "202710:12930",
+    "termCode": "202710",
+    "crn": "12930",
+    "subject": "CSC",
+    "courseNumber": "245",
+    "courseKey": "CSC 245",
+    "section": "31",
+    "title": "Objects & Data Abstraction",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 930,
+      "end": 1005,
+      "location": "Zakhem Hall 0607",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Danielle Antoine Azar"
+      ]
+     }
+    ],
+    "instructors": [
+     "Danielle Antoine Azar"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 11,
+     "remaining": 29,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: ( CSC 243 D and CSC 243B D or BIF 243 D) and CSC 245B D"
+    ]
+   },
+   {
+    "id": "202710:13006",
+    "termCode": "202710",
+    "crn": "13006",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "13",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "AKSOB 1207",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Lina Souheil Maddah"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lina Souheil Maddah"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13007",
+    "termCode": "202710",
+    "crn": "13007",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "14",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "AKSOB 1108",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Lina Souheil Maddah"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lina Souheil Maddah"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 38,
+     "remaining": 2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13008",
+    "termCode": "202710",
+    "crn": "13008",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "15",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "AKSOB 1108",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Lina Souheil Maddah"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lina Souheil Maddah"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 41,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13009",
+    "termCode": "202710",
+    "crn": "13009",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "16",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 840,
+      "end": 915,
+      "location": "AKSOB 1107",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Hassan Hussein Hamieh"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Hussein Hamieh"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 37,
+     "remaining": 3,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13010",
+    "termCode": "202710",
+    "crn": "13010",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "17",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "AKSOB 1108",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Mary Kamal Habib-Tofailli"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mary Kamal Habib-Tofailli"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 42,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13011",
+    "termCode": "202710",
+    "crn": "13011",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "18",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "AKSOB 1107",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Hiba Maarouf Amro"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hiba Maarouf Amro"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13012",
+    "termCode": "202710",
+    "crn": "13012",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "19",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 720,
+      "end": 770,
+      "location": "AKSOB 1107",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Anfal Majed Adawi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Anfal Majed Adawi"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13014",
+    "termCode": "202710",
+    "crn": "13014",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "21",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "AKSOB 1007",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Hassan Hussein Hamieh"
+      ]
+     }
+    ],
+    "instructors": [
+     "Hassan Hussein Hamieh"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13015",
+    "termCode": "202710",
+    "crn": "13015",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "22",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 930,
+      "end": 1005,
+      "location": "AKSOB 1107",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Nora Nabil El Baba"
+      ]
+     }
+    ],
+    "instructors": [
+     "Nora Nabil El Baba"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13016",
+    "termCode": "202710",
+    "crn": "13016",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "23",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 780,
+      "end": 830,
+      "location": "AKSOB 1109",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Mohammad Nizar Hammoud"
+      ]
+     }
+    ],
+    "instructors": [
+     "Mohammad Nizar Hammoud"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 37,
+     "remaining": 3,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13017",
+    "termCode": "202710",
+    "crn": "13017",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "24",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 960,
+      "end": 1010,
+      "location": "AKSOB 1003",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Anthony Abdo Fakhoury"
+      ]
+     }
+    ],
+    "instructors": [
+     "Anthony Abdo Fakhoury"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 31,
+     "remaining": 9,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut"
+    ]
+   },
+   {
+    "id": "202710:13018",
+    "termCode": "202710",
+    "crn": "13018",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "31",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 930,
+      "end": 1005,
+      "location": "Frem Civic Center 0404",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Nour Mohamad Fakhreddine"
+      ]
+     }
+    ],
+    "instructors": [
+     "Nour Mohamad Fakhreddine"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:13019",
+    "termCode": "202710",
+    "crn": "13019",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "32",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Frem Civic Center 0205",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Nour Mustapha Chalhoub"
+      ]
+     }
+    ],
+    "instructors": [
+     "Nour Mustapha Chalhoub"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 39,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:13020",
+    "termCode": "202710",
+    "crn": "13020",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "33",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 720,
+      "end": 770,
+      "location": "Frem Civic Center 0205",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Stephanie Antoine Karam"
+      ]
+     }
+    ],
+    "instructors": [
+     "Stephanie Antoine Karam"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 45,
+     "remaining": -5,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:13021",
+    "termCode": "202710",
+    "crn": "13021",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "34",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Frem Civic Center 103A",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Jeanne Laure Jean Mawad"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jeanne Laure Jean Mawad"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:13022",
+    "termCode": "202710",
+    "crn": "13022",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "35",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 840,
+      "end": 915,
+      "location": "Frem Civic Center 0404",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Salpie Sarkis Djoundourian"
+      ]
+     }
+    ],
+    "instructors": [
+     "Salpie Sarkis Djoundourian"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 39,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:13023",
+    "termCode": "202710",
+    "crn": "13023",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "36",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 780,
+      "end": 830,
+      "location": "Frem Civic Center 0404",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "George Bassem Harb"
+      ]
+     }
+    ],
+    "instructors": [
+     "George Bassem Harb"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 39,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:13024",
+    "termCode": "202710",
+    "crn": "13024",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "37",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Frem Civic Center 0506",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "George Bassem Harb"
+      ]
+     }
+    ],
+    "instructors": [
+     "George Bassem Harb"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:13025",
+    "termCode": "202710",
+    "crn": "13025",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "38",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Frem Civic Center 0403",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Jeanne Laure Jean Mawad"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jeanne Laure Jean Mawad"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 41,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:14927",
+    "termCode": "202710",
+    "crn": "14927",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "39",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 840,
+      "end": 915,
+      "location": "Frem Civic Center 0205",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Manuella Joseph Nehme"
+      ]
+     }
+    ],
+    "instructors": [
+     "Manuella Joseph Nehme"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 38,
+     "remaining": 2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:15101",
+    "termCode": "202710",
+    "crn": "15101",
+    "subject": "ECO",
+    "courseNumber": "201",
+    "courseKey": "ECO 201",
+    "section": "40",
+    "title": "Micro Economics",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [
+     "Business Major Requirement",
+     "LAC Social Science Elective",
+     "New LAC Social Sciences",
+     "Social Science Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Frem Civic Center 0402",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Jeanne Laure Jean Mawad"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jeanne Laure Jean Mawad"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 19,
+     "remaining": 21,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos"
+    ]
+   },
+   {
+    "id": "202710:13263",
+    "termCode": "202710",
+    "crn": "13263",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "01",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 840,
+      "end": 915,
+      "location": "Nicol Hall 418",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Deema Talat Dakakni"
+      ]
+     }
+    ],
+    "instructors": [
+     "Deema Talat Dakakni"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 24,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13264",
+    "termCode": "202710",
+    "crn": "13264",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "03",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Nicol Hall 216",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Evelyn Ghassan Dabaghi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Evelyn Ghassan Dabaghi"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 27,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13265",
+    "termCode": "202710",
+    "crn": "13265",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "04",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Nicol Hall 407",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Nuwar Diab"
+      ]
+     }
+    ],
+    "instructors": [
+     "Nuwar Diab"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 23,
+     "remaining": 2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13266",
+    "termCode": "202710",
+    "crn": "13266",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "05",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Nicol Hall 418",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Deema Talat Dakakni"
+      ]
+     }
+    ],
+    "instructors": [
+     "Deema Talat Dakakni"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13267",
+    "termCode": "202710",
+    "crn": "13267",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "06",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 720,
+      "end": 770,
+      "location": "Nicol Hall 305",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Marianne Edward Marroum"
+      ]
+     }
+    ],
+    "instructors": [
+     "Marianne Edward Marroum"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13268",
+    "termCode": "202710",
+    "crn": "13268",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "07",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Nicol Hall 418",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Deema Talat Dakakni"
+      ]
+     }
+    ],
+    "instructors": [
+     "Deema Talat Dakakni"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 26,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13269",
+    "termCode": "202710",
+    "crn": "13269",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "08",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 780,
+      "end": 830,
+      "location": "Nicol Hall 305",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Marianne Edward Marroum"
+      ]
+     }
+    ],
+    "instructors": [
+     "Marianne Edward Marroum"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13270",
+    "termCode": "202710",
+    "crn": "13270",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "09",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Sage Hall 204",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Rola Raef Othman"
+      ]
+     }
+    ],
+    "instructors": [
+     "Rola Raef Othman"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13271",
+    "termCode": "202710",
+    "crn": "13271",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "10",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 900,
+      "end": 950,
+      "location": "Nicol Hall 218",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ghada Mohammad Awada"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ghada Mohammad Awada"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13272",
+    "termCode": "202710",
+    "crn": "13272",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "11",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 780,
+      "end": 830,
+      "location": "Sage Hall 203",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Nuwar Diab"
+      ]
+     }
+    ],
+    "instructors": [
+     "Nuwar Diab"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 20,
+     "remaining": 5,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13274",
+    "termCode": "202710",
+    "crn": "13274",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "13",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 660,
+      "end": 735,
+      "location": "Nicol Hall 409",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Luma Tarik Al-Balaa"
+      ]
+     }
+    ],
+    "instructors": [
+     "Luma Tarik Al-Balaa"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 26,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13275",
+    "termCode": "202710",
+    "crn": "13275",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "14",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "WKSC-Wadad Said Khoury Build. 0201",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Tamara Said Al Khishen"
+      ]
+     }
+    ],
+    "instructors": [
+     "Tamara Said Al Khishen"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 26,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13276",
+    "termCode": "202710",
+    "crn": "13276",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "15",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 840,
+      "end": 915,
+      "location": "Sage Hall 204",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Amelia Yusuf"
+      ]
+     }
+    ],
+    "instructors": [
+     "Amelia Yusuf"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 24,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13277",
+    "termCode": "202710",
+    "crn": "13277",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "16",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Nicol Hall 217",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Evelyn Ghassan Dabaghi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Evelyn Ghassan Dabaghi"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13278",
+    "termCode": "202710",
+    "crn": "13278",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "17",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 840,
+      "end": 915,
+      "location": "Safadi Fine Arts 607",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Luma Tarik Al-Balaa"
+      ]
+     }
+    ],
+    "instructors": [
+     "Luma Tarik Al-Balaa"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 19,
+     "remaining": 6,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13279",
+    "termCode": "202710",
+    "crn": "13279",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "18",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 570,
+      "end": 645,
+      "location": "Nicol Hall 407",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Luma Tarik Al-Balaa"
+      ]
+     }
+    ],
+    "instructors": [
+     "Luma Tarik Al-Balaa"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 24,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13281",
+    "termCode": "202710",
+    "crn": "13281",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "20",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Nicol Hall 306",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Marianne Edward Marroum"
+      ]
+     }
+    ],
+    "instructors": [
+     "Marianne Edward Marroum"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13282",
+    "termCode": "202710",
+    "crn": "13282",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "21",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Sage Hall 203",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Nuwar Diab"
+      ]
+     }
+    ],
+    "instructors": [
+     "Nuwar Diab"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 21,
+     "remaining": 4,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13283",
+    "termCode": "202710",
+    "crn": "13283",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "22",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 780,
+      "end": 830,
+      "location": "Nicol Hall 417",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Nayiri Serop Baboudjian"
+      ]
+     }
+    ],
+    "instructors": [
+     "Nayiri Serop Baboudjian"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 26,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13284",
+    "termCode": "202710",
+    "crn": "13284",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "23",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Nicol Hall 215",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Tamara Said Al Khishen"
+      ]
+     }
+    ],
+    "instructors": [
+     "Tamara Said Al Khishen"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13285",
+    "termCode": "202710",
+    "crn": "13285",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "24",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Nicol Hall 313",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Ghada Mohammad Awada"
+      ]
+     }
+    ],
+    "instructors": [
+     "Ghada Mohammad Awada"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 26,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13287",
+    "termCode": "202710",
+    "crn": "13287",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "31",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": null,
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 720,
+      "end": 770,
+      "location": "Block A Building 405",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Christelle Sayed Frangieh"
+      ]
+     }
+    ],
+    "instructors": [
+     "Christelle Sayed Frangieh"
+    ],
+    "seats": null,
+    "restrictions": []
+   },
+   {
+    "id": "202710:13288",
+    "termCode": "202710",
+    "crn": "13288",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "32",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 780,
+      "end": 830,
+      "location": "Frem Civic Center 0502",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Lina Elias Mourad"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lina Elias Mourad"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 25,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13289",
+    "termCode": "202710",
+    "crn": "13289",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "33",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "Block A Building 405",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Anny Kevork Joukoulian"
+      ]
+     }
+    ],
+    "instructors": [
+     "Anny Kevork Joukoulian"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 28,
+     "remaining": -3,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13290",
+    "termCode": "202710",
+    "crn": "13290",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "34",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 720,
+      "end": 770,
+      "location": "Frem Civic Center 0302",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Carol Girgi Hanna"
+      ]
+     }
+    ],
+    "instructors": [
+     "Carol Girgi Hanna"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 29,
+     "remaining": -4,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13291",
+    "termCode": "202710",
+    "crn": "13291",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "35",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 840,
+      "end": 915,
+      "location": "Block A Building 405",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Dany Sami Badran"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dany Sami Badran"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 28,
+     "remaining": -3,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13292",
+    "termCode": "202710",
+    "crn": "13292",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "36",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 900,
+      "end": 950,
+      "location": "Science Building 0402",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Maya Zouhair Akiki"
+      ]
+     }
+    ],
+    "instructors": [
+     "Maya Zouhair Akiki"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 28,
+     "remaining": -3,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13293",
+    "termCode": "202710",
+    "crn": "13293",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "37",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Frem Civic Center 103B",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Victor Antoine Khachan"
+      ]
+     }
+    ],
+    "instructors": [
+     "Victor Antoine Khachan"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 27,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13294",
+    "termCode": "202710",
+    "crn": "13294",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "38",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Frem Civic Center 103B",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Dany Sami Badran"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dany Sami Badran"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 27,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13295",
+    "termCode": "202710",
+    "crn": "13295",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "39",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 660,
+      "end": 710,
+      "location": "Block A Building 405",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Victor Antoine Khachan"
+      ]
+     }
+    ],
+    "instructors": [
+     "Victor Antoine Khachan"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 27,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13296",
+    "termCode": "202710",
+    "crn": "13296",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "40",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Frem Civic Center 0302",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Jessica Elias Ammar"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jessica Elias Ammar"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 28,
+     "remaining": -3,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13297",
+    "termCode": "202710",
+    "crn": "13297",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "41",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 960,
+      "end": 1010,
+      "location": "Frem Civic Center 0502",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Chimene Elie Hajj Boutros"
+      ]
+     }
+    ],
+    "instructors": [
+     "Chimene Elie Hajj Boutros"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 23,
+     "remaining": 2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:14586",
+    "termCode": "202710",
+    "crn": "14586",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "42",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 720,
+      "end": 770,
+      "location": "Science Building 0403",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Chimene Elie Hajj Boutros"
+      ]
+     }
+    ],
+    "instructors": [
+     "Chimene Elie Hajj Boutros"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 26,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:13298",
+    "termCode": "202710",
+    "crn": "13298",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "43",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W"
+      ],
+      "start": 450,
+      "end": 530,
+      "location": "Frem Civic Center 0303",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Lina Elias Mourad"
+      ]
+     }
+    ],
+    "instructors": [
+     "Lina Elias Mourad"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 24,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:14707",
+    "termCode": "202710",
+    "crn": "14707",
+    "subject": "ENG",
+    "courseNumber": "202",
+    "courseKey": "ENG 202",
+    "section": "44",
+    "title": "Advanced Academic English",
+    "scheduleType": "Language",
+    "credits": 3,
+    "attributes": [
+     "English University Requirement",
+     "LAC Core Requirement"
+    ],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Frem Civic Center 103A",
+      "scheduleType": "Language",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Carol Girgi Hanna"
+      ]
+     }
+    ],
+    "instructors": [
+     "Carol Girgi Hanna"
+    ],
+    "seats": {
+     "capacity": 25,
+     "enrolled": 27,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640"
+    ]
+   },
+   {
+    "id": "202710:14114",
+    "termCode": "202710",
+    "crn": "14114",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "11",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 840,
+      "end": 890,
+      "location": "Safadi Fine Arts 607",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Wael Ghazy Mahboub"
+      ]
+     }
+    ],
+    "instructors": [
+     "Wael Ghazy Mahboub"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 39,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14115",
+    "termCode": "202710",
+    "crn": "14115",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "12",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 540,
+      "end": 590,
+      "location": "Safadi Fine Arts 607",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Zainab Hussein Abbas"
+      ]
+     }
+    ],
+    "instructors": [
+     "Zainab Hussein Abbas"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 39,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14117",
+    "termCode": "202710",
+    "crn": "14117",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "14",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 480,
+      "end": 555,
+      "location": "Nicol Hall 502",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Dumitru Iancu Baleanu"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dumitru Iancu Baleanu"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 41,
+     "remaining": -1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14118",
+    "termCode": "202710",
+    "crn": "14118",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "15",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 600,
+      "end": 650,
+      "location": "Safadi Fine Arts 607",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Zainab Hussein Abbas"
+      ]
+     }
+    ],
+    "instructors": [
+     "Zainab Hussein Abbas"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 38,
+     "remaining": 2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14119",
+    "termCode": "202710",
+    "crn": "14119",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "16",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Nicol Hall 503",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Dumitru Iancu Baleanu"
+      ]
+     }
+    ],
+    "instructors": [
+     "Dumitru Iancu Baleanu"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 39,
+     "remaining": 1,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14120",
+    "termCode": "202710",
+    "crn": "14120",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "17",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Beirut",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 780,
+      "end": 830,
+      "location": "Nicol Hall 502",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "May Fouad Hamdan"
+      ]
+     }
+    ],
+    "instructors": [
+     "May Fouad Hamdan"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 43,
+     "remaining": -3,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Beirut",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14121",
+    "termCode": "202710",
+    "crn": "14121",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "31",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 480,
+      "end": 530,
+      "location": "Zakhem Hall 0504",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Aline Neemtallah Hosri"
+      ]
+     }
+    ],
+    "instructors": [
+     "Aline Neemtallah Hosri"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 34,
+     "remaining": 6,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14122",
+    "termCode": "202710",
+    "crn": "14122",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "32",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 750,
+      "end": 825,
+      "location": "Science Building 0407",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Chadi Mohamad Nour"
+      ]
+     }
+    ],
+    "instructors": [
+     "Chadi Mohamad Nour"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 42,
+     "remaining": -2,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14123",
+    "termCode": "202710",
+    "crn": "14123",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "33",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "T",
+       "R"
+      ],
+      "start": 930,
+      "end": 1005,
+      "location": "Zakhem Hall 0509",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Chadi Mohamad Nour"
+      ]
+     }
+    ],
+    "instructors": [
+     "Chadi Mohamad Nour"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 33,
+     "remaining": 7,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14124",
+    "termCode": "202710",
+    "crn": "14124",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "34",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 780,
+      "end": 830,
+      "location": "Zakhem Hall 0405",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Jana Abdul Aziz Hamdi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jana Abdul Aziz Hamdi"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: MTH 102"
+    ]
+   },
+   {
+    "id": "202710:14125",
+    "termCode": "202710",
+    "crn": "14125",
+    "subject": "MTH",
+    "courseNumber": "207",
+    "courseKey": "MTH 207",
+    "section": "35",
+    "title": "Discrete Structures I",
+    "scheduleType": "Lecture",
+    "credits": 3,
+    "attributes": [],
+    "levels": [
+     "Undergraduate"
+    ],
+    "campus": "Byblos",
+    "instructionalMethod": null,
+    "meetings": [
+     {
+      "days": [
+       "M",
+       "W",
+       "F"
+      ],
+      "start": 900,
+      "end": 950,
+      "location": "Zakhem Hall 0503",
+      "scheduleType": "Lecture",
+      "startDate": null,
+      "endDate": null,
+      "instructors": [
+       "Jana Abdul Aziz Hamdi"
+      ]
+     }
+    ],
+    "instructors": [
+     "Jana Abdul Aziz Hamdi"
+    ],
+    "seats": {
+     "capacity": 40,
+     "enrolled": 40,
+     "remaining": 0,
+     "waitlistCapacity": null,
+     "waitlistEnrolled": null
+    },
+    "restrictions": [
+     "May not be enrolled in one of the following Programs: Freshman Arts; Freshman Science",
+     "May not be enrolled in one of the following Degrees: Executive MBA",
+     "Must be enrolled in one of the following Campuses: Byblos",
+     "Prerequisites: MTH 102"
+    ]
+   }
+  ],
+  "linkRules": [
+   {
+    "courseKey": "BIO 101",
+    "components": [
+     "Primary",
+     "Lab"
+    ],
+    "basis": "inferred"
+   },
+   {
+    "courseKey": "CHM 101",
+    "components": [
+     "Primary",
+     "Lab"
+    ],
+    "basis": "inferred"
+   }
+  ]
+ }
+}

@@ -4,30 +4,54 @@ import type { CatalogSnapshot, Term } from '../domain/types.js';
 import type { CatalogRepository, Institution, TermInfo } from './repository.js';
 import { searchCatalog } from './search.js';
 
-/** Catalog served from in-memory snapshots (the bundled fixture, or tests). */
+export interface FixtureFile {
+  terms: Term[];
+  snapshot: CatalogSnapshot;
+}
+
+const FIXTURES = join(import.meta.dirname, '..', '..', 'fixtures');
+
+/** Snapshot files served in fixture mode (and seeded into local PGlite). */
+export const FIXTURE_FILES = [join(FIXTURES, 'aub', '202710.json'), join(FIXTURES, 'resis', 'aub-202720.json'), join(FIXTURES, 'resis', 'lau-202710.json')];
+
+export const readFixture = (path: string): FixtureFile => JSON.parse(readFileSync(path, 'utf8'));
+
+/** Catalog served from in-memory snapshots (the bundled fixtures, or tests). */
 export class MemoryCatalog implements CatalogRepository {
   constructor(
     private readonly terms: TermInfo[],
     private readonly snapshots: CatalogSnapshot[],
   ) {}
 
-  static fromFixtureFile(path = join(import.meta.dirname, '..', '..', 'fixtures', 'aub', '202710.json')): MemoryCatalog {
-    const { terms, snapshot } = JSON.parse(readFileSync(path, 'utf8')) as { terms: Term[]; snapshot: CatalogSnapshot };
-    return MemoryCatalog.fromSnapshot(snapshot, terms);
+  static fromFixtureFiles(paths: string[] = FIXTURE_FILES): MemoryCatalog {
+    return MemoryCatalog.fromFixtures(paths.map(readFixture));
   }
 
   static fromSnapshot(snapshot: CatalogSnapshot, allTerms: Term[] = [snapshot.term]): MemoryCatalog {
-    const infos: TermInfo[] = allTerms.map((t) => {
-      const has = t.code === snapshot.term.code;
-      return {
-        ...t,
-        institution: snapshot.institution,
-        source: has ? snapshot.source : null,
-        sourceUrl: has ? snapshot.sourceUrl : null,
-        fetchedAt: has ? snapshot.fetchedAt : null,
-      };
-    });
-    return new MemoryCatalog(infos, [snapshot]);
+    return MemoryCatalog.fromFixtures([{ terms: allTerms, snapshot }]);
+  }
+
+  /** Merge several snapshots; term lists are unioned per institution (sources may list different terms). */
+  static fromFixtures(files: FixtureFile[]): MemoryCatalog {
+    const terms = new Map<string, TermInfo>();
+    for (const { terms: list, snapshot } of files) {
+      for (const t of [...list, snapshot.term]) {
+        const key = `${snapshot.institution}:${t.code}`;
+        const prev = terms.get(key);
+        const has = t.code === snapshot.term.code;
+        terms.set(key, {
+          institution: snapshot.institution,
+          code: t.code,
+          name: prev?.name ?? t.name,
+          viewOnly: prev?.viewOnly ?? t.viewOnly,
+          source: has ? snapshot.source : (prev?.source ?? null),
+          sourceUrl: has ? snapshot.sourceUrl : (prev?.sourceUrl ?? null),
+          fetchedAt: has ? snapshot.fetchedAt : (prev?.fetchedAt ?? null),
+        });
+      }
+    }
+    const sorted = [...terms.values()].sort((a, b) => a.institution.localeCompare(b.institution) || b.code.localeCompare(a.code));
+    return new MemoryCatalog(sorted, files.map((f) => f.snapshot));
   }
 
   private snap(institution: Institution, termCode: string) {

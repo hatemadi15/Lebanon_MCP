@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadTermSnapshot, PostgresCatalog, replaceTermSnapshot } from '../src/data/postgres.js';
 import { MemoryCatalog } from '../src/data/memory.js';
 import { createTestDb } from '../src/data/pglite.js';
-import { loadFixture } from './helpers.js';
+import { loadFixture, loadResisFixture } from './helpers.js';
 
 describe('Postgres catalog', () => {
   it('round-trips a snapshot through the normalized schema without loss', async () => {
@@ -30,5 +30,20 @@ describe('Postgres catalog', () => {
     expect(await q(pgCat)).toEqual(await q(mem));
     expect((await pgCat.listTerms('AUB')).find((t) => t.code === '202710')!.fetchedAt).toBe(new Date(snapshot.fetchedAt).toISOString());
     expect((await pgCat.listTerms('AUB')).find((t) => t.code === '202720')!.fetchedAt).toBeNull();
+  });
+});
+
+describe('Postgres catalog with Resis snapshots', () => {
+  it('round-trips explicit pairs and unknown registration status, without clobbering Banner flags', async () => {
+    const banner = loadFixture();
+    const resis = loadResisFixture('aub-202720');
+    const { as } = await createTestDb();
+    await replaceTermSnapshot(as('planner_ingest'), banner.snapshot, banner.terms);
+    await replaceTermSnapshot(as('planner_ingest'), resis.snapshot, resis.terms);
+    const back = await loadTermSnapshot(as('planner_app'), 'AUB', '202720');
+    expect(back!.linkRules).toEqual(resis.snapshot.linkRules);
+    expect(back!.sections).toEqual(resis.snapshot.sections);
+    // Banner said Spring is view-only; the Resis term list (no flag) must not erase that.
+    expect(back!.term.viewOnly).toBe(true);
   });
 });

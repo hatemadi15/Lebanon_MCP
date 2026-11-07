@@ -14,6 +14,8 @@ export interface SectionFilters {
   attribute?: string;
   /** Exclude sections known to be full (unknown seat counts are kept). */
   openSeatsOnly?: boolean;
+  /** Case-insensitive substring of the campus, e.g. "Byblos". */
+  campus?: string;
 }
 
 export interface CourseHit {
@@ -36,6 +38,7 @@ export function sectionMatches(s: Section, f: SectionFilters): boolean {
   if (f.instructor && !s.instructors.some((n) => norm(n).includes(norm(f.instructor!)))) return false;
   if (f.attribute && !s.attributes.some((a) => norm(a).includes(norm(f.attribute!)))) return false;
   if (f.openSeatsOnly && s.seats && s.seats.remaining <= 0) return false;
+  if (f.campus && !(s.campus && norm(s.campus).includes(norm(f.campus)))) return false;
   return true;
 }
 

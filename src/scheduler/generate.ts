@@ -24,6 +24,8 @@ export interface Constraints {
   maxDaysOnCampus?: number | null;
   /** Exclude sections known to be full. Sections with unknown seat counts are kept. */
   onlyOpenSeats?: boolean;
+  /** Only sections whose campus matches one of these (case-insensitive substring), e.g. ["Byblos", "Online"]. */
+  campuses?: string[];
 }
 
 export interface GenerateRequest {
@@ -51,6 +53,8 @@ export interface Metrics {
   fullSections: number;
   unknownSeatSections: number;
   tbaMeetings: number;
+  /** Physical campuses involved (online sections excluded). */
+  campuses: string[];
 }
 
 export interface ScheduleOption {
@@ -98,7 +102,7 @@ export const normalizeCourseKey = (s: string) => {
   return m ? `${m[1]!.toUpperCase()} ${m[2]!.toUpperCase()}` : s.trim().toUpperCase();
 };
 
-type Reason = 'avoided day' | 'starts too early' | 'ends too late' | 'avoided instructor' | 'full';
+type Reason = 'avoided day' | 'starts too early' | 'ends too late' | 'avoided instructor' | 'full' | 'other campus';
 
 function hardReject(s: Section, c: Constraints): Reason | null {
   const avoid = new Set(c.avoidDays ?? []);
@@ -109,6 +113,7 @@ function hardReject(s: Section, c: Constraints): Reason | null {
   }
   if (matchesAny(s.instructors, c.avoidedInstructors ?? [])) return 'avoided instructor';
   if (c.onlyOpenSeats && s.seats && s.seats.remaining <= 0) return 'full';
+  if (c.campuses?.length && !c.campuses.some((want) => s.campus && norm(s.campus).includes(norm(want)))) return 'other campus';
   return null;
 }
 
@@ -138,36 +143,52 @@ function buildBundles(
     else kept.push(s);
   }
 
-  const groups = new Map<string, Section[]>();
-  for (const s of kept) {
-    const comp = componentOf(s, rule);
-    groups.set(comp, [...(groups.get(comp) ?? []), s]);
-  }
-  const components = rule ? rule.components : [PRIMARY_COMPONENT];
-  const missing = components.filter((comp) => !(groups.get(comp)?.length));
-  if (missing.length) {
-    const why = [...rejected.entries()].map(([r, n]) => `${n} ${r}`).join(', ');
-    const label = missing.map((m) => (m === PRIMARY_COMPONENT ? 'lecture/main' : m.toLowerCase())).join(' and ');
-    diag.push(
-      sections.length === 0
-        ? `${courseKey}: no sections found in this term.`
-        : `${courseKey}: no ${label} section satisfies your constraints${why ? ` (excluded: ${why})` : ''}.`,
-    );
+  const why = () => {
+    const parts = [...rejected.entries()].map(([r, n]) => `${n} ${r}`).join(', ');
+    return parts ? ` (excluded: ${parts})` : '';
+  };
+  if (sections.length === 0) {
+    diag.push(`${courseKey}: no sections found in this term.`);
     return [];
   }
+  const primaries = kept.filter((s) => componentOf(s, rule) === PRIMARY_COMPONENT);
+  if (primaries.length === 0) {
+    diag.push(`${courseKey}: no lecture/main section satisfies your constraints${why()}.`);
+    return [];
+  }
+  const companionsOf = (comp: string) => kept.filter((s) => componentOf(s, rule) === comp);
+  const byId = new Map(sections.map((s) => [s.id, s]));
 
-  // Cartesian product: one section per component, respecting explicit pairs if known.
-  let partial: Section[][] = (groups.get(PRIMARY_COMPONENT) ?? []).map((s) => [s]);
-  for (const comp of components.filter((x) => x !== PRIMARY_COMPONENT)) {
-    const next: Section[][] = [];
-    for (const p of partial) {
-      const allowed = rule?.pairs?.[p[0]!.id];
-      for (const s of groups.get(comp) ?? []) {
-        if (allowed && !allowed.includes(s.id)) continue;
-        next.push([...p, s]);
-      }
+  // One primary section plus one section of each companion component it requires.
+  let partial: Section[][] = [];
+  for (const p of primaries) {
+    let options: Section[][] = [[p]];
+    let required: string[];
+    let allowed: (s: Section) => boolean;
+    if (rule?.pairs) {
+      // Explicit links (Banner/Resis "connected"): only linked companions, and only the components this
+      // primary actually links to. A primary with no links needs no companion.
+      const linked = new Set(rule.pairs[p.id] ?? []);
+      required = [...new Set([...linked].map((id) => byId.get(id)).filter((x): x is Section => !!x).map((x) => componentOf(x, rule)))].filter(
+        (comp) => comp !== PRIMARY_COMPONENT,
+      );
+      allowed = (s) => linked.has(s.id);
+    } else {
+      // Inferred rule: any companion of each component type, but never across campuses.
+      required = (rule?.components ?? []).filter((comp) => comp !== PRIMARY_COMPONENT);
+      allowed = (s) => !p.campus || !s.campus || s.campus === p.campus;
     }
-    partial = next;
+    for (const comp of required) {
+      const next: Section[][] = [];
+      for (const o of options) for (const s of companionsOf(comp)) if (allowed(s)) next.push([...o, s]);
+      options = next;
+    }
+    partial = partial.concat(options);
+  }
+  if (partial.length === 0) {
+    const companions = (rule?.components ?? []).filter((x) => x !== PRIMARY_COMPONENT).map((x) => x.toLowerCase());
+    diag.push(`${courseKey}: no lecture has a matching ${companions.join('/') || 'companion'} section that fits your constraints${why()}.`);
+    return [];
   }
 
   const preferred = c.preferredInstructors ?? [];
@@ -202,6 +223,10 @@ function buildBundles(
   );
   return bundles;
 }
+
+/** Campuses a student would have to be physically present at (online/outside sections excluded). */
+export const physicalCampuses = (sections: Section[]) =>
+  [...new Set(sections.map((s) => s.campus).filter((c): c is string => !!c && !/online|outside/i.test(c)))].sort();
 
 export function computeMetrics(sections: Section[], preferred: string[] = []): Metrics {
   const byDay = new Map<Day, [number, number][]>();
@@ -241,6 +266,7 @@ export function computeMetrics(sections: Section[], preferred: string[] = []): M
     fullSections: sections.filter((s) => s.seats && s.seats.remaining <= 0).length,
     unknownSeatSections: sections.filter((s) => !s.seats).length,
     tbaMeetings: tba,
+    campuses: physicalCampuses(sections),
   };
 }
 
@@ -254,6 +280,8 @@ export const WEIGHTS = {
   perPreferredSection: 8,
   perFullSection: -25,
   perTbaMeeting: -2,
+  /** Per extra campus: LAU's Beirut and Byblos campuses are far apart. */
+  perExtraCampus: -40,
   /** Up to +4 for a later first class (one point per hour after 8:00). */
   laterStartPerHour: 1,
 } as const;
@@ -267,6 +295,7 @@ export function scoreMetrics(m: Metrics): number {
     WEIGHTS.perPreferredSection * m.preferredInstructorSections +
     WEIGHTS.perFullSection * m.fullSections +
     WEIGHTS.perTbaMeeting * m.tbaMeetings +
+    WEIGHTS.perExtraCampus * Math.max(0, m.campuses.length - 1) +
     WEIGHTS.laterStartPerHour * later;
   return Math.round(s * 10) / 10;
 }
@@ -283,6 +312,7 @@ export function describe(m: Metrics): string {
   if (m.preferredInstructorSections) parts.push(`${m.preferredInstructorSections} section(s) with preferred instructors`);
   if (m.fullSections) parts.push(`${m.fullSections} section(s) currently full`);
   if (m.tbaMeetings) parts.push(`${m.tbaMeetings} meeting(s) with time TBA`);
+  if (m.campuses.length > 1) parts.push(`campuses: ${m.campuses.join(' + ')}`);
   return parts.join('; ');
 }
 
@@ -455,6 +485,10 @@ export function generateSchedules(req: GenerateRequest): GenerateResult {
       notes.push(
         `${k} requires one ${r.components.filter((x) => x !== PRIMARY_COMPONENT).map((x) => x.toLowerCase()).join(' and one ')} in addition to the lecture. The university does not publish which ones go together, so confirm the pairing on the official system before registering.`,
       );
+  }
+  for (const o of options) {
+    if (o.metrics.campuses.length > 1)
+      notes.push(`Option ${o.rank} has classes on more than one campus (${o.metrics.campuses.join(', ')}); set a campus constraint if that is not possible for you.`);
   }
   if (options.some((o) => o.metrics.unknownSeatSections > 0))
     notes.push('Seat availability is unknown for some sections in this data snapshot; check before registering.');

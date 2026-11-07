@@ -42,7 +42,7 @@ const numeric = (schema: z.ZodString) => z.preprocess((v) => (typeof v === 'numb
 export const TermInput = numeric(z.string().min(4).max(40))
   .describe('Term code from list_terms (e.g. "202710") or its name (e.g. "Fall 2026-2027").');
 
-export const InstitutionInput = z.enum(['AUB', 'LAU']).default('AUB').describe('University. Only AUB data is available today.');
+export const InstitutionInput = z.enum(['AUB', 'LAU']).default('AUB').describe('University: AUB or LAU. Defaults to AUB.');
 
 export const CourseInput = z
   .string()

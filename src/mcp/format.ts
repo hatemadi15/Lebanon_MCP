@@ -12,8 +12,13 @@ export interface Provenance {
   source_url: string | null;
   /** ISO timestamp of when the underlying data was fetched. */
   data_as_of: string | null;
+  freshness?: string;
   notice: string;
 }
+
+/** Resis refreshes roughly 100 sections an hour, so a term's lastUpdate is the newest data, not the oldest. */
+export const RESIS_FRESHNESS =
+  'data_as_of is when Resis last updated this term. Resis refreshes sections gradually (about 100 per hour), so individual sections, and especially seat counts, can be several hours or more out of date.';
 
 export function provenance(t: TermInfo): Provenance {
   return {
@@ -22,6 +27,7 @@ export function provenance(t: TermInfo): Provenance {
     source: t.source ?? 'not ingested',
     source_url: t.sourceUrl,
     data_as_of: t.fetchedAt,
+    ...(t.source && /resis/i.test(t.source) ? { freshness: RESIS_FRESHNESS } : {}),
     notice: NOT_REGISTRATION,
   };
 }

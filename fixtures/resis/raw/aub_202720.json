@@ -1,0 +1,4346 @@
+{
+ "time": "Nov 06 2026, 20:15:25",
+ "semester": "Spring 2026-2027",
+ "subjects": {
+  "BIOL": "Biology",
+  "CHEM": "Chemistry",
+  "CMPS": "Computer Science",
+  "ECON": "Economics",
+  "EECE": "Electrical & Computer Engineering",
+  "ENGL": "English",
+  "MATH": "Mathematics",
+  "MECH": "Mechanical Engineering",
+  "PHYS": "Physics"
+ },
+ "attributes": {
+  "Community Engaged Learning": ":c:ce:cel:",
+  "Cultures and Histories": ":c:ch:",
+  "History of Ideas": ":h:hi:",
+  "Human Values": ":h:hv:",
+  "Quantitative Reasoning": ":q:qr:",
+  "Social Inequalities": ":s:si:",
+  "Societies and Individuals": ":s:s&i:",
+  "Understanding the World": ":u:uw:utw:",
+  "Understanding Communication": ":u:uc:",
+  "Writing in the Discipline": ":w:wd:",
+  "Legacy attributes:": ":",
+  "Natural Sciences": ":n:ns:",
+  "Social Sciences I": ":s:ss:s1:ss1:",
+  "Social Sciences II": ":s:ss:s2:ss2:",
+  "Arabic Communication Skills": ":a:acs:",
+  "Humanities I": ":h:h1:",
+  "Humanities II": ":h:h2:",
+  "Quantitative Thought": ":q:qt:",
+  "English Communication Skills": ":e:ecs:"
+ },
+ "courses": {
+  "20248": {
+   "title": "Diversity of Life",
+   "crn": "20248",
+   "subject": "BIOL",
+   "num": "200",
+   "section": "B1",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Biology Building 108",
+     "type": "Lab",
+     "instructor": "Mohammad Al-Zein (P)",
+     "start": "11:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sciences",
+    "Understanding the World"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Mohammad Al-Zein",
+   "mainIndex": 0,
+   "connected": [
+    "20250"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Biology"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "10",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20248",
+   "campus": "Main Campus"
+  },
+  "20249": {
+   "title": "Diversity of Life",
+   "crn": "20249",
+   "subject": "BIOL",
+   "num": "200",
+   "section": "B2",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Biology Building 108",
+     "type": "Lab",
+     "instructor": "Mohammad Al-Zein (P)",
+     "start": "14:00",
+     "end": "16:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sciences",
+    "Understanding the World"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Mohammad Al-Zein",
+   "mainIndex": 0,
+   "connected": [
+    "20250"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Biology"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "10",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20249",
+   "campus": "Main Campus"
+  },
+  "20250": {
+   "title": "Diversity of Life",
+   "crn": "20250",
+   "subject": "BIOL",
+   "num": "200",
+   "section": "L1",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Biology Building 004",
+     "type": "Lecture",
+     "instructor": "Hind Dunya Rizkallah (P)",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sciences",
+    "Understanding the World"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Hind Dunya Rizkallah",
+   "mainIndex": 0,
+   "connected": [
+    "20248",
+    "20249"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Biology"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20250",
+   "campus": "Main Campus"
+  },
+  "20550": {
+   "title": "General Chemistry Laboratory I",
+   "crn": "20550",
+   "subject": "CHEM",
+   "num": "101L",
+   "section": "B1",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Elemer &Mamdouha Bobst Chem.Bg 107",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "13:30",
+     "end": "16:29"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sc. Freshman Course"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20552"
+   ],
+   "restrictions": {
+    "Must be enrolled in one of the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "CHEM 101",
+   "seats": {
+    "capacity": "10",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20550",
+   "campus": "Main Campus"
+  },
+  "20551": {
+   "title": "General Chemistry Laboratory I",
+   "crn": "20551",
+   "subject": "CHEM",
+   "num": "101L",
+   "section": "B2",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Elemer &Mamdouha Bobst Chem.Bg 205",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "13:00",
+     "end": "15:59"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sc. Freshman Course"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20552"
+   ],
+   "restrictions": {
+    "Must be enrolled in one of the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "CHEM 101",
+   "seats": {
+    "capacity": "10",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20551",
+   "campus": "Main Campus"
+  },
+  "20552": {
+   "title": "General Chemistry Laboratory I",
+   "crn": "20552",
+   "subject": "CHEM",
+   "num": "101L",
+   "section": "BL1",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Elemer &Mamdouha Bobst Chem.Bg 101",
+     "type": "Lab Lecture",
+     "instructor": "Hana Deeb (P)",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sc. Freshman Course"
+   ],
+   "credits": "1",
+   "isTBA": "0",
+   "mainProf": "Hana Deeb",
+   "mainIndex": 0,
+   "connected": [
+    "20550",
+    "20551"
+   ],
+   "restrictions": {
+    "Must be enrolled in one of the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "CHEM 101",
+   "seats": {
+    "capacity": "20",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20552",
+   "campus": "Main Campus"
+  },
+  "20847": {
+   "title": "Computing for Business",
+   "crn": "20847",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B1",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Bliss Hall 134",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "11:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20859"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20847",
+   "campus": "Main Campus"
+  },
+  "20848": {
+   "title": "Computing for Business",
+   "crn": "20848",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B10",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "11:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20862"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20848",
+   "campus": "Main Campus"
+  },
+  "20849": {
+   "title": "Computing for Business",
+   "crn": "20849",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B11",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "11:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20862"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20849",
+   "campus": "Main Campus"
+  },
+  "20850": {
+   "title": "Computing for Business",
+   "crn": "20850",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B12",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "11:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20862"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20850",
+   "campus": "Main Campus"
+  },
+  "20851": {
+   "title": "Computing for Business",
+   "crn": "20851",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B2",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Bliss Hall 133",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "11:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20859"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20851",
+   "campus": "Main Campus"
+  },
+  "20852": {
+   "title": "Computing for Business",
+   "crn": "20852",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B3",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "12:00",
+     "end": "13:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20859"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20852",
+   "campus": "Main Campus"
+  },
+  "20853": {
+   "title": "Computing for Business",
+   "crn": "20853",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B4",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "08:00",
+     "end": "09:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20860"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20853",
+   "campus": "Main Campus"
+  },
+  "20854": {
+   "title": "Computing for Business",
+   "crn": "20854",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B5",
+   "sessions": [
+    {
+     "days": "T",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "08:00",
+     "end": "09:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20860"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20854",
+   "campus": "Main Campus"
+  },
+  "20855": {
+   "title": "Computing for Business",
+   "crn": "20855",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B6",
+   "sessions": [
+    {
+     "days": "T",
+     "location": "Bliss Hall 111",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "11:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20860"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20855",
+   "campus": "Main Campus"
+  },
+  "20856": {
+   "title": "Computing for Business",
+   "crn": "20856",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B7",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "11:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20861"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20856",
+   "campus": "Main Campus"
+  },
+  "20857": {
+   "title": "Computing for Business",
+   "crn": "20857",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B8",
+   "sessions": [
+    {
+     "days": "T",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "12:00",
+     "end": "13:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20861"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20857",
+   "campus": "Main Campus"
+  },
+  "20858": {
+   "title": "Computing for Business",
+   "crn": "20858",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "B9",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Bliss Hall M011",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "12:00",
+     "end": "13:59"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20861"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "12",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20858",
+   "campus": "Main Campus"
+  },
+  "20859": {
+   "title": "Computing for Business",
+   "crn": "20859",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "L1",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 102",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "36",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20859",
+   "campus": "Main Campus"
+  },
+  "20860": {
+   "title": "Computing for Business",
+   "crn": "20860",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "L2",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 103",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20853",
+    "20854",
+    "20855"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "36",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20860",
+   "campus": "Main Campus"
+  },
+  "20861": {
+   "title": "Computing for Business",
+   "crn": "20861",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "L3",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 102",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20856",
+    "20857",
+    "20858"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "36",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20861",
+   "campus": "Main Campus"
+  },
+  "20862": {
+   "title": "Computing for Business",
+   "crn": "20862",
+   "subject": "CMPS",
+   "num": "208",
+   "section": "L4",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 102",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "12:30",
+     "end": "13:20"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20848",
+    "20849",
+    "20850"
+   ],
+   "restrictions": {
+    "May not be enrolled in one of the following Majors:": [
+     "Computer Science"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "36",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20862",
+   "campus": "Main Campus"
+  },
+  "20873": {
+   "title": "Design &Analysis of Algorithms",
+   "crn": "20873",
+   "subject": "CMPS",
+   "num": "214",
+   "section": "E1",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Bliss Hall 205",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "11:00",
+     "end": "12:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20875",
+    "20876"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "( CMPS 211 or MATH 211 ) and ( CMPS 202 or CMPS 212 or EECE 330 )",
+   "seats": {
+    "capacity": "40",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20873",
+   "campus": "Main Campus"
+  },
+  "20875": {
+   "title": "Design &Analysis of Algorithms",
+   "crn": "20875",
+   "subject": "CMPS",
+   "num": "214",
+   "section": "L1",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicely Hall 320",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "09:30",
+     "end": "10:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "20873",
+    "20874"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "( CMPS 211 or MATH 211 ) and ( CMPS 202 or CMPS 212 or EECE 330 )",
+   "seats": {
+    "capacity": "40",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=20875",
+   "campus": "Main Campus"
+  },
+  "21067": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21067",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E1",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Nicely Hall 412",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "15:30",
+     "end": "16:20"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21085"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21067",
+   "campus": "Main Campus"
+  },
+  "21068": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21068",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E10",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Nicely Hall 101",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "15:30",
+     "end": "16:20"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21086"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21068",
+   "campus": "Main Campus"
+  },
+  "21069": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21069",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E11",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Nicely Hall 214",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21086"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21069",
+   "campus": "Main Campus"
+  },
+  "21070": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21070",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E12",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Nicely Hall 214",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21086"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21070",
+   "campus": "Main Campus"
+  },
+  "21071": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21071",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E13",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Nicely Hall 211",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "09:30",
+     "end": "10:20"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21087"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21071",
+   "campus": "Main Campus"
+  },
+  "21072": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21072",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E14",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Nicely Hall 321",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "17:00",
+     "end": "17:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21087"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21072",
+   "campus": "Main Campus"
+  },
+  "21073": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21073",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E15",
+   "sessions": [
+    {
+     "days": "T",
+     "location": "Nicely Hall 416",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21087"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21073",
+   "campus": "Main Campus"
+  },
+  "21074": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21074",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E16",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Nicely Hall 417",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21087"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21074",
+   "campus": "Main Campus"
+  },
+  "21075": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21075",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E17",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Nicely Hall 327",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "15:30",
+     "end": "16:20"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21087"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21075",
+   "campus": "Main Campus"
+  },
+  "21076": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21076",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E18",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Fisk Hall 312",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21087"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21076",
+   "campus": "Main Campus"
+  },
+  "21077": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21077",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E2",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Nicely Hall 412",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "17:00",
+     "end": "17:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21085"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21077",
+   "campus": "Main Campus"
+  },
+  "21078": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21078",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E3",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Physics Building 329",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21085"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21078",
+   "campus": "Main Campus"
+  },
+  "21079": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21079",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E4",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Nicely Hall 318",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "17:00",
+     "end": "17:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21085"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21079",
+   "campus": "Main Campus"
+  },
+  "21080": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21080",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E5",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Nicely Hall 410",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21085"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21080",
+   "campus": "Main Campus"
+  },
+  "21081": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21081",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E6",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Nicely Hall 416",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "12:30",
+     "end": "13:20"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21085"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21081",
+   "campus": "Main Campus"
+  },
+  "21082": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21082",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E7",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Nicely Hall 412",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21086"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21082",
+   "campus": "Main Campus"
+  },
+  "21083": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21083",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E8",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Nicely Hall 416",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21086"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21083",
+   "campus": "Main Campus"
+  },
+  "21084": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21084",
+   "subject": "ECON",
+   "num": "212",
+   "section": "E9",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Physics Building 215",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "15:30",
+     "end": "16:20"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "21086"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "25",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21084",
+   "campus": "Main Campus"
+  },
+  "21085": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21085",
+   "subject": "ECON",
+   "num": "212",
+   "section": "L1",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Charles Hostler Student Center AUDITORIUM",
+     "type": "Lecture",
+     "instructor": "Ranim Assi (P)",
+     "start": "09:30",
+     "end": "10:20"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ranim Assi",
+   "mainIndex": 0,
+   "connected": [
+    "21067",
+    "21077",
+    "21078",
+    "21079",
+    "21080",
+    "21081"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "150",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21085",
+   "campus": "Main Campus"
+  },
+  "21086": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21086",
+   "subject": "ECON",
+   "num": "212",
+   "section": "L2",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Charles Hostler Student Center AUDITORIUM",
+     "type": "Lecture",
+     "instructor": "Ramzi Karam (P)",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ramzi Karam",
+   "mainIndex": 0,
+   "connected": [
+    "21068",
+    "21069",
+    "21070",
+    "21082",
+    "21083",
+    "21084"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "150",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21086",
+   "campus": "Main Campus"
+  },
+  "21087": {
+   "title": "Element. Macroeconomic Theory",
+   "crn": "21087",
+   "subject": "ECON",
+   "num": "212",
+   "section": "L3",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Charles Hostler Student Center AUDITORIUM",
+     "type": "Lecture",
+     "instructor": "Ramzi Karam (P)",
+     "start": "15:30",
+     "end": "16:20"
+    }
+   ],
+   "levels": [
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Societies and Individuals",
+    "Social Sciences I"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ramzi Karam",
+   "mainIndex": 0,
+   "connected": [
+    "21071",
+    "21072",
+    "21073",
+    "21074",
+    "21075",
+    "21076"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "150",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21087",
+   "campus": "Main Campus"
+  },
+  "21275": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21275",
+   "subject": "EECE",
+   "num": "230",
+   "section": "1",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Bechtel Engineering Building 208",
+     "type": "Lecture",
+     "instructor": "Ibrahim Issa (P)",
+     "start": "08:00",
+     "end": "08:50"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 201",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ibrahim Issa",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21275",
+   "campus": "Main Campus"
+  },
+  "21276": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21276",
+   "subject": "EECE",
+   "num": "230",
+   "section": "10",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Bechtel Engineering Building 204",
+     "type": "Lecture",
+     "instructor": "Imad Moukadem (P), Ibrahim Issa",
+     "start": "09:30",
+     "end": "10:45"
+    },
+    {
+     "days": "T",
+     "location": "Ray Irani Oxy Eng'g Complex 312",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Imad Moukadem",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21276",
+   "campus": "Main Campus"
+  },
+  "21277": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21277",
+   "subject": "EECE",
+   "num": "230",
+   "section": "2",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Bechtel Engineering Building 208",
+     "type": "Lecture",
+     "instructor": "Ibrahim Issa (P)",
+     "start": "08:00",
+     "end": "08:50"
+    },
+    {
+     "days": "T",
+     "location": "CCC Science Research Blg.(SRB) 203",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ibrahim Issa",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21277",
+   "campus": "Main Campus"
+  },
+  "21278": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21278",
+   "subject": "EECE",
+   "num": "230",
+   "section": "3",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Ray Irani Oxy Eng'g Complex 312",
+     "type": "Lecture",
+     "instructor": "Rayan Al Sayed Ali (P), Ibrahim Issa",
+     "start": "08:00",
+     "end": "08:50"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 201",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rayan Al Sayed Ali",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21278",
+   "campus": "Main Campus"
+  },
+  "21279": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21279",
+   "subject": "EECE",
+   "num": "230",
+   "section": "4",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Ray Irani Oxy Eng'g Complex 312",
+     "type": "Lecture",
+     "instructor": "Rayan Al Sayed Ali (P), Ibrahim Issa",
+     "start": "08:00",
+     "end": "08:50"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 217",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rayan Al Sayed Ali",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21279",
+   "campus": "Main Campus"
+  },
+  "21280": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21280",
+   "subject": "EECE",
+   "num": "230",
+   "section": "5",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Bechtel Engineering Building 211",
+     "type": "Lecture",
+     "instructor": "Rosette Maria Bichara (P), Ibrahim Issa",
+     "start": "08:00",
+     "end": "08:50"
+    },
+    {
+     "days": "R",
+     "location": "Ray Irani Oxy Eng'g Complex 312",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rosette Maria Bichara",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21280",
+   "campus": "Main Campus"
+  },
+  "21281": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21281",
+   "subject": "EECE",
+   "num": "230",
+   "section": "6",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Bechtel Engineering Building 211",
+     "type": "Lecture",
+     "instructor": "Rosette Maria Bichara (P), Ibrahim Issa",
+     "start": "08:00",
+     "end": "08:50"
+    },
+    {
+     "days": "F",
+     "location": "CCC Science Research Blg.(SRB) 201",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rosette Maria Bichara",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21281",
+   "campus": "Main Campus"
+  },
+  "21282": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21282",
+   "subject": "EECE",
+   "num": "230",
+   "section": "7",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Bechtel Engineering Building 209",
+     "type": "Lecture",
+     "instructor": "Saeed Raheel (P), Ibrahim Issa",
+     "start": "08:00",
+     "end": "09:15"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 203",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Saeed Raheel",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21282",
+   "campus": "Main Campus"
+  },
+  "21283": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21283",
+   "subject": "EECE",
+   "num": "230",
+   "section": "8",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Bechtel Engineering Building 209",
+     "type": "Lecture",
+     "instructor": "Saeed Raheel (P), Ibrahim Issa",
+     "start": "08:00",
+     "end": "09:15"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 203",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Saeed Raheel",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21283",
+   "campus": "Main Campus"
+  },
+  "21284": {
+   "title": "Intro to Computation& Program.",
+   "crn": "21284",
+   "subject": "EECE",
+   "num": "230",
+   "section": "9",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Bechtel Engineering Building 204",
+     "type": "Lecture",
+     "instructor": "Imad Moukadem (P), Ibrahim Issa",
+     "start": "09:30",
+     "end": "10:45"
+    },
+    {
+     "days": "F",
+     "location": "CCC Science Research Blg.(SRB) 203",
+     "type": "Lab",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:45"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Doctor of Philosophy",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Imad Moukadem",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Computer & Communications Eng.",
+     "Electrical & Computer Eng'g"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Sophomore"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "18",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21284",
+   "campus": "Main Campus"
+  },
+  "21539": {
+   "title": "Technical English",
+   "crn": "21539",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "1",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicely Hall 415",
+     "type": "Lecture",
+     "instructor": "Rima Iskandarani (P)",
+     "start": "09:30",
+     "end": "10:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rima Iskandarani",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21539",
+   "campus": "Main Campus"
+  },
+  "21540": {
+   "title": "Technical English",
+   "crn": "21540",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "10",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Agriculture &Food Sciences Blg 211",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "15:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21540",
+   "campus": "Main Campus"
+  },
+  "21541": {
+   "title": "Technical English",
+   "crn": "21541",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "11",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Physics Building 217",
+     "type": "Lecture",
+     "instructor": "Hassan Zreik (P)",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Hassan Zreik",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21541",
+   "campus": "Main Campus"
+  },
+  "21542": {
+   "title": "Technical English",
+   "crn": "21542",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "12",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Fisk Hall 336",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21542",
+   "campus": "Main Campus"
+  },
+  "21543": {
+   "title": "Technical English",
+   "crn": "21543",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "13",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Fisk Hall 312",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21543",
+   "campus": "Main Campus"
+  },
+  "21544": {
+   "title": "Technical English",
+   "crn": "21544",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "14",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Fisk Hall 312",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "12:30",
+     "end": "13:20"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21544",
+   "campus": "Main Campus"
+  },
+  "21545": {
+   "title": "Technical English",
+   "crn": "21545",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "15",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Hariri School of Nursing 103",
+     "type": "Lecture",
+     "instructor": "Jad Tabet (P)",
+     "start": "09:30",
+     "end": "10:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Jad Tabet",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21545",
+   "campus": "Main Campus"
+  },
+  "21546": {
+   "title": "Technical English",
+   "crn": "21546",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "16",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Physics Building 331",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "15:30",
+     "end": "16:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21546",
+   "campus": "Main Campus"
+  },
+  "21547": {
+   "title": "Technical English",
+   "crn": "21547",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "17",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Physics Building 331",
+     "type": "Lecture",
+     "instructor": "May Mikati (P)",
+     "start": "11:00",
+     "end": "12:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "May Mikati",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21547",
+   "campus": "Main Campus"
+  },
+  "21548": {
+   "title": "Technical English",
+   "crn": "21548",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "18",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Physics Building 331",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21548",
+   "campus": "Main Campus"
+  },
+  "21549": {
+   "title": "Technical English",
+   "crn": "21549",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "19",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicely Hall 108",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21549",
+   "campus": "Main Campus"
+  },
+  "21550": {
+   "title": "Technical English",
+   "crn": "21550",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "2",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Physics Building 333",
+     "type": "Lecture",
+     "instructor": "Hassan Zreik (P)",
+     "start": "15:30",
+     "end": "16:20"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Hassan Zreik",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21550",
+   "campus": "Main Campus"
+  },
+  "21551": {
+   "title": "Technical English",
+   "crn": "21551",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "3",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Bliss Hall 105",
+     "type": "Lecture",
+     "instructor": "Rima Iskandarani (P)",
+     "start": "11:00",
+     "end": "12:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rima Iskandarani",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21551",
+   "campus": "Main Campus"
+  },
+  "21552": {
+   "title": "Technical English",
+   "crn": "21552",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "4",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Hariri School of Nursing 102",
+     "type": "Lecture",
+     "instructor": "Jad Tabet (P)",
+     "start": "11:00",
+     "end": "12:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Jad Tabet",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21552",
+   "campus": "Main Campus"
+  },
+  "21553": {
+   "title": "Technical English",
+   "crn": "21553",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "5",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 415",
+     "type": "Lecture",
+     "instructor": "Rima Deeb (P)",
+     "start": "12:30",
+     "end": "13:20"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rima Deeb",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21553",
+   "campus": "Main Campus"
+  },
+  "21554": {
+   "title": "Technical English",
+   "crn": "21554",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "6",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 416",
+     "type": "Lecture",
+     "instructor": "Rima Deeb (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rima Deeb",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21554",
+   "campus": "Main Campus"
+  },
+  "21555": {
+   "title": "Technical English",
+   "crn": "21555",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "7",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Bliss Hall 205",
+     "type": "Lecture",
+     "instructor": "Tamara Sleiman (P)",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Tamara Sleiman",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21555",
+   "campus": "Main Campus"
+  },
+  "21556": {
+   "title": "Technical English",
+   "crn": "21556",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "8",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 202",
+     "type": "Lecture",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21556",
+   "campus": "Main Campus"
+  },
+  "21557": {
+   "title": "Technical English",
+   "crn": "21557",
+   "subject": "ENGL",
+   "num": "206",
+   "section": "9",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Agriculture &Food Sciences Blg 310",
+     "type": "Lecture",
+     "instructor": "May Mikati (P)",
+     "start": "09:30",
+     "end": "10:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English Communication Skills",
+    "Understanding Communication"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "May Mikati",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "ENGL 203 or AUB - English Entrance Exam 570 or TOEFL/PBT 657 or TOEFL/CBT 283 or TOEFL/IBT Total 116 or Placed in English 206 1",
+   "seats": {
+    "capacity": "23",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=21557",
+   "campus": "Main Campus"
+  },
+  "22012": {
+   "title": "Calculus & Analytical Geom.III",
+   "crn": "22012",
+   "subject": "MATH",
+   "num": "201",
+   "section": "E1",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Nicely Hall 414",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "22018"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "MATH 102",
+   "seats": {
+    "capacity": "20",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22012",
+   "campus": "Main Campus"
+  },
+  "22013": {
+   "title": "Calculus & Analytical Geom.III",
+   "crn": "22013",
+   "subject": "MATH",
+   "num": "201",
+   "section": "E2",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Nicely Hall 410",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "12:30",
+     "end": "13:20"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "22018"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "MATH 102",
+   "seats": {
+    "capacity": "20",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22013",
+   "campus": "Main Campus"
+  },
+  "22014": {
+   "title": "Calculus & Analytical Geom.III",
+   "crn": "22014",
+   "subject": "MATH",
+   "num": "201",
+   "section": "E3",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Nicely Hall 105",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "15:30",
+     "end": "16:20"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "22018"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "MATH 102",
+   "seats": {
+    "capacity": "20",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22014",
+   "campus": "Main Campus"
+  },
+  "22015": {
+   "title": "Calculus & Analytical Geom.III",
+   "crn": "22015",
+   "subject": "MATH",
+   "num": "201",
+   "section": "E4",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Nicely Hall 108",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "22019"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "MATH 102",
+   "seats": {
+    "capacity": "20",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22015",
+   "campus": "Main Campus"
+  },
+  "22016": {
+   "title": "Calculus & Analytical Geom.III",
+   "crn": "22016",
+   "subject": "MATH",
+   "num": "201",
+   "section": "E5",
+   "sessions": [
+    {
+     "days": "T",
+     "location": "Elemer &Mamdouha Bobst Chem.Bg 101",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "22019"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "MATH 102",
+   "seats": {
+    "capacity": "20",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22016",
+   "campus": "Main Campus"
+  },
+  "22017": {
+   "title": "Calculus & Analytical Geom.III",
+   "crn": "22017",
+   "subject": "MATH",
+   "num": "201",
+   "section": "E6",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Nicely Hall 414",
+     "type": "Recitation",
+     "instructor": "TBA",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "TBA",
+   "mainIndex": 0,
+   "connected": [
+    "22019"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "MATH 102",
+   "seats": {
+    "capacity": "20",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22017",
+   "campus": "Main Campus"
+  },
+  "22018": {
+   "title": "Calculus & Analytical Geom.III",
+   "crn": "22018",
+   "subject": "MATH",
+   "num": "201",
+   "section": "L1",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 415",
+     "type": "Lecture",
+     "instructor": "Bassam Shayya (P)",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Bassam Shayya",
+   "mainIndex": 0,
+   "connected": [
+    "22012",
+    "22013",
+    "22014"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "MATH 102",
+   "seats": {
+    "capacity": "60",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22018",
+   "campus": "Main Campus"
+  },
+  "22019": {
+   "title": "Calculus & Analytical Geom.III",
+   "crn": "22019",
+   "subject": "MATH",
+   "num": "201",
+   "section": "L2",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicely Hall 211",
+     "type": "Lecture",
+     "instructor": "Farouk Abi Khuzam (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Graduate",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Quantitative Thought",
+    "Quantitative Reasoning"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Farouk Abi Khuzam",
+   "mainIndex": 0,
+   "connected": [
+    "22015",
+    "22016",
+    "22017"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman"
+    ]
+   },
+   "prerequisites": "MATH 102",
+   "seats": {
+    "capacity": "60",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22019",
+   "campus": "Main Campus"
+  },
+  "22250": {
+   "title": "Manufacturing Processes I",
+   "crn": "22250",
+   "subject": "MECH",
+   "num": "421",
+   "section": "1",
+   "sessions": [
+    {
+     "days": "MW",
+     "location": "Bechtel Engineering Building 201",
+     "type": "Lecture",
+     "instructor": "Ahmad Baydoun (P), Mohammad S Harb",
+     "start": "11:00",
+     "end": "11:50"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 203",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 116",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 104A",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 104",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 107",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 103",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 205",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 104A",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 104",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 107",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    },
+    {
+     "days": "M",
+     "location": "CCC Science Research Blg.(SRB) 116",
+     "type": "Lab",
+     "instructor": "Abed Alkader Alsaidi",
+     "start": "15:00",
+     "end": "16:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ahmad Baydoun",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Levels:": [
+     "Undergraduate"
+    ],
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Mechanical Engineering"
+    ],
+    "Must be enrolled in one of the following Departments:": [
+     "Mechanical Engineering"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Senior"
+    ]
+   },
+   "prerequisites": "MECH 340 and MECH 320",
+   "seats": {
+    "capacity": "14",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22250",
+   "campus": "Main Campus"
+  },
+  "22251": {
+   "title": "Manufacturing Processes I",
+   "crn": "22251",
+   "subject": "MECH",
+   "num": "421",
+   "section": "2",
+   "sessions": [
+    {
+     "days": "MW",
+     "location": "Bechtel Engineering Building 211",
+     "type": "Lecture",
+     "instructor": "Ahmad Baydoun (P), Mohammad S Harb",
+     "start": "11:00",
+     "end": "11:50"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 205",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 116",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 104A",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 104",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 107",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 103",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 205",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 104A",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 104",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 107",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    },
+    {
+     "days": "R",
+     "location": "CCC Science Research Blg.(SRB) 116",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "11:00",
+     "end": "12:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ahmad Baydoun",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Levels:": [
+     "Undergraduate"
+    ],
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Mechanical Engineering"
+    ],
+    "Must be enrolled in one of the following Departments:": [
+     "Mechanical Engineering"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Senior"
+    ]
+   },
+   "prerequisites": "MECH 340 and MECH 320",
+   "seats": {
+    "capacity": "14",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22251",
+   "campus": "Main Campus"
+  },
+  "22252": {
+   "title": "Manufacturing Processes I",
+   "crn": "22252",
+   "subject": "MECH",
+   "num": "421",
+   "section": "3",
+   "sessions": [
+    {
+     "days": "MW",
+     "location": "Ray Irani Oxy Eng'g Complex 518",
+     "type": "Lecture",
+     "instructor": "Ahmad Baydoun (P), Mohammad S Harb",
+     "start": "11:00",
+     "end": "11:50"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 413",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 116",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 104A",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 104",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 107",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 103",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 213",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 104A",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 104",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 107",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    },
+    {
+     "days": "W",
+     "location": "CCC Science Research Blg.(SRB) 116",
+     "type": "Lab",
+     "instructor": "Elie Kfoury",
+     "start": "13:00",
+     "end": "14:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ahmad Baydoun",
+   "mainIndex": 0,
+   "restrictions": {
+    "Must be enrolled in one of the following Levels:": [
+     "Undergraduate"
+    ],
+    "Must be enrolled in one of the following Colleges:": [
+     "Maroun Semaan Fac of Eng&Arch"
+    ],
+    "Must be enrolled in one of the following Fields of Study (Major, Minor,  or Concentration):": [
+     "Mechanical Engineering"
+    ],
+    "Must be enrolled in one of the following Departments:": [
+     "Mechanical Engineering"
+    ],
+    "Must be enrolled in one of the following Classifications:": [
+     "Senior"
+    ]
+   },
+   "prerequisites": "MECH 340 and MECH 320",
+   "seats": {
+    "capacity": "14",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22252",
+   "campus": "Main Campus"
+  },
+  "22812": {
+   "title": "Electricity & Magnetism",
+   "crn": "22812",
+   "subject": "PHYS",
+   "num": "211",
+   "section": "E1",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Physics Building 219",
+     "type": "Recitation",
+     "instructor": "Ghassan Antar (P)",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sciences",
+    "Understanding the World"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Ghassan Antar",
+   "mainIndex": 0,
+   "connected": [
+    "22814"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "MATH 201",
+   "seats": {
+    "capacity": "30",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22812",
+   "campus": "Main Campus"
+  },
+  "22813": {
+   "title": "Electricity & Magnetism",
+   "crn": "22813",
+   "subject": "PHYS",
+   "num": "211",
+   "section": "E2",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Physics Building 333",
+     "type": "Recitation",
+     "instructor": "Ghassan Antar (P)",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sciences",
+    "Understanding the World"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Ghassan Antar",
+   "mainIndex": 0,
+   "connected": [
+    "22814"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "MATH 201",
+   "seats": {
+    "capacity": "30",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22813",
+   "campus": "Main Campus"
+  },
+  "22814": {
+   "title": "Electricity & Magnetism",
+   "crn": "22814",
+   "subject": "PHYS",
+   "num": "211",
+   "section": "L1",
+   "sessions": [
+    {
+     "days": "MW",
+     "location": "Elemer &Mamdouha Bobst Chem.Bg 001",
+     "type": "Lecture",
+     "instructor": "Ghassan Antar (P)",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Undeclared",
+    "Audit",
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Natural Sciences",
+    "Understanding the World"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ghassan Antar",
+   "mainIndex": 0,
+   "connected": [
+    "22812",
+    "22813"
+   ],
+   "restrictions": {
+    "May not be enrolled as the following Classifications:": [
+     "Freshman",
+     "Intensive English"
+    ]
+   },
+   "prerequisites": "MATH 201",
+   "seats": {
+    "capacity": "60",
+    "reserved": "0"
+   },
+   "detailsURL": "https://www-banner.aub.edu.lb/pls/weba/bwckschd.p_disp_detail_sched?term_in=202720&crn_in=22814",
+   "campus": "Main Campus"
+  }
+ }
+}

@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { loadConfig, type Config } from './config.js';
 import { createPgDb, type Db } from './data/db.js';
-import { MemoryCatalog } from './data/memory.js';
+import { FIXTURE_FILES, MemoryCatalog, readFixture } from './data/memory.js';
 import { PostgresCatalog } from './data/postgres.js';
 import type { CatalogRepository } from './data/repository.js';
 import { createApp, type AuthIntegration } from './http/app.js';
@@ -23,8 +22,7 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     const { createTestDb } = await import('./data/pglite.js');
     const { replaceTermSnapshot } = await import('./data/postgres.js');
     const local = await createTestDb(config.DATABASE_URL.slice('pglite:'.length) || undefined);
-    const fixture = JSON.parse(readFileSync(new URL('../fixtures/aub/202710.json', import.meta.url), 'utf8'));
-    await replaceTermSnapshot(local.as('planner_ingest'), fixture.snapshot, fixture.terms);
+    for (const f of FIXTURE_FILES.map(readFixture)) await replaceTermSnapshot(local.as('planner_ingest'), f.snapshot, f.terms);
     db = local.as('planner_app');
   } else if (config.DATABASE_URL) {
     db = await createPgDb(config.DATABASE_URL);
@@ -35,7 +33,7 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     if (!db) throw new Error('CATALOG_SOURCE=postgres requires DATABASE_URL');
     catalog = new PostgresCatalog(db);
   } else {
-    catalog = MemoryCatalog.fromFixtureFile();
+    catalog = MemoryCatalog.fromFixtureFiles();
   }
   const rateLimiter: RateLimiter = db ? new PostgresRateLimiter(db) : new MemoryRateLimiter();
 

@@ -110,7 +110,7 @@ describe('generateSchedules', () => {
   it('explains infeasible requests instead of failing silently', () => {
     const r = generateSchedules({ ...base, requiredCourses: ['MATH 201', 'HIST 999'], constraints: { earliestStart: 18 * 60 } });
     expect(r.options).toEqual([]);
-    expect(r.diagnostics.join('\n')).toMatch(/MATH 201: no lecture\/main and recitation section satisfies/);
+    expect(r.diagnostics.join("\n")).toMatch(/MATH 201: no lecture\/main section satisfies your constraints \(excluded: 48 starts too early\)/);
     expect(r.diagnostics.join('\n')).toMatch(/HIST 999: no sections found/);
   });
 

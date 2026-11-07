@@ -1,0 +1,4645 @@
+{
+ "time": "Nov 06 2026, 23:00:53",
+ "semester": "Fall 2026",
+ "subjects": {
+  "BIO": "Biology",
+  "CHM": "Chemistry",
+  "CSC": "Computer Science",
+  "ECO": "Economics",
+  "ENG": "English",
+  "MTH": "Mathematics"
+ },
+ "attributes": {
+  "Business Major Requirement": ":bus:",
+  "MBA Course": ":mba:",
+  "Freshman Arts Requirement": ":far:",
+  "Freshman Science Requirement": ":fsr:",
+  "LAC Core Requirement": ":lacr:",
+  "LAC ART Elective": ":lace:",
+  "Int.Arch.Hist.&Theory Elective": ":iah:",
+  "Interior Archit.Prof.Elective": ":iae:",
+  "Architecture Prof. Elective": ":ae:",
+  "Archit.Hist.& Theory Elective": ":aht:",
+  "LAC Sci.& Quant.Reason. Elect.": ":lacs:",
+  "Biology Major Requirement": ":bio:",
+  "Chemistry Major Requirement": ":chem:",
+  "Civil Eng. Tech. Elective": ":cive:",
+  "Civil Engg Technical Elective": ":civt:",
+  "MS-CIE-Environm.Sci/Mgt Req.": ":cies:",
+  "MS-CIE-Eng'g Mechanics Req.": ":cier:",
+  "Communication Major Req.": ":com:",
+  "Art Elective - Architecture": ":aea:",
+  "Art Elective - Fashion Design": ":aef:",
+  "Art Elective - Graphic Design": ":aeg:",
+  "Art Elective - Int. Des./Arch.": ":aei:",
+  "Electrical Eng. Tech. Elective": ":eee:",
+  "Comp.Hard.&Sys.Tech. Elective": ":che:",
+  "Comm. & Net. Tech. Elective": ":cne:",
+  "Theory & Algs. Tech. Elective": ":tae:",
+  "MS-COE-Hardware & Systems Req.": ":hsr:",
+  "MS-COE-Software & Theory Req.": ":str:",
+  "Social Science Requirement": ":s:ss:",
+  "Humanities Requirement": ":h:",
+  "LAC Humanities Elective": ":he:",
+  "LAC Social Science Elective": ":sse:",
+  "English Major Requirement": ":emr:",
+  "Computer Eng. Tech. Elective": ":cee:",
+  "Eng. Systems Tech. Elective": ":ese:",
+  "MS-COE-Systems Eng'g Req.": ":ser:",
+  "MS-COE-Communication Syst.Req.": ":csr:",
+  "English University Requirement": ":eng:",
+  "LAC Literature Elective": ":lit:",
+  "English Writing Course": ":ewc:",
+  "English Language Course": ":elc:",
+  "English Literature Course": ":elit:",
+  "Art Elective": ":arte:",
+  "Arabic Substitute": ":arab:",
+  "Topics Course in BS Hosp.": ":tc:",
+  "Industrial Eng. Tech. Elective": ":iee:",
+  "Mechanical Eng. Tech. Elective": ":mee:",
+  "INE Prod. Sys. Tech. Elect.": ":pse:",
+  "INE Mgt.&Eco. Tech. Elective": ":mgee:",
+  "MS-CIE-Optimization Req.": ":cieo:",
+  "MS-INE-Optimization Req.": ":ineo:",
+  "MS-INE-Infr.Const.Mgt. Req.": ":inei:",
+  "MS-INE-Prod.Syst. & Manuf. Req": ":inep:",
+  "Design Prof. Elective": ":dpe:",
+  "Pharmacy Profesional Elective": ":ppe:",
+  "Physical Education Requirement": ":per:",
+  "PSIA - Globalization Elective": ":psia:"
+ },
+ "courses": {
+  "12479": {
+   "title": "Introd. to Biological Sci.",
+   "crn": "12479",
+   "subject": "BIO",
+   "num": "101",
+   "section": "11",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Safadi Fine Arts 603",
+     "type": "Lecture",
+     "instructor": "Rola Halabi (P)",
+     "start": "08:00",
+     "end": "09:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Rola Halabi",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "44",
+    "reserved": "43"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12479",
+   "campus": "Beirut"
+  },
+  "12480": {
+   "title": "Introd. to Biological Sci.",
+   "crn": "12480",
+   "subject": "BIO",
+   "num": "101",
+   "section": "12",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Safadi Fine Arts 602",
+     "type": "Lecture",
+     "instructor": "Mayada Mohammed Hamed (P)",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Mayada Mohammed Hamed",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "44",
+    "reserved": "42"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12480",
+   "campus": "Beirut"
+  },
+  "12481": {
+   "title": "Introd. to Biological Sci. Lab",
+   "crn": "12481",
+   "subject": "BIO",
+   "num": "101",
+   "section": "13",
+   "sessions": [
+    {
+     "days": "T",
+     "location": "Sage Hall 205",
+     "type": "Lab",
+     "instructor": "Amale Ahmad Mcheik (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Amale Ahmad Mcheik",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "22",
+    "reserved": "22"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12481",
+   "campus": "Beirut"
+  },
+  "12482": {
+   "title": "Introd. to Biological Sci. Lab",
+   "crn": "12482",
+   "subject": "BIO",
+   "num": "101",
+   "section": "14",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Sage Hall 307",
+     "type": "Lab",
+     "instructor": "Lemir Malek Lemir Rustom Chehab (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Lemir Malek Lemir Rustom Chehab",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "22",
+    "reserved": "22"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12482",
+   "campus": "Beirut"
+  },
+  "12483": {
+   "title": "Introd. to Biological Sci. Lab",
+   "crn": "12483",
+   "subject": "BIO",
+   "num": "101",
+   "section": "15",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Sage Hall 307",
+     "type": "Lab",
+     "instructor": "Amale Ahmad Mcheik (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Amale Ahmad Mcheik",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "22",
+    "reserved": "21"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12483",
+   "campus": "Beirut"
+  },
+  "12484": {
+   "title": "Introd. to Biological Sci. Lab",
+   "crn": "12484",
+   "subject": "BIO",
+   "num": "101",
+   "section": "16",
+   "sessions": [
+    {
+     "days": "F",
+     "location": "Sage Hall 307",
+     "type": "Lab",
+     "instructor": "Lemir Malek Lemir Rustom Chehab (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Lemir Malek Lemir Rustom Chehab",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "22",
+    "reserved": "20"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12484",
+   "campus": "Beirut"
+  },
+  "12485": {
+   "title": "Introd. to Biological Sci.",
+   "crn": "12485",
+   "subject": "BIO",
+   "num": "101",
+   "section": "31",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Zakhem Hall 0406",
+     "type": "Lecture",
+     "instructor": "Wassim Nasri Shebaby (P)",
+     "start": "15:00",
+     "end": "15:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Wassim Nasri Shebaby",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "42"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12485",
+   "campus": "Byblos"
+  },
+  "12486": {
+   "title": "Introd. to Biological Sci.Lab",
+   "crn": "12486",
+   "subject": "BIO",
+   "num": "101",
+   "section": "32",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Block A Building 404",
+     "type": "Lab",
+     "instructor": "Marianne Rachid El Khoury (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Marianne Rachid El Khoury",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "19"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12486",
+   "campus": "Byblos"
+  },
+  "12487": {
+   "title": "Introd. to Biological Sci.Lab",
+   "crn": "12487",
+   "subject": "BIO",
+   "num": "101",
+   "section": "33",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Block A Building 404",
+     "type": "Lab",
+     "instructor": "Patricia Iskandar Ghafari (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Patricia Iskandar Ghafari",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "20"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12487",
+   "campus": "Byblos"
+  },
+  "12658": {
+   "title": "General Chemistry",
+   "crn": "12658",
+   "subject": "CHM",
+   "num": "101",
+   "section": "11",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "AKSOB 1004",
+     "type": "Lecture",
+     "instructor": "Hanan Nadim Arnous (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Hanan Nadim Arnous",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "42"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12658",
+   "campus": "Beirut"
+  },
+  "12659": {
+   "title": "General Chemistry",
+   "crn": "12659",
+   "subject": "CHM",
+   "num": "101",
+   "section": "12",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Safadi Fine Arts 606",
+     "type": "Lecture",
+     "instructor": "Banan Mouhamad Soukarieh (P)",
+     "start": "09:30",
+     "end": "10:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Banan Mouhamad Soukarieh",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12659",
+   "campus": "Beirut"
+  },
+  "12660": {
+   "title": "General Chemistry Lab",
+   "crn": "12660",
+   "subject": "CHM",
+   "num": "101",
+   "section": "13",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Sage Hall 404",
+     "type": "Lab",
+     "instructor": "Rania Nehme Mansour (P)",
+     "start": "11:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Rania Nehme Mansour",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "20"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12660",
+   "campus": "Beirut"
+  },
+  "12661": {
+   "title": "General Chemistry Lab",
+   "crn": "12661",
+   "subject": "CHM",
+   "num": "101",
+   "section": "14",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Sage Hall 404",
+     "type": "Lab",
+     "instructor": "Rania Nehme Mansour (P)",
+     "start": "11:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Rania Nehme Mansour",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "21"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12661",
+   "campus": "Beirut"
+  },
+  "12662": {
+   "title": "General Chemistry Lab",
+   "crn": "12662",
+   "subject": "CHM",
+   "num": "101",
+   "section": "15",
+   "sessions": [
+    {
+     "days": "T",
+     "location": "Sage Hall 404",
+     "type": "Lab",
+     "instructor": "Rania Nehme Mansour (P)",
+     "start": "11:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Rania Nehme Mansour",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "21"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12662",
+   "campus": "Beirut"
+  },
+  "12663": {
+   "title": "General Chemistry",
+   "crn": "12663",
+   "subject": "CHM",
+   "num": "101",
+   "section": "31",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Zakhem Hall 0505",
+     "type": "Lecture",
+     "instructor": "Eliana Edward Haidar (P)",
+     "start": "08:00",
+     "end": "09:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Eliana Edward Haidar",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "34"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12663",
+   "campus": "Byblos"
+  },
+  "12664": {
+   "title": "General Chemistry Lab",
+   "crn": "12664",
+   "subject": "CHM",
+   "num": "101",
+   "section": "32",
+   "sessions": [
+    {
+     "days": "T",
+     "location": "Science Building 0508",
+     "type": "Lab",
+     "instructor": "Syntia Gerges Fayad (P)",
+     "start": "09:30",
+     "end": "12:20"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Syntia Gerges Fayad",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "20"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12664",
+   "campus": "Byblos"
+  },
+  "12665": {
+   "title": "General Chemistry Lab",
+   "crn": "12665",
+   "subject": "CHM",
+   "num": "101",
+   "section": "33",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Science Building 0508",
+     "type": "Lab",
+     "instructor": "Syntia Gerges Fayad (P)",
+     "start": "09:30",
+     "end": "12:20"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Syntia Gerges Fayad",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "21"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12665",
+   "campus": "Byblos"
+  },
+  "12929": {
+   "title": "Objects & Data Abstraction",
+   "crn": "12929",
+   "subject": "CSC",
+   "num": "245",
+   "section": "11",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 218",
+     "type": "Lecture",
+     "instructor": "Khaleel Wafiq Mershad (P)",
+     "start": "11:00",
+     "end": "12:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Khaleel Wafiq Mershad",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "( CSC 243 D and CSC 243B D or BIF 243 D) and CSC 245B D",
+   "seats": {
+    "capacity": "40",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12929",
+   "campus": "Beirut"
+  },
+  "12930": {
+   "title": "Objects & Data Abstraction",
+   "crn": "12930",
+   "subject": "CSC",
+   "num": "245",
+   "section": "31",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Zakhem Hall 0607",
+     "type": "Lecture",
+     "instructor": "Danielle Antoine Azar (P)",
+     "start": "15:30",
+     "end": "16:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Danielle Antoine Azar",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "( CSC 243 D and CSC 243B D or BIF 243 D) and CSC 245B D",
+   "seats": {
+    "capacity": "40",
+    "reserved": "11"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=12930",
+   "campus": "Byblos"
+  },
+  "13006": {
+   "title": "Micro Economics",
+   "crn": "13006",
+   "subject": "ECO",
+   "num": "201",
+   "section": "13",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "AKSOB 1207",
+     "type": "Lecture",
+     "instructor": "Lina Souheil Maddah (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Lina Souheil Maddah",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13006",
+   "campus": "Beirut"
+  },
+  "13007": {
+   "title": "Micro Economics",
+   "crn": "13007",
+   "subject": "ECO",
+   "num": "201",
+   "section": "14",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "AKSOB 1108",
+     "type": "Lecture",
+     "instructor": "Lina Souheil Maddah (P)",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Lina Souheil Maddah",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "38"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13007",
+   "campus": "Beirut"
+  },
+  "13008": {
+   "title": "Micro Economics",
+   "crn": "13008",
+   "subject": "ECO",
+   "num": "201",
+   "section": "15",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "AKSOB 1108",
+     "type": "Lecture",
+     "instructor": "Lina Souheil Maddah (P)",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Lina Souheil Maddah",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "41"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13008",
+   "campus": "Beirut"
+  },
+  "13009": {
+   "title": "Micro Economics",
+   "crn": "13009",
+   "subject": "ECO",
+   "num": "201",
+   "section": "16",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "AKSOB 1107",
+     "type": "Lecture",
+     "instructor": "Hassan Hussein Hamieh (P)",
+     "start": "14:00",
+     "end": "15:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Hassan Hussein Hamieh",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "37"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13009",
+   "campus": "Beirut"
+  },
+  "13010": {
+   "title": "Micro Economics",
+   "crn": "13010",
+   "subject": "ECO",
+   "num": "201",
+   "section": "17",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "AKSOB 1108",
+     "type": "Lecture",
+     "instructor": "Mary Kamal Habib-Tofailli (P)",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Mary Kamal Habib-Tofailli",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "42"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13010",
+   "campus": "Beirut"
+  },
+  "13011": {
+   "title": "Micro Economics",
+   "crn": "13011",
+   "subject": "ECO",
+   "num": "201",
+   "section": "18",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "AKSOB 1107",
+     "type": "Lecture",
+     "instructor": "Hiba Maarouf Amro (P)",
+     "start": "08:00",
+     "end": "09:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Hiba Maarouf Amro",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13011",
+   "campus": "Beirut"
+  },
+  "13012": {
+   "title": "Micro Economics",
+   "crn": "13012",
+   "subject": "ECO",
+   "num": "201",
+   "section": "19",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "AKSOB 1107",
+     "type": "Lecture",
+     "instructor": "Anfal Majed Adawi (P)",
+     "start": "12:00",
+     "end": "12:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Anfal Majed Adawi",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13012",
+   "campus": "Beirut"
+  },
+  "13014": {
+   "title": "Micro Economics",
+   "crn": "13014",
+   "subject": "ECO",
+   "num": "201",
+   "section": "21",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "AKSOB 1007",
+     "type": "Lecture",
+     "instructor": "Hassan Hussein Hamieh (P)",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Hassan Hussein Hamieh",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13014",
+   "campus": "Beirut"
+  },
+  "13015": {
+   "title": "Micro Economics",
+   "crn": "13015",
+   "subject": "ECO",
+   "num": "201",
+   "section": "22",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "AKSOB 1107",
+     "type": "Lecture",
+     "instructor": "Nora Nabil El Baba (P)",
+     "start": "15:30",
+     "end": "16:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Nora Nabil El Baba",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13015",
+   "campus": "Beirut"
+  },
+  "13016": {
+   "title": "Micro Economics",
+   "crn": "13016",
+   "subject": "ECO",
+   "num": "201",
+   "section": "23",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "AKSOB 1109",
+     "type": "Lecture",
+     "instructor": "Mohammad Nizar Hammoud (P)",
+     "start": "13:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Mohammad Nizar Hammoud",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "37"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13016",
+   "campus": "Beirut"
+  },
+  "13017": {
+   "title": "Micro Economics",
+   "crn": "13017",
+   "subject": "ECO",
+   "num": "201",
+   "section": "24",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "AKSOB 1003",
+     "type": "Lecture",
+     "instructor": "Anthony Abdo Fakhoury (P)",
+     "start": "16:00",
+     "end": "16:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Anthony Abdo Fakhoury",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "31"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13017",
+   "campus": "Beirut"
+  },
+  "13018": {
+   "title": "Micro Economics",
+   "crn": "13018",
+   "subject": "ECO",
+   "num": "201",
+   "section": "31",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Frem Civic Center 0404",
+     "type": "Lecture",
+     "instructor": "Nour Mohamad Fakhreddine (P)",
+     "start": "15:30",
+     "end": "16:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Nour Mohamad Fakhreddine",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13018",
+   "campus": "Byblos"
+  },
+  "13019": {
+   "title": "Micro Economics",
+   "crn": "13019",
+   "subject": "ECO",
+   "num": "201",
+   "section": "32",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0205",
+     "type": "Lecture",
+     "instructor": "Nour Mustapha Chalhoub (P)",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Nour Mustapha Chalhoub",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "39"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13019",
+   "campus": "Byblos"
+  },
+  "13020": {
+   "title": "Micro Economics",
+   "crn": "13020",
+   "subject": "ECO",
+   "num": "201",
+   "section": "33",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0205",
+     "type": "Lecture",
+     "instructor": "Stephanie Antoine Karam (P)",
+     "start": "12:00",
+     "end": "12:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Stephanie Antoine Karam",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "45"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13020",
+   "campus": "Byblos"
+  },
+  "13021": {
+   "title": "Micro Economics",
+   "crn": "13021",
+   "subject": "ECO",
+   "num": "201",
+   "section": "34",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Frem Civic Center 103A",
+     "type": "Lecture",
+     "instructor": "Jeanne Laure Jean Mawad (P)",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Jeanne Laure Jean Mawad",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13021",
+   "campus": "Byblos"
+  },
+  "13022": {
+   "title": "Micro Economics",
+   "crn": "13022",
+   "subject": "ECO",
+   "num": "201",
+   "section": "35",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Frem Civic Center 0404",
+     "type": "Lecture",
+     "instructor": "Salpie Sarkis Djoundourian (P)",
+     "start": "14:00",
+     "end": "15:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Salpie Sarkis Djoundourian",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "39"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13022",
+   "campus": "Byblos"
+  },
+  "13023": {
+   "title": "Micro Economics",
+   "crn": "13023",
+   "subject": "ECO",
+   "num": "201",
+   "section": "36",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0404",
+     "type": "Lecture",
+     "instructor": "George Bassem Harb (P)",
+     "start": "13:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "George Bassem Harb",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "39"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13023",
+   "campus": "Byblos"
+  },
+  "13024": {
+   "title": "Micro Economics",
+   "crn": "13024",
+   "subject": "ECO",
+   "num": "201",
+   "section": "37",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0506",
+     "type": "Lecture",
+     "instructor": "George Bassem Harb (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "George Bassem Harb",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13024",
+   "campus": "Byblos"
+  },
+  "13025": {
+   "title": "Micro Economics",
+   "crn": "13025",
+   "subject": "ECO",
+   "num": "201",
+   "section": "38",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Frem Civic Center 0403",
+     "type": "Lecture",
+     "instructor": "Jeanne Laure Jean Mawad (P)",
+     "start": "11:00",
+     "end": "12:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Jeanne Laure Jean Mawad",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "41"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13025",
+   "campus": "Byblos"
+  },
+  "13263": {
+   "title": "Advanced Academic English",
+   "crn": "13263",
+   "subject": "ENG",
+   "num": "202",
+   "section": "01",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 418",
+     "type": "Language",
+     "instructor": "Deema Talat Dakakni (P)",
+     "start": "14:00",
+     "end": "15:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Deema Talat Dakakni",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "24"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13263",
+   "campus": "Beirut"
+  },
+  "13264": {
+   "title": "Advanced Academic English",
+   "crn": "13264",
+   "subject": "ENG",
+   "num": "202",
+   "section": "03",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 216",
+     "type": "Language",
+     "instructor": "Evelyn Ghassan Dabaghi (P)",
+     "start": "11:00",
+     "end": "12:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Evelyn Ghassan Dabaghi",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "27"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13264",
+   "campus": "Beirut"
+  },
+  "13265": {
+   "title": "Advanced Academic English",
+   "crn": "13265",
+   "subject": "ENG",
+   "num": "202",
+   "section": "04",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 407",
+     "type": "Language",
+     "instructor": "Nuwar Diab (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Nuwar Diab",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "23"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13265",
+   "campus": "Beirut"
+  },
+  "13266": {
+   "title": "Advanced Academic English",
+   "crn": "13266",
+   "subject": "ENG",
+   "num": "202",
+   "section": "05",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 418",
+     "type": "Language",
+     "instructor": "Deema Talat Dakakni (P)",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Deema Talat Dakakni",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13266",
+   "campus": "Beirut"
+  },
+  "13267": {
+   "title": "Advanced Academic English",
+   "crn": "13267",
+   "subject": "ENG",
+   "num": "202",
+   "section": "06",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 305",
+     "type": "Language",
+     "instructor": "Marianne Edward Marroum (P)",
+     "start": "12:00",
+     "end": "12:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Marianne Edward Marroum",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13267",
+   "campus": "Beirut"
+  },
+  "13268": {
+   "title": "Advanced Academic English",
+   "crn": "13268",
+   "subject": "ENG",
+   "num": "202",
+   "section": "07",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 418",
+     "type": "Language",
+     "instructor": "Deema Talat Dakakni (P)",
+     "start": "09:30",
+     "end": "10:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Deema Talat Dakakni",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "26"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13268",
+   "campus": "Beirut"
+  },
+  "13269": {
+   "title": "Advanced Academic English",
+   "crn": "13269",
+   "subject": "ENG",
+   "num": "202",
+   "section": "08",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 305",
+     "type": "Language",
+     "instructor": "Marianne Edward Marroum (P)",
+     "start": "13:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Marianne Edward Marroum",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13269",
+   "campus": "Beirut"
+  },
+  "13270": {
+   "title": "Advanced Academic English",
+   "crn": "13270",
+   "subject": "ENG",
+   "num": "202",
+   "section": "09",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Sage Hall 204",
+     "type": "Language",
+     "instructor": "Rola Raef Othman (P)",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rola Raef Othman",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13270",
+   "campus": "Beirut"
+  },
+  "13271": {
+   "title": "Advanced Academic English",
+   "crn": "13271",
+   "subject": "ENG",
+   "num": "202",
+   "section": "10",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 218",
+     "type": "Language",
+     "instructor": "Ghada Mohammad Awada (P)",
+     "start": "15:00",
+     "end": "15:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ghada Mohammad Awada",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13271",
+   "campus": "Beirut"
+  },
+  "13272": {
+   "title": "Advanced Academic English",
+   "crn": "13272",
+   "subject": "ENG",
+   "num": "202",
+   "section": "11",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Sage Hall 203",
+     "type": "Language",
+     "instructor": "Nuwar Diab (P)",
+     "start": "13:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Nuwar Diab",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "20"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13272",
+   "campus": "Beirut"
+  },
+  "13274": {
+   "title": "Advanced Academic English",
+   "crn": "13274",
+   "subject": "ENG",
+   "num": "202",
+   "section": "13",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 409",
+     "type": "Language",
+     "instructor": "Luma Tarik Al-Balaa (P)",
+     "start": "11:00",
+     "end": "12:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Luma Tarik Al-Balaa",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "26"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13274",
+   "campus": "Beirut"
+  },
+  "13275": {
+   "title": "Advanced Academic English",
+   "crn": "13275",
+   "subject": "ENG",
+   "num": "202",
+   "section": "14",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "WKSC-Wadad Said Khoury Build. 0201",
+     "type": "Language",
+     "instructor": "Tamara Said Al Khishen (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Tamara Said Al Khishen",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "26"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13275",
+   "campus": "Beirut"
+  },
+  "13276": {
+   "title": "Advanced Academic English",
+   "crn": "13276",
+   "subject": "ENG",
+   "num": "202",
+   "section": "15",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Sage Hall 204",
+     "type": "Language",
+     "instructor": "Amelia Yusuf (P)",
+     "start": "14:00",
+     "end": "15:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Amelia Yusuf",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "24"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13276",
+   "campus": "Beirut"
+  },
+  "13277": {
+   "title": "Advanced Academic English",
+   "crn": "13277",
+   "subject": "ENG",
+   "num": "202",
+   "section": "16",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 217",
+     "type": "Language",
+     "instructor": "Evelyn Ghassan Dabaghi (P)",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Evelyn Ghassan Dabaghi",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13277",
+   "campus": "Beirut"
+  },
+  "13278": {
+   "title": "Advanced Academic English",
+   "crn": "13278",
+   "subject": "ENG",
+   "num": "202",
+   "section": "17",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Safadi Fine Arts 607",
+     "type": "Language",
+     "instructor": "Luma Tarik Al-Balaa (P)",
+     "start": "14:00",
+     "end": "15:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Luma Tarik Al-Balaa",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "19"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13278",
+   "campus": "Beirut"
+  },
+  "13279": {
+   "title": "Advanced Academic English",
+   "crn": "13279",
+   "subject": "ENG",
+   "num": "202",
+   "section": "18",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 407",
+     "type": "Language",
+     "instructor": "Luma Tarik Al-Balaa (P)",
+     "start": "09:30",
+     "end": "10:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Luma Tarik Al-Balaa",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "24"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13279",
+   "campus": "Beirut"
+  },
+  "13281": {
+   "title": "Advanced Academic English",
+   "crn": "13281",
+   "subject": "ENG",
+   "num": "202",
+   "section": "20",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 306",
+     "type": "Language",
+     "instructor": "Marianne Edward Marroum (P)",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Marianne Edward Marroum",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13281",
+   "campus": "Beirut"
+  },
+  "13282": {
+   "title": "Advanced Academic English",
+   "crn": "13282",
+   "subject": "ENG",
+   "num": "202",
+   "section": "21",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Sage Hall 203",
+     "type": "Language",
+     "instructor": "Nuwar Diab (P)",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Nuwar Diab",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "21"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13282",
+   "campus": "Beirut"
+  },
+  "13283": {
+   "title": "Advanced Academic English",
+   "crn": "13283",
+   "subject": "ENG",
+   "num": "202",
+   "section": "22",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 417",
+     "type": "Language",
+     "instructor": "Nayiri Serop Baboudjian (P)",
+     "start": "13:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Nayiri Serop Baboudjian",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "26"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13283",
+   "campus": "Beirut"
+  },
+  "13284": {
+   "title": "Advanced Academic English",
+   "crn": "13284",
+   "subject": "ENG",
+   "num": "202",
+   "section": "23",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 215",
+     "type": "Language",
+     "instructor": "Tamara Said Al Khishen (P)",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Tamara Said Al Khishen",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13284",
+   "campus": "Beirut"
+  },
+  "13285": {
+   "title": "Advanced Academic English",
+   "crn": "13285",
+   "subject": "ENG",
+   "num": "202",
+   "section": "24",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 313",
+     "type": "Language",
+     "instructor": "Ghada Mohammad Awada (P)",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Ghada Mohammad Awada",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "26"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13285",
+   "campus": "Beirut"
+  },
+  "13287": {
+   "title": "Advanced Academic English",
+   "crn": "13287",
+   "subject": "ENG",
+   "num": "202",
+   "section": "31",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Block A Building 405",
+     "type": "Language",
+     "instructor": "Christelle Sayed Frangieh (P)",
+     "start": "12:00",
+     "end": "12:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Christelle Sayed Frangieh",
+   "mainIndex": 0,
+   "restrictions": [],
+   "prerequisites": [],
+   "seats": [],
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13287"
+  },
+  "13288": {
+   "title": "Advanced Academic English",
+   "crn": "13288",
+   "subject": "ENG",
+   "num": "202",
+   "section": "32",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0502",
+     "type": "Language",
+     "instructor": "Lina Elias Mourad (P)",
+     "start": "13:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Lina Elias Mourad",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "25"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13288",
+   "campus": "Byblos"
+  },
+  "13289": {
+   "title": "Advanced Academic English",
+   "crn": "13289",
+   "subject": "ENG",
+   "num": "202",
+   "section": "33",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Block A Building 405",
+     "type": "Language",
+     "instructor": "Anny Kevork Joukoulian (P)",
+     "start": "08:00",
+     "end": "09:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Anny Kevork Joukoulian",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "28"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13289",
+   "campus": "Byblos"
+  },
+  "13290": {
+   "title": "Advanced Academic English",
+   "crn": "13290",
+   "subject": "ENG",
+   "num": "202",
+   "section": "34",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0302",
+     "type": "Language",
+     "instructor": "Carol Girgi Hanna (P)",
+     "start": "12:00",
+     "end": "12:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Carol Girgi Hanna",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "29"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13290",
+   "campus": "Byblos"
+  },
+  "13291": {
+   "title": "Advanced Academic English",
+   "crn": "13291",
+   "subject": "ENG",
+   "num": "202",
+   "section": "35",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Block A Building 405",
+     "type": "Language",
+     "instructor": "Dany Sami Badran (P)",
+     "start": "14:00",
+     "end": "15:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Dany Sami Badran",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "28"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13291",
+   "campus": "Byblos"
+  },
+  "13292": {
+   "title": "Advanced Academic English",
+   "crn": "13292",
+   "subject": "ENG",
+   "num": "202",
+   "section": "36",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Science Building 0402",
+     "type": "Language",
+     "instructor": "Maya Zouhair Akiki (P)",
+     "start": "15:00",
+     "end": "15:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Maya Zouhair Akiki",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "28"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13292",
+   "campus": "Byblos"
+  },
+  "13293": {
+   "title": "Advanced Academic English",
+   "crn": "13293",
+   "subject": "ENG",
+   "num": "202",
+   "section": "37",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 103B",
+     "type": "Language",
+     "instructor": "Victor Antoine Khachan (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Victor Antoine Khachan",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "27"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13293",
+   "campus": "Byblos"
+  },
+  "13294": {
+   "title": "Advanced Academic English",
+   "crn": "13294",
+   "subject": "ENG",
+   "num": "202",
+   "section": "38",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Frem Civic Center 103B",
+     "type": "Language",
+     "instructor": "Dany Sami Badran (P)",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Dany Sami Badran",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "27"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13294",
+   "campus": "Byblos"
+  },
+  "13295": {
+   "title": "Advanced Academic English",
+   "crn": "13295",
+   "subject": "ENG",
+   "num": "202",
+   "section": "39",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Block A Building 405",
+     "type": "Language",
+     "instructor": "Victor Antoine Khachan (P)",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Victor Antoine Khachan",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "27"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13295",
+   "campus": "Byblos"
+  },
+  "13296": {
+   "title": "Advanced Academic English",
+   "crn": "13296",
+   "subject": "ENG",
+   "num": "202",
+   "section": "40",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0302",
+     "type": "Language",
+     "instructor": "Jessica Elias Ammar (P)",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Jessica Elias Ammar",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "28"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13296",
+   "campus": "Byblos"
+  },
+  "13297": {
+   "title": "Advanced Academic English",
+   "crn": "13297",
+   "subject": "ENG",
+   "num": "202",
+   "section": "41",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0502",
+     "type": "Language",
+     "instructor": "Chimene Elie Hajj Boutros (P)",
+     "start": "16:00",
+     "end": "16:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Chimene Elie Hajj Boutros",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "23"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13297",
+   "campus": "Byblos"
+  },
+  "13298": {
+   "title": "Advanced Academic English",
+   "crn": "13298",
+   "subject": "ENG",
+   "num": "202",
+   "section": "43",
+   "sessions": [
+    {
+     "days": "MW",
+     "location": "Frem Civic Center 0303",
+     "type": "Language",
+     "instructor": "Lina Elias Mourad (P)",
+     "start": "07:30",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Lina Elias Mourad",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "24"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=13298",
+   "campus": "Byblos"
+  },
+  "14114": {
+   "title": "Discrete Structures I",
+   "crn": "14114",
+   "subject": "MTH",
+   "num": "207",
+   "section": "11",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Safadi Fine Arts 607",
+     "type": "Lecture",
+     "instructor": "Wael Ghazy Mahboub (P)",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Wael Ghazy Mahboub",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "39"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14114",
+   "campus": "Beirut"
+  },
+  "14115": {
+   "title": "Discrete Structures I",
+   "crn": "14115",
+   "subject": "MTH",
+   "num": "207",
+   "section": "12",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Safadi Fine Arts 607",
+     "type": "Lecture",
+     "instructor": "Zainab Hussein Abbas (P)",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Zainab Hussein Abbas",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "39"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14115",
+   "campus": "Beirut"
+  },
+  "14117": {
+   "title": "Discrete Structures I",
+   "crn": "14117",
+   "subject": "MTH",
+   "num": "207",
+   "section": "14",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 502",
+     "type": "Lecture",
+     "instructor": "Dumitru Iancu Baleanu (P)",
+     "start": "08:00",
+     "end": "09:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Dumitru Iancu Baleanu",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "41"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14117",
+   "campus": "Beirut"
+  },
+  "14118": {
+   "title": "Discrete Structures I",
+   "crn": "14118",
+   "subject": "MTH",
+   "num": "207",
+   "section": "15",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Safadi Fine Arts 607",
+     "type": "Lecture",
+     "instructor": "Zainab Hussein Abbas (P)",
+     "start": "10:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Zainab Hussein Abbas",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "38"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14118",
+   "campus": "Beirut"
+  },
+  "14119": {
+   "title": "Discrete Structures I",
+   "crn": "14119",
+   "subject": "MTH",
+   "num": "207",
+   "section": "16",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Nicol Hall 503",
+     "type": "Lecture",
+     "instructor": "Dumitru Iancu Baleanu (P)",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Dumitru Iancu Baleanu",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "39"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14119",
+   "campus": "Beirut"
+  },
+  "14120": {
+   "title": "Discrete Structures I",
+   "crn": "14120",
+   "subject": "MTH",
+   "num": "207",
+   "section": "17",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 502",
+     "type": "Lecture",
+     "instructor": "May Fouad Hamdan (P)",
+     "start": "13:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "May Fouad Hamdan",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "43"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14120",
+   "campus": "Beirut"
+  },
+  "14121": {
+   "title": "Discrete Structures I",
+   "crn": "14121",
+   "subject": "MTH",
+   "num": "207",
+   "section": "31",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Zakhem Hall 0504",
+     "type": "Lecture",
+     "instructor": "Aline Neemtallah Hosri (P)",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Aline Neemtallah Hosri",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "34"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14121",
+   "campus": "Byblos"
+  },
+  "14122": {
+   "title": "Discrete Structures I",
+   "crn": "14122",
+   "subject": "MTH",
+   "num": "207",
+   "section": "32",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Science Building 0407",
+     "type": "Lecture",
+     "instructor": "Chadi Mohamad Nour (P)",
+     "start": "12:30",
+     "end": "13:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Chadi Mohamad Nour",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "42"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14122",
+   "campus": "Byblos"
+  },
+  "14123": {
+   "title": "Discrete Structures I",
+   "crn": "14123",
+   "subject": "MTH",
+   "num": "207",
+   "section": "33",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Zakhem Hall 0509",
+     "type": "Lecture",
+     "instructor": "Chadi Mohamad Nour (P)",
+     "start": "15:30",
+     "end": "16:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Chadi Mohamad Nour",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "33"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14123",
+   "campus": "Byblos"
+  },
+  "14124": {
+   "title": "Discrete Structures I",
+   "crn": "14124",
+   "subject": "MTH",
+   "num": "207",
+   "section": "34",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Zakhem Hall 0405",
+     "type": "Lecture",
+     "instructor": "Jana Abdul Aziz Hamdi (P)",
+     "start": "13:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Jana Abdul Aziz Hamdi",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14124",
+   "campus": "Byblos"
+  },
+  "14125": {
+   "title": "Discrete Structures I",
+   "crn": "14125",
+   "subject": "MTH",
+   "num": "207",
+   "section": "35",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Zakhem Hall 0503",
+     "type": "Lecture",
+     "instructor": "Jana Abdul Aziz Hamdi (P)",
+     "start": "15:00",
+     "end": "15:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Jana Abdul Aziz Hamdi",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "MTH 102",
+   "seats": {
+    "capacity": "40",
+    "reserved": "40"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14125",
+   "campus": "Byblos"
+  },
+  "14586": {
+   "title": "Advanced Academic English",
+   "crn": "14586",
+   "subject": "ENG",
+   "num": "202",
+   "section": "42",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Science Building 0403",
+     "type": "Language",
+     "instructor": "Chimene Elie Hajj Boutros (P)",
+     "start": "12:00",
+     "end": "12:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Chimene Elie Hajj Boutros",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "26"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14586",
+   "campus": "Byblos"
+  },
+  "14707": {
+   "title": "Advanced Academic English",
+   "crn": "14707",
+   "subject": "ENG",
+   "num": "202",
+   "section": "44",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 103A",
+     "type": "Language",
+     "instructor": "Carol Girgi Hanna (P)",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "English University Requirement",
+    "LAC Core Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Carol Girgi Hanna",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": "Internet-Based TOEFL 111 or ENG 102 D or Redesigned SAT I Writing 33 or IELTS 08.0 or Revised TOEFL Paper-delivered 84 or ACT New Writing 10 or New EEE 148 or Duolingo English Test 145 or SAT I ERW 640",
+   "seats": {
+    "capacity": "25",
+    "reserved": "27"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14707",
+   "campus": "Byblos"
+  },
+  "14871": {
+   "title": "Introd. to Biological Sci.",
+   "crn": "14871",
+   "subject": "BIO",
+   "num": "101",
+   "section": "17",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Nicol Hall 313",
+     "type": "Lecture",
+     "instructor": "Saad Omar Omais (P)",
+     "start": "08:00",
+     "end": "08:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Saad Omar Omais",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "44",
+    "reserved": "45"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14871",
+   "campus": "Beirut"
+  },
+  "14872": {
+   "title": "Introd. to Biological Sci. Lab",
+   "crn": "14872",
+   "subject": "BIO",
+   "num": "101",
+   "section": "18",
+   "sessions": [
+    {
+     "days": "R",
+     "location": "Sage Hall 205",
+     "type": "Lab",
+     "instructor": "Saad Omar Omais (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Saad Omar Omais",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "22",
+    "reserved": "23"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14872",
+   "campus": "Beirut"
+  },
+  "14873": {
+   "title": "Introd. to Biological Sci.",
+   "crn": "14873",
+   "subject": "BIO",
+   "num": "101",
+   "section": "34",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Science Building 0406",
+     "type": "Lecture",
+     "instructor": "Wassim Nasri Shebaby (P)",
+     "start": "16:00",
+     "end": "16:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Wassim Nasri Shebaby",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "33"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14873",
+   "campus": "Byblos"
+  },
+  "14874": {
+   "title": "Introd. to Biological Sci.Lab",
+   "crn": "14874",
+   "subject": "BIO",
+   "num": "101",
+   "section": "35",
+   "sessions": [
+    {
+     "days": "M",
+     "location": "Science Building 0307",
+     "type": "Lab",
+     "instructor": "Theresa Elias Gerges (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Theresa Elias Gerges",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "19"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14874",
+   "campus": "Byblos"
+  },
+  "14875": {
+   "title": "Introd. to Biological Sci.Lab",
+   "crn": "14875",
+   "subject": "BIO",
+   "num": "101",
+   "section": "36",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Science Building 0307",
+     "type": "Lab",
+     "instructor": "Michelle Gaby El Khoury (P)",
+     "start": "08:00",
+     "end": "10:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Michelle Gaby El Khoury",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "17"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14875",
+   "campus": "Byblos"
+  },
+  "14876": {
+   "title": "Introd. to Biological Sci. Lab",
+   "crn": "14876",
+   "subject": "BIO",
+   "num": "101",
+   "section": "19",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Sage Hall 307",
+     "type": "Lab",
+     "instructor": "Louna Kamal Karam (P)",
+     "start": "11:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Louna Kamal Karam",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Remedial: BIO101",
+     "Remedial: CHM101+BIO101",
+     "Remedial:PSY+PHL+MTH+BIO (101)"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "22",
+    "reserved": "22"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14876",
+   "campus": "Beirut"
+  },
+  "14882": {
+   "title": "General Chemistry Lab",
+   "crn": "14882",
+   "subject": "CHM",
+   "num": "101",
+   "section": "16",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Sage Hall 404",
+     "type": "Lab",
+     "instructor": "Ali Hussein Youssef (P)",
+     "start": "11:00",
+     "end": "13:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Ali Hussein Youssef",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "20"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14882",
+   "campus": "Beirut"
+  },
+  "14927": {
+   "title": "Micro Economics",
+   "crn": "14927",
+   "subject": "ECO",
+   "num": "201",
+   "section": "39",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Frem Civic Center 0205",
+     "type": "Lecture",
+     "instructor": "Manuella Joseph Nehme (P)",
+     "start": "14:00",
+     "end": "15:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Manuella Joseph Nehme",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "38"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=14927",
+   "campus": "Byblos"
+  },
+  "15065": {
+   "title": "General Chemistry Lab",
+   "crn": "15065",
+   "subject": "CHM",
+   "num": "101",
+   "section": "34",
+   "sessions": [
+    {
+     "days": "W",
+     "location": "Science Building 0508",
+     "type": "Lab",
+     "instructor": "Eliana Edward Haidar (P)",
+     "start": "09:00",
+     "end": "11:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "0",
+   "isTBA": "0",
+   "mainProf": "Eliana Edward Haidar",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "20",
+    "reserved": "10"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=15065",
+   "campus": "Byblos"
+  },
+  "15066": {
+   "title": "General Chemistry",
+   "crn": "15066",
+   "subject": "CHM",
+   "num": "101",
+   "section": "35",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Zakhem Hall 0508",
+     "type": "Lecture",
+     "instructor": "Layal Mostafa Hariss (P)",
+     "start": "08:00",
+     "end": "09:15"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Freshman Arts Requirement",
+    "Freshman Science Requirement"
+   ],
+   "credits": "4",
+   "isTBA": "0",
+   "mainProf": "Layal Mostafa Hariss",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be assigned one of the following Student Attributes:": [
+     "New Freshman Arts Student",
+     "New Freshman Science Student",
+     "Rem.Crse.for Biology ES Stud.",
+     "Rem.Crse.Bio/Chm/Eng' LH Stud.",
+     "Rem.Crse.for Comp./Econ. Stud.",
+     "Remedial: CHM101+BIO101"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "17"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=15066",
+   "campus": "Byblos"
+  },
+  "15093": {
+   "title": "Objects & Data Abstraction",
+   "crn": "15093",
+   "subject": "CSC",
+   "num": "245",
+   "section": "12",
+   "sessions": [
+    {
+     "days": "TR",
+     "location": "Safadi Fine Arts 606",
+     "type": "Lecture",
+     "instructor": "Rasha Mohammad Al Khansa (P)",
+     "start": "15:30",
+     "end": "16:45"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Rasha Mohammad Al Khansa",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Beirut"
+    ]
+   },
+   "prerequisites": "( CSC 243 D and CSC 243B D or BIF 243 D) and CSC 245B D",
+   "seats": {
+    "capacity": "40",
+    "reserved": "14"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=15093",
+   "campus": "Beirut"
+  },
+  "15101": {
+   "title": "Micro Economics",
+   "crn": "15101",
+   "subject": "ECO",
+   "num": "201",
+   "section": "40",
+   "sessions": [
+    {
+     "days": "MWF",
+     "location": "Frem Civic Center 0402",
+     "type": "Lecture",
+     "instructor": "Jeanne Laure Jean Mawad (P)",
+     "start": "09:00",
+     "end": "09:50"
+    }
+   ],
+   "levels": [
+    "Undergraduate"
+   ],
+   "attributes": [
+    "Business Major Requirement",
+    "LAC Social Science Elective",
+    "New LAC Social Sciences",
+    "Social Science Requirement"
+   ],
+   "credits": "3",
+   "isTBA": "0",
+   "mainProf": "Jeanne Laure Jean Mawad",
+   "mainIndex": 0,
+   "restrictions": {
+    "May not be enrolled in one of the following Programs:": [
+     "Freshman Arts",
+     "Freshman Science"
+    ],
+    "May not be enrolled in one of the following Degrees:": [
+     "Executive MBA"
+    ],
+    "Must be enrolled in one of the following Campuses:": [
+     "Byblos"
+    ]
+   },
+   "prerequisites": [],
+   "seats": {
+    "capacity": "40",
+    "reserved": "19"
+   },
+   "detailsURL": "https://banweb.lau.edu.lb/prod/bwckschd.p_disp_detail_sched?term_in=202710&crn_in=15101",
+   "campus": "Byblos"
+  }
+ }
+}

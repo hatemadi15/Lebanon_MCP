@@ -1,0 +1,52 @@
+[
+ {
+  "semesterID": 202720,
+  "semesterName": "Spring 2026-2027",
+  "lastUpdate": "2026-11-06 18:15:25"
+ },
+ {
+  "semesterID": 202710,
+  "semesterName": "Fall 2026-2027",
+  "lastUpdate": "2026-11-06 20:00:35"
+ },
+ {
+  "semesterID": 202630,
+  "semesterName": "Summer 2025-2026",
+  "lastUpdate": "2026-11-06 19:00:17"
+ },
+ {
+  "semesterID": 202620,
+  "semesterName": "Spring 2025-2026",
+  "lastUpdate": "2026-11-06 20:01:11"
+ },
+ {
+  "semesterID": 202610,
+  "semesterName": "Fall 2025-2026",
+  "lastUpdate": "2026-10-30 10:00:37"
+ },
+ {
+  "semesterID": 202530,
+  "semesterName": "Summer 2024-2025",
+  "lastUpdate": "2026-04-30 12:15:12"
+ },
+ {
+  "semesterID": 202520,
+  "semesterName": "Spring 2024-2025",
+  "lastUpdate": "2026-03-03 09:15:28"
+ },
+ {
+  "semesterID": 202510,
+  "semesterName": "Fall 2024-2025",
+  "lastUpdate": "2025-12-18 07:45:28"
+ },
+ {
+  "semesterID": 202430,
+  "semesterName": "Summer 2023-2024",
+  "lastUpdate": "2025-07-29 05:00:11"
+ },
+ {
+  "semesterID": 202420,
+  "semesterName": "Spring 2023-2024",
+  "lastUpdate": "2025-03-03 06:15:48"
+ }
+]

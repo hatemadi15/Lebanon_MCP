@@ -164,3 +164,50 @@ describe('auth challenges for protected tools', () => {
     expect(body).toMatch(/isError/);
   });
 });
+
+describe('MCP tools on Resis data (AUB Spring, LAU Fall)', () => {
+  const app = () => createApp({ config, catalog: MemoryCatalog.fromFixtureFiles(), rateLimiter: new MemoryRateLimiter() });
+
+  it('lists AUB and LAU terms from both sources with provenance', async () => {
+    const client = await connect(app());
+    const aubTerms = data(await client.callTool({ name: 'list_terms', arguments: {} }));
+    expect(aubTerms.terms.filter((t: any) => t.has_data).map((t: any) => t.code)).toEqual(['202720', '202710']);
+    const spring = aubTerms.terms.find((t: any) => t.code === '202720');
+    expect(spring).toMatchObject({ name: 'Spring 2026-2027', registration_open: false, data_as_of: '2026-11-06T18:15:25Z' });
+    expect(spring.source).toMatch(/^Resis/);
+    const lauTerms = data(await client.callTool({ name: 'list_terms', arguments: { institution: 'LAU' } }));
+    expect(lauTerms.terms.find((t: any) => t.code === '202710')).toMatchObject({ name: 'Fall 2026', has_data: true, registration_open: null });
+  });
+
+  it('shows which sections go together and flags wrong pairings', async () => {
+    const client = await connect(app());
+    const secs = data(await client.callTool({ name: 'get_sections', arguments: { term: 'Spring 2026-2027', course: 'MATH 201' } }));
+    expect(secs.freshness).toMatch(/several hours/);
+    expect(secs.required_components.pairing).toMatch(/goes_with/);
+    const l1 = secs.sections.find((s: any) => s.section === 'L1');
+    const e1 = secs.sections.find((s: any) => s.section === 'E1');
+    const e4 = secs.sections.find((s: any) => s.section === 'E4');
+    expect(l1.goes_with).toContain(e1.crn);
+    expect(e1.goes_with).toEqual([l1.crn]);
+
+    const bad = data(await client.callTool({ name: 'check_conflicts', arguments: { term: '202720', crns: [l1.crn, e4.crn] } }));
+    expect(bad.valid_combination).toBe(false);
+    expect(bad.wrong_pairings[0]).toMatch(/does not go with MATH 201 L1/);
+    const good = data(await client.callTool({ name: 'check_conflicts', arguments: { term: '202720', crns: [l1.crn, e1.crn] } }));
+    expect(good.valid_combination).toBe(true);
+  });
+
+  it('builds LAU schedules on one campus', async () => {
+    const client = await connect(app());
+    const gen = data(
+      await client.callTool({
+        name: 'generate_schedules',
+        arguments: { institution: 'LAU', term: 'Fall 2026', required_courses: ['BIO 101', 'CHM 101'], campuses: ['Byblos'], limit: 3 },
+      }),
+    );
+    expect(gen.found).toBeGreaterThan(0);
+    expect(gen.freshness).toMatch(/Resis/);
+    const search = data(await client.callTool({ name: 'search_courses', arguments: { institution: 'LAU', term: '202710', query: 'BIO 101', campus: 'Byblos' } }));
+    expect(search.results[0].sections.length).toBeGreaterThan(0);
+  });
+});

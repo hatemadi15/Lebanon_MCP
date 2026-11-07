@@ -18,7 +18,8 @@ export async function replaceTermSnapshot(db: Db, snap: CatalogSnapshot, allTerm
     for (const t of [...allTerms.filter((x) => x.code !== code), snap.term]) {
       await tx.query(
         `insert into planner.terms (institution, code, name, view_only) values ($1,$2,$3,$4)
-         on conflict (institution, code) do update set name = excluded.name, view_only = excluded.view_only`,
+         on conflict (institution, code) do update set name = excluded.name,
+           view_only = coalesce(excluded.view_only, planner.terms.view_only)`,
         [inst, t.code, t.name, t.viewOnly],
       );
     }
@@ -98,7 +99,7 @@ export async function replaceTermSnapshot(db: Db, snap: CatalogSnapshot, allTerm
 
 /** Load one term's full catalog from Postgres. */
 export async function loadTermSnapshot(db: Db, institution: Institution, termCode: string): Promise<CatalogSnapshot | null> {
-  const [t] = await db.query<{ code: string; name: string; view_only: boolean; source: string | null; source_url: string | null; fetched_at: Date | null }>(
+  const [t] = await db.query<{ code: string; name: string; view_only: boolean | null; source: string | null; source_url: string | null; fetched_at: Date | null }>(
     `select code, name, view_only, source, source_url, fetched_at from planner.terms where institution = $1 and code = $2`,
     [institution, termCode],
   );
@@ -218,7 +219,7 @@ export class PostgresCatalog implements CatalogRepository {
   async listTerms(institution?: Institution): Promise<TermInfo[]> {
     if (!this.termsCache || !this.fresh(this.termsCache.at)) {
       const value = this.db
-        .query<{ institution: Institution; code: string; name: string; view_only: boolean; source: string | null; source_url: string | null; fetched_at: Date | null }>(
+        .query<{ institution: Institution; code: string; name: string; view_only: boolean | null; source: string | null; source_url: string | null; fetched_at: Date | null }>(
           `select institution, code, name, view_only, source, source_url, fetched_at from planner.terms order by institution, code desc`,
         )
         .then((rows) =>

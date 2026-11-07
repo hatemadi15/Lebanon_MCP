@@ -22,7 +22,7 @@ create table planner.terms (
   institution text not null check (institution in ('AUB', 'LAU')),
   code text not null check (code ~ '^\d{6}$'),
   name text not null,
-  view_only boolean not null default false,
+  view_only boolean,                      -- null when the source does not say
   -- Provenance of the catalog data for this term; null until ingested.
   source text,
   source_url text,

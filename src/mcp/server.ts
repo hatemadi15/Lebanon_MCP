@@ -4,6 +4,7 @@ import { PRIMARY_COMPONENT } from '../domain/catalog.js';
 import { DAY_NAMES } from '../domain/types.js';
 import type { CatalogRepository, Institution, TermInfo } from '../data/repository.js';
 import { findConflicts, unscheduledMeetings } from '../scheduler/conflicts.js';
+import { checkComponents, pairingMap } from '../scheduler/components.js';
 import { generateSchedules, normalizeCourseKey } from '../scheduler/generate.js';
 import { formatMinutes } from '../domain/time.js';
 import { compactSection, NOT_REGISTRATION, provenance } from './format.js';
@@ -74,7 +75,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     { name: 'lebanon-course-planner', version: '0.1.0' },
     {
       instructions:
-        'Course timetable planner for AUB students (LAU planned). Use list_terms to find a term, search_courses and get_sections to explore, ' +
+        'Course timetable planner for AUB and LAU students. Use list_terms to find a term, search_courses and get_sections to explore, ' +
         'check_conflicts to validate a set of CRNs, and generate_schedules to build conflict-free timetables. Data is a snapshot: every result ' +
         'includes source and data_as_of; mention them when relevant. ' +
         NOT_REGISTRATION,
@@ -97,7 +98,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         terms: terms.map((t) => ({
           code: t.code,
           name: t.name,
-          registration_open: !t.viewOnly,
+          registration_open: t.viewOnly === null ? null : !t.viewOnly,
           has_data: Boolean(t.fetchedAt),
           source: t.source,
           data_as_of: t.fetchedAt,
@@ -125,7 +126,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         end_before: TimeInput.optional().describe('Only sections ending at or before this time, e.g. "16:00".'),
         instructor: z.string().max(60).optional(),
         attribute: z.string().max(60).optional().describe('Course attribute substring, e.g. "Quantitative".'),
-        open_seats_only: z.boolean().default(false).describe('Exclude sections known to be full (seat data may be missing).'),
+        open_seats_only: z.boolean().default(false).describe('Exclude sections known to be full (seat data may be missing or hours old).'),
+        campus: z.string().max(40).optional().describe('Only sections on this campus, e.g. "Byblos" or "Beirut" (LAU), "Online".'),
         limit: z.number().int().min(1).max(50).default(20),
       }),
       annotations: READ_ONLY,
@@ -138,7 +140,15 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         a.institution,
         term.code,
         a.query,
-        { days: a.days, startAfter: a.start_after, endBefore: a.end_before, instructor: a.instructor, attribute: a.attribute, openSeatsOnly: a.open_seats_only },
+        {
+          days: a.days,
+          startAfter: a.start_after,
+          endBefore: a.end_before,
+          instructor: a.instructor,
+          attribute: a.attribute,
+          openSeatsOnly: a.open_seats_only,
+          campus: a.campus,
+        },
         a.limit,
       );
       return json({
@@ -179,6 +189,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       ]);
       if (!course) return fail(`${key} is not offered in ${term.name}, or is not in the loaded data. Try search_courses.`);
       const rule = rules[0];
+      const pairs = pairingMap(rule);
+      const crnOf = new Map(sections.map((s) => [s.id, s.crn]));
       return json({
         ...provenance(term),
         course: { code: course.key, title: course.title, credits: course.credits, attributes: course.attributes },
@@ -186,10 +198,15 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           ? {
               components: rule.components.map((c) => (c === PRIMARY_COMPONENT ? 'Lecture (credit-bearing section)' : c)),
               rule: 'Choose one section of each component.',
-              pairing: rule.pairs ? 'Only listed pairings are allowed.' : 'The university does not publish which companion sections go with which lecture; confirm before registering.',
+              pairing: rule.pairs
+                ? 'Only the pairings listed in each section\'s goes_with are allowed.'
+                : 'The university does not publish which companion sections go with which lecture; pick one on the same campus and confirm before registering.',
             }
           : { components: ['Single section (any labs are included in the same CRN)'] },
-        sections: sections.map((s) => compactSection(s, true)),
+        sections: sections.map((s) => ({
+          ...compactSection(s, true),
+          ...(rule?.pairs ? { goes_with: (pairs.get(s.id) ?? []).map((id) => crnOf.get(id)).filter(Boolean) } : {}),
+        })),
       });
     },
   );
@@ -223,22 +240,20 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         overlap: `${formatMinutes(c.start)}-${formatMinutes(c.end)}`,
       }));
       const keys = [...new Set(sections.map((s) => s.courseKey))];
-      const rules = await catalog.getLinkRules(a.institution, term.code, keys);
-      const missing: string[] = [];
-      for (const r of rules) {
-        const mine = sections.filter((s) => s.courseKey === r.courseKey);
-        for (const comp of r.components) {
-          const has = mine.some((s) => (comp === PRIMARY_COMPONENT ? (s.credits ?? 0) > 0 : s.scheduleType === comp && (s.credits ?? 0) === 0));
-          if (!has) missing.push(`${r.courseKey} needs a ${comp === PRIMARY_COMPONENT ? 'lecture' : comp.toLowerCase()} section too.`);
-        }
-      }
+      const [rules, courseSections] = await Promise.all([
+        catalog.getLinkRules(a.institution, term.code, keys),
+        catalog.getSections(a.institution, term.code, keys),
+      ]);
+      const { missing, mismatched } = checkComponents(sections, rules, courseSections);
       const duplicates = keys.filter((k) => sections.filter((s) => s.courseKey === k && (s.credits ?? 0) > 0).length > 1).map((k) => `More than one credit-bearing section of ${k} selected.`);
       return json({
         ...provenance(term),
         conflict_free: conflicts.length === 0,
+        valid_combination: conflicts.length === 0 && missing.length === 0 && mismatched.length === 0 && unknown.length === 0,
         conflicts,
         unknown_crns: unknown,
         missing_components: missing,
+        wrong_pairings: mismatched,
         warnings: [
           ...duplicates,
           ...unscheduledMeetings(sections).map((u) => `CRN ${byId.get(u.sectionId)!.crn} has a ${u.scheduleType} meeting with no published time; it was not checked.`),
@@ -256,7 +271,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       description:
         'Build ranked, conflict-free timetables for required courses (optionally choosing N more from a list, and keeping sections the student already has). ' +
         'Lectures are always paired with their required recitations/labs. Constraints: avoid days, earliest start, latest end, preferred or avoided ' +
-        'instructors, max gap between classes, max days on campus, open seats only. Returns the top options with a short explanation of tradeoffs.',
+        'instructors, max gap between classes, max days on campus, campuses, open seats only. Returns the top options with a short explanation of tradeoffs.',
       inputSchema: z.object({
         term: TermInput,
         required_courses: z.array(CourseInput).max(8).default([]),
@@ -271,6 +286,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         max_gap_minutes: z.number().int().min(0).max(600).optional(),
         max_days_on_campus: z.number().int().min(1).max(7).optional(),
         open_seats_only: z.boolean().default(false),
+        campuses: z.array(z.string().max(40)).max(5).optional().describe('Allowed campuses, e.g. ["Byblos", "Online"] for an LAU Byblos student.'),
         limit: z.number().int().min(1).max(10).default(5),
         institution: InstitutionInput,
       }),
@@ -309,6 +325,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           maxGapMinutes: a.max_gap_minutes,
           maxDaysOnCampus: a.max_days_on_campus,
           onlyOpenSeats: a.open_seats_only,
+          campuses: a.campuses,
         },
         limit: a.limit,
       });
@@ -329,7 +346,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         diagnostics: result.options.length > 0 && result.diagnostics.length ? result.diagnostics : undefined,
         notes: result.notes,
         search: { schedules_evaluated: result.leavesEvaluated, truncated: result.truncated },
-        ranking: 'Fewer days on campus and shorter gaps rank higher; preferred instructors and a later first class add points; full sections and TBA meetings lose points.',
+        ranking:
+          'Fewer days on campus and shorter gaps rank higher; preferred instructors and a later first class add points; full sections, TBA meetings and splitting classes across campuses lose points.',
       });
     },
   );
