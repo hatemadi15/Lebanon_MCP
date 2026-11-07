@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { BUNDLED_CATALOGUE } from '../src/catalogue/bundled.js';
 import { extractCourseRefs, matchesPattern } from '../src/catalogue/codes.js';
 import { blocksToSections, htmlToBlocks } from '../src/catalogue/html.js';
+import { mainContent, parseLauCourses } from '../src/catalogue/lau.js';
 import { headerCodes, parseCourseDescriptions } from '../src/catalogue/pdf.js';
+import { candidateYears } from '../scripts/catalogue/common.js';
 import { CatalogueStore, coreName, initials } from '../src/catalogue/store.js';
 import { loadConfig } from '../src/config.js';
 import { BUNDLED_FIXTURES } from '../src/data/fixtures.js';
@@ -146,7 +148,7 @@ describe('catalogue tools over MCP', () => {
     config: { ...config, RATE_LIMIT_PER_MINUTE_IP: 1000 },
     catalog: MemoryCatalog.fromFixtures(BUNDLED_FIXTURES),
     rateLimiter: new MemoryRateLimiter(),
-    catalogue: new CatalogueStore(BUNDLED_CATALOGUE),
+    catalogues: { AUB: new CatalogueStore(BUNDLED_CATALOGUE) },
   });
   const connect = async () => {
     const client = new Client({ name: 'test', version: '1.0.0' });
@@ -187,5 +189,117 @@ describe('catalogue tools over MCP', () => {
     expect(s.data.results[0].heading).toBe('Minor in Gaming');
     const attrs = await call('list_course_attributes', { term: '202720' });
     expect(attrs.data.attributes.map((x: any) => x.name)).toContain('Societies and Individuals');
+  });
+});
+
+describe('LAU catalogue pages', () => {
+  const courseHtml = `
+    <h1>Computer Science Courses</h1>
+    <h3>CSC243 Introduction to Object-Oriented Programming</h3>
+    <h4>[3–0, 3 cr.]</h4>
+    <p>This course introduces the fundamental concepts of programming.</p>
+    <h3>CSC243B Introduction to Object-Oriented Programming Lab</h3>
+    <h4>[1–3, 1 cr.]</h4>
+    <p>Hands-on project and assignment-based course.</p>
+    <p><em>Corequisite: CSC243 Introduction to Object-Oriented Programming.</em></p>
+    <h3>CSC245 Objects and Data Abstraction</h3>
+    <h4>[3–0, 3 cr.]</h4>
+    <p>Data abstraction and object-oriented design.</p>
+    <p><em>Prerequisite: CSC243 Introduction to Object-Oriented Programming and CSC243B Introduction to Object-Oriented Programming Lab.</em></p>`;
+
+  it('reads course entries: code, title, credits, description and prerequisites', () => {
+    const byCode = Object.fromEntries(parseLauCourses(courseHtml).map((c) => [c.code, c]));
+    expect(Object.keys(byCode)).toEqual(['CSC 243', 'CSC 243B', 'CSC 245']);
+    expect(byCode['CSC 243']).toMatchObject({ title: 'Introduction to Object-Oriented Programming', credits: '3', faculty: 'LAU' });
+    expect(byCode['CSC 243B']).toMatchObject({ credits: '1', corequisites: 'CSC243 Introduction to Object-Oriented Programming' });
+    expect(byCode['CSC 245']!.prerequisites).toMatch(/^CSC243 Introduction/);
+  });
+
+  it('parses a program page with the page title as the program, skipping the study plan', () => {
+    const html = `
+      <h2>Mission</h2><p>To educate.</p>
+      <h3>Major core requirements (35 credits)</h3>
+      <ul><li><a href="/2026-2027/courses/csc243.php">CSC243</a> Introduction to Object Oriented Programming (3 cr.)</li>
+          <li><a href="/2026-2027/courses/csc245.php">CSC245</a> Objects and Data Abstraction (3 cr.)</li></ul>
+      <h3>Area 1: Artificial Intelligence and Data Science</h3><ul><li>CSC461 Machine Learning (3 cr.)</li></ul>
+      <h3>Open Technical CS Elective (6 credits)</h3><p>Any CSC course numbered 300 or above.</p>
+      <h3>Liberal Arts and Science Requirements (6 credits)</h3><ul><li>ENG202 Advanced Academic English (3 cr.)</li></ul>
+      <h2>Recommended Study Plan</h2><h3>Year One</h3><p><strong>Fall (16 credits)</strong></p><ul><li>CSC243</li></ul>`;
+    const { sections, programs } = blocksToSections('bs-computer-science', htmlToBlocks(html), undefined, { program: 'Bachelor of Science in Computer Science' });
+    expect(programs).toEqual(['Bachelor of Science in Computer Science']);
+    expect(sections.map((s) => [s.kind, s.heading])).toEqual([
+      ['requirements', 'Major core requirements (35 credits)'],
+      ['track', 'Area 1: Artificial Intelligence and Data Science'],
+      ['electives', 'Open Technical CS Elective (6 credits)'],
+      ['general-education', 'Liberal Arts and Science Requirements (6 credits)'],
+    ]);
+    expect(sections[0]!.courses).toEqual(['CSC 243', 'CSC 245']);
+    expect(sections.every((s) => s.context === 'Bachelor of Science in Computer Science')).toBe(true);
+  });
+
+  it('takes the main content and title, without navigation', () => {
+    const { title, html } = mainContent(
+      `<html><head><title>BS Computer Science | Academic Catalog | LAU</title></head><body><nav><a href="/x">Menu</a></nav>
+       <main><h1>Bachelor of Science in Computer Science</h1><p>${'The program text. '.repeat(20)}</p></main><footer>Contact</footer></body></html>`,
+    );
+    expect(title).toBe('Bachelor of Science in Computer Science');
+    expect(html).toContain('The program text.');
+    expect(html).not.toContain('Menu');
+  });
+});
+
+describe('catalogue refresh', () => {
+  it('tries next year first from July, when new catalogues come out', () => {
+    expect(candidateYears('short', new Date('2026-11-07T00:00:00Z'))).toEqual(['2027-28', '2026-27', '2025-26']);
+    expect(candidateYears('long', new Date('2027-03-01T00:00:00Z'))).toEqual(['2027-2028', '2026-2027', '2025-2026']);
+    expect(candidateYears('short', new Date('2027-07-15T00:00:00Z'))[0]).toBe('2028-29');
+  });
+});
+
+describe('notes where the catalogue does not publish a list', () => {
+  const store = new CatalogueStore(BUNDLED_CATALOGUE);
+
+  it('explains the Chemical Engineering science electives instead of inventing a list', () => {
+    expect(store.findPrograms('ChE', 1)[0]!.program).toMatch(/Chemical Engineering/);
+    expect(store.findPrograms('CE', 1)[0]!.program).toMatch(/Civil Engineering/);
+    const che = store.countsFor('ChE', 'electives')!;
+    const note = che.sections.find((s) => s.editorial)!;
+    expect(note.heading).toMatch(/approved list not published/);
+    expect(note.courses).toEqual([]);
+    expect(note.text).toMatch(/Natural Sciences/);
+  });
+});
+
+describe('catalogue tools: notes and universities without a catalogue', () => {
+  const config = loadConfig({ NODE_ENV: 'test', PUBLIC_BASE_URL: 'https://planner.test' } as NodeJS.ProcessEnv);
+  const app = createApp({
+    config: { ...config, RATE_LIMIT_PER_MINUTE_IP: 1000 },
+    catalog: MemoryCatalog.fromFixtures(BUNDLED_FIXTURES),
+    rateLimiter: new MemoryRateLimiter(),
+    catalogues: { AUB: new CatalogueStore(BUNDLED_CATALOGUE) },
+  });
+  const call = async (name: string, args: Record<string, unknown>) => {
+    const client = new Client({ name: 'test', version: '1.0.0' });
+    await client.connect(new StreamableHTTPClientTransport(new URL('https://planner.test/mcp'), { fetch: async (url, init) => app.fetch(new Request(url, init)) }));
+    const r = await client.callTool({ name, arguments: args });
+    return { isError: r.isError, data: r.structuredContent as Record<string, any>, text: (r.content as { text: string }[])[0]!.text };
+  };
+
+  it('says when a program\'s list names no courses, and why', async () => {
+    const r = await call('search_courses', { term: '202720', query: '', counts_for: { program: 'ChE', kind: 'electives' } });
+    expect(r.isError).toBe(true);
+    expect(r.data.lists[0].heading).toMatch(/approved list not published/);
+    expect(r.data.lists[0].editorial).toBe(true);
+  });
+
+  it('marks our notes as editorial in program requirements', async () => {
+    const r = await call('get_program_requirements', { program: 'chemical engineering', kind: 'electives' });
+    expect(r.data.sections[0].editorial).toMatch(/not catalogue wording/);
+  });
+
+  it('explains that LAU\'s catalogue is not loaded yet', async () => {
+    const r = await call('find_programs', { query: 'computer science', institution: 'LAU' });
+    expect(r.isError).toBe(true);
+    expect(r.text).toMatch(/LAU's catalogue is not loaded yet/);
   });
 });

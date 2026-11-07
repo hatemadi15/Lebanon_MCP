@@ -2,7 +2,7 @@
  * Polite crawler for AUB's public undergraduate catalogue, plus department pages the
  * catalogue links to about electives, concentrations, tracks and minors.
  *
- *   npx tsx scripts/catalogue/crawl.ts --year 2026-27
+ *   npx tsx scripts/catalogue/crawl-aub.ts --year auto    (or e.g. --year 2026-27)
  *
  * - Obeys https://www.aub.edu.lb/robots.txt, identifies itself, one request at a time with a pause.
  * - Saves each page's main content (not the site chrome) to .cache/aub-catalogue/<year>/pages/,
@@ -16,19 +16,16 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
+import { UA, arg, loadRobots, newestYear, sleep } from './common.js';
 
-const arg = (name: string, fallback: string) => {
-  const i = process.argv.indexOf(`--${name}`);
-  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1]! : fallback;
-};
-const YEAR = arg('year', '2026-27');
 const DELAY_MS = Number(arg('delay', '2500'));
 const MAX_PAGES = Number(arg('max', '700'));
-if (!/^\d{4}-\d{2}$/.test(YEAR)) throw new Error('--year must look like 2026-27');
-
 const ORIGIN = 'https://www.aub.edu.lb';
+const requested = arg('year', 'auto');
+// "auto": the newest catalogue AUB has published (next year's appears over the summer).
+const YEAR = requested === 'auto' ? await newestYear('short', (y) => `${ORIGIN}/Registrar/catalogue${y}/ug/Pages/default.aspx`) : requested;
+if (!/^\d{4}-\d{2}$/.test(YEAR)) throw new Error('--year must be "auto" or look like 2026-27');
 const PREFIX = `/Registrar/catalogue${YEAR}/ug/Pages/`;
-const UA = 'LebanonCoursePlannerBot/0.1 (+https://lebanon-course-planner.vercel.app; student timetable planner)';
 const OUT = join('.cache', 'aub-catalogue', YEAR);
 const FACULTIES = ['fas', 'msfea', 'osb', 'fafs', 'fhs', 'hson'];
 /** Outside the catalogue, only follow department pages that look like these. */
@@ -58,30 +55,6 @@ interface ManifestEntry {
   fetchedAt: string;
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-/** Minimal robots.txt: rules for "User-agent: *" (and ours), with * and $ wildcards. */
-async function loadRobots(): Promise<(pathAndQuery: string) => boolean> {
-  const res = await fetch(`${ORIGIN}/robots.txt`, { headers: { 'user-agent': UA } });
-  if (!res.ok) throw new Error(`robots.txt: HTTP ${res.status}`);
-  const rules: { allow: boolean; re: RegExp; len: number }[] = [];
-  let applies = false;
-  for (const line of (await res.text()).split(/\r?\n/)) {
-    const [k, ...rest] = line.replace(/#.*/, '').split(':');
-    const key = k?.trim().toLowerCase();
-    const value = rest.join(':').trim();
-    if (key === 'user-agent') applies = value === '*' || UA.toLowerCase().startsWith(value.toLowerCase());
-    else if (applies && (key === 'disallow' || key === 'allow') && value) {
-      const pattern = value.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\\\$$/, '$').replace(/\*/g, '.*');
-      rules.push({ allow: key === 'allow', re: new RegExp('^' + pattern), len: value.length });
-    }
-  }
-  return (p) => {
-    const hits = rules.filter((r) => r.re.test(p)).sort((a, b) => b.len - a.len);
-    return hits.length === 0 || hits[0]!.allow;
-  };
-}
-
 function slugFor(url: URL, external: boolean): string {
   const name = url.pathname.split('/').pop()!.replace(/\.aspx$/i, '').toLowerCase();
   if (!external) return name;
@@ -101,7 +74,9 @@ function normalize(href: string, base: string): URL | null {
 
 async function main() {
   mkdirSync(join(OUT, 'pages'), { recursive: true });
-  const allowed = await loadRobots();
+  const allowed = await loadRobots(ORIGIN);
+  writeFileSync(join('.cache', 'aub-catalogue', 'latest-year'), YEAR);
+  console.log(`AUB catalogue ${YEAR}`);
   const manifestPath = join(OUT, 'manifest.json');
   const previous: Record<string, ManifestEntry> = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')).pages : {};
 

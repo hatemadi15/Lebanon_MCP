@@ -123,10 +123,10 @@ export function classifySection(heading: string, context?: string): SectionKind 
   const ctx = (context ?? '').toLowerCase();
   if (SKIP.test(h)) return null;
   // The heading's own words decide first...
-  if (/general education|understanding (?:communication|ourselves|the world|our role)/.test(h)) return 'general-education';
+  if (/general education|understanding (?:communication|ourselves|the world|our role)|liberal arts|\blac\b/.test(h)) return 'general-education';
   if (/elective/.test(h)) return 'electives';
   if (/\bminors?\b/.test(h)) return 'minor';
-  if (/concentration|track|emphasis|focus|specializ|stream/.test(h)) return 'track';
+  if (/concentration|track|emphasis|focus|specializ|stream|\barea\s+\d/.test(h)) return 'track';
   if (/\bmajor\b|degree|bachelor|\b(?:bs|ba|be|bsc|bba|bsn|barch)\b/.test(h)) return 'requirements';
   // ...generic headings ("Program Requirements", "Program Structure") take the kind of the program they belong to.
   if (/\bminors?\b/.test(ctx)) return 'minor';
@@ -140,12 +140,18 @@ const DEGREE_LEVEL = /\bmajor\b|degree|general education|focus area|technical el
 const IS_DEGREE = /^(?:bachelor|ba|bs|be|bsc|barch|bba|bsn)\b|\bmajor\s*:/i;
 
 /** Split blocks into sections at the page's main heading level; bold sub-headings stay inside as their own lines. */
-export function blocksToSections(pageId: string, blocks: Block[], knownSubjects?: ReadonlySet<string>): { sections: CatalogueSection[]; programs: string[] } {
+export function blocksToSections(
+  pageId: string,
+  blocks: Block[],
+  knownSubjects?: ReadonlySet<string>,
+  /** For pages about one program (LAU): its name, used as the context of every section. */
+  opts: { program?: string } = {},
+): { sections: CatalogueSection[]; programs: string[] } {
   const realLevels = blocks.filter((b) => b.kind === 'heading' && b.level! <= 5).map((b) => b.level!);
   const boundary = realLevels.length ? Math.max(...realLevels) : 6;
-  const programs: string[] = [];
+  const programs: string[] = opts.program ? [opts.program] : [];
   const raw: { heading: string; context?: string; lines: string[] }[] = [];
-  let context: string | undefined;
+  let context: string | undefined = opts.program;
   let current: (typeof raw)[number] | null = null;
   for (const b of blocks) {
     if (b.kind === 'heading' && b.level! <= boundary) {

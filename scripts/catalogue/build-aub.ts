@@ -1,31 +1,51 @@
 /**
  * Build the bundled catalogue dataset from a crawl (scripts/catalogue/crawl.ts):
  *
- *   npx tsx scripts/catalogue/build.ts --year 2026-27
+ *   npx tsx scripts/catalogue/build-aub.ts --year auto    (the year crawl-aub.ts last crawled)
  *
  * Reads .cache/aub-catalogue/<year>/ (pages + faculty PDFs, extracted with pdftotext) and writes
- * fixtures/catalogue/aub-<year>.json plus a review report next to it. Review the report and the
- * JSON diff before committing: the parser is generic and AUB's pages vary.
+ * fixtures/catalogue/aub.json plus a review report next to it, only when something changed.
+ * Review the report and the JSON diff before merging: the parser is generic and AUB's pages vary.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { extractCourseRefs } from '../../src/catalogue/codes.js';
 import { blocksToSections, blocksToText, htmlToBlocks } from '../../src/catalogue/html.js';
 import { parseCourseDescriptions } from '../../src/catalogue/pdf.js';
 import type { CatalogueCourse, CatalogueData, CataloguePage, CatalogueSection } from '../../src/catalogue/types.js';
+import { arg, writeDataset } from './common.js';
 
-const arg = (name: string, fallback: string) => {
-  const i = process.argv.indexOf(`--${name}`);
-  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1]! : fallback;
-};
-const YEAR = arg('year', '2026-27');
+const requested = arg('year', 'auto');
+const YEAR = requested === 'auto' ? readFileSync(join('.cache', 'aub-catalogue', 'latest-year'), 'utf8').trim() : requested;
 const CACHE = join('.cache', 'aub-catalogue', YEAR);
-const OUT_DIR = join('fixtures', 'catalogue');
+const OUT_FILE = join('fixtures', 'catalogue', 'aub.json');
+const warnings: string[] = [];
 const FACULTIES: Record<string, string> = { fas: 'FAS', msfea: 'MSFEA', osb: 'OSB', fafs: 'FAFS', fhs: 'FHS', hson: 'HSON' };
 const PDFS: Record<string, string> = { FAS: '07fugfas', MSFEA: '11fugmsfea', OSB: '12fugosb', FAFS: '09fugfafs', FHS: '08fugfhs', HSON: '10fughson' };
 /** Subject codes owned by each faculty, used to pick the right entry when two PDFs describe a course. */
 const HOME_FACULTY_HINT: Record<string, string> = { MATH: 'FAS', STAT: 'FAS', CHEM: 'FAS', BIOL: 'FAS', ECON: 'FAS', MCOM: 'FAS' };
+/**
+ * Notes we add where the catalogue refers to a list it does not publish. Tools show them as our
+ * notes, not catalogue wording. Re-check them when a new catalogue comes out.
+ */
+const NOTES: { year: string; page: string; program: string; heading: string; text: string; source?: string }[] = [
+  {
+    year: '2026-27',
+    page: 'msfea-bwbdceae',
+    program: 'Bachelor of Engineering (BE) Major: Chemical Engineering',
+    heading: 'Science electives: approved list not published',
+    source: 'https://www.aub.edu.lb/registrar/Documents/catalogue/undergraduate16-17/cpe.pdf',
+    text: [
+      'Note from Lebanon Course Planner, not catalogue wording (checked 7 November 2026).',
+      'The BE in chemical engineering requires 6 credits of science electives "from the approved list". The list itself is not published: not in the 2021-22 to 2026-27 catalogues, the MSFEA catalogue PDF, or the department website.',
+      '- The 2016-17 catalogue defined a science elective as "an approved GE science course". In the current General Education program, science courses carry the "Natural Sciences" attribute (part of "Understanding the World"); search_courses with attribute "Natural Sciences" lists the ones offered in a term.',
+      "- For reference only, other engineering programs' published science-elective lists show what MSFEA usually accepts: Mechanical Engineering (List of Pre-Approved Technical Electives, Science Electives) and CCE/ECE (List of Science Electives).",
+      '- Confirm with the Baha and Walid Bassatne Department of Chemical Engineering and Advanced Energy, or your advisor, before registering.',
+    ].join('\n'),
+  },
+];
+
 /** Department pages (crawl.ts EXTRA_PAGES) and the program each list belongs to. */
 const ATTACH: Record<string, { page: string; program: string }> = {
   'ext-msfea-iem-ie-be-pages-technical-electives': { page: 'msfea-iem', program: 'Bachelor of Engineering (BE) Major: Industrial Engineering' },
@@ -125,9 +145,19 @@ function splitMinorList(section: CatalogueSection, programs: string[]): Catalogu
   return [{ ...section, text: intro.join('\n'), ...extractCourseRefs(intro.join('\n'), knownSubjects) }, ...out];
 }
 
+for (const n of NOTES) {
+  if (n.year !== YEAR) warnings.push(`The note "${n.heading}" was written for the ${n.year} catalogue; check it still holds for ${YEAR}.`);
+  attached.push({
+    page: n.page,
+    section: { id: '', heading: n.heading, context: n.program, kind: 'electives', text: n.text, courses: [], excluded: [], patterns: [], source: n.source, editorial: true },
+  });
+}
 for (const { page, section } of attached) {
   const target = pages.find((p) => p.id === page);
-  if (!target) throw new Error(`ATTACH target page ${page} not found`);
+  if (!target) {
+    warnings.push(`"${section.heading}" was not added: page ${page} is not in this catalogue (renamed?). Update ATTACH/NOTES in build-aub.ts.`);
+    continue;
+  }
   target.sections.push({ ...section, id: `${page}#${target.sections.length + 1}` });
 }
 
@@ -141,9 +171,6 @@ const data: CatalogueData = {
   pages,
   courses: Object.fromEntries(Object.entries(courses).sort(([a], [b]) => a.localeCompare(b))),
 };
-mkdirSync(OUT_DIR, { recursive: true });
-const outFile = join(OUT_DIR, `aub-${YEAR}.json`);
-writeFileSync(outFile, JSON.stringify(data, null, 1) + '\n');
 
 // 3. Review report.
 const sectionCount = pages.reduce((n, p) => n + p.sections.length, 0);
@@ -166,5 +193,5 @@ for (const p of pages) {
   for (const s of p.sections) lines.push(`- [${s.kind}] ${s.heading}${s.context ? ` (${s.context})` : ''}: ${s.courses.length} courses${s.excluded.length ? `, ${s.excluded.length} excluded` : ''}${s.patterns.length ? `, patterns ${s.patterns.join(' ')}` : ''}`);
   lines.push('');
 }
-writeFileSync(join(OUT_DIR, `aub-${YEAR}.report.md`), lines.join('\n'));
-console.log(`Wrote ${outFile}: ${pages.length} pages, ${sectionCount} sections, ${Object.keys(courses).length} courses; ${missing.length} referenced courses lack a description.`);
+console.log(`AUB ${YEAR}: ${pages.length} pages, ${sectionCount} sections, ${Object.keys(courses).length} courses; ${missing.length} referenced courses lack a description.`);
+writeDataset(OUT_FILE, data, lines.join('\n'), warnings);

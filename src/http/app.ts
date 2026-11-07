@@ -27,8 +27,8 @@ export interface AppDeps {
   db?: Db;
   /** Scheduled job (Vercel Cron), authorised with a shared secret. */
   cron?: { secret: string; run: () => Promise<Record<string, unknown>> };
-  /** AUB undergraduate catalogue (bundled dataset). */
-  catalogue?: CatalogueStore;
+  /** Undergraduate catalogues per university (bundled datasets). */
+  catalogues?: Partial<Record<'AUB' | 'LAU', CatalogueStore>>;
 }
 
 const MAX_BODY_BYTES = 256 * 1024;
@@ -76,7 +76,7 @@ export function createApp(deps: AppDeps): Hono {
         {
           catalog: deps.catalog,
           accounts: deps.accounts,
-          catalogue: deps.catalogue,
+          catalogues: deps.catalogues,
           authChallenge: () => bearerChallenge(config, { code: 'insufficient_scope', description: 'Sign in to use saved schedules' }),
         },
         { authInfo },

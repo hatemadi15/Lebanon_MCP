@@ -30,7 +30,7 @@ export function headerCodes(raw: string): string[] {
   return out;
 }
 
-function prerequisiteOf(description: string, kind: 'pre' | 'co'): string | undefined {
+export function prerequisiteOf(description: string, kind: 'pre' | 'co'): string | undefined {
   const re =
     kind === 'pre'
       ? /\b(?:Pre-?\s?requisites?|Pre- or co-?\s?requisites?|Pre\/co-?\s?requisites?|Prerequisites? or corequisites?)\s*:\s*(.+?)(?:\.(?=\s+[A-Z])|\.?$)/i

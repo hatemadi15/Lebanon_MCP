@@ -38,8 +38,8 @@ export interface ServerDeps {
   accounts?: AccountStore;
   /** Builds the `WWW-Authenticate` challenge returned inside tool results (ChatGPT's linking trigger). */
   authChallenge?: () => string;
-  /** AUB undergraduate catalogue: programs, electives, tracks, minors, GE, course descriptions. */
-  catalogue?: CatalogueStore;
+  /** Undergraduate catalogues (programs, electives, tracks, minors, GE, course descriptions), per university. */
+  catalogues?: Partial<Record<Institution, CatalogueStore>>;
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
@@ -62,11 +62,15 @@ const KindInput = z
   .enum(SECTION_KINDS)
   .describe('requirements (major/degree), electives (technical, science, approved lists), track (tracks, concentrations, focus areas), minor, general-education.');
 const CATALOGUE_NOTE =
-  "Official wording from AUB's undergraduate catalogue. Students follow the catalogue of the year they entered and departments can approve exceptions, so confirm with your advisor.";
+  "Official wording from the university's undergraduate catalogue (sections marked editorial are our notes). Students follow the catalogue of the year they entered and departments can approve exceptions, so confirm with your advisor.";
 const NO_NTE_NOTE =
   " The 2026–27 catalogue does not use the term 'non-technical electives': programs list General Education categories instead (kind general-education); " +
   'find offered GE courses with search_courses(attribute=...) and list_course_attributes.';
-const NO_CATALOGUE = 'The AUB catalogue is not loaded on this server.';
+const noCatalogue = (inst: Institution) =>
+  inst === 'LAU'
+    ? "LAU's catalogue is not loaded yet (LAU's website refuses our server's network; a refresh from another network is pending). Course search and schedules work for LAU."
+    : 'The AUB catalogue is not loaded on this server.';
+const CatalogueInstitution = InstitutionInput.describe('AUB or LAU (LAU once its catalogue is loaded). Defaults to AUB.');
 
 const kindsOn = (page: CataloguePage) =>
   page.sections.reduce<Record<string, number>>((acc, sec) => ({ ...acc, [sec.kind]: (acc[sec.kind] ?? 0) + 1 }), {});
@@ -98,7 +102,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         'check_conflicts to validate a set of CRNs, and generate_schedules to build conflict-free timetables. Data is a snapshot: every result ' +
         'includes source and data_as_of; mention them when relevant. For AUB program questions (technical electives, tracks, concentrations, ' +
         'focus areas, minors, General Education, course descriptions and prerequisites) use find_programs, get_program_requirements, ' +
-        'get_course_info and search_catalogue (AUB 2026–27 undergraduate catalogue), and search_courses with counts_for to see what is offered. ' +
+        'get_course_info and search_catalogue (undergraduate catalogues), and search_courses with counts_for to see what is offered. ' +
         'Course data comes from Resis, but this connector is Lebanon Course Planner, ' +
         "not Resis, and it cannot see or change anyone's Resis or university account. Schedules saved with save_schedule are kept by this " +
         'planner only and do not show up in Resis or AUBsis. ' +
@@ -162,7 +166,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
             list: z.string().max(40).optional().describe('Only lists whose heading has these words, e.g. "pre-approved" or "science".'),
           })
           .optional()
-          .describe('AUB only: limit to courses that count for a program in the 2026–27 catalogue, e.g. {program: "CCE", kind: "electives"} for technical electives.'),
+          .describe('Limit to courses that count for a program in the current catalogue, e.g. {program: "CCE", kind: "electives"} for technical electives.'),
         limit: z.number().int().min(1).max(50).default(20),
       }),
       annotations: READ_ONLY,
@@ -175,15 +179,21 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       let onlyPatterns: string[] | undefined;
       let countsFor: Record<string, unknown> | undefined;
       if (a.counts_for) {
-        if (!deps.catalogue) return fail(NO_CATALOGUE);
-        if (a.institution !== 'AUB') return fail('counts_for uses the AUB catalogue, so it only works for AUB terms.');
-        const cf = deps.catalogue.countsFor(a.counts_for.program, a.counts_for.kind, a.counts_for.list);
+        const store = deps.catalogues?.[a.institution];
+        if (!store) return fail(noCatalogue(a.institution));
+        const cf = store.countsFor(a.counts_for.program, a.counts_for.kind, a.counts_for.list);
         if (!cf) {
-          return fail(`No ${a.counts_for.kind} list found for "${a.counts_for.program}"${a.counts_for.list ? ` matching "${a.counts_for.list}"` : ''} in the AUB catalogue.`, {
-            suggestions: deps.catalogue.findPrograms(a.counts_for.program, 3).map((m) => ({ ...programRef(m), sections: kindsOn(m.page) })),
+          return fail(`No ${a.counts_for.kind} list found for "${a.counts_for.program}"${a.counts_for.list ? ` matching "${a.counts_for.list}"` : ''} in the ${a.institution} catalogue.`, {
+            suggestions: store.findPrograms(a.counts_for.program, 3).map((m) => ({ ...programRef(m), sections: kindsOn(m.page) })),
           });
         }
         // With an explicit course list too, keep only the courses that are on the program's lists.
+        if (!cf.courses.length && !cf.patterns.length) {
+          // E.g. a program that refers to an "approved list" the catalogue does not publish.
+          return fail(`The ${a.counts_for.kind} for "${a.counts_for.program}" do not name specific courses.`, {
+            lists: cf.sections.map((x) => ({ heading: x.heading, text: x.text.slice(0, 1500), editorial: x.editorial || undefined })),
+          });
+        }
         onlyCourses = onlyCourses ? onlyCourses.filter((c) => cf.courses.includes(c)) : cf.courses;
         onlyPatterns = a.courses ? undefined : cf.patterns;
         countsFor = {
@@ -193,7 +203,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           courses_in_lists: cf.courses.length,
           patterns: cf.patterns.length ? cf.patterns : undefined,
           excluded: cf.excluded.length ? cf.excluded : undefined,
-          catalogue: deps.catalogue.meta.title,
+          catalogue: store.meta.title,
           url: cf.page.url,
           note: CATALOGUE_NOTE,
         };
@@ -500,17 +510,18 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     {
       title: 'Find programs',
       description:
-        'AUB only. Find majors, minors, concentrations, tracks and focus areas in the 2026–27 undergraduate catalogue by name or abbreviation, ' +
-        'e.g. "CCE", "computer science", "minor in data science", "finance concentration", "EECE". Use get_program_requirements next.',
-      inputSchema: z.object({ query: z.string().trim().min(1).max(80) }),
+        'Find majors, minors, concentrations, tracks and focus areas in the undergraduate catalogue (AUB; LAU once loaded) by name or ' +
+        'abbreviation, e.g. "CCE", "computer science", "minor in data science", "finance concentration", "EECE". Use get_program_requirements next.',
+      inputSchema: z.object({ query: z.string().trim().min(1).max(80), institution: CatalogueInstitution }),
       annotations: READ_ONLY,
       _meta: PUBLIC_META,
     },
     async (a) => {
-      if (!deps.catalogue) return fail(NO_CATALOGUE);
-      const matches = deps.catalogue.findPrograms(a.query, 6);
+      const store = deps.catalogues?.[a.institution];
+      if (!store) return fail(noCatalogue(a.institution));
+      const matches = store.findPrograms(a.query, 6);
       return json({
-        catalogue: deps.catalogue.meta,
+        catalogue: store.meta,
         matches: matches.map((m) => ({ ...programRef(m), programs_on_page: m.page.programs, sections: kindsOn(m.page) })),
         note: matches.length ? undefined : 'No program matched. Try the department name or a subject code such as "EECE" or "CMPS".',
       });
@@ -522,22 +533,24 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     {
       title: 'Get program requirements',
       description:
-        "AUB only. A major's, minor's, track's or concentration's requirements from the 2026–27 undergraduate catalogue: required courses, " +
+        "A major's, minor's, track's or concentration's requirements from the undergraduate catalogue (AUB; LAU once loaded): required courses, " +
         'elective lists (technical, science, pre-approved outside electives), tracks/concentrations/focus areas, minors and General Education. ' +
         'Returns the official text with the course codes it names. To see which listed courses are offered in a term, use search_courses with counts_for.',
       inputSchema: z.object({
         program: z.string().trim().min(1).max(80).describe('e.g. "CCE", "BS in Computer Science", "Minor in Data Science", "Mechanical Engineering".'),
         kind: KindInput.optional(),
         max_chars: z.number().int().min(1000).max(30000).default(8000).describe('Text budget for the answer.'),
+        institution: CatalogueInstitution,
       }),
       annotations: READ_ONLY,
       _meta: PUBLIC_META,
     },
     async (a) => {
-      if (!deps.catalogue) return fail(NO_CATALOGUE);
-      const match = deps.catalogue.findPrograms(a.program, 1)[0];
-      if (!match) return fail(`No program matching "${a.program}" in the AUB catalogue. Try find_programs.`);
-      const sections = deps.catalogue.sectionsFor(match, a.kind);
+      const store = deps.catalogues?.[a.institution];
+      if (!store) return fail(noCatalogue(a.institution));
+      const match = store.findPrograms(a.program, 1)[0];
+      if (!match) return fail(`No program matching "${a.program}" in the ${a.institution} catalogue. Try find_programs.`);
+      const sections = store.sectionsFor(match, a.kind);
       let budget = a.max_chars;
       let truncated = false;
       const out: Record<string, unknown>[] = [];
@@ -558,16 +571,17 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           excluded: sec.excluded.length ? sec.excluded : undefined,
           patterns: sec.patterns.length ? sec.patterns : undefined,
           source: sec.source,
+          editorial: sec.editorial ? 'Note from Lebanon Course Planner, not catalogue wording.' : undefined,
         });
       }
       return json({
-        catalogue: deps.catalogue.meta,
+        catalogue: store.meta,
         ...programRef(match),
         programs_on_page: match.page.programs,
         sections: out,
         omitted_sections: sections.length > out.length ? sections.length - out.length : undefined,
         truncated: truncated ? 'Some text was cut to fit max_chars; ask for one kind at a time or raise max_chars.' : undefined,
-        note: CATALOGUE_NOTE + (a.kind === 'electives' || a.kind === 'general-education' ? NO_NTE_NOTE : ''),
+        note: CATALOGUE_NOTE + (a.institution === 'AUB' && (a.kind === 'electives' || a.kind === 'general-education') ? NO_NTE_NOTE : ''),
       });
     },
   );
@@ -577,7 +591,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     {
       title: 'Get course info',
       description:
-        'A course\'s catalogue description, credits and prerequisites (AUB 2026–27 catalogue), which AUB programs list it (e.g. as a technical ' +
+        'A course\'s catalogue description, credits and prerequisites (AUB; LAU once loaded), which programs list it (e.g. as a technical ' +
         'elective or in a track or minor), and in which loaded terms it is offered, with its General Education categories there.',
       inputSchema: z.object({
         course: CourseInput,
@@ -589,9 +603,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     },
     async (a) => {
       const key = normalizeCourseKey(a.course);
-      const aub = a.institution === 'AUB' && deps.catalogue;
-      const info = aub ? deps.catalogue!.course(key) : undefined;
-      const listed = aub ? deps.catalogue!.listedIn(key) : [];
+      const store = deps.catalogues?.[a.institution];
+      const info = store?.course(key);
+      const listed = store?.listedIn(key) ?? [];
       let terms = (await catalog.listTerms(a.institution)).filter((t) => t.fetchedAt);
       if (a.term) {
         const t = await resolveTerm(catalog, a.institution, a.term);
@@ -616,13 +630,13 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       return json({
         course: key,
         catalogue: info
-          ? { title: info.title, credits: info.credits ?? null, description: info.description, prerequisites: info.prerequisites ?? null, corequisites: info.corequisites ?? null, faculty: info.faculty, source: deps.catalogue!.meta.title, notice: deps.catalogue!.meta.notice }
-          : a.institution === 'AUB'
+          ? { title: info.title, credits: info.credits ?? null, description: info.description, prerequisites: info.prerequisites ?? null, corequisites: info.corequisites ?? null, faculty: info.faculty, source: store!.meta.title, notice: store!.meta.notice }
+          : store
             ? null
-            : 'Course descriptions are only loaded for AUB.',
+            : noCatalogue(a.institution),
         listed_in: listed.map((x) => ({ department: x.page.title, program: x.section.context ?? null, list: x.section.heading, kind: x.section.kind, url: x.section.source ?? x.page.url })),
         offered,
-        note: info || !aub ? undefined : 'No description in the 2026–27 undergraduate catalogue (graduate courses are in the graduate catalogue).',
+        note: info || !store ? undefined : `No description in the ${store.meta.title} (graduate courses are in the graduate catalogue).`,
       });
     },
   );
@@ -632,21 +646,23 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     {
       title: 'Search the catalogue',
       description:
-        'AUB only. Full-text search of the 2026–27 undergraduate catalogue: program requirements, elective lists, tracks, concentrations, ' +
+        'Full-text search of the undergraduate catalogue (AUB; LAU once loaded): program requirements, elective lists, tracks, concentrations, ' +
         'minors and General Education text, and course titles and descriptions. E.g. "robotics", "minor in gaming", "machine learning".',
       inputSchema: z.object({
         query: z.string().trim().min(2).max(100),
         kind: z.enum([...SECTION_KINDS, 'course']).optional().describe('Only program sections of this kind, or only courses.'),
         limit: z.number().int().min(1).max(25).default(10),
+        institution: CatalogueInstitution,
       }),
       annotations: READ_ONLY,
       _meta: PUBLIC_META,
     },
     async (a) => {
-      if (!deps.catalogue) return fail(NO_CATALOGUE);
-      const hits = deps.catalogue.search(a.query, { kind: a.kind, limit: a.limit });
+      const store = deps.catalogues?.[a.institution];
+      if (!store) return fail(noCatalogue(a.institution));
+      const hits = store.search(a.query, { kind: a.kind, limit: a.limit });
       return json({
-        catalogue: deps.catalogue.meta,
+        catalogue: store.meta,
         results: hits.map((h) =>
           h.type === 'course'
             ? { type: 'course', course: h.course!.code, title: h.course!.title, credits: h.course!.credits ?? null, excerpt: snippet(h.course!.description, a.query) }

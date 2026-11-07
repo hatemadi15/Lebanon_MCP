@@ -6430,6 +6430,18 @@
      ],
      "excluded": [],
      "patterns": []
+    },
+    {
+     "id": "msfea-bwbdceae#6",
+     "heading": "Science electives: approved list not published",
+     "context": "Bachelor of Engineering (BE) Major: Chemical Engineering",
+     "kind": "electives",
+     "text": "Note from Lebanon Course Planner, not catalogue wording (checked 7 November 2026).\nThe BE in chemical engineering requires 6 credits of science electives \"from the approved list\". The list itself is not published: not in the 2021-22 to 2026-27 catalogues, the MSFEA catalogue PDF, or the department website.\n- The 2016-17 catalogue defined a science elective as \"an approved GE science course\". In the current General Education program, science courses carry the \"Natural Sciences\" attribute (part of \"Understanding the World\"); search_courses with attribute \"Natural Sciences\" lists the ones offered in a term.\n- For reference only, other engineering programs' published science-elective lists show what MSFEA usually accepts: Mechanical Engineering (List of Pre-Approved Technical Electives, Science Electives) and CCE/ECE (List of Science Electives).\n- Confirm with the Baha and Walid Bassatne Department of Chemical Engineering and Advanced Energy, or your advisor, before registering.",
+     "courses": [],
+     "excluded": [],
+     "patterns": [],
+     "source": "https://www.aub.edu.lb/registrar/Documents/catalogue/undergraduate16-17/cpe.pdf",
+     "editorial": true
     }
    ]
   },

@@ -58,6 +58,21 @@ export interface CountsFor {
   excluded: string[];
 }
 
+/** Nicknames students use that the initials rule gets wrong ("Chemical Engineering" -> "CE", like Civil). */
+const ALIASES: Record<string, string> = {
+  CHE: 'Chemical Engineering',
+  CHEME: 'Chemical Engineering',
+  CHEMICAL: 'Chemical Engineering',
+  CIVIL: 'Civil Engineering',
+  CE: 'Civil Engineering',
+  PETROLEUM: 'Minor in Petroleum Engineering',
+  ARCH: 'Bachelor of Architecture',
+  BARCH: 'Bachelor of Architecture',
+  NURSING: 'Bachelor of Science in Nursing',
+  BSN: 'Bachelor of Science in Nursing',
+  BUSINESS: 'BBA',
+};
+
 export class CatalogueStore {
   private readonly listed = new Map<string, { page: CataloguePage; section: CatalogueSection }[]>();
   private readonly subjectsByPage = new Map<string, string[]>();
@@ -89,6 +104,8 @@ export class CatalogueStore {
 
   /** Rank pages and programs for a free-text name: "CCE", "computer science", "minor in data science", "EECE". */
   findPrograms(query: string, limit = 5): ProgramMatch[] {
+    const alias = ALIASES[query.trim().toUpperCase().replace(/\s+/g, '')];
+    if (alias) query = alias;
     const q = norm(query);
     if (!q) return [];
     const qCompact = q.replace(/\s+/g, '').toUpperCase();

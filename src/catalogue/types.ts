@@ -18,6 +18,8 @@ export interface CatalogueSection {
   patterns: string[];
   /** Set when the section comes from a department page rather than the catalogue itself. */
   source?: string;
+  /** Written by Lebanon Course Planner (e.g. where the catalogue refers to a list it does not publish), not catalogue wording. */
+  editorial?: boolean;
 }
 
 export interface CataloguePage {
@@ -45,7 +47,7 @@ export interface CatalogueCourse {
 }
 
 export interface CatalogueData {
-  institution: 'AUB';
+  institution: 'AUB' | 'LAU';
   /** Academic year of the catalogue, e.g. "2026-27". */
   year: string;
   title: string;
