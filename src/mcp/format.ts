@@ -5,6 +5,10 @@ import type { TermInfo } from '../data/repository.js';
 export const NOT_REGISTRATION =
   'Planning aid only: this tool cannot register you for courses. Register through your university system (AUBsis / Banner), and verify sections, times, seats and restrictions there first.';
 
+/** Where saved schedules live. Models otherwise guess "in Resis" because the course data comes from Resis. */
+export const STORED_HERE =
+  'Saved in Lebanon Course Planner (this connector) only. It does not appear in Resis, AUBsis or Banner: this service has no access to anyone\'s Resis or university account.';
+
 export interface Provenance {
   institution: string;
   term: { code: string; name: string };

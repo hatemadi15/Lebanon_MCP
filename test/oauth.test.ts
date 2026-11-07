@@ -193,6 +193,8 @@ describe('magic-link sign-in and tokens', () => {
     const saved = await mcpCall(app, tok.body.access_token, 'save_schedule', { term: '202710', name: 'Plan A', crns: ['11341', '12175', '12153'] });
     expect(saved.status).toBe(200);
     expect(saved.result.structuredContent.saved.name).toBe('Plan A');
+    // Say where it lives: models otherwise tell students it was saved "in Resis".
+    expect(saved.result.structuredContent.stored_in).toMatch(/does not appear in Resis, AUBsis or Banner/);
     const list = await mcpCall(app, tok.body.access_token, 'get_saved_schedules');
     expect(list.result.structuredContent.schedules.map((x: any) => x.name)).toEqual(['Plan A']);
 

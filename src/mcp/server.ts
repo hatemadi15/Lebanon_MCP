@@ -7,7 +7,7 @@ import { findConflicts, unscheduledMeetings } from '../scheduler/conflicts.js';
 import { checkComponents, pairingMap } from '../scheduler/components.js';
 import { generateSchedules, normalizeCourseKey } from '../scheduler/generate.js';
 import { formatMinutes } from '../domain/time.js';
-import { compactSection, NOT_REGISTRATION, provenance } from './format.js';
+import { compactSection, NOT_REGISTRATION, provenance, STORED_HERE } from './format.js';
 import { CourseInput, CrnInput, DayInput, InstitutionInput, NameInput, TermInput, TimeInput } from './inputs.js';
 
 export const USER_SCOPE = 'schedules';
@@ -77,7 +77,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       instructions:
         'Course timetable planner for AUB and LAU students. Use list_terms to find a term, search_courses and get_sections to explore, ' +
         'check_conflicts to validate a set of CRNs, and generate_schedules to build conflict-free timetables. Data is a snapshot: every result ' +
-        'includes source and data_as_of; mention them when relevant. ' +
+        'includes source and data_as_of; mention them when relevant. Course data comes from Resis, but this connector is Lebanon Course Planner, ' +
+        "not Resis, and it cannot see or change anyone's Resis or university account. Schedules saved with save_schedule are kept by this " +
+        'planner only and do not show up in Resis or AUBsis. ' +
         NOT_REGISTRATION,
     },
   );
@@ -374,7 +376,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     'save_schedule',
     {
       title: 'Save schedule',
-      description: 'Save a set of CRNs as a named schedule to your account (requires sign-in). This does not register you for anything.',
+      description:
+        'Save a set of CRNs as a named schedule in Lebanon Course Planner (requires sign-in with a university email). It is stored only by this ' +
+        'planner: it does not show up in Resis, AUBsis or Banner, and it does not register you for anything.',
       inputSchema: z.object({ term: TermInput, name: NameInput, crns: z.array(CrnInput).min(1).max(15), institution: InstitutionInput }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
       _meta: PRIVATE_META,
@@ -388,7 +392,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       const unknown = a.crns.filter((c) => !found.some((s) => s.crn === c));
       if (unknown.length) return fail(`Unknown CRN(s) for ${term.name}: ${unknown.join(', ')}.`);
       const saved = await deps.accounts!.saveSchedule(uid, { institution: a.institution, termCode: term.code, name: a.name, crns: [...new Set(a.crns)] });
-      return json({ saved, notice: NOT_REGISTRATION });
+      return json({ saved, stored_in: STORED_HERE, notice: NOT_REGISTRATION });
     },
   );
 
@@ -396,7 +400,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     'get_saved_schedules',
     {
       title: 'Get saved schedules',
-      description: 'List the schedules you saved (requires sign-in), optionally for one term.',
+      description: 'List the schedules saved in Lebanon Course Planner (requires sign-in), optionally for one term. They are stored only here, not in Resis or AUBsis.',
       inputSchema: z.object({ term: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), z.string().regex(/^\d{6}$/)).optional().describe('Term code to filter by.') }),
       annotations: READ_ONLY,
       _meta: PRIVATE_META,
@@ -404,7 +408,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     async (a) => {
       const uid = requireUser();
       if (typeof uid !== 'string') return uid;
-      return json({ schedules: await deps.accounts!.listSchedules(uid, a.term), notice: NOT_REGISTRATION });
+      return json({ schedules: await deps.accounts!.listSchedules(uid, a.term), stored_in: STORED_HERE, notice: NOT_REGISTRATION });
     },
   );
 
@@ -413,7 +417,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     {
       title: 'Delete my data',
       description:
-        'Permanently delete your account and everything stored for it (saved schedules, sign-in sessions). Requires sign-in and confirm=true. Cannot be undone.',
+        'Permanently delete your Lebanon Course Planner account and everything it stores (saved schedules, sign-in sessions). Does not touch Resis ' +
+        'or any university account. Requires sign-in and confirm=true. Cannot be undone.',
       inputSchema: z.object({ confirm: z.literal(true).describe('Must be true.') }),
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
       _meta: PRIVATE_META,
