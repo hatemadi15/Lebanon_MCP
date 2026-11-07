@@ -101,6 +101,11 @@ describe('course descriptions from the faculty PDFs', () => {
     expect(byCode['EECE 312L']).toMatchObject({ prerequisites: 'EECE 312', corequisites: 'EECE 312' });
   });
 
+  it('drops a following heading that pdftotext glued onto the description', () => {
+    const [c] = parseCourseDescriptions('ENHL 245 Environmental Economics 3 cr.\nThe cost of pollution. Prerequisite: ENHL 220.\nModes of Analysis', 'FHS');
+    expect(c!.description).toBe('The cost of pollution. Prerequisite: ENHL 220.');
+  });
+
   it('splits cross-listed headers', () => {
     expect(headerCodes('MATH/STAT 234')).toEqual(['MATH 234', 'STAT 234']);
     expect(headerCodes('CMPS 251/MATH 251')).toEqual(['CMPS 251', 'MATH 251']);

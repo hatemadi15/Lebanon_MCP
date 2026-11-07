@@ -95,6 +95,9 @@ export function parseCourseDescriptions(text: string, faculty: string): Catalogu
 
   const courses = new Map<string, CatalogueCourse>();
   for (const e of entries) {
+    // A short unpunctuated last line after a finished sentence is the next heading ("Modes of
+    // Analysis"), which some pdftotext versions put on the line straight after the description.
+    while (e.body.length > 1 && e.body.at(-1)!.length <= 60 && !/[.!?)\]:;]$/.test(e.body.at(-1)!) && /[.!?)]$/.test(e.body.at(-2)!)) e.body.pop();
     const description = e.body.join(' ').replace(/\s+/g, ' ').replace(/(\w)- (\w)/g, '$1-$2').trim();
     for (const code of e.codes) {
       const prior = courses.get(code);
