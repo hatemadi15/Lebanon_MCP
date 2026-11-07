@@ -113,7 +113,9 @@ ${this.junkNote()}`;
       const arId = String(form.ar ?? '');
       const pending = await host.getPending(c, arId);
       if (!pending) return expired(c);
-      if (await over(host.bucket('ml-start-ip', ip(c)), 10, 900)) return slowDown(c);
+      // Per network, generously: students on campus Wi-Fi share a few public addresses. The limit
+      // per e-mail address below is what stops an inbox from being flooded.
+      if (await over(host.bucket('ml-start-ip', ip(c)), 150, 900)) return slowDown(c);
 
       const parsed = normalizeEmail(String(form.email ?? ''));
       if (!parsed || !this.o.allowedDomains.includes(parsed.domain)) {
@@ -174,7 +176,8 @@ ${this.junkNote()}`,
       const code = String(form.code ?? '').trim();
       const pending = await host.getPending(c, arId);
       if (!pending) return expired(c);
-      if (await over(host.bucket('ml-code-ip', ip(c)), 20, 900)) return slowDown(c);
+      // Per network, generously (shared campus addresses); each sign-in locks after a few wrong codes.
+      if (await over(host.bucket('ml-code-ip', ip(c)), 300, 900)) return slowDown(c);
       const [ml] = await db.query<{ id: string; otp_hash: Buffer; attempts: number; email_hash: Buffer; email_domain: string }>(
         `update planner.magic_links set attempts = attempts + 1
          where id = (select id from planner.magic_links where authorization_request_id = $1 and consumed_at is null and expires_at > now()

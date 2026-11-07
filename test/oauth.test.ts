@@ -361,6 +361,38 @@ describe('magic-link sign-in and tokens', () => {
   });
 });
 
+describe('a class signing in from one campus network', () => {
+  it('lets 40 students on the same public IP start sign-in within minutes', async () => {
+    const { app, email } = await setup();
+    const network = { 'x-real-ip': '185.0.0.1' }; // AUB Wi-Fi: many students, a few public addresses
+    for (let i = 1; i <= 40; i++) {
+      const res = await app.fetch(
+        new Request(
+          authorizeUrl({
+            response_type: 'code',
+            client_id: CLAUDE_CLIENT,
+            redirect_uri: CLAUDE_CB,
+            code_challenge: pkceChallenge(randomToken(32)),
+            code_challenge_method: 'S256',
+            scope: 'schedules',
+            state: `s${i}`,
+            resource: `${BASE}/mcp`,
+          }),
+          { headers: network },
+        ),
+      );
+      expect(res.status).toBe(200);
+      const ar = /name="ar" value="([^"]+)"/.exec(await res.text())![1]!;
+      const cookie = res.headers.get('set-cookie')!.split(';')[0]!;
+      const start = await app.fetch(
+        new Request(`${BASE}/auth/magic-link/start`, { ...form({ ar, email: `student${i}@mail.aub.edu` }), headers: { ...form({}).headers, cookie, ...network } }),
+      );
+      expect(start.status).toBe(200);
+    }
+    expect(email.sent).toHaveLength(40);
+  });
+});
+
 describe('client validation helpers', () => {
   it('validates redirect URIs and loopback port matching', () => {
     expect(validRedirectUri('https://claude.ai/api/mcp/auth_callback')).toBe(true);

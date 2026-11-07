@@ -39,6 +39,10 @@ export function createAuthServer(deps: AuthServerDeps) {
 
   const bucket = (kind: string, value: string) => `${kind}:${hmac(deps.hashSecret, value).toString('base64url').slice(0, 22)}`;
   const ipOf = (c: Context) => c.req.header('x-real-ip') ?? c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+  // Limits per IP address are generous on purpose. Registration, token and revocation requests come
+  // from Claude's and ChatGPT's servers on behalf of many students; sign-in pages open in students'
+  // browsers, and a whole campus network can share a few public addresses. They stop floods; the
+  // limits per e-mail address, per sign-in attempt and per user protect individuals.
   const limited = async (c: Context, kind: string, limit: number, windowSec: number) =>
     !(await rateLimiter.hit(bucket(kind, ipOf(c)), limit, windowSec)).allowed;
 
@@ -119,7 +123,7 @@ export function createAuthServer(deps: AuthServerDeps) {
 
   // ---- Dynamic Client Registration (kept for clients without CIMD support) -------------------
   app.post('/register', async (c) => {
-    if (await limited(c, 'register', 20, 3600)) return c.json({ error: 'slow_down', error_description: 'Too many registrations' }, 429);
+    if (await limited(c, 'register', 300, 3600)) return c.json({ error: 'slow_down', error_description: 'Too many registrations' }, 429);
     let body: unknown;
     try {
       body = await c.req.json();
@@ -136,7 +140,7 @@ export function createAuthServer(deps: AuthServerDeps) {
 
   // ---- Authorization endpoint ------------------------------------------------------------
   app.get('/authorize', async (c) => {
-    if (await limited(c, 'authorize', 30, 60))
+    if (await limited(c, 'authorize', 300, 60))
       return problem(c, 'Slow down', 'Slow down a little', '<p>Too many sign-in attempts from this network. Wait a minute, then try again.</p>', 429, 'clock');
     const q = c.req.query();
     const errorPage = (msg: string) =>
@@ -279,7 +283,7 @@ export function createAuthServer(deps: AuthServerDeps) {
   };
 
   app.post('/token', async (c) => {
-    if (await limited(c, 'token', 60, 60)) return tokenError(c, 'slow_down', 'Too many requests', 429);
+    if (await limited(c, 'token', 600, 60)) return tokenError(c, 'slow_down', 'Too many requests', 429);
     const f = await readForm(c);
     if (!f.client_id) return tokenError(c, 'invalid_client', 'client_id is required', 401);
     if (f.resource && f.resource.replace(/\/$/, '') !== resource) return tokenError(c, 'invalid_target', 'Unknown resource');
@@ -329,7 +333,7 @@ export function createAuthServer(deps: AuthServerDeps) {
 
   // ---- Revocation (RFC 7009) ------------------------------------------------------------------
   app.post('/revoke', async (c) => {
-    if (await limited(c, 'revoke', 60, 60)) return c.body(null, 429);
+    if (await limited(c, 'revoke', 600, 60)) return c.body(null, 429);
     const f = await readForm(c);
     if (f.token) {
       const h = sha256(f.token);
