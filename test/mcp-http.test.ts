@@ -33,9 +33,9 @@ function makeApp(opts: { auth?: AuthIntegration; ipLimit?: number } = {}) {
   });
 }
 
-async function connect(app: Hono) {
+async function connect(app: Hono, path = '/mcp') {
   const client = new Client({ name: 'test', version: '1.0.0' });
-  const transport = new StreamableHTTPClientTransport(new URL('https://planner.test/mcp'), {
+  const transport = new StreamableHTTPClientTransport(new URL(`https://planner.test${path}`), {
     fetch: async (url, init) => app.fetch(new Request(url, init)),
   });
   await client.connect(transport);
@@ -192,6 +192,81 @@ describe('auth challenges for protected tools', () => {
   });
 });
 
+describe('no-sign-in edition (/public/mcp)', () => {
+  const auth: AuthIntegration = {
+    async verifyAccessToken() {
+      throw new Error('never called');
+    },
+    routes: new Hono(),
+  };
+
+  it('serves the planning tools without the ones that need an account', async () => {
+    const client = await connect(makeApp({ auth }), '/public/mcp');
+    const names = (await client.listTools()).tools.map((t) => t.name);
+    expect(names).toContain('generate_schedules');
+    expect(names).toContain('get_course_info');
+    for (const signedIn of ['save_schedule', 'get_saved_schedules', 'delete_my_data']) expect(names).not.toContain(signedIn);
+    const instructions = client.getInstructions() ?? '';
+    expect(instructions).toMatch(/cannot save schedules/);
+    expect(instructions).not.toMatch(/save_schedule/);
+  });
+
+  it('declares every tool read-only, never asks for sign-in, and runs tools anonymously', async () => {
+    const client = await connect(makeApp({ auth }), '/public/mcp');
+    for (const tool of (await client.listTools()).tools) {
+      expect(tool.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, openWorldHint: false });
+    }
+    const r = await client.callTool({ name: 'list_terms', arguments: { institution: 'AUB' } });
+    expect(r.isError).toBeFalsy();
+  });
+
+  it('ignores an Authorization header instead of challenging', async () => {
+    const res = await makeApp({ auth }).fetch(
+      new Request('https://planner.test/public/mcp', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', authorization: 'Bearer anything' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_terms', arguments: {} } }),
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect(res.headers.get('www-authenticate')).toBeNull();
+  });
+
+  it('applies the same per-IP rate limit', async () => {
+    const app = makeApp({ ipLimit: 1 });
+    const post = () =>
+      app.fetch(
+        new Request('https://planner.test/public/mcp', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'x-real-ip': '203.0.113.9' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),
+        }),
+      );
+    expect((await post()).status).toBe(200);
+    expect((await post()).status).toBe(429);
+  });
+});
+
+describe('OpenAI domain verification', () => {
+  const challenge = (token?: string) =>
+    createApp({
+      config: { ...config, OPENAI_APPS_CHALLENGE: token },
+      catalog,
+      rateLimiter: new MemoryRateLimiter(),
+    }).fetch(new Request('https://planner.test/.well-known/openai-apps-challenge'));
+
+  it('serves the token as plain text once it is configured', async () => {
+    const res = await challenge('tok_abc123XYZ');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toMatch(/^text\/plain/);
+    expect(await res.text()).toBe('tok_abc123XYZ');
+  });
+
+  it('is not found until then', async () => {
+    expect((await challenge()).status).toBe(404);
+  });
+});
+
 describe('MCP tools on Resis data (AUB Spring, LAU Fall)', () => {
   const app = () => createApp({ config, catalog: MemoryCatalog.fromFixtures(BUNDLED_FIXTURES), rateLimiter: new MemoryRateLimiter() });
 
@@ -307,9 +382,25 @@ describe('public pages', () => {
     expect(html).toContain('<dt>Longest gap</dt><dd>1h 45m</dd>');
   });
 
+  it('have support and terms pages, linked from every page footer', async () => {
+    const app = makeApp();
+    const terms = await (await app.fetch(new Request('https://planner.test/terms'))).text();
+    expect(terms).toContain('<h1>Terms of use</h1>');
+    expect(terms).toContain('not an official AUB or LAU service');
+    const support = await (await app.fetch(new Request('https://planner.test/support'))).text();
+    expect(support).toContain('<h1>Get help</h1>');
+    expect(support).toContain('href="mailto:hbm07@mail.aub.edu"');
+    expect(support).toContain('<summary>Can it register me for courses?</summary>');
+    for (const path of ['/', '/privacy', '/terms', '/support']) {
+      const html = await (await app.fetch(new Request(`https://planner.test${path}`))).text();
+      expect(html).toContain('<a href="/support">Support</a>');
+      expect(html).toContain('<a href="/terms">Terms</a>');
+    }
+  });
+
   it('credit Resis, with a link, on every page', async () => {
     const app = makeApp();
-    for (const path of ['/', '/privacy']) {
+    for (const path of ['/', '/privacy', '/terms', '/support']) {
       const html = await (await app.fetch(new Request(`https://planner.test${path}`))).text();
       expect(html).toContain('Timetables from <a href="https://resis.org"');
       expect(html).toContain('René Adaimi');

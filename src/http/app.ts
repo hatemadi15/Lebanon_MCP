@@ -8,7 +8,7 @@ import { buildServer, PROTECTED_TOOLS, USER_SCOPE, type AccountStore } from '../
 import { timingSafeEqual } from 'node:crypto';
 import { hmac } from '../security/crypto.js';
 import type { RateLimiter } from '../security/rate-limit.js';
-import { landingPage, privacyPage } from './pages.js';
+import { landingPage, privacyPage, supportPage, termsPage } from './pages.js';
 
 export interface AuthIntegration {
   /** Verify a bearer token issued for this server. Throws on any invalid token. */
@@ -32,6 +32,14 @@ export interface AppDeps {
 }
 
 const MAX_BODY_BYTES = 256 * 1024;
+
+/** A parsed MCP POST: its raw text and JSON, and the JSON-RPC methods and tool names it calls. */
+interface McpPost {
+  text: string;
+  body: unknown;
+  methods: string[];
+  toolCalls: string[];
+}
 
 export function clientIp(req: Request): string {
   return req.headers.get('x-real-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
@@ -83,6 +91,9 @@ export function createApp(deps: AppDeps): Hono {
       ),
   );
 
+  // The no-sign-in edition: the planning tools without saved schedules (see publicOnly).
+  const publicHandler = createMcpHandler(() => buildServer({ catalog: deps.catalog, catalogues: deps.catalogues, publicOnly: true }));
+
   // Security headers on every response.
   app.use('*', async (c, next) => {
     await next();
@@ -94,7 +105,13 @@ export function createApp(deps: AppDeps): Hono {
   });
 
   app.get('/', (c) => c.html(landingPage(config)));
+  // OpenAI's domain check for plugin submission: the token the portal shows, as plain text.
+  app.get('/.well-known/openai-apps-challenge', (c) =>
+    config.OPENAI_APPS_CHALLENGE ? c.text(config.OPENAI_APPS_CHALLENGE) : c.json({ error: 'not_found' }, 404),
+  );
   app.get('/privacy', (c) => c.html(privacyPage(config)));
+  app.get('/support', (c) => c.html(supportPage(config)));
+  app.get('/terms', (c) => c.html(termsPage(config)));
   app.get('/healthz', async (c) => {
     let db: 'ok' | 'error' | 'none' = 'none';
     if (deps.db) {
@@ -129,31 +146,42 @@ export function createApp(deps: AppDeps): Hono {
       'Retry-After': String(Math.max(1, retryAfter)),
     });
 
-  app.all('/mcp', async (c) => {
-    const started = Date.now();
+  /**
+   * What both MCP endpoints check first: the Origin header and the per-IP rate limit, then for a POST
+   * the body size and JSON. Returns a response to stop with, or the parsed POST (null for GET/DELETE).
+   */
+  const preflight = async (c: Context): Promise<{ stop: Response } | { post: McpPost | null }> => {
     const req = c.req.raw;
-
     const badOrigin = originValidationResponse(req, allowedOriginHosts);
-    if (badOrigin) return badOrigin;
+    if (badOrigin) return { stop: badOrigin };
 
     const ipBucket = 'ip:' + hmac(secret, clientIp(req)).toString('base64url').slice(0, 22);
     const ipLimit = await deps.rateLimiter.hit(ipBucket, config.RATE_LIMIT_PER_MINUTE_IP);
-    if (!ipLimit.allowed) return tooMany(c, ipLimit.retryAfterSec);
+    if (!ipLimit.allowed) return { stop: tooMany(c, ipLimit.retryAfterSec) };
 
-    if (req.method !== 'POST') return handler.fetch(req);
-
+    if (req.method !== 'POST') return { post: null };
     const len = Number(req.headers.get('content-length') ?? 0);
-    if (len > MAX_BODY_BYTES) return c.json({ error: 'Request body too large' }, 413);
+    if (len > MAX_BODY_BYTES) return { stop: c.json({ error: 'Request body too large' }, 413) };
     const text = await req.text();
-    if (text.length > MAX_BODY_BYTES) return c.json({ error: 'Request body too large' }, 413);
+    if (text.length > MAX_BODY_BYTES) return { stop: c.json({ error: 'Request body too large' }, 413) };
     let body: unknown;
     try {
       body = JSON.parse(text);
     } catch {
-      return c.json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400);
+      return { stop: c.json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400) };
     }
     const messages = (Array.isArray(body) ? body : [body]) as { method?: string; params?: { name?: string } }[];
     const toolCalls = messages.filter((m) => m?.method === 'tools/call').map((m) => String(m.params?.name ?? ''));
+    return { post: { text, body, methods: messages.map((m) => m?.method).filter(Boolean) as string[], toolCalls } };
+  };
+
+  app.all('/mcp', async (c) => {
+    const started = Date.now();
+    const req = c.req.raw;
+    const pre = await preflight(c);
+    if ('stop' in pre) return pre.stop;
+    if (!pre.post) return handler.fetch(req);
+    const { text, body, methods, toolCalls } = pre.post;
 
     // Authentication is optional: catalog tools work anonymously.
     let authInfo: AuthInfo | undefined;
@@ -183,14 +211,21 @@ export function createApp(deps: AppDeps): Hono {
     }
 
     const res = await handler.fetch(new Request(req, { body: text }), { authInfo, parsedBody: body });
-    log({
-      path: '/mcp',
-      status: res.status,
-      methods: messages.map((m) => m?.method).filter(Boolean),
-      tools: toolCalls,
-      authed: Boolean(authInfo),
-      ms: Date.now() - started,
-    });
+    log({ path: '/mcp', status: res.status, methods, tools: toolCalls, authed: Boolean(authInfo), ms: Date.now() - started });
+    return res;
+  });
+
+  // The no-sign-in edition, for directories that list it as "No authentication" (ChatGPT's plugin
+  // directory). It has no tools that need an account, so any Authorization header is ignored.
+  app.all('/public/mcp', async (c) => {
+    const started = Date.now();
+    const req = c.req.raw;
+    const pre = await preflight(c);
+    if ('stop' in pre) return pre.stop;
+    if (!pre.post) return publicHandler.fetch(req);
+    const { text, body, methods, toolCalls } = pre.post;
+    const res = await publicHandler.fetch(new Request(req, { body: text }), { parsedBody: body });
+    log({ path: '/public/mcp', status: res.status, methods, tools: toolCalls, ms: Date.now() - started });
     return res;
   });
 

@@ -345,7 +345,7 @@ ${main}
 <div class="wrap">
 <div class="foot-top">
 <div><a class="brand" href="/">${MARK}<span>${BRAND}</span></a><p>Clash-free timetables for AUB and LAU students, in Claude and ChatGPT.</p></div>
-<nav class="foot-nav" aria-label="Footer"><a href="/#setup">Set up</a><a href="/#faq">FAQ</a><a href="/privacy">Privacy</a><a href="mailto:${SUPPORT_EMAIL}">Contact</a></nav>
+<nav class="foot-nav" aria-label="Footer"><a href="/#setup">Set up</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:${SUPPORT_EMAIL}">Contact</a></nav>
 </div>
 <p class="legal">Planning aid only. It can't register you for courses. Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi. Not an official AUB or LAU service. Questions or problems: ${mail}</p>
 </div>
@@ -428,6 +428,23 @@ function weekPreview(): string {
 </figure>`;
 }
 
+const MAIL = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
+
+/** Questions answered on the home page and the support page. Answers are trusted HTML. */
+const FAQ: [question: string, answer: string][] = [
+  ['Can it register me for courses?', "No. It's a planning aid. Register through AUBsis or your university's system, and check sections, times and seats there first."],
+  ['Is it an official AUB or LAU service?', "No. It's an independent project. Timetables come from Resis, and AUB's catalogue is used with AUB's permission."],
+  ['Does it work for LAU?', 'Yes for timetables: LAU sections, times and seats come from Resis too. Program requirements and electives cover AUB for now.'],
+  [
+    "It won't let me add the connector.",
+    "In Claude, the free plan allows one custom connector, so remove another one first or use a paid plan. In ChatGPT, if you don't see <strong>Add custom MCP server</strong>, your plan doesn't allow custom servers: use Claude instead, where the free plan works.",
+  ],
+  ['What does it keep about me?', 'Nothing that identifies you, unless you sign in to save schedules. Then it keeps a hashed form of your email and the schedules you save. The <a href="/privacy">privacy page</a> has the details.'],
+  ['How do I delete my data?', `Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${MAIL}.`],
+  ['Something looks wrong. Who do I tell?', `Email ${MAIL} with the course, the term and what you expected to see.`],
+];
+const faqList = () => FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n');
+
 export function landingPage(config: Config): string {
   const url = escapeHtml(config.mcpUrl);
   const claude = escapeHtml(claudeInstallUrl(config.mcpUrl));
@@ -440,7 +457,6 @@ export function landingPage(config: Config): string {
   const feature = (name: IconName, title: string, text: string) =>
     `<article class="feat"><span class="tile">${icon(name)}</span><h3>${title}</h3><p>${text}</p></article>`;
   const prompt = (topic: string, text: string) => `<div class="prompt"><span class="pill">${topic}</span><p>“${keepCodes(text)}”</p></div>`;
-  const faq = (q: string, a: string) => `<details><summary>${q}</summary><p>${a}</p></details>`;
   return sitePage(
     config,
     { title: BRAND, path: '/', description: DESCRIPTION },
@@ -531,13 +547,7 @@ ${feature('book', 'Programs from the AUB catalogue', "Program requirements and c
 <div class="wrap faq-in">
 <div class="sec-head"><p class="eyebrow">FAQ</p><h2>Questions</h2><p>Something else? Email ${mail}.</p></div>
 <div>
-${faq('Can it register me for courses?', "No. It's a planning aid. Register through AUBsis or your university's system, and check sections, times and seats there first.")}
-${faq('Is it an official AUB or LAU service?', "No. It's an independent project. Timetables come from Resis, and AUB's catalogue is used with AUB's permission.")}
-${faq('Does it work for LAU?', 'Yes for timetables: LAU sections, times and seats come from Resis too. Program requirements and electives cover AUB for now.')}
-${faq("It won't let me add the connector.", "In Claude, the free plan allows one custom connector, so remove another one first or use a paid plan. In ChatGPT, if you don't see <strong>Add custom MCP server</strong>, your plan doesn't allow custom servers: use Claude instead, where the free plan works.")}
-${faq('What does it keep about me?', 'Nothing that identifies you, unless you sign in to save schedules. Then it keeps a hashed form of your email and the schedules you save. The <a href="/privacy">privacy page</a> has the details.')}
-${faq('How do I delete my data?', `Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${mail}.`)}
-${faq('Something looks wrong. Who do I tell?', `Email ${mail} with the course, the term and what you expected to see.`)}
+${faqList()}
 </div>
 </div>
 </section>`,
@@ -551,7 +561,7 @@ export function privacyPage(config: Config): string {
     { title: 'Privacy', path: '/privacy', description: `What ${BRAND} stores, what it doesn't, and how to delete your data.` },
     `<article class="doc">
 <div class="wrap">
-<p class="eyebrow">Last updated 7 November 2026</p>
+<p class="eyebrow">Last updated 9 November 2026</p>
 <h1>Privacy</h1>
 <p class="lead">${BRAND} helps AUB and LAU students plan conflict-free timetables in Claude and ChatGPT. It is an independent project, not an official AUB or LAU service. Questions, problems or privacy requests: ${mail}.</p>
 <div class="summary">
@@ -574,7 +584,7 @@ export function privacyPage(config: Config): string {
 <ul>
 <li>Passwords: we never ask for them, and we never connect to your Resis or AUBsis account.</li>
 <li>Your email address in readable form. Sign-in tokens are stored only as hashes.</li>
-<li>Personal details in logs: no email addresses, IP addresses, tokens or schedule contents.</li>
+<li>Personal details in logs: no email addresses, IP addresses, tokens or schedule contents. Request logs record which tools were called, whether the request worked and how long it took, not what you asked.</li>
 </ul>
 <h2>Who else handles your data</h2>
 <ul>
@@ -593,6 +603,65 @@ export function privacyPage(config: Config): string {
 <p>Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${mail}.</p>
 <h2>Course information</h2>
 <p>Class timetables come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. Program and course descriptions come from AUB's catalogue and department websites, used with AUB's permission. Always check sections, times and seats on your university's system before you register.</p>
+</div>
+</article>`,
+  );
+}
+
+export function supportPage(config: Config): string {
+  return sitePage(
+    config,
+    { title: 'Support', path: '/support', description: `Help with ${BRAND}: setup, common questions and how to reach us.` },
+    `<article class="doc">
+<div class="wrap">
+<p class="eyebrow">Support</p>
+<h1>Get help</h1>
+<p class="lead">Questions, problems or ideas: email ${MAIL}. If a section looks wrong or is missing, include the course, the term and what you expected to see.</p>
+<h2>Setting it up</h2>
+<p>Follow the steps on the <a href="/#setup">home page</a>. In Claude, the <strong>Add to Claude</strong> button opens the connector form with everything filled in. In ChatGPT, the button copies the connector URL for you to paste.</p>
+<h2>Common questions</h2>
+<div class="faq">
+${faqList()}
+</div>
+<h2>Checking the information</h2>
+<p>Timetables come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a> and are refreshed daily, and seats change quickly. Always check sections, times, seats and requirements on your university's system and with your advisor before you register.</p>
+<h2>Your data</h2>
+<p>The <a href="/privacy">privacy page</a> explains what we keep and how to delete it. The <a href="/terms">terms of use</a> explain how the planner may be used.</p>
+</div>
+</article>`,
+  );
+}
+
+export function termsPage(config: Config): string {
+  return sitePage(
+    config,
+    { title: 'Terms of use', path: '/terms', description: `The terms for using ${BRAND}.` },
+    `<article class="doc">
+<div class="wrap">
+<p class="eyebrow">Last updated 9 November 2026</p>
+<h1>Terms of use</h1>
+<p class="lead">These terms cover the ${BRAND} website and connector ("the planner"). It is an independent project, not an official AUB or LAU service. By using it, you agree to these terms. Questions: ${MAIL}.</p>
+<h2>What the planner is</h2>
+<p>A free planning aid for AUB and LAU students. In Claude and ChatGPT, it searches class timetables, suggests schedules that don't clash, and answers questions about AUB's catalogue. It can't register you for courses, and it isn't connected to AUBsis, Banner or any university account.</p>
+<h2>Check before you register</h2>
+<p>Timetables, seats and catalogue information can be out of date or wrong, and an assistant can misread them. Always check sections, times, seats, prerequisites and program requirements on your university's systems and with your advisor before you register. Your registration decisions are your own.</p>
+<h2>Where the information comes from</h2>
+<p>Class timetables come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. Program requirements and course descriptions come from AUB's undergraduate catalogue and department websites, used with AUB's permission. That content belongs to its owners: use it for your own planning, and don't copy it out of the planner in bulk.</p>
+<h2>Using it fairly</h2>
+<ul>
+<li>Use the planner for your own course planning.</li>
+<li>Don't overload it, scrape it or send automated bulk requests. Requests are rate-limited.</li>
+<li>Don't try to get around its security or reach other people's data.</li>
+</ul>
+<p>We may limit or block access that breaks these rules.</p>
+<h2>Accounts</h2>
+<p>You only need an account to save schedules. You sign in with your university email and a one-time code; we never ask for a password. You can delete your account and everything it stores at any time: ask the assistant to delete your data (the <code>delete_my_data</code> tool), or email us. The <a href="/privacy">privacy page</a> explains what we store.</p>
+<h2>Availability</h2>
+<p>The planner is free and provided as is. It may change, be unavailable at times or stop, and features may be added or removed. We try to keep it accurate and running, but we can't guarantee either.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, we aren't responsible for losses that come from using the planner or relying on its information, such as a missed registration, a full section or a course that doesn't count toward your degree.</p>
+<h2>Changes to these terms</h2>
+<p>We may update these terms. The date at the top shows the current version, and using the planner after a change means you accept it.</p>
 </div>
 </article>`,
   );

@@ -48,7 +48,9 @@ Claude / ChatGPT ──HTTPS──▶ Vercel function (api/index.ts → Hono app
                               │    ├─ optional Bearer token → AuthInfo
                               │    └─ tools ──▶ CatalogRepository ──▶ fixture | Postgres (cached per instance)
                               │                └▶ scheduler (pure: conflicts + backtracking generator)
-                              ├─ /.well-known/* .. RFC 9728 + RFC 8414 metadata
+                              ├─ /public/mcp ..... the same tools without sign-in or saved schedules
+                              │                    (ChatGPT's plugin directory; see docs/chatgpt-plugin.md)
+                              ├─ /.well-known/* .. RFC 9728 + RFC 8414 metadata, OpenAI domain check
                               ├─ /authorize /token /register /revoke  (own OAuth 2.1 server)
                               └─ /auth/<provider>/*  pluggable sign-in (magic link; Resis stub)
 Supabase Postgres (private "planner" schema, RLS) ◀── /internal/cron (Vercel Cron, daily):
@@ -74,6 +76,7 @@ Supabase Postgres (private "planner" schema, RLS) ◀── /internal/cron (Verc
 - **MCP TypeScript SDK v2** (`@modelcontextprotocol/server`), not v1. v1 is a maintenance line capped at the 2025-11-25 spec. v2's stateless `createMcpHandler` serves the current 2026-07-28 revision and 2025-era clients, which is what Claude and ChatGPT still document.
 - **Our own authorization server.** The SDK only ships resource-server helpers now, so we implement the AS. It supports PKCE S256 only, public clients, Client ID Metadata Documents (preferred by both Claude and ChatGPT) with Dynamic Client Registration as a fallback, RFC 8707 audience binding, and the RFC 9207 `iss` parameter. Tokens are opaque and stored only as SHA-256 hashes. Refresh tokens rotate, and reuse revokes the whole grant.
 - **Mixed auth.** Catalog tools work anonymously. For signed-in tools, Claude only starts sign-in on an HTTP 401 sent before the MCP SDK runs, while ChatGPT expects a tool result carrying `_meta["mcp/www_authenticate"]`. `/mcp` sends the 401, except for clients whose User-Agent matches `CHATGPT_UA_PATTERN`. That pattern is a best guess and needs checking against live ChatGPT.
+- **A no-sign-in edition for directories.** `/public/mcp` serves every planning tool but none that needs an account (`buildServer({ publicOnly: true })`), so ChatGPT's plugin directory can list it as "No authentication" and reviewers need no test login. Its package is in `chatgpt-plugin/`; `docs/chatgpt-plugin.md` has the submission steps.
 - **Magic link plus code.** The e-mail has both a link and a 6-digit code, and both only work in the browser that started sign-in (a secret cookie binds them). This stops "sign in with someone else's address" attacks. Opening the link shows a confirm button, because mail scanners such as Outlook Safe Links pre-fetch links. Domains come from an allowlist (`AUTH_EMAIL_DOMAINS`).
 - **Ingestion runs outside Vercel.** A polite crawl of a full term, one request every 2 s, takes longer than a Vercel function may run.
 
