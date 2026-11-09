@@ -1,4 +1,6 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config.js';
@@ -280,6 +282,21 @@ describe('public pages', () => {
     const html = await (await makeApp().fetch(new Request('https://planner.test/'))).text();
     expect(html).toContain('data-copy="https://planner.test/mcp"');
     for (const step of ['Add custom connector', 'Sign in when needed', 'chatgpt.com/plugins', 'Add custom MCP server', 'OAuth', '6-digit code']) expect(html).toContain(step);
+  });
+
+  it('give shared links a title, description and preview image', async () => {
+    const html = await (await makeApp().fetch(new Request('https://planner.test/'))).text();
+    expect(html).toContain('<link rel="canonical" href="https://planner.test/">');
+    expect(html).toContain('<meta property="og:image" content="https://planner.test/og.png">');
+    expect(html).toMatch(/<meta name="description" content="[^"]{40,}">/);
+    expect(existsSync(join(import.meta.dirname, '..', 'public', 'og.png'))).toBe(true);
+  });
+
+  it('summarise the example week from its classes', async () => {
+    const html = await (await makeApp().fetch(new Request('https://planner.test/'))).text();
+    expect(html).toContain('<dt>Days on campus</dt><dd>3</dd>');
+    expect(html).toContain('<dt>Free days</dt><dd>Wed, Fri</dd>');
+    expect(html).toContain('<dt>Longest gap</dt><dd>1h 45m</dd>');
   });
 
   it('credit Resis, with a link, on every page', async () => {
