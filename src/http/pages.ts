@@ -110,154 +110,196 @@ button.copy{width:auto;min-height:0;margin:0;padding:0 16px;font-size:14px}
 
 const CSS = `${BASE_CSS}\n${CARD_CSS}`;
 
-/** The public website (home and privacy): header, sections and footer. */
-const SITE_CSS = `${BASE_CSS}
-:root{--glow:rgba(15,107,69,.11);--grid:rgba(16,36,26,.06);--head:rgba(243,245,242,.86);--a-bg:#e1f1e7;--a-line:#0f6b45;--a-ink:#0b4430;--b-bg:#e4ecfa;--b-line:#3366cc;--b-ink:#1b3a73;--c-bg:#fbefd9;--c-line:#c27a0e;--c-ink:#663e05}
-@media (prefers-color-scheme:dark){:root{--glow:rgba(61,214,140,.1);--grid:rgba(242,247,244,.05);--head:rgba(12,26,20,.86);--a-bg:rgba(61,214,140,.15);--a-line:#3dd68c;--a-ink:#c8f3dc;--b-bg:rgba(122,167,255,.16);--b-line:#7aa7ff;--b-ink:#d6e4ff;--c-bg:rgba(240,180,80,.15);--c-line:#f0b450;--c-ink:#fbe6c2}}
-html{scroll-behavior:smooth}
-[id]{scroll-margin-top:84px}
+/**
+ * The public website. Its look borrows from the green-bar printouts registrars once printed class
+ * schedules on (sprocket holes, monospaced type, pale green bands), marked up the way students do
+ * before registration: highlighter, a sticky note, pen notes.
+ */
+const SITE_FONTS = {
+  serif: '/fonts/young-serif-latin-400.woff2',
+  sans: '/fonts/ibm-plex-sans-latin-400.woff2',
+};
+const SITE_CSS = `@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(${SITE_FONTS.serif}) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(${SITE_FONTS.sans}) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500.woff2) format("woff2")}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/caveat-latin-600.woff2) format("woff2")}
+:root{--paper:#f3efe6;--sheet:#fffdf7;--bar:#e1ede3;--ink:#1c1b17;--ink-2:#55514a;--rule:#d5cdbd;--line:#1c1b17;--cedar:#0f6b45;--on-cedar:#fff;--press:#1c1b17;--hl-y:#ffe169;--hl-p:#ffc2d9;--hl-b:#bfd6ff;--blend:multiply;--pen:#2747a8;--red:#b8392a;--note:#ffec8f;--tape:rgba(255,255,255,.6);--lift:rgba(28,27,23,.42);
+--serif:"Young Serif",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--hand:"Caveat","Segoe Print","Bradley Hand",cursive}
+@media (prefers-color-scheme:dark){:root{--paper:#11120e;--sheet:#1a1c17;--bar:#1f2b22;--ink:#ede8dc;--ink-2:#aca594;--rule:#393b31;--line:#ede8dc;--cedar:#4cc98c;--on-cedar:#0c140f;--press:#000;--hl-y:rgba(255,214,64,.3);--hl-p:rgba(255,128,178,.3);--hl-b:rgba(120,165,255,.32);--blend:normal;--pen:#9fb7ff;--red:#ff8f78;--note:#4d4520;--tape:rgba(255,255,255,.14);--lift:rgba(0,0,0,.6)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+[id]{scroll-margin-top:88px}
 [hidden]{display:none!important}
-a{color:var(--brand)}
-strong{font-weight:700;color:var(--ink)}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--cedar)}
 p{margin:0 0 16px}
-h1,h2,h3{margin:0;font-weight:800;color:var(--ink);text-wrap:balance}
-p,li,small{text-wrap:pretty}
-h1{margin:0 0 20px;font-size:clamp(38px,5.6vw,60px);line-height:1.03;letter-spacing:-.038em}
-h2{margin:0 0 14px;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em}
-h3{margin:0 0 8px;font-size:18px;line-height:1.3;letter-spacing:-.012em}
-.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mark{width:30px;height:30px;flex:none}
+strong{font-weight:600}
+code{font-family:var(--mono);font-size:.88em}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h1,h2{font-family:var(--serif);letter-spacing:-.012em}
+h1{margin:0 0 26px;font-size:clamp(42px,4.6vw,60px);line-height:1.04}
+h2{margin:0;font-size:clamp(32px,4.2vw,52px);line-height:1.04}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+p,li,small,dd{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--cedar);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-.skip{position:absolute;left:16px;top:-60px;z-index:20;padding:10px 16px;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:700;text-decoration:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.skip{position:absolute;left:16px;top:-60px;z-index:20;padding:10px 16px;border:2px solid var(--line);background:var(--sheet);color:var(--ink);font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
-.top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:var(--bg);background:var(--head);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}
-.top-in{display:flex;align-items:center;height:66px}
-.brand{display:inline-flex;align-items:center;gap:11px;font-size:16px;font-weight:800;letter-spacing:-.015em;color:var(--ink);text-decoration:none}
-.nav{display:flex;gap:2px;margin-left:auto}
-.nav a{padding:8px 12px;border-radius:9px;color:var(--muted);font-size:14.5px;font-weight:600;text-decoration:none;transition:color .15s,background .15s}
-.nav a:hover{color:var(--ink);background:var(--tint)}
-.top .btn{margin-left:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:1px solid transparent;border-radius:12px;background:var(--brand);color:var(--brand-ink);font:inherit;font-size:16px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
-.btn:hover{background:var(--brand-hover)}
-.btn.ghost{border-color:var(--line);background:var(--panel);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--muted)}
-.btn.sm{min-height:40px;padding:0 16px;border-radius:10px;font-size:14.5px}
-.btn:focus-visible,.copy:focus-visible,.nav a:focus-visible,.brand:focus-visible,.foot-nav a:focus-visible{outline:none;box-shadow:0 0 0 4px var(--ring)}
-.eyebrow{margin:0 0 14px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
-.lead{max-width:34em;margin:0 0 30px;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--muted)}
-.label{margin:0 0 8px;font-size:13.5px;font-weight:700;color:var(--muted)}
-.pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:var(--tint);color:var(--brand);font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap}
-.tile{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:13px;background:var(--tint);color:var(--brand)}
-.tile .icon{width:22px;height:22px}
-.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow)}
-.urlbar{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}
-.urlbar code{flex:1;min-width:0;padding:7px 0;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
-.copy{flex:none;min-height:40px;margin:0;padding:0 18px;border:0;border-radius:10px;background:var(--tint);color:var(--brand);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
-.copy:hover{background:var(--brand);color:var(--brand-ink)}
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(44px,7vw,92px) 0 clamp(56px,7vw,96px)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(620px 440px at 78% 28%,var(--glow),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:radial-gradient(ellipse 75% 85% at 72% 32%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 75% 85% at 72% 32%,#000 30%,transparent 78%)}
-.hero-in{display:grid;gap:clamp(44px,6vw,72px);align-items:center}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 32px}
-.connector{max-width:540px}
-.preview{min-width:0;margin:0}
-.ask{width:fit-content;max-width:90%;margin:0 0 14px auto;padding:13px 17px;border-radius:20px 20px 6px 20px;background:var(--ink);color:var(--panel);font-size:14.5px;font-weight:500;line-height:1.45;box-shadow:var(--shadow)}
-.week{padding:20px 20px 18px}
-.week-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 16px}
-.week-head strong{display:block;font-size:15.5px}
-.week-head small{display:block;font-size:13px;color:var(--muted)}
-.tt{display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr));column-gap:6px}
-.tt-dn{padding:0 0 8px;font-size:12px;font-weight:700;color:var(--muted);text-align:center}
-.tt-times{position:relative}
-.tt-times span{position:absolute;right:4px;font-size:10.5px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;transform:translateY(-50%)}
-.tt-col{position:relative;height:322px;border-radius:10px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% calc(100% / 7) var(--bg)}
-.ev{position:absolute;left:3px;right:3px;display:flex;flex-direction:column;gap:2px;padding:6px 6px 6px 8px;border-left:3px solid;border-radius:7px;font-size:11px;line-height:1.25;overflow:hidden}
-.ev b{font-size:12px;font-weight:800;white-space:nowrap}
-.ev span{white-space:nowrap;opacity:.85}
-.ev.short{padding-block:3px;gap:0}
-.ev.a{border-color:var(--a-line);background:var(--a-bg);color:var(--a-ink)}
-.ev.b{border-color:var(--b-line);background:var(--b-bg);color:var(--b-ink)}
-.ev.c{border-color:var(--c-line);background:var(--c-bg);color:var(--c-ink)}
-.week-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
-.week-sum div+div{padding-left:16px;border-left:1px solid var(--line)}
-.week-sum dt{font-size:12.5px;color:var(--muted)}
-.week-sum dd{margin:2px 0 0;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
-.preview figcaption{margin:12px 4px 0;font-size:13px;color:var(--muted)}
-.preview figcaption a{color:inherit}
-.facts{border-block:1px solid var(--line);background:var(--panel)}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1.5px solid var(--line)}
+.top-in{display:flex;align-items:center;height:68px}
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-family:var(--serif);font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.brand:hover{color:var(--ink)}
+.mark{width:32px;height:32px;flex:none}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:8px 10px;color:var(--ink-2);font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.top .btn{margin-left:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:2px solid var(--line);border-radius:12px;background:var(--cedar);color:var(--on-cedar);font:600 16.5px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:4px 4px 0 var(--press);transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{color:var(--on-cedar);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--press)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--press)}
+.btn.ghost,.btn.ghost:hover{background:var(--sheet);color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 16px;border-radius:10px;font-size:14.5px;box-shadow:3px 3px 0 var(--press)}
+.btn.block{display:flex;width:100%}
+.kicker,.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--ink-2);font:500 12.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.kicker b{font-weight:500;color:var(--cedar)}
+.label{margin:0 0 8px;color:var(--ink-2);font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+mark{padding:0 .1em;margin:0 -.04em;color:inherit;background:url(/marks/swipe.svg) 0 .4em/100% .8em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-color-scheme:dark){mark{background-image:url(/marks/swipe-dark.svg)}}
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,104px)}
+.hero-in{display:grid;gap:clamp(56px,7vw,80px);align-items:center}
+.lead{max-width:33em;margin:0 0 32px;color:var(--ink-2);font-size:clamp(17px,1.5vw,19.5px);line-height:1.6}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 36px}
+.connector{max-width:560px}
+.ticket{display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border:1.5px dashed var(--ink-2);border-radius:12px;background:var(--sheet)}
+.ticket code{flex:1;min-width:0;padding:6px 0;color:var(--ink);font:500 14px/1.4 var(--mono);overflow-wrap:anywhere}
+.copy{flex:none;min-height:38px;margin:0;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0 var(--press)}
+.copy:hover{background:var(--hl-y)}
+.preview{position:relative;min-width:0;margin:0;padding-top:92px}
+.note{position:absolute;z-index:2;top:0;left:-6px;max-width:250px;margin:0;padding:14px 18px 16px;background:var(--note);color:var(--ink);font:600 21px/1.15 var(--hand);transform:rotate(-3.5deg);box-shadow:0 12px 20px -14px var(--lift)}
+.note::before{content:"";position:absolute;top:-11px;left:50%;width:78px;height:24px;margin-left:-39px;background:var(--tape);transform:rotate(3deg)}
+.sheet{position:relative;padding:22px 36px 20px;background:var(--sheet);border-radius:2px;box-shadow:0 1px 0 var(--rule),0 26px 50px -30px var(--lift);transform:rotate(1deg)}
+.sheet::before,.sheet::after{content:"";position:absolute;top:10px;bottom:10px;width:14px;background:radial-gradient(circle,var(--paper) 0 4.5px,transparent 5px) 0 0/14px 24px repeat-y}
+.sheet::before{left:10px}
+.sheet::after{right:10px}
+.sheet-in{position:relative;padding:0 12px;border-inline:1px dashed var(--rule)}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;padding:0 0 8px;border-bottom:3px double var(--ink);font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.sheet-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:9px 0 14px;color:var(--ink-2);font:400 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.sheet-meta .ok{display:inline-flex;align-items:center;gap:4px}
+.tick{width:22px;height:16px;fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tt{position:relative;display:grid;grid-template-columns:38px repeat(5,minmax(0,1fr))}
+.tt::before{content:"";position:absolute;top:26px;right:0;bottom:0;left:0;background:repeating-linear-gradient(to bottom,var(--bar) 0 calc(100% / 7),transparent calc(100% / 7) calc(200% / 7))}
+.tt-dn{height:26px;color:var(--ink-2);font:500 11px/26px var(--mono);letter-spacing:.08em;text-align:center;text-transform:uppercase}
+.tt-times{position:relative;height:308px}
+.tt-times span{position:absolute;left:0;color:var(--ink-2);font:400 10.5px/1 var(--mono);transform:translateY(-50%)}
+.tt-times span:first-child{transform:none}
+.tt-col{position:relative;height:308px;border-left:1px dotted var(--rule)}
+.tt-col:last-child{border-right:1px dotted var(--rule)}
+.ev{position:absolute;left:3px;right:3px;padding:6px 4px 5px 5px;overflow:hidden;border-radius:3px 7px 4px 8px/6px 3px 7px 4px;background:var(--hl);mix-blend-mode:var(--blend);color:var(--ink);font:500 11px/1.2 var(--mono);transform:rotate(var(--r,0deg))}
+.ev b{display:block;font-weight:500;white-space:nowrap}
+.ev span{display:block;margin-top:2px;font-size:10px;letter-spacing:.06em;opacity:.75}
+.ev.short{padding-block:3px}
+.ev.a{--hl:var(--hl-y)}
+.ev.b{--hl:var(--hl-p)}
+.ev.c{--hl:var(--hl-b)}
+.free{position:absolute;top:46%;left:50%;color:var(--pen);font:600 23px/1 var(--hand);white-space:nowrap;transform:translate(-50%,-50%) rotate(-14deg)}
+.week-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;padding:10px 0 0;border-top:3px double var(--ink)}
+.week-sum div{padding:0 12px}
+.week-sum div:first-child{padding-left:0}
+.week-sum div+div{border-left:1px dashed var(--rule)}
+.week-sum dt{color:var(--ink-2);font:400 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.week-sum dd{margin:3px 0 0;font:500 17px/1.2 var(--mono)}
+.preview figcaption{margin:20px 4px 0;color:var(--ink-2);font-size:13.5px}
+.facts{border-block:1.5px solid var(--line)}
 .facts ul{display:grid;margin:0;padding:0;list-style:none}
-.facts li{display:flex;align-items:center;gap:14px;padding:22px 0}
-.facts strong{display:block;font-size:15px}
-.facts small{display:block;font-size:13.5px;line-height:1.45;color:var(--muted)}
-.sec{padding:clamp(64px,8vw,108px) 0}
-.sec.alt{border-block:1px solid var(--line);background:var(--panel)}
-.sec-head{max-width:660px;margin:0 0 clamp(28px,4vw,48px)}
-.sec-head p:last-child{margin:0;font-size:17px;color:var(--muted)}
-.grid{display:grid;gap:16px}
-.feat{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
-.feat .tile{margin:0 0 18px}
-.feat p{margin:0;color:var(--muted)}
-.feat a{color:var(--brand)}
-.setup-url{max-width:660px;margin:0 0 28px}
-.howto{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--bg)}
-.howto-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 22px}
-.howto-head h3{margin:0;font-size:21px}
-.howto-head .pill{background:var(--panel);border:1px solid var(--line);color:var(--muted)}
-.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:step}
-.steps li{position:relative;padding:2px 0 0 44px;color:var(--muted);counter-increment:step}
-.steps li::before{content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:13.5px;font-weight:800}
-.fine{margin:20px 0 0;font-size:14px;color:var(--muted)}
-.btn.block{display:flex;width:100%;margin:0 0 22px}
-.copied{margin:-12px 0 20px;font-size:14px;font-weight:600;color:var(--brand)}
+.facts li{padding:20px 0;border-top:1px dashed var(--rule)}
+.facts li:first-child{border-top:0}
+.facts b{display:block;font:500 12.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.facts span{display:block;margin-top:4px;color:var(--ink-2);font-size:15px}
+.sec{padding:clamp(72px,9vw,120px) 0}
+.sec.sheeted{background:var(--sheet);border-block:1.5px solid var(--line)}
+.sec-head{display:grid;gap:14px 48px;align-items:end;margin:0 0 clamp(32px,4vw,48px);padding:0 0 26px;border-bottom:1.5px solid var(--line)}
+.sec-head>p{max-width:30em;margin:0;color:var(--ink-2);font-size:18px}
+.index{display:grid;gap:0 56px;margin:0;padding:0;list-style:none}
+.index li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.index .n{color:var(--cedar);font:500 14px/1.6 var(--mono)}
+.index h3{margin:0 0 6px}
+.index p{margin:0;color:var(--ink-2)}
+.tool{display:inline-block;margin-top:12px;padding:3px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink-2);font:400 12.5px/1.4 var(--mono)}
+.connector.wide{max-width:640px;margin:0 0 32px}
+.forms{display:grid;gap:28px}
+.form{padding:26px 26px 22px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.form-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin:0 0 18px}
+.form-head h3{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-.01em}
+.form-head span{color:var(--ink-2);font:500 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.steps{display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;padding:1px 0 0 42px;color:var(--ink-2);counter-increment:step}
+.steps li::before{content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;width:27px;height:27px;border:1.5px solid var(--line);border-radius:5px;background:var(--sheet);color:var(--ink);font:500 12.5px/1 var(--mono)}
+.steps strong{color:var(--ink)}
+.fine{margin:18px 0 0;color:var(--ink-2);font-size:14px}
+.copied{margin:12px 0 0;color:var(--cedar);font:500 13px/1.4 var(--mono)}
 .copied:empty{display:none}
-.callout{display:flex;align-items:flex-start;gap:14px;margin:20px 0 0;padding:18px 20px;border-radius:16px;background:var(--tint);color:var(--ink)}
-.callout .icon{margin-top:2px;color:var(--brand)}
-.callout p{margin:0}
-.prompt{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
-.sec.alt .feat,.sec.alt .prompt{background:var(--bg)}
-.prompt p{margin:0;font-size:17px;font-weight:600;line-height:1.45;color:var(--ink)}
+.memo{position:relative;max-width:820px;margin:40px 0 0;padding:22px 24px 22px;background:var(--note);color:var(--ink);transform:rotate(-.4deg);box-shadow:0 14px 22px -18px var(--lift)}
+.memo::before{content:"";position:absolute;top:-11px;left:36px;width:78px;height:24px;background:var(--tape);transform:rotate(-4deg)}
+.memo b{display:block;margin:0 0 4px;font:600 26px/1.1 var(--hand)}
+.memo p{margin:0}
+.asks{display:grid;gap:26px}
+.ask{padding:22px 22px 26px;border:1.5px solid var(--line);border-radius:4px;background:var(--sheet);box-shadow:6px 6px 0 var(--hl)}
+.ask:nth-child(1){--hl:var(--hl-y)}
+.ask:nth-child(2){--hl:var(--hl-p)}
+.ask:nth-child(3){--hl:var(--hl-b)}
+.ask .q{margin:12px 0 0;font-family:var(--serif);font-size:23px;line-height:1.22}
+.cols{display:grid;gap:28px 56px}
+.cols p:last-child{margin:0}
+.cols a{color:var(--ink)}
+.warn{margin:40px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--red);font-weight:600}
 .faq-in{display:grid;gap:28px}
-.faq-in .sec-head{margin:0}
-.faq details{border-bottom:1px solid var(--line)}
-.faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;font-weight:700;cursor:pointer;list-style:none}
+.side h2{margin:0 0 14px}
+.side p{color:var(--ink-2)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq details:first-child{border-top:1.5px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-size:18px;font-weight:600;cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px 0;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
-.faq details[open] summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
-.faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:6px}
-.faq details p{max-width:40em;margin:-4px 0 20px;color:var(--muted)}
-.doc{padding:clamp(48px,7vw,84px) 0 clamp(64px,8vw,108px)}
-.doc .wrap{max-width:780px}
-.doc h1{font-size:clamp(36px,4.8vw,48px)}
-.doc h2{margin:44px 0 12px;font-size:22px;letter-spacing:-.018em}
-.doc p,.doc li{color:var(--muted)}
+.faq summary::after{content:"+";display:grid;flex:none;place-items:center;width:27px;height:27px;border:1.5px solid var(--line);border-radius:5px;font:500 16px/1 var(--mono)}
+.faq details[open] summary::after{content:"\\2013"}
+.faq details p{max-width:40em;margin:-4px 0 22px;color:var(--ink-2)}
+.doc{padding:clamp(48px,7vw,88px) 0 clamp(72px,9vw,120px)}
+.doc .wrap{max-width:800px}
+.doc h1{font-size:clamp(40px,5.4vw,62px)}
+.doc h2{margin:48px 0 12px;font-size:clamp(24px,2.6vw,30px)}
+.doc p,.doc li{color:var(--ink-2)}
+.doc a{color:var(--ink)}
 .doc ul{margin:0 0 16px;padding-left:22px}
 .doc li{margin:0 0 8px;padding-left:4px}
-.doc li::marker{color:var(--brand)}
-.summary{margin:8px 0 0;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
-.summary .label{margin:0 0 10px;color:var(--brand);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
-.summary ul{margin:0}
-.summary li:last-child{margin:0}
-.site-foot{padding:52px 0 40px;border-top:1px solid var(--line);background:var(--panel)}
+.doc li::marker{color:var(--cedar)}
+.doc .faq{margin-top:20px}
+.summary{margin:32px 0 0;padding:14px 0 6px;border:1.5px solid var(--line);border-radius:4px;background:var(--sheet)}
+.summary .label{margin:0 22px 8px}
+.summary ul{margin:0;padding:0;list-style:none}
+.summary li{margin:0;padding:10px 22px;color:var(--ink)}
+.summary li:nth-child(odd){background:var(--bar)}
+.site-foot{position:relative;padding:64px 0 40px;background:var(--sheet);border-top:1.5px solid var(--line)}
+.site-foot::before{content:"";position:absolute;top:12px;right:0;left:0;height:12px;background:radial-gradient(circle,var(--paper) 0 4.5px,transparent 5px) 6px 0/24px 12px repeat-x}
+.site-foot::after{content:"";position:absolute;top:34px;right:0;left:0;border-top:1px dashed var(--rule)}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;margin:0 0 32px}
-.foot-top p{max-width:30em;margin:12px 0 0;font-size:14.5px;color:var(--muted)}
-.foot-nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 28px}
-.foot-nav a{border-radius:6px;color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none}
-.foot-nav a:hover{color:var(--brand)}
-.legal{margin:0;padding:22px 0 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-.legal a{color:inherit}
-@media (min-width:600px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
-@media (min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:900px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.faq-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}}
-@media (min-width:1000px){.hero-in{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}.facts ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:599px){.facts li+li{border-top:1px solid var(--line)}}
+.foot-top p{max-width:30em;margin:12px 0 0;color:var(--ink-2);font-size:15px}
+.foot-nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 26px}
+.foot-nav a{font:500 12.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.legal{margin:0;padding:22px 0 0;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13.5px}
+.colophon{margin:10px 0 0;color:var(--ink-2);font:400 11.5px/1.5 var(--mono);letter-spacing:.04em}
+@media (min-width:600px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.facts li:nth-child(2){border-top:0}}
+@media (min-width:880px){.forms{grid-template-columns:repeat(2,minmax(0,1fr))}.asks{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.sec-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.index{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}}
+@media (min-width:1000px){.hero-in{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}.facts ul{grid-template-columns:repeat(4,minmax(0,1fr))}.facts li{padding:22px 0 22px 24px;border-top:0;border-left:1px dashed var(--rule)}.facts li:first-child{padding-left:0;border-left:0}}
 @media (max-width:820px){.nav{display:none}.top .btn{margin-left:auto}}
-@media (max-width:560px){.top-in{height:60px}.brand{font-size:15px}.mark{width:28px;height:28px}.btn.sm{min-height:38px;padding:0 13px;font-size:14px}.cta .btn{flex:1 1 auto}.week{padding:14px 12px}.tt{grid-template-columns:30px repeat(5,minmax(0,1fr));column-gap:4px}.tt-times span{right:3px;font-size:9.5px}.tt-col{height:294px}.ev{padding:4px 3px 4px 5px;border-left-width:2px;border-radius:6px;font-size:9.5px}.ev b{font-size:10px;white-space:normal}.ev.short span{display:none}.howto,.feat,.prompt{padding:22px 20px}.week-sum div+div{padding-left:10px}.week-sum dt{font-size:11.5px}.week-sum dd{font-size:15.5px}.ask{font-size:14px}}
+@media (max-width:560px){.top-in{height:62px}.brand{gap:10px;font-size:17px}.mark{width:28px;height:28px}.btn.sm{min-height:38px;padding:0 13px;font-size:14px}.cta .btn{flex:1 1 auto}.preview{padding-top:0}.note{position:relative;top:auto;left:auto;display:inline-block;margin:0 0 -10px 10px;font-size:19px}.sheet{padding:16px 28px;transform:rotate(.6deg)}.sheet::before,.sheet::after{top:6px;bottom:6px;width:10px;background-size:10px 20px;background-image:radial-gradient(circle,var(--paper) 0 3.4px,transparent 3.9px)}.sheet::before{left:7px}.sheet::after{right:7px}.sheet-in{padding:0 6px}.sheet-head{font-size:10.5px}.sheet-meta{gap:2px 12px;font-size:10px}.tt{grid-template-columns:30px repeat(5,minmax(0,1fr))}.tt-times,.tt-col{height:280px}.tt-times span{font-size:9.5px}.ev{left:2px;right:2px;padding:4px 3px;font-size:9.5px}.ev b{font-size:10px;white-space:normal}.ev.short span{display:none}.free{font-size:18px}.week-sum div{padding:0 8px}.week-sum dd{font-size:14.5px}.form{padding:22px 18px 18px}.memo{padding:20px 18px}.ask .q{font-size:21px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}`;
 
 /** The <head> tags every page shares. */
-function headTags(fullTitle: string, css: string, extra = ''): string {
+function headTags(fullTitle: string, css: string, extra = '', preload: string[] = [FONT_URL]): string {
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -265,7 +307,7 @@ function headTags(fullTitle: string, css: string, extra = ''): string {
 <meta name="theme-color" content="#0c1a14" media="(prefers-color-scheme: dark)">
 <title>${escapeHtml(fullTitle)}</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="${FONT_URL}" as="font" type="font/woff2" crossorigin>
+${preload.map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <style>${css}</style>
 <script src="/forms.js" defer></script>
 ${extra}`;
@@ -327,7 +369,7 @@ function sitePage(config: Config, meta: SiteMeta, main: string): string {
   return `<!doctype html>
 <html lang="en">
 <head>
-${headTags(fullTitle, SITE_CSS, preview)}
+${headTags(fullTitle, SITE_CSS, preview, [SITE_FONTS.serif, SITE_FONTS.sans])}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -348,6 +390,7 @@ ${main}
 <nav class="foot-nav" aria-label="Footer"><a href="/#setup">Set up</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:${SUPPORT_EMAIL}">Contact</a></nav>
 </div>
 <p class="legal">Planning aid only. It can't register you for courses. Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi. Not an official AUB or LAU service. Questions or problems: ${mail}</p>
+<p class="colophon">Set in Young Serif, IBM Plex Sans and IBM Plex Mono, with notes in Caveat. Styled after the green-bar printouts class schedules used to come on.</p>
 </div>
 </footer>
 </body>
@@ -363,6 +406,8 @@ const EXAMPLE = {
   constraint: 'No class before 10:00',
   option: 'Option 1 of 3',
   ask: 'Make me a Spring schedule with CMPS 202, MATH 218 and ENGL 206, no classes before 10',
+  /** The sticky note on the printout: the same request, as a student would jot it down. */
+  note: 'Spring: CMPS 202, MATH 218, ENGL 206. Nothing before 10, please!',
   /** Hours shown, 10:00 to 17:00. */
   from: 10 * 60,
   to: 17 * 60,
@@ -382,6 +427,11 @@ const duration = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ` $
 /** Keep course codes such as "EECE 338" on one line. */
 const keepCodes = (text: string) => text.replace(/\b([A-Z]{2,5}) (\d{3}[A-Z]?)\b/g, '$1&nbsp;$2');
 
+/** Short labels for section types, as a printout would show them. */
+const KIND_SHORT: Record<string, string> = { Lecture: 'LEC', Lab: 'LAB', Recitation: 'REC' };
+/** A hand-drawn check mark (pen ink). */
+const TICK = '<svg class="tick" viewBox="0 0 22 16" aria-hidden="true" focusable="false"><path d="M2 9.5c2 1.4 3.6 3 4.8 4.6C9.6 9.2 13.7 4.8 20 1.8"/></svg>';
+
 function weekPreview(): string {
   const { from, to } = EXAMPLE;
   const span = to - from;
@@ -390,13 +440,18 @@ function weekPreview(): string {
   );
   const hours = Array.from({ length: span / 60 + 1 }, (_, i) => from / 60 + i);
   const times = hours.map((h, i) => `<span style="top:${percent(i / (hours.length - 1))}">${h}:00</span>`).join('');
+  // Highlighter strokes are never quite straight: tilt each block a little, the same way every time.
+  const tilts = ['-0.6deg', '0.4deg', '-0.3deg', '0.7deg', '-0.5deg', '0.3deg'];
+  let stroke = 0;
   const columns = onDay
     .map((classes) => {
+      if (!classes.length) return '<div class="tt-col"><span class="free" aria-hidden="true">free!</span></div>';
       const blocks = classes.map((c) => {
         const start = minutesOf(c.start);
         const length = minutesOf(c.end) - start;
         const short = length < 60 ? ' short' : '';
-        return `<div class="ev ${c.tone}${short}" style="top:${percent((start - from) / span)};height:${percent(length / span)}"><b>${c.course}</b><span>${c.kind}</span></div>`;
+        const tilt = tilts[stroke++ % tilts.length];
+        return `<div class="ev ${c.tone}${short}" style="top:${percent((start - from) / span)};height:${percent(length / span)};--r:${tilt}"><b>${c.course}</b><span>${KIND_SHORT[c.kind] ?? c.kind}</span></div>`;
       });
       return `<div class="tt-col">${blocks.join('')}</div>`;
     })
@@ -411,9 +466,10 @@ function weekPreview(): string {
     ...onDay.flatMap((classes) => classes.slice(1).map((c, i) => minutesOf(c.start) - minutesOf(classes[i]!.end))),
   );
   return `<figure class="preview">
-<p class="ask"><span class="sr">Example request: </span>${keepCodes(EXAMPLE.ask)}</p>
-<div class="card week">
-<div class="week-head"><div><strong>${EXAMPLE.term}</strong><small>${EXAMPLE.constraint}</small></div><span class="pill">${EXAMPLE.option}</span></div>
+<p class="note"><span class="sr">Example request: </span>${keepCodes(EXAMPLE.note)}</p>
+<div class="sheet"><div class="sheet-in">
+<div class="sheet-head"><span>Schedule of classes</span><span>${EXAMPLE.term}</span></div>
+<div class="sheet-meta"><span>${EXAMPLE.option}</span><span class="ok">${EXAMPLE.constraint}${TICK}</span></div>
 <div class="tt" role="img" aria-label="Example week. ${label}.">
 <span></span>${WEEKDAYS.map((d) => `<span class="tt-dn">${d.slice(0, 3)}</span>`).join('')}
 <div class="tt-times">${times}</div>${columns}
@@ -423,7 +479,7 @@ function weekPreview(): string {
 <div><dt>Free days</dt><dd>${free.map((d) => d.slice(0, 3)).join(', ') || 'None'}</dd></div>
 <div><dt>Longest gap</dt><dd>${longestGap ? duration(longestGap) : 'None'}</dd></div>
 </dl>
-</div>
+</div></div>
 <figcaption>An example result, drawn as a week. Sections from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>.</figcaption>
 </figure>`;
 }
@@ -449,55 +505,55 @@ export function landingPage(config: Config): string {
   const url = escapeHtml(config.mcpUrl);
   const claude = escapeHtml(claudeInstallUrl(config.mcpUrl));
   const external = 'target="_blank" rel="noopener"';
-  const urlbar = (id: string) =>
-    `<div class="urlbar"><code id="${id}">${url}</code><button type="button" class="copy" data-copy="${url}" aria-controls="${id}" hidden>Copy</button></div>`;
-  const mail = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
-  const fact = (name: IconName, title: string, text: string) =>
-    `<li><span class="tile">${icon(name)}</span><div><strong>${title}</strong><small>${text}</small></div></li>`;
-  const feature = (name: IconName, title: string, text: string) =>
-    `<article class="feat"><span class="tile">${icon(name)}</span><h3>${title}</h3><p>${text}</p></article>`;
-  const prompt = (topic: string, text: string) => `<div class="prompt"><span class="pill">${topic}</span><p>“${keepCodes(text)}”</p></div>`;
+  const ticket = (id: string) =>
+    `<div class="ticket"><code id="${id}">${url}</code><button type="button" class="copy" data-copy="${url}" aria-controls="${id}" hidden>Copy</button></div>`;
+  const fact = (title: string, text: string) => `<li><b>${title}</b><span>${text}</span></li>`;
+  const item = (n: string, title: string, text: string, tool: string) =>
+    `<li><span class="n">${n}</span><div><h3>${title}</h3><p>${text}</p><code class="tool">${tool}</code></div></li>`;
+  const ask = (topic: string, text: string) => `<div class="ask"><p class="label">${topic}</p><p class="q">“${keepCodes(text)}”</p></div>`;
+  const head = (n: string, kicker: string, title: string, sub: string) =>
+    `<div class="sec-head"><div><p class="kicker"><b>${n}</b>${kicker}</p><h2>${title}</h2></div>${sub ? `<p>${sub}</p>` : ''}</div>`;
   return sitePage(
     config,
     { title: BRAND, path: '/', description: DESCRIPTION },
     `<section class="hero">
 <div class="wrap hero-in">
 <div>
-<p class="eyebrow">For AUB and LAU students</p>
-<h1>Plan a timetable that doesn’t clash</h1>
+<p class="kicker">For AUB and LAU students</p>
+<h1>Plan a timetable that <mark>doesn’t clash</mark></h1>
 <p class="lead">A connector for Claude and ChatGPT. Tell it the courses you need and when you'd rather not have class, and it finds section combinations that fit. It also knows the AUB catalogue: electives for your major, prerequisites, and what a course covers.</p>
 <div class="cta"><a class="btn" href="${claude}" ${external}>Add to Claude</a><a class="btn ghost" href="#chatgpt">Add to ChatGPT</a></div>
-<div class="connector"><p class="label">Connector URL</p>${urlbar('connector-url')}</div>
+<div class="connector"><p class="label">Connector URL</p>${ticket('connector-url')}</div>
 </div>
 ${weekPreview()}
 </div>
 </section>
 <section class="facts" aria-label="At a glance">
 <div class="wrap"><ul>
-${fact('tag', 'Free to use', "Works on Claude's free plan")}
-${fact('lock', 'No passwords', 'Never asks for your AUBsis or Resis login')}
-${fact('refresh', 'Updated daily', 'Sections, times and seats from Resis')}
-${fact('book', 'AUB catalogue', 'Majors, electives and prerequisites')}
+${fact('Free', "Works on Claude's free plan")}
+${fact('No passwords', 'Never asks for your AUBsis or Resis login')}
+${fact('Updated daily', 'Sections, times and seats from Resis')}
+${fact('AUB catalogue', 'Majors, electives and prerequisites')}
 </ul></div>
 </section>
 <section class="sec" id="how">
 <div class="wrap">
-<div class="sec-head"><p class="eyebrow">What it does</p><h2>Work out your timetable in one chat</h2><p>Ask in plain words. It searches the timetable, checks for clashes and reads the catalogue for you.</p></div>
-<div class="grid two">
-${feature('calendar', 'Schedules that fit', 'Give it your courses and your limits: no class before 10, Fridays off, short gaps, open seats only. It returns combinations that don\'t clash, with fewer days on campus and shorter gaps first.')}
-${feature('cap', 'Knows your program', 'Technical electives, focus areas, minors and General Education for AUB majors, with prerequisites and course descriptions.')}
-${feature('shield', 'Checks your picks', 'Already have sections in mind? It checks them for clashes and builds the rest of the week around them.')}
-${feature('bookmark', 'Saves for later', 'Sign in with your university email to save a schedule and pick it up again in a new chat.')}
-</div>
+${head('01', 'What it does', 'Work out your timetable in one chat', 'Ask in plain words. It searches the timetable, checks for clashes and reads the catalogue for you.')}
+<ol class="index" role="list">
+${item('01', 'Schedules that fit', "Give it your courses and your limits: no class before 10, Fridays off, short gaps, open seats only. It returns combinations that don't clash, with fewer days on campus and shorter gaps first.", 'generate_schedules')}
+${item('02', 'Knows your program', 'Technical electives, focus areas, minors and General Education for AUB majors, with prerequisites and course descriptions.', 'get_program_requirements')}
+${item('03', 'Checks your picks', 'Already have sections in mind? It checks them for clashes and builds the rest of the week around them.', 'check_conflicts')}
+${item('04', 'Saves for later', 'Sign in with your university email to save a schedule and pick it up again in a new chat.', 'save_schedule')}
+</ol>
 </div>
 </section>
-<section class="sec alt" id="setup">
+<section class="sec sheeted" id="setup">
 <div class="wrap">
-<div class="sec-head"><p class="eyebrow">Set up</p><h2>Add it in a couple of minutes</h2><p>Use the button for your assistant, or copy the connector URL and add it by hand. You only do this once.</p></div>
-<div class="setup-url"><p class="label">Connector URL</p>${urlbar('connector-url-setup')}</div>
-<div class="grid two">
-<article class="howto" id="claude">
-<div class="howto-head"><h3>Claude</h3><span class="pill">The free plan works</span></div>
+${head('02', 'Set up', 'Add it in a couple of minutes', 'Use the button for your assistant, or copy the connector URL and add it by hand. You only do this once.')}
+<div class="connector wide"><p class="label">Connector URL</p>${ticket('connector-url-setup')}</div>
+<div class="forms">
+<article class="form" id="claude">
+<div class="form-head"><h3>Claude</h3><span>The free plan works</span></div>
 <a class="btn block" href="${claude}" ${external}>Open Claude with it filled in</a>
 <ol class="steps" role="list">
 <li>Click the button. Claude opens <strong>Add custom connector</strong> with the name and URL already filled in (sign in first if it asks).</li>
@@ -506,9 +562,9 @@ ${feature('bookmark', 'Saves for later', 'Sign in with your university email to 
 </ol>
 <p class="fine">By hand instead: in Claude, go to <strong>Customize → Connectors</strong>, click <strong>Add custom connector</strong>, and enter the name and the connector URL above.</p>
 </article>
-<article class="howto" id="chatgpt">
-<div class="howto-head"><h3>ChatGPT</h3><span class="pill">Plans with custom connectors</span></div>
-<a class="btn block" href="${CHATGPT_PLUGINS_URL}" ${external} data-copy-url="${url}" data-note="chatgpt-note">Copy the URL and open ChatGPT</a>
+<article class="form" id="chatgpt">
+<div class="form-head"><h3>ChatGPT</h3><span>Plans with custom connectors</span></div>
+<a class="btn block ghost" href="${CHATGPT_PLUGINS_URL}" ${external} data-copy-url="${url}" data-note="chatgpt-note">Copy the URL and open ChatGPT</a>
 <p class="copied" id="chatgpt-note" role="status"></p>
 <ol class="steps" role="list">
 <li>Click the button. It copies the connector URL and opens <strong>chatgpt.com/plugins</strong>.</li>
@@ -520,32 +576,32 @@ ${feature('bookmark', 'Saves for later', 'Sign in with your university email to 
 <p class="fine">ChatGPT has no link that fills the form in for you, so the button copies the URL for you to paste.</p>
 </article>
 </div>
-<div class="callout">${icon('lock')}<p><strong>Saving schedules.</strong> You don't need an account to plan. To save schedules, sign in with your university email and type the 6-digit code it sends you (check Junk if you don't see it). It never asks for your AUBsis or Resis password, and saved schedules are kept here, not in your Resis or AUBsis account.</p></div>
+<div class="memo"><b>Saving schedules</b><p>You don't need an account to plan. To save schedules, sign in with your university email and type the 6-digit code it sends you (check Junk if you don't see it). It never asks for your AUBsis or Resis password, and saved schedules are kept here, not in your Resis or AUBsis account.</p></div>
 </div>
 </section>
 <section class="sec">
 <div class="wrap">
-<div class="sec-head"><p class="eyebrow">Try it</p><h2>Things to ask</h2><p>Plain words work. Here are a few to start with.</p></div>
-<div class="grid three">
-${prompt('Schedules', 'Make me a Spring schedule with CMPS 202, MATH 218 and ENGL 206, no classes before 10')}
-${prompt('Electives', 'Which technical electives count for CCE, and which ones are offered this term?')}
-${prompt('Prerequisites', 'What are the prerequisites for EECE 338?')}
+${head('03', 'Try it', 'Things to ask', 'Plain words work. Here are a few to start with.')}
+<div class="asks">
+${ask('Schedules', 'Make me a Spring schedule with CMPS 202, MATH 218 and ENGL 206, no classes before 10')}
+${ask('Electives', 'Which technical electives count for CCE, and which ones are offered this term?')}
+${ask('Prerequisites', 'What are the prerequisites for EECE 338?')}
 </div>
 </div>
 </section>
-<section class="sec alt" id="data">
+<section class="sec sheeted" id="data">
 <div class="wrap">
-<div class="sec-head"><p class="eyebrow">Sources</p><h2>Where the data comes from</h2></div>
-<div class="grid two">
-${feature('calendar', 'Timetables from Resis', 'Class timetables (sections, times and seats) come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. The planner checks Resis for updates every day.')}
-${feature('book', 'Programs from the AUB catalogue', "Program requirements and course descriptions come from AUB's undergraduate catalogue and department websites, used with AUB's permission.")}
+${head('04', 'Sources', 'Where the data comes from', '')}
+<div class="cols">
+<div><p class="label">Timetables</p><p>Class timetables (sections, times and seats) come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. The planner checks Resis for updates every day.</p></div>
+<div><p class="label">Programs and courses</p><p>Program requirements and course descriptions come from AUB's undergraduate catalogue and department websites, used with AUB's permission.</p></div>
 </div>
-<div class="callout">${icon('alert')}<p>Always check sections, times and seats on your university's system before you register.</p></div>
+<p class="warn">Always check sections, times and seats on your university's system before you register.</p>
 </div>
 </section>
 <section class="sec faq" id="faq">
 <div class="wrap faq-in">
-<div class="sec-head"><p class="eyebrow">FAQ</p><h2>Questions</h2><p>Something else? Email ${mail}.</p></div>
+<div class="side"><p class="kicker"><b>05</b>FAQ</p><h2>Questions</h2><p>Something else? Email ${MAIL}.</p></div>
 <div>
 ${faqList()}
 </div>
