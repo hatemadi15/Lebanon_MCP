@@ -7,3 +7,6 @@ dist/
 coverage/
 *.log
 .cache/
+
+# ChatGPT plugin package built from chatgpt-plugin/ (see docs/chatgpt-plugin.md)
+lebanon-course-planner-chatgpt.zip

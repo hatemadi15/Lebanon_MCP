@@ -41,6 +41,11 @@ export interface ServerDeps {
   authChallenge?: () => string;
   /** Undergraduate catalogues (programs, electives, tracks, minors, GE, course descriptions), per university. */
   catalogues?: Partial<Record<Institution, CatalogueStore>>;
+  /**
+   * Serve only the tools that need no sign-in: the edition for plugin directories that list it as
+   * "No authentication" (ChatGPT's). It has no saved schedules and keeps nothing about anyone.
+   */
+  publicOnly?: boolean;
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
@@ -108,8 +113,10 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         'get_course_info and search_catalogue (undergraduate catalogues and department websites), and search_courses with counts_for to see what is offered. ' +
         'Timetables (sections, times, seats) come from Resis (resis.org), built by René Adaimi: credit Resis when you present sections ' +
         'or schedules. This connector is Lebanon Course Planner, ' +
-        "not Resis, and it cannot see or change anyone's Resis or university account. Schedules saved with save_schedule are kept by this " +
-        'planner only and do not show up in Resis or AUBsis. ' +
+        "not Resis, and it cannot see or change anyone's Resis or university account. " +
+        (deps.publicOnly
+          ? 'This edition needs no sign-in and cannot save schedules: list the CRNs so the student can keep them. '
+          : 'Schedules saved with save_schedule are kept by this planner only and do not show up in Resis or AUBsis. ') +
         NOT_REGISTRATION,
     },
   );
@@ -469,81 +476,84 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
   );
 
   // ---- Signed-in tools (user data) -------------------------------------------------
-  const requireUser = (): string | CallToolResult => {
-    if (!deps.accounts) {
+  // Not in the no-sign-in edition (publicOnly), which never handles anyone's data.
+  if (!deps.publicOnly) {
+    const requireUser = (): string | CallToolResult => {
+      if (!deps.accounts) {
+        return {
+          isError: true,
+          content: [{ type: 'text', text: 'Saved schedules are not available on this server yet (sign-in is not set up). The planning tools work without an account.' }],
+        };
+      }
+      const uid = userIdOf(ctx.authInfo);
+      if (uid) return uid;
+      const challenge = deps.authChallenge?.();
       return {
         isError: true,
-        content: [{ type: 'text', text: 'Saved schedules are not available on this server yet (sign-in is not set up). The planning tools work without an account.' }],
+        content: [{ type: 'text', text: 'Sign in with your university e-mail to use saved schedules.' }],
+        ...(challenge ? { _meta: { 'mcp/www_authenticate': [challenge] } } : {}),
       };
-    }
-    const uid = userIdOf(ctx.authInfo);
-    if (uid) return uid;
-    const challenge = deps.authChallenge?.();
-    return {
-      isError: true,
-      content: [{ type: 'text', text: 'Sign in with your university e-mail to use saved schedules.' }],
-      ...(challenge ? { _meta: { 'mcp/www_authenticate': [challenge] } } : {}),
     };
-  };
 
-  server.registerTool(
-    'save_schedule',
-    {
-      title: 'Save schedule',
-      description:
-        'Save a set of CRNs as a named schedule in Lebanon Course Planner (requires sign-in with a university email). It is stored only by this ' +
-        'planner: it does not show up in Resis, AUBsis or Banner, and it does not register you for anything.',
-      inputSchema: z.object({ term: TermInput, name: NameInput, crns: z.array(CrnInput).min(1).max(15), institution: InstitutionInput }),
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-      _meta: PRIVATE_META,
-    },
-    async (a) => {
-      const uid = requireUser();
-      if (typeof uid !== 'string') return uid;
-      const term = await resolveTerm(catalog, a.institution, a.term);
-      if (typeof term === 'string') return fail(term);
-      const found = await catalog.getSectionsByCrn(a.institution, term.code, a.crns);
-      const unknown = a.crns.filter((c) => !found.some((s) => s.crn === c));
-      if (unknown.length) return fail(`Unknown CRN(s) for ${term.name}: ${unknown.join(', ')}.`);
-      const saved = await deps.accounts!.saveSchedule(uid, { institution: a.institution, termCode: term.code, name: a.name, crns: [...new Set(a.crns)] });
-      return json({ saved, stored_in: STORED_HERE, notice: NOT_REGISTRATION });
-    },
-  );
+    server.registerTool(
+      'save_schedule',
+      {
+        title: 'Save schedule',
+        description:
+          'Save a set of CRNs as a named schedule in Lebanon Course Planner (requires sign-in with a university email). It is stored only by this ' +
+          'planner: it does not show up in Resis, AUBsis or Banner, and it does not register you for anything.',
+        inputSchema: z.object({ term: TermInput, name: NameInput, crns: z.array(CrnInput).min(1).max(15), institution: InstitutionInput }),
+        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+        _meta: PRIVATE_META,
+      },
+      async (a) => {
+        const uid = requireUser();
+        if (typeof uid !== 'string') return uid;
+        const term = await resolveTerm(catalog, a.institution, a.term);
+        if (typeof term === 'string') return fail(term);
+        const found = await catalog.getSectionsByCrn(a.institution, term.code, a.crns);
+        const unknown = a.crns.filter((c) => !found.some((s) => s.crn === c));
+        if (unknown.length) return fail(`Unknown CRN(s) for ${term.name}: ${unknown.join(', ')}.`);
+        const saved = await deps.accounts!.saveSchedule(uid, { institution: a.institution, termCode: term.code, name: a.name, crns: [...new Set(a.crns)] });
+        return json({ saved, stored_in: STORED_HERE, notice: NOT_REGISTRATION });
+      },
+    );
 
-  server.registerTool(
-    'get_saved_schedules',
-    {
-      title: 'Get saved schedules',
-      description: 'List the schedules saved in Lebanon Course Planner (requires sign-in), optionally for one term. They are stored only here, not in Resis or AUBsis.',
-      inputSchema: z.object({ term: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), z.string().regex(/^\d{6}$/)).optional().describe('Term code to filter by.') }),
-      annotations: READ_ONLY,
-      _meta: PRIVATE_META,
-    },
-    async (a) => {
-      const uid = requireUser();
-      if (typeof uid !== 'string') return uid;
-      return json({ schedules: await deps.accounts!.listSchedules(uid, a.term), stored_in: STORED_HERE, notice: NOT_REGISTRATION });
-    },
-  );
+    server.registerTool(
+      'get_saved_schedules',
+      {
+        title: 'Get saved schedules',
+        description: 'List the schedules saved in Lebanon Course Planner (requires sign-in), optionally for one term. They are stored only here, not in Resis or AUBsis.',
+        inputSchema: z.object({ term: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), z.string().regex(/^\d{6}$/)).optional().describe('Term code to filter by.') }),
+        annotations: READ_ONLY,
+        _meta: PRIVATE_META,
+      },
+      async (a) => {
+        const uid = requireUser();
+        if (typeof uid !== 'string') return uid;
+        return json({ schedules: await deps.accounts!.listSchedules(uid, a.term), stored_in: STORED_HERE, notice: NOT_REGISTRATION });
+      },
+    );
 
-  server.registerTool(
-    'delete_my_data',
-    {
-      title: 'Delete my data',
-      description:
-        'Permanently delete your Lebanon Course Planner account and everything it stores (saved schedules, sign-in sessions). Does not touch Resis ' +
-        'or any university account. Requires sign-in and confirm=true. Cannot be undone.',
-      inputSchema: z.object({ confirm: z.literal(true).describe('Must be true.') }),
-      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
-      _meta: PRIVATE_META,
-    },
-    async () => {
-      const uid = requireUser();
-      if (typeof uid !== 'string') return uid;
-      const r = await deps.accounts!.deleteAllData(uid);
-      return json({ deleted: true, ...r, note: 'Your account, saved schedules and all sign-in sessions were deleted. You can sign in again later to start fresh.' });
-    },
-  );
+    server.registerTool(
+      'delete_my_data',
+      {
+        title: 'Delete my data',
+        description:
+          'Permanently delete your Lebanon Course Planner account and everything it stores (saved schedules, sign-in sessions). Does not touch Resis ' +
+          'or any university account. Requires sign-in and confirm=true. Cannot be undone.',
+        inputSchema: z.object({ confirm: z.literal(true).describe('Must be true.') }),
+        annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+        _meta: PRIVATE_META,
+      },
+      async () => {
+        const uid = requireUser();
+        if (typeof uid !== 'string') return uid;
+        const r = await deps.accounts!.deleteAllData(uid);
+        return json({ deleted: true, ...r, note: 'Your account, saved schedules and all sign-in sessions were deleted. You can sign in again later to start fresh.' });
+      },
+    );
+  }
 
   // ---- AUB catalogue: programs, electives, tracks, minors, GE, course descriptions ---------
   server.registerTool(

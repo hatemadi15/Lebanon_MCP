@@ -1,6 +1,7 @@
 // Sign-in forms: show progress and stop double submits. A second submit of the
 // code form would arrive after the first one used the code up, and replace the
-// "signed in" page with an error. Copy buttons copy the connector URL.
+// "signed in" page with an error. Copy buttons copy the connector URL, and so does
+// the "open ChatGPT" link.
 // The pages work without this script.
 (() => {
   document.addEventListener('submit', (e) => {
@@ -43,5 +44,15 @@
       const target = document.getElementById(button.getAttribute('aria-controls') || '');
       if (target) getSelection().selectAllChildren(target);
     }
+  });
+  // "Open ChatGPT" links: ChatGPT can't pre-fill a server URL, so copy it on the way out and say so.
+  document.addEventListener('click', (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[data-copy-url]') : null;
+    if (!link || !navigator.clipboard) return;
+    const note = document.getElementById(link.dataset.note || '');
+    navigator.clipboard.writeText(link.dataset.copyUrl).then(
+      () => note && (note.textContent = 'Copied the connector URL. In ChatGPT, click + then Add custom MCP server, and paste it into Server URL.'),
+      () => note && (note.textContent = 'Copy the connector URL above, then in ChatGPT click + then Add custom MCP server.'),
+    );
   });
 })();

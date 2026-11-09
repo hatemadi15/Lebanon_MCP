@@ -48,6 +48,12 @@ const EnvSchema = z.object({
   RATE_LIMIT_PER_MINUTE_IP: z.coerce.number().int().positive().default(1200),
   RATE_LIMIT_PER_MINUTE_USER: z.coerce.number().int().positive().default(60),
 
+  /**
+   * Domain-verification token from OpenAI's plugin portal, served as plain text at
+   * /.well-known/openai-apps-challenge. Not a secret: the portal checks that this URL returns it.
+   */
+  OPENAI_APPS_CHALLENGE: z.preprocess((v) => (typeof v === 'string' && v.trim() === '' ? undefined : v), z.string().trim().min(8).max(512).regex(/^\S+$/).optional()),
+
   /** Banner ingestion is OFF unless explicitly enabled (see README "Data source and terms"). */
   BANNER_INGEST_ENABLED: z
     .enum(['true', 'false'])
