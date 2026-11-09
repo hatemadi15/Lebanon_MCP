@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 40" preserveAspectRatio="none">
+<!-- A highlighter stroke: lands thick on the left, drifts up, tapers at the end. -->
+<path fill="#ffd84a" fill-opacity=".92" d="M9 12C46 9 95 10 144 8C193 6 252 7 302 6C338 5 368 5 386 7C394 8 398 13 397 18C396 24 394 28 386 30C348 31 300 30 252 31C196 32 138 34 86 35C52 36 26 37 11 36C5 35 2 29 3 22C3 17 5 13 9 12Z"/>
+<path fill="#ffd84a" fill-opacity=".45" d="M6 14C18 12 32 12 44 13C47 19 47 28 44 35C31 36 19 36 9 35C4 29 3 21 6 14Z"/>
+<path fill="#ffd84a" fill-opacity=".3" d="M150 27C220 25 300 25 372 26C376 28 375 30 370 30C300 31 220 31 152 32C147 31 147 28 150 27Z"/>
+<path fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.2" stroke-linecap="round" d="M24 16C110 13 220 11 368 10"/>
+<path fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6" stroke-linecap="round" d="M40 30C130 29 240 27 352 25"/>
+</svg>

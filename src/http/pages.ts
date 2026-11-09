@@ -167,7 +167,8 @@ p,li,small,dd{text-wrap:pretty}
 .kicker,.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--ink-2);font:500 12.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .kicker b{font-weight:500;color:var(--cedar)}
 .label{margin:0 0 8px;color:var(--ink-2);font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-mark{padding:0 .06em;color:inherit;background:linear-gradient(97deg,transparent .1em,var(--hl-y) .1em,var(--hl-y) calc(100% - .08em),transparent calc(100% - .08em)) 0 .46em/100% .67em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark{padding:0 .1em;margin:0 -.04em;color:inherit;background:url(/marks/swipe.svg) 0 .4em/100% .8em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-color-scheme:dark){mark{background-image:url(/marks/swipe-dark.svg)}}
 .hero{padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,104px)}
 .hero-in{display:grid;gap:clamp(56px,7vw,80px);align-items:center}
 .lead{max-width:33em;margin:0 0 32px;color:var(--ink-2);font-size:clamp(17px,1.5vw,19.5px);line-height:1.6}
