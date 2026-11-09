@@ -284,6 +284,14 @@ describe('public pages', () => {
     for (const step of ['Add custom connector', 'Sign in when needed', 'chatgpt.com/plugins', 'Add custom MCP server', 'OAuth', '6-digit code']) expect(html).toContain(step);
   });
 
+  it('open Claude with the connector filled in, and copy the URL on the way to ChatGPT', async () => {
+    const html = await (await makeApp().fetch(new Request('https://planner.test/'))).text();
+    expect(html).toContain(
+      'href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Lebanon%20Course%20Planner&amp;connectorUrl=https%3A%2F%2Fplanner.test%2Fmcp"',
+    );
+    expect(html).toContain('href="https://chatgpt.com/plugins" target="_blank" rel="noopener" data-copy-url="https://planner.test/mcp"');
+  });
+
   it('give shared links a title, description and preview image', async () => {
     const html = await (await makeApp().fetch(new Request('https://planner.test/'))).text();
     expect(html).toContain('<link rel="canonical" href="https://planner.test/">');

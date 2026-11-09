@@ -9,6 +9,17 @@ export const SUPPORT_EMAIL = 'hbm07@mail.aub.edu';
 export const FONT_URL = '/fonts/plus-jakarta-sans-latin-v12.woff2';
 /** Link-preview image (1200×630, in public/) for links shared in chats and posts. */
 export const OG_IMAGE = '/og.png';
+/** Where ChatGPT adds custom MCP servers. It has no pre-fill link, so the button copies the URL first. */
+const CHATGPT_PLUGINS_URL = 'https://chatgpt.com/plugins';
+
+/**
+ * Claude's custom connector install link
+ * (https://claude.com/docs/connectors/building/directory-vs-custom): opens the "Add custom
+ * connector" dialog with the name and URL filled in. Nothing is added until the student confirms.
+ */
+export const claudeInstallUrl = (mcpUrl: string) =>
+  `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(BRAND)}&connectorUrl=${encodeURIComponent(mcpUrl)}`;
+
 const DESCRIPTION =
   'A free connector for Claude and ChatGPT that builds clash-free timetables for AUB and LAU students and knows the AUB catalogue.';
 
@@ -197,6 +208,9 @@ h3{margin:0 0 8px;font-size:18px;line-height:1.3;letter-spacing:-.012em}
 .steps li{position:relative;padding:2px 0 0 44px;color:var(--muted);counter-increment:step}
 .steps li::before{content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:13.5px;font-weight:800}
 .fine{margin:20px 0 0;font-size:14px;color:var(--muted)}
+.btn.block{display:flex;width:100%;margin:0 0 22px}
+.copied{margin:-12px 0 20px;font-size:14px;font-weight:600;color:var(--brand)}
+.copied:empty{display:none}
 .callout{display:flex;align-items:flex-start;gap:14px;margin:20px 0 0;padding:18px 20px;border-radius:16px;background:var(--tint);color:var(--ink)}
 .callout .icon{margin-top:2px;color:var(--brand)}
 .callout p{margin:0}
@@ -416,6 +430,8 @@ function weekPreview(): string {
 
 export function landingPage(config: Config): string {
   const url = escapeHtml(config.mcpUrl);
+  const claude = escapeHtml(claudeInstallUrl(config.mcpUrl));
+  const external = 'target="_blank" rel="noopener"';
   const urlbar = (id: string) =>
     `<div class="urlbar"><code id="${id}">${url}</code><button type="button" class="copy" data-copy="${url}" aria-controls="${id}" hidden>Copy</button></div>`;
   const mail = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
@@ -434,7 +450,7 @@ export function landingPage(config: Config): string {
 <p class="eyebrow">For AUB and LAU students</p>
 <h1>Plan a timetable that doesn’t clash</h1>
 <p class="lead">A connector for Claude and ChatGPT. Tell it the courses you need and when you'd rather not have class, and it finds section combinations that fit. It also knows the AUB catalogue: electives for your major, prerequisites, and what a course covers.</p>
-<div class="cta"><a class="btn" href="#claude">Add to Claude</a><a class="btn ghost" href="#chatgpt">Add to ChatGPT</a></div>
+<div class="cta"><a class="btn" href="${claude}" ${external}>Add to Claude</a><a class="btn ghost" href="#chatgpt">Add to ChatGPT</a></div>
 <div class="connector"><p class="label">Connector URL</p>${urlbar('connector-url')}</div>
 </div>
 ${weekPreview()}
@@ -461,28 +477,31 @@ ${feature('bookmark', 'Saves for later', 'Sign in with your university email to 
 </section>
 <section class="sec alt" id="setup">
 <div class="wrap">
-<div class="sec-head"><p class="eyebrow">Set up</p><h2>Add it in a couple of minutes</h2><p>Copy the connector URL, then follow the steps for your assistant. You only do this once.</p></div>
+<div class="sec-head"><p class="eyebrow">Set up</p><h2>Add it in a couple of minutes</h2><p>Use the button for your assistant, or copy the connector URL and add it by hand. You only do this once.</p></div>
 <div class="setup-url"><p class="label">Connector URL</p>${urlbar('connector-url-setup')}</div>
 <div class="grid two">
 <article class="howto" id="claude">
 <div class="howto-head"><h3>Claude</h3><span class="pill">The free plan works</span></div>
+<a class="btn block" href="${claude}" ${external}>Open Claude with it filled in</a>
 <ol class="steps" role="list">
-<li>In Claude, go to <strong>Customize → Connectors</strong>.</li>
-<li>Click <strong>Add custom connector</strong>.</li>
-<li>Name: <strong>Lebanon Course Planner</strong>. URL: the connector URL above.</li>
-<li>Choose <strong>Sign in when needed</strong> (not "No sign-in").</li>
+<li>Click the button. Claude opens <strong>Add custom connector</strong> with the name and URL already filled in (sign in first if it asks).</li>
+<li>If it asks about signing in, choose <strong>Sign in when needed</strong> (not "No sign-in").</li>
 <li>Click <strong>Add</strong>, start a new chat, and ask away.</li>
 </ol>
-<p class="fine">If you only see Name and URL fields, fill those in and click Add.</p>
+<p class="fine">By hand instead: in Claude, go to <strong>Customize → Connectors</strong>, click <strong>Add custom connector</strong>, and enter the name and the connector URL above.</p>
 </article>
 <article class="howto" id="chatgpt">
 <div class="howto-head"><h3>ChatGPT</h3><span class="pill">Plans with custom connectors</span></div>
+<a class="btn block" href="${CHATGPT_PLUGINS_URL}" ${external} data-copy-url="${url}" data-note="chatgpt-note">Copy the URL and open ChatGPT</a>
+<p class="copied" id="chatgpt-note" role="status"></p>
 <ol class="steps" role="list">
-<li>Go to <strong>chatgpt.com/plugins</strong>, click <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
-<li>Name: <strong>Lebanon Course Planner</strong>. URL: the connector URL above.</li>
+<li>Click the button. It copies the connector URL and opens <strong>chatgpt.com/plugins</strong>.</li>
+<li>Click <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+<li>Name: <strong>Lebanon Course Planner</strong>. Paste the URL into <strong>Server URL</strong>.</li>
 <li>Choose <strong>OAuth</strong>, accept the warning and create it.</li>
 <li>In a chat, type <strong>@</strong> and pick <strong>Lebanon Course Planner</strong>.</li>
 </ol>
+<p class="fine">ChatGPT has no link that fills the form in for you, so the button copies the URL for you to paste.</p>
 </article>
 </div>
 <div class="callout">${icon('lock')}<p><strong>Saving schedules.</strong> You don't need an account to plan. To save schedules, sign in with your university email and type the 6-digit code it sends you (check Junk if you don't see it). It never asks for your AUBsis or Resis password, and saved schedules are kept here, not in your Resis or AUBsis account.</p></div>
@@ -515,6 +534,7 @@ ${feature('book', 'Programs from the AUB catalogue', "Program requirements and c
 ${faq('Can it register me for courses?', "No. It's a planning aid. Register through AUBsis or your university's system, and check sections, times and seats there first.")}
 ${faq('Is it an official AUB or LAU service?', "No. It's an independent project. Timetables come from Resis, and AUB's catalogue is used with AUB's permission.")}
 ${faq('Does it work for LAU?', 'Yes for timetables: LAU sections, times and seats come from Resis too. Program requirements and electives cover AUB for now.')}
+${faq("It won't let me add the connector.", "In Claude, the free plan allows one custom connector, so remove another one first or use a paid plan. In ChatGPT, if you don't see <strong>Add custom MCP server</strong>, your plan doesn't allow custom servers: use Claude instead, where the free plan works.")}
 ${faq('What does it keep about me?', 'Nothing that identifies you, unless you sign in to save schedules. Then it keeps a hashed form of your email and the schedules you save. The <a href="/privacy">privacy page</a> has the details.')}
 ${faq('How do I delete my data?', `Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${mail}.`)}
 ${faq('Something looks wrong. Who do I tell?', `Email ${mail} with the course, the term and what you expected to see.`)}
