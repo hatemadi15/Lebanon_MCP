@@ -125,9 +125,8 @@ const SITE_CSS = `@font-face{font-family:"Young Serif";font-style:normal;font-we
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500.woff2) format("woff2")}
 @font-face{font-family:"Caveat";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/caveat-latin-600.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 :root{--paper:#f3efe6;--sheet:#fffdf7;--bar:#e1ede3;--ink:#1c1b17;--ink-2:#55514a;--rule:#d5cdbd;--line:#1c1b17;--cedar:#0f6b45;--on-cedar:#fff;--press:#1c1b17;--hl-y:#ffe169;--hl-p:#ffc2d9;--hl-b:#bfd6ff;--blend:multiply;--pen:#2747a8;--red:#b8392a;--note:#ffec8f;--tape:rgba(255,255,255,.6);--lift:rgba(28,27,23,.42);
---serif:"Young Serif",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans","IBM Plex Sans Arabic",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--hand:"Caveat","Segoe Print","Bradley Hand",cursive}
+--serif:"Young Serif",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--hand:"Caveat","Segoe Print","Bradley Hand",cursive}
 @media (prefers-color-scheme:dark){:root{--paper:#11120e;--sheet:#1a1c17;--bar:#1f2b22;--ink:#ede8dc;--ink-2:#aca594;--rule:#393b31;--line:#ede8dc;--cedar:#4cc98c;--on-cedar:#0c140f;--press:#000;--hl-y:rgba(255,214,64,.3);--hl-p:rgba(255,128,178,.3);--hl-b:rgba(120,165,255,.32);--blend:normal;--pen:#9fb7ff;--red:#ff8f78;--note:#4d4520;--tape:rgba(255,255,255,.14);--lift:rgba(0,0,0,.6)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -168,7 +167,7 @@ p,li,small,dd{text-wrap:pretty}
 .kicker,.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--ink-2);font:500 12.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .kicker b{font-weight:500;color:var(--cedar)}
 .label{margin:0 0 8px;color:var(--ink-2);font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-mark{padding:0 .05em;color:inherit;background:linear-gradient(97deg,transparent .08em,var(--hl-y) .08em,var(--hl-y) calc(100% - .06em),transparent calc(100% - .06em)) 0 86%/100% 44% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark{padding:0 .06em;color:inherit;background:linear-gradient(97deg,transparent .1em,var(--hl-y) .1em,var(--hl-y) calc(100% - .08em),transparent calc(100% - .08em)) 0 .46em/100% .67em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero{padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,104px)}
 .hero-in{display:grid;gap:clamp(56px,7vw,80px);align-items:center}
 .lead{max-width:33em;margin:0 0 32px;color:var(--ink-2);font-size:clamp(17px,1.5vw,19.5px);line-height:1.6}
@@ -286,7 +285,6 @@ mark{padding:0 .05em;color:inherit;background:linear-gradient(97deg,transparent 
 .site-foot::after{content:"";position:absolute;top:34px;right:0;left:0;border-top:1px dashed var(--rule)}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;margin:0 0 32px}
 .foot-top p{max-width:30em;margin:12px 0 0;color:var(--ink-2);font-size:15px}
-.foot-top .ar{width:fit-content;margin-top:6px;font-size:16px}
 .foot-nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 26px}
 .foot-nav a{font:500 12.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .legal{margin:0;padding:22px 0 0;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13.5px}
@@ -387,7 +385,7 @@ ${main}
 <footer class="site-foot">
 <div class="wrap">
 <div class="foot-top">
-<div><a class="brand" href="/">${MARK}<span>${BRAND}</span></a><p>Clash-free timetables for AUB and LAU students, in Claude and ChatGPT.</p><p class="ar" lang="ar" dir="rtl">خطّط جدولك الدراسي بلا تضارب</p></div>
+<div><a class="brand" href="/">${MARK}<span>${BRAND}</span></a><p>Clash-free timetables for AUB and LAU students, in Claude and ChatGPT.</p></div>
 <nav class="foot-nav" aria-label="Footer"><a href="/#setup">Set up</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:${SUPPORT_EMAIL}">Contact</a></nav>
 </div>
 <p class="legal">Planning aid only. It can't register you for courses. Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi. Not an official AUB or LAU service. Questions or problems: ${mail}</p>
