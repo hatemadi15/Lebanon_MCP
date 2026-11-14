@@ -66,7 +66,7 @@ All of these were run against production on 9 November 2026.
 
 | # | Prompt | Tool | Expected |
 |---|---|---|---|
-| 1 | Spring 2026-2027 schedule at AUB with CMPS 202, MATH 218 and ENGL 206, no classes before 10am | `generate_schedules` | Ranked clash-free options, none before 10:00, labs and recitations paired |
+| 1 | Spring 2026-2027 schedule at AUB with CMPS 202, MATH 218 and ENGL 206, no classes before 10am | `generate_schedules` | Ranked options without clashes, none before 10:00, labs and recitations paired |
 | 2 | CCE technical electives offered in Spring 2026-2027 | `search_courses` (`counts_for`) | CCE elective lists; offered electives such as EECE 311, 321, 338 |
 | 3 | Prerequisites and content of EECE 338 | `get_course_info` | EECE 330 and STAT 230 or STAT 233, from the 2026–27 catalogue |
 | 4 | Can I take CRNs 20831 and 22102 together? | `check_conflicts` | Clash on Tuesday and Thursday 11:00–12:15, plus the missing lab and recitation |
