@@ -5,6 +5,8 @@ export const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
 
 const BRAND = 'Lebanon Course Planner';
+/** Who publishes the planner. ChatGPT's directory requires the public pages to name the same publisher as the plugin (developerName in chatgpt-plugin/plugin.json). */
+export const PUBLISHER = 'Hatem Madi';
 /** Where students write with questions, problems or privacy requests (shown in every page footer). */
 export const SUPPORT_EMAIL = 'hbm07@mail.aub.edu';
 /** Link-preview image (1200×630, in public/) for links shared in chats and posts. */
@@ -159,7 +161,7 @@ ${smart(main)}
 <div><a class="brand" href="/">${MARK}<span>${BRAND}</span></a><p>Timetables without clashes for AUB and LAU students, in Claude and ChatGPT.</p></div>
 <nav class="foot-nav" aria-label="Footer"><a href="/#setup">Set up</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:${SUPPORT_EMAIL}">Contact</a></nav>
 </div>
-<p class="legal">${smart("Planning aid only. It can't register you for courses.")} Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi. Not an official AUB or LAU service. Questions or problems: ${MAIL}</p>
+<p class="legal">Made by ${PUBLISHER}. ${smart("Planning aid only. It can't register you for courses.")} Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi. Not an official AUB or LAU service. Questions or problems: ${MAIL}</p>
 <p class="colophon">Set in Young Serif, IBM Plex Sans and IBM Plex Mono, with notes in Caveat. Styled after the green-bar printouts class schedules used to come on.</p>
 </div>
 </footer>
@@ -321,7 +323,7 @@ const STAMP = `<svg class="stamp" viewBox="0 0 300 124" aria-hidden="true" focus
 /** Questions answered on the home page and the support page. Answers are trusted HTML. */
 const FAQ: [question: string, answer: string][] = [
   ['Can it register me for courses?', "No. It's a planning aid. Register through AUBsis or your university's system, and check sections, times and seats there first."],
-  ['Is it an official AUB or LAU service?', "No. It's an independent project. Timetables come from Resis, and AUB's catalogue is used with AUB's permission."],
+  ['Is it an official AUB or LAU service?', `No. It's an independent project by ${PUBLISHER}. Timetables come from Resis, and AUB's catalogue is used with AUB's permission.`],
   ['Does it work for LAU?', 'Yes for timetables: LAU sections, times and seats come from Resis too. Program requirements and electives cover AUB for now.'],
   [
     "It won't let me add the connector.",
@@ -461,8 +463,8 @@ export function privacyPage(config: Config): string {
     { title: 'Privacy', path: '/privacy', description: `What ${BRAND} stores, what it doesn't, and how to delete your data.` },
     docPage(
       'Privacy',
-      'Last updated 9 November 2026',
-      `<p class="lead">${BRAND} helps AUB and LAU students plan timetables without clashes in Claude and ChatGPT. It is an independent project, not an official AUB or LAU service. Questions, problems or privacy requests: ${MAIL}.</p>
+      'Last updated 14 November 2026',
+      `<p class="lead">${BRAND} helps AUB and LAU students plan timetables without clashes in Claude and ChatGPT. It is an independent project by ${PUBLISHER}, not an official AUB or LAU service. Questions, problems or privacy requests: ${MAIL}.</p>
 <div class="summary">
 <p class="label">In short</p>
 <ul>
@@ -534,8 +536,8 @@ export function termsPage(config: Config): string {
     { title: 'Terms of use', path: '/terms', description: `The terms for using ${BRAND}.` },
     docPage(
       'Terms of use',
-      'Last updated 9 November 2026',
-      `<p class="lead">These terms cover the ${BRAND} website and connector ("the planner"). It is an independent project, not an official AUB or LAU service. By using it, you agree to these terms. Questions: ${MAIL}.</p>
+      'Last updated 14 November 2026',
+      `<p class="lead">These terms cover the ${BRAND} website and connector ("the planner"). It is an independent project by ${PUBLISHER}, not an official AUB or LAU service. By using it, you agree to these terms. Questions: ${MAIL}.</p>
 <h2>What the planner is</h2>
 <p>A planning aid for AUB and LAU students. In Claude and ChatGPT, it searches class timetables, suggests schedules that don't clash, and answers questions about AUB's catalogue. It can't register you for courses, and it isn't connected to AUBsis, Banner or any university account.</p>
 <h2>Check before you register</h2>
