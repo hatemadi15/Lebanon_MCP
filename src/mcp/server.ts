@@ -548,7 +548,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         notes: result.notes,
         search: { schedules_evaluated: result.leavesEvaluated, truncated: result.truncated },
         ranking:
-          'Fewer days on campus and shorter gaps rank higher; preferred instructors and a later first class add points; full sections, TBA meetings and splitting classes across campuses lose points.',
+          'Fewer days on campus and shorter gaps rank higher; preferred instructors and a later first class add points; full sections, sections with no published times, TBA meetings and splitting classes across campuses lose points.',
       });
     },
   );

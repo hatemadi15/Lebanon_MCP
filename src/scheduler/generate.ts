@@ -53,6 +53,8 @@ export interface Metrics {
   fullSections: number;
   unknownSeatSections: number;
   tbaMeetings: number;
+  /** Sections with no meetings at all (no published time), online sections excepted. */
+  unscheduledSections: number;
   /** Physical campuses involved (online sections excluded). */
   campuses: string[];
 }
@@ -266,6 +268,7 @@ export function computeMetrics(sections: Section[], preferred: string[] = []): M
     fullSections: sections.filter((s) => s.seats && s.seats.remaining <= 0).length,
     unknownSeatSections: sections.filter((s) => !s.seats).length,
     tbaMeetings: tba,
+    unscheduledSections: sections.filter((s) => s.meetings.length === 0 && !/online/i.test(`${s.campus ?? ''} ${s.instructionalMethod ?? ''}`)).length,
     campuses: physicalCampuses(sections),
   };
 }
@@ -280,6 +283,11 @@ export const WEIGHTS = {
   perPreferredSection: 8,
   perFullSection: -25,
   perTbaMeeting: -2,
+  /**
+   * A section with no published meeting times could land on any day, so it costs as much as a day on
+   * campus. Without this, an unscheduled section looks ideal (it adds no days and no gaps).
+   */
+  perUnscheduledSection: -12,
   /** Per extra campus: LAU's Beirut and Byblos campuses are far apart. */
   perExtraCampus: -40,
   /** Up to +4 for a later first class (one point per hour after 8:00). */
@@ -295,6 +303,7 @@ export function scoreMetrics(m: Metrics): number {
     WEIGHTS.perPreferredSection * m.preferredInstructorSections +
     WEIGHTS.perFullSection * m.fullSections +
     WEIGHTS.perTbaMeeting * m.tbaMeetings +
+    WEIGHTS.perUnscheduledSection * m.unscheduledSections +
     WEIGHTS.perExtraCampus * Math.max(0, m.campuses.length - 1) +
     WEIGHTS.laterStartPerHour * later;
   return Math.round(s * 10) / 10;
@@ -312,6 +321,7 @@ export function describe(m: Metrics): string {
   if (m.preferredInstructorSections) parts.push(`${m.preferredInstructorSections} section(s) with preferred instructors`);
   if (m.fullSections) parts.push(`${m.fullSections} section(s) currently full`);
   if (m.tbaMeetings) parts.push(`${m.tbaMeetings} meeting(s) with time TBA`);
+  if (m.unscheduledSections) parts.push(`${m.unscheduledSections} section(s) with no published times`);
   if (m.campuses.length > 1) parts.push(`campuses: ${m.campuses.join(' + ')}`);
   return parts.join('; ');
 }
@@ -492,7 +502,9 @@ export function generateSchedules(req: GenerateRequest): GenerateResult {
   }
   if (options.some((o) => o.metrics.unknownSeatSections > 0))
     notes.push('Seat availability is unknown for some sections in this data snapshot; check before registering.');
-  if (options.some((o) => o.metrics.tbaMeetings > 0)) notes.push('Some meetings have no published time (TBA) and could not be checked for conflicts.');
+  if (options.some((o) => o.metrics.tbaMeetings > 0 || o.metrics.unscheduledSections > 0)) {
+    notes.push('Some sections or meetings have no published time (TBA), so they could not be checked for conflicts. Confirm their times in AUBsis or Banner.');
+  }
 
   return { options, leavesEvaluated: leaves, truncated, diagnostics, tradeoffs: tradeoffs(options), notes };
 }

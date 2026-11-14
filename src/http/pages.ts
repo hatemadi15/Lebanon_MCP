@@ -205,7 +205,6 @@ mark{padding:0 .1em;margin:0 -.04em;color:inherit;background:url(/marks/swipe.sv
 .ev.a{--hl:var(--hl-y)}
 .ev.b{--hl:var(--hl-p)}
 .ev.c{--hl:var(--hl-b)}
-.off{position:absolute;top:46%;left:50%;color:var(--pen);font:600 23px/1 var(--hand);white-space:nowrap;transform:translate(-50%,-50%) rotate(-14deg)}
 .week-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;padding:10px 0 0;border-top:3px double var(--ink)}
 .week-sum div{padding:0 12px}
 .week-sum div:first-child{padding-left:0}
@@ -295,7 +294,7 @@ mark{padding:0 .1em;margin:0 -.04em;color:inherit;background:url(/marks/swipe.sv
 @media (min-width:900px){.sec-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.index{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}}
 @media (min-width:1000px){.hero-in{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}.facts ul{grid-template-columns:repeat(4,minmax(0,1fr))}.facts li{padding:22px 0 22px 24px;border-top:0;border-left:1px dashed var(--rule)}.facts li:first-child{padding-left:0;border-left:0}}
 @media (max-width:820px){.nav{display:none}.top .btn{margin-left:auto}}
-@media (max-width:560px){.top-in{height:62px}.brand{gap:10px;font-size:17px}.mark{width:28px;height:28px}.btn.sm{min-height:38px;padding:0 13px;font-size:14px}.cta .btn{flex:1 1 auto}.preview{padding-top:0}.note{position:relative;top:auto;left:auto;display:inline-block;margin:0 0 -10px 10px;font-size:19px}.sheet{padding:16px 28px;transform:rotate(.6deg)}.sheet::before,.sheet::after{top:6px;bottom:6px;width:10px;background-size:10px 20px;background-image:radial-gradient(circle,var(--paper) 0 3.4px,transparent 3.9px)}.sheet::before{left:7px}.sheet::after{right:7px}.sheet-in{padding:0 6px}.sheet-head{font-size:10.5px}.sheet-meta{gap:2px 12px;font-size:10px}.tt{grid-template-columns:30px repeat(5,minmax(0,1fr))}.tt-times,.tt-col{height:280px}.tt-times span{font-size:9.5px}.ev{left:2px;right:2px;padding:4px 3px;font-size:9.5px}.ev b{font-size:10px;white-space:normal}.ev.short span{display:none}.off{font-size:18px}.week-sum div{padding:0 8px}.week-sum dd{font-size:14.5px}.form{padding:22px 18px 18px}.memo{padding:20px 18px}.ask .q{font-size:21px}}
+@media (max-width:560px){.top-in{height:62px}.brand{gap:10px;font-size:17px}.mark{width:28px;height:28px}.btn.sm{min-height:38px;padding:0 13px;font-size:14px}.cta .btn{flex:1 1 auto}.preview{padding-top:0}.note{position:relative;top:auto;left:auto;display:inline-block;margin:0 0 -10px 10px;font-size:19px}.sheet{padding:16px 28px;transform:rotate(.6deg)}.sheet::before,.sheet::after{top:6px;bottom:6px;width:10px;background-size:10px 20px;background-image:radial-gradient(circle,var(--paper) 0 3.4px,transparent 3.9px)}.sheet::before{left:7px}.sheet::after{right:7px}.sheet-in{padding:0 6px}.sheet-head{font-size:10.5px}.sheet-meta{gap:2px 12px;font-size:10px}.tt{grid-template-columns:30px repeat(5,minmax(0,1fr))}.tt-times,.tt-col{height:280px}.tt-times span{font-size:9.5px}.ev{left:2px;right:2px;padding:4px 3px;font-size:9.5px}.ev b{font-size:10px;white-space:normal}.ev.short span{display:none}.week-sum div{padding:0 8px}.week-sum dd{font-size:14.5px}.form{padding:22px 18px 18px}.memo{padding:20px 18px}.ask .q{font-size:21px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}`;
 
 /** The <head> tags every page shares. */
@@ -445,7 +444,6 @@ function weekPreview(): string {
   let stroke = 0;
   const columns = onDay
     .map((classes) => {
-      if (!classes.length) return '<div class="tt-col"><span class="off" aria-hidden="true">off!</span></div>';
       const blocks = classes.map((c) => {
         const start = minutesOf(c.start);
         const length = minutesOf(c.end) - start;
@@ -460,7 +458,7 @@ function weekPreview(): string {
     onDay[d]!.length ? `${day}: ${onDay[d]!.map((c) => `${c.course} ${c.kind.toLowerCase()}, ${c.start} to ${c.end}`).join('; ')}` : `${day}: no classes`,
   ).join('. ');
   const daysOn = onDay.filter((c) => c.length).length;
-  const daysOff = WEEKDAYS.filter((_, d) => !onDay[d]!.length);
+  const noClasses = WEEKDAYS.filter((_, d) => !onDay[d]!.length);
   const longestGap = Math.max(
     0,
     ...onDay.flatMap((classes) => classes.slice(1).map((c, i) => minutesOf(c.start) - minutesOf(classes[i]!.end))),
@@ -476,7 +474,7 @@ function weekPreview(): string {
 </div>
 <dl class="week-sum">
 <div><dt>Days on campus</dt><dd>${daysOn}</dd></div>
-<div><dt>Days off</dt><dd>${daysOff.map((d) => d.slice(0, 3)).join(', ') || 'None'}</dd></div>
+<div><dt>No classes</dt><dd>${noClasses.map((d) => d.slice(0, 3)).join(', ') || 'None'}</dd></div>
 <div><dt>Longest gap</dt><dd>${longestGap ? duration(longestGap) : 'None'}</dd></div>
 </dl>
 </div></div>
@@ -540,7 +538,7 @@ ${fact('AUB catalogue', 'Majors, electives and prerequisites')}
 <div class="wrap">
 ${head('01', 'What it does', 'Work out your timetable in one chat', 'Ask in plain words. It searches the timetable, checks for clashes and reads the catalogue for you.')}
 <ol class="index" role="list">
-${item('01', 'Schedules that fit', "Give it your courses and your limits: no class before 10, Fridays off, short gaps, open seats only. It returns combinations that don't clash, with fewer days on campus and shorter gaps first.", 'generate_schedules')}
+${item('01', 'Schedules that fit', "Give it your courses and your limits: no class before 10, no classes on Fridays, short gaps, open seats only. It returns combinations that don't clash, with fewer days on campus and shorter gaps first.", 'generate_schedules')}
 ${item('02', 'Knows your program', 'Technical electives, focus areas, minors and General Education for AUB majors, with prerequisites and course descriptions.', 'get_program_requirements')}
 ${item('03', 'Checks your picks', 'Already have sections in mind? It checks them for clashes and builds the rest of the week around them.', 'check_conflicts')}
 ${item('04', 'Saves for later', 'Sign in with your university email to save a schedule and pick it up again in a new chat.', 'save_schedule')}
