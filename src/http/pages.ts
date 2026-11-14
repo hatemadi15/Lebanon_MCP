@@ -1,4 +1,5 @@
 import type { Config } from '../config.js';
+import { CARD_CSS, FONTS, SITE_CSS } from './styles.js';
 
 export const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
@@ -6,7 +7,6 @@ export const escapeHtml = (s: string) =>
 const BRAND = 'Lebanon Course Planner';
 /** Where students write with questions, problems or privacy requests (shown in every page footer). */
 export const SUPPORT_EMAIL = 'hbm07@mail.aub.edu';
-export const FONT_URL = '/fonts/plus-jakarta-sans-latin-v12.woff2';
 /** Link-preview image (1200×630, in public/) for links shared in chats and posts. */
 export const OG_IMAGE = '/og.png';
 /** Where ChatGPT adds custom MCP servers. It has no pre-fill link, so the button copies the URL first. */
@@ -32,14 +32,6 @@ const ICONS = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/>',
   alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-  cap: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.4c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.4M21.5 9.5v5"/>',
-  shield: '<path d="M12 3.2l7.2 2.9v5.4c0 4.3-3 8-7.2 9.3-4.2-1.3-7.2-5-7.2-9.3V6.1z"/><path d="M8.9 12.2l2.2 2.2 4.1-4.2"/>',
-  bookmark: '<path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.5L12 16.4l-6.5 4.1V5A1.5 1.5 0 0 1 7 3.5z"/>',
-  tag: '<path d="M3.5 12.3V5A1.5 1.5 0 0 1 5 3.5h7.3l8.2 8.2a1.5 1.5 0 0 1 0 2.1l-6.7 6.7a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8.3" cy="8.3" r="1.4"/>',
-  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
-  refresh: '<path d="M19.5 12A7.5 7.5 0 0 1 6.3 16.9M4.5 12A7.5 7.5 0 0 1 17.7 7.1"/><path d="M17.9 3.6v3.6h-3.6M6.1 20.4v-3.6h3.6"/>',
-  book: '<path d="M4.5 19V5.5A2.5 2.5 0 0 1 7 3h12.5v13.5H7A2.5 2.5 0 0 0 4.5 19a2.5 2.5 0 0 0 2.5 2h12.5"/>',
 };
 export type IconName = keyof typeof ICONS;
 
@@ -51,262 +43,41 @@ export const icon = (name: IconName) =>
 export const orList = (items: string[]) =>
   items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} or ${items.at(-1)}`;
 
-/** Font, colour tokens (light and dark) and base text styles, shared by every page. */
-const BASE_CSS = `@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(${FONT_URL}) format("woff2")}
-:root{--bg:#f3f5f2;--panel:#fff;--ink:#10241a;--muted:#4b5a52;--line:#d9e1dc;--field:#fff;--brand:#0f6b45;--brand-ink:#fff;--brand-hover:#0b5636;--ring:rgba(15,107,69,.25);--tint:#eaf3ee;--err:#b42318;--err-bg:#fdf0ee;--shadow:0 1px 2px rgba(16,36,26,.05),0 16px 40px -18px rgba(16,36,26,.18)}
-@media (prefers-color-scheme:dark){:root{--bg:#0c1a14;--panel:#122219;--ink:#f2f7f4;--muted:#a3b3aa;--line:#26392e;--field:#0e1d15;--brand:#3dd68c;--brand-ink:#0c1a14;--brand-hover:#62e2a4;--ring:rgba(61,214,140,.3);--tint:#173126;--err:#ff8a7a;--err-bg:#2c1714;--shadow:none}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}`;
-
-/** The focused card used by the sign-in pages. */
-const CARD_CSS = `.shell{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,8vh,88px) 16px 28px}
-.brand{display:flex;align-items:center;gap:10px;margin:0 0 24px;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.mark{width:28px;height:28px;flex:none}
-.panel{width:100%;max-width:440px;padding:32px 28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-.panel.wide{max-width:600px}
-.foot{max-width:440px;margin:20px 0 0;font-size:13px;color:var(--muted);text-align:center}
-.foot a{color:inherit}
-h1{margin:0 0 10px;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.025em}
-h2{margin:28px 0 8px;font-size:17px;font-weight:800;letter-spacing:-.01em}
-p{margin:0 0 16px;color:var(--muted)}
-strong{color:var(--ink);font-weight:700}
-a{color:var(--brand)}
-ol,ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
-li{margin:0 0 6px}
-.eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
-.request{margin:20px 0 24px;padding:14px 16px;border-radius:14px;background:var(--tint)}
-.request p{margin:0 0 8px;color:var(--ink)}
-.request ul{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
-.request li{display:flex;gap:8px;margin:0}
-.request .yes .icon{color:var(--brand)}
-.icon{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-label{display:block;margin:0 0 8px;font-size:14px;font-weight:700}
-input{display:block;width:100%;height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:inherit;font-size:17px;transition:border-color .15s,box-shadow .15s}
-input::placeholder{color:var(--muted);opacity:.65}
-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--ring)}
-input.code{height:64px;padding:0 0 0 .45em;font-size:30px;font-weight:700;letter-spacing:.45em;text-align:center;font-variant-numeric:tabular-nums}
-button,.button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:16px 0 0;padding:0 20px;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s}
-button:hover,.button:hover{background:var(--brand-hover)}
-button:focus-visible,.button:focus-visible{outline:none;box-shadow:0 0 0 4px var(--ring)}
-button[aria-disabled=true]{cursor:progress;opacity:.8}
-.hint{margin:12px 0 0;font-size:13px}
-.note,.alert{display:flex;gap:10px;padding:12px 14px;border-radius:12px;font-size:14px}
-.note{margin:20px 0 0;background:var(--tint);color:var(--ink)}
-.note .icon{color:var(--brand)}
-.alert{margin:0 0 16px;background:var(--err-bg);color:var(--err);font-weight:600}
-.status{display:grid;place-items:center;width:56px;height:56px;margin:0 0 18px;border-radius:16px;background:var(--tint);color:var(--brand)}
-.status .icon{width:28px;height:28px;margin:0}
-.status.bad{background:var(--err-bg);color:var(--err)}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
-.url{display:block;margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--tint);color:var(--ink);font-size:14px}
-.copy-row{display:flex;gap:8px;margin:0 0 16px}
-.copy-row .url{flex:1;margin:0}
-button.copy{width:auto;min-height:0;margin:0;padding:0 16px;font-size:14px}
-[hidden]{display:none!important}
-.hint+ol,.hint+ul{margin-top:8px}
-@media (max-width:480px){.shell{padding:24px 16px 20px}.panel{padding:24px 20px;border-radius:16px}h1{font-size:25px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
-
-const CSS = `${BASE_CSS}\n${CARD_CSS}`;
-
 /**
- * The public website. Its look borrows from the green-bar printouts registrars once printed class
- * schedules on (sprocket holes, monospaced type, pale green bands), marked up the way students do
- * before registration: highlighter, a sticky note, pen notes.
+ * Typographic apostrophes and quotation marks in the text of an HTML fragment: don't → don’t,
+ * "x" → “x”. Tags and their attributes are left alone, and so is anything inside code or pre.
  */
-const SITE_FONTS = {
-  serif: '/fonts/young-serif-latin-400.woff2',
-  sans: '/fonts/ibm-plex-sans-latin-400.woff2',
-};
-const SITE_CSS = `@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(${SITE_FONTS.serif}) format("woff2")}
-@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(${SITE_FONTS.sans}) format("woff2")}
-@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500.woff2) format("woff2")}
-@font-face{font-family:"Caveat";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/caveat-latin-600.woff2) format("woff2")}
-:root{--paper:#f3efe6;--sheet:#fffdf7;--bar:#e1ede3;--ink:#1c1b17;--ink-2:#55514a;--rule:#d5cdbd;--line:#1c1b17;--cedar:#0f6b45;--on-cedar:#fff;--press:#1c1b17;--hl-y:#ffe169;--hl-p:#ffc2d9;--hl-b:#bfd6ff;--blend:multiply;--pen:#2747a8;--red:#b8392a;--note:#ffec8f;--tape:rgba(255,255,255,.6);--lift:rgba(28,27,23,.42);
---serif:"Young Serif",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--hand:"Caveat","Segoe Print","Bradley Hand",cursive}
-@media (prefers-color-scheme:dark){:root{--paper:#11120e;--sheet:#1a1c17;--bar:#1f2b22;--ink:#ede8dc;--ink-2:#aca594;--rule:#393b31;--line:#ede8dc;--cedar:#4cc98c;--on-cedar:#0c140f;--press:#000;--hl-y:rgba(255,214,64,.3);--hl-p:rgba(255,128,178,.3);--hl-b:rgba(120,165,255,.32);--blend:normal;--pen:#9fb7ff;--red:#ff8f78;--note:#4d4520;--tape:rgba(255,255,255,.14);--lift:rgba(0,0,0,.6)}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-[id]{scroll-margin-top:88px}
-[hidden]{display:none!important}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--cedar)}
-p{margin:0 0 16px}
-strong{font-weight:600}
-code{font-family:var(--mono);font-size:.88em}
-h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
-h1,h2{font-family:var(--serif);letter-spacing:-.012em}
-h1{margin:0 0 26px;font-size:clamp(42px,4.6vw,60px);line-height:1.04}
-h2{margin:0;font-size:clamp(32px,4.2vw,52px);line-height:1.04}
-h3{font-size:19px;font-weight:600;line-height:1.3}
-p,li,small,dd{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--cedar);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
-.skip{position:absolute;left:16px;top:-60px;z-index:20;padding:10px 16px;border:2px solid var(--line);background:var(--sheet);color:var(--ink);font-weight:600;text-decoration:none}
-.skip:focus{top:12px}
-.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1.5px solid var(--line)}
-.top-in{display:flex;align-items:center;height:68px}
-.brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-family:var(--serif);font-size:20px;letter-spacing:-.01em;text-decoration:none}
-.brand:hover{color:var(--ink)}
-.mark{width:32px;height:32px;flex:none}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav a{padding:8px 10px;color:var(--ink-2);font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
-.top .btn{margin-left:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:2px solid var(--line);border-radius:12px;background:var(--cedar);color:var(--on-cedar);font:600 16.5px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:4px 4px 0 var(--press);transition:transform .12s ease,box-shadow .12s ease}
-.btn:hover{color:var(--on-cedar);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--press)}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--press)}
-.btn.ghost,.btn.ghost:hover{background:var(--sheet);color:var(--ink)}
-.btn.sm{min-height:40px;padding:0 16px;border-radius:10px;font-size:14.5px;box-shadow:3px 3px 0 var(--press)}
-.btn.block{display:flex;width:100%}
-.kicker,.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--ink-2);font:500 12.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.kicker b{font-weight:500;color:var(--cedar)}
-.label{margin:0 0 8px;color:var(--ink-2);font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-mark{padding:0 .1em;margin:0 -.04em;color:inherit;background:url(/marks/swipe.svg) 0 .4em/100% .8em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-@media (prefers-color-scheme:dark){mark{background-image:url(/marks/swipe-dark.svg)}}
-.hero{padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,104px)}
-.hero-in{display:grid;gap:clamp(56px,7vw,80px);align-items:center}
-.lead{max-width:33em;margin:0 0 32px;color:var(--ink-2);font-size:clamp(17px,1.5vw,19.5px);line-height:1.6}
-.cta{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 36px}
-.connector{max-width:560px}
-.ticket{display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border:1.5px dashed var(--ink-2);border-radius:12px;background:var(--sheet)}
-.ticket code{flex:1;min-width:0;padding:6px 0;color:var(--ink);font:500 14px/1.4 var(--mono);overflow-wrap:anywhere}
-.copy{flex:none;min-height:38px;margin:0;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0 var(--press)}
-.copy:hover{background:var(--hl-y)}
-.preview{position:relative;min-width:0;margin:0;padding-top:92px}
-.note{position:absolute;z-index:2;top:0;left:-6px;max-width:250px;margin:0;padding:14px 18px 16px;background:var(--note);color:var(--ink);font:600 21px/1.15 var(--hand);transform:rotate(-3.5deg);box-shadow:0 12px 20px -14px var(--lift)}
-.note::before{content:"";position:absolute;top:-11px;left:50%;width:78px;height:24px;margin-left:-39px;background:var(--tape);transform:rotate(3deg)}
-.sheet{position:relative;padding:22px 36px 20px;background:var(--sheet);border-radius:2px;box-shadow:0 1px 0 var(--rule),0 26px 50px -30px var(--lift);transform:rotate(1deg)}
-.sheet::before,.sheet::after{content:"";position:absolute;top:10px;bottom:10px;width:14px;background:radial-gradient(circle,var(--paper) 0 4.5px,transparent 5px) 0 0/14px 24px repeat-y}
-.sheet::before{left:10px}
-.sheet::after{right:10px}
-.sheet-in{position:relative;padding:0 12px;border-inline:1px dashed var(--rule)}
-.sheet-head{display:flex;justify-content:space-between;gap:12px;padding:0 0 8px;border-bottom:3px double var(--ink);font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.sheet-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:9px 0 14px;color:var(--ink-2);font:400 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.sheet-meta .ok{display:inline-flex;align-items:center;gap:4px}
-.tick{width:22px;height:16px;fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.tt{position:relative;display:grid;grid-template-columns:38px repeat(5,minmax(0,1fr))}
-.tt::before{content:"";position:absolute;top:26px;right:0;bottom:0;left:0;background:repeating-linear-gradient(to bottom,var(--bar) 0 calc(100% / 7),transparent calc(100% / 7) calc(200% / 7))}
-.tt-dn{height:26px;color:var(--ink-2);font:500 11px/26px var(--mono);letter-spacing:.08em;text-align:center;text-transform:uppercase}
-.tt-times{position:relative;height:308px}
-.tt-times span{position:absolute;left:0;color:var(--ink-2);font:400 10.5px/1 var(--mono);transform:translateY(-50%)}
-.tt-times span:first-child{transform:none}
-.tt-col{position:relative;height:308px;border-left:1px dotted var(--rule)}
-.tt-col:last-child{border-right:1px dotted var(--rule)}
-.ev{position:absolute;left:3px;right:3px;padding:6px 4px 5px 5px;overflow:hidden;border-radius:3px 7px 4px 8px/6px 3px 7px 4px;background:var(--hl);mix-blend-mode:var(--blend);color:var(--ink);font:500 11px/1.2 var(--mono);transform:rotate(var(--r,0deg))}
-.ev b{display:block;font-weight:500;white-space:nowrap}
-.ev span{display:block;margin-top:2px;font-size:10px;letter-spacing:.06em;opacity:.75}
-.ev.short{padding-block:3px}
-.ev.a{--hl:var(--hl-y)}
-.ev.b{--hl:var(--hl-p)}
-.ev.c{--hl:var(--hl-b)}
-.week-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;padding:10px 0 0;border-top:3px double var(--ink)}
-.week-sum div{padding:0 12px}
-.week-sum div:first-child{padding-left:0}
-.week-sum div+div{border-left:1px dashed var(--rule)}
-.week-sum dt{color:var(--ink-2);font:400 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.week-sum dd{margin:3px 0 0;font:500 17px/1.2 var(--mono)}
-.preview figcaption{margin:20px 4px 0;color:var(--ink-2);font-size:13.5px}
-.facts{border-block:1.5px solid var(--line)}
-.facts ul{display:grid;margin:0;padding:0;list-style:none}
-.facts li{padding:20px 0;border-top:1px dashed var(--rule)}
-.facts li:first-child{border-top:0}
-.facts b{display:block;font:500 12.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.facts span{display:block;margin-top:4px;color:var(--ink-2);font-size:15px}
-.sec{padding:clamp(72px,9vw,120px) 0}
-.sec.sheeted{background:var(--sheet);border-block:1.5px solid var(--line)}
-.sec-head{display:grid;gap:14px 48px;align-items:end;margin:0 0 clamp(32px,4vw,48px);padding:0 0 26px;border-bottom:1.5px solid var(--line)}
-.sec-head>p{max-width:30em;margin:0;color:var(--ink-2);font-size:18px}
-.index{display:grid;gap:0 56px;margin:0;padding:0;list-style:none}
-.index li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:28px 0;border-bottom:1px solid var(--rule)}
-.index .n{color:var(--cedar);font:500 14px/1.6 var(--mono)}
-.index h3{margin:0 0 6px}
-.index p{margin:0;color:var(--ink-2)}
-.tool{display:inline-block;margin-top:12px;padding:3px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink-2);font:400 12.5px/1.4 var(--mono)}
-.connector.wide{max-width:640px;margin:0 0 32px}
-.forms{display:grid;gap:28px}
-.form{padding:26px 26px 22px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
-.form-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin:0 0 18px}
-.form-head h3{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-.01em}
-.form-head span{color:var(--ink-2);font:500 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.steps{display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none;counter-reset:step}
-.steps li{position:relative;padding:1px 0 0 42px;color:var(--ink-2);counter-increment:step}
-.steps li::before{content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;width:27px;height:27px;border:1.5px solid var(--line);border-radius:5px;background:var(--sheet);color:var(--ink);font:500 12.5px/1 var(--mono)}
-.steps strong{color:var(--ink)}
-.fine{margin:18px 0 0;color:var(--ink-2);font-size:14px}
-.copied{margin:12px 0 0;color:var(--cedar);font:500 13px/1.4 var(--mono)}
-.copied:empty{display:none}
-.memo{position:relative;max-width:820px;margin:40px 0 0;padding:22px 24px 22px;background:var(--note);color:var(--ink);transform:rotate(-.4deg);box-shadow:0 14px 22px -18px var(--lift)}
-.memo::before{content:"";position:absolute;top:-11px;left:36px;width:78px;height:24px;background:var(--tape);transform:rotate(-4deg)}
-.memo b{display:block;margin:0 0 4px;font:600 26px/1.1 var(--hand)}
-.memo p{margin:0}
-.asks{display:grid;gap:26px}
-.ask{padding:22px 22px 26px;border:1.5px solid var(--line);border-radius:4px;background:var(--sheet);box-shadow:6px 6px 0 var(--hl)}
-.ask:nth-child(1){--hl:var(--hl-y)}
-.ask:nth-child(2){--hl:var(--hl-p)}
-.ask:nth-child(3){--hl:var(--hl-b)}
-.ask .q{margin:12px 0 0;font-family:var(--serif);font-size:23px;line-height:1.22}
-.cols{display:grid;gap:28px 56px}
-.cols p:last-child{margin:0}
-.cols a{color:var(--ink)}
-.warn{margin:40px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--red);font-weight:600}
-.faq-in{display:grid;gap:28px}
-.side h2{margin:0 0 14px}
-.side p{color:var(--ink-2)}
-.faq details{border-bottom:1px solid var(--rule)}
-.faq details:first-child{border-top:1.5px solid var(--line)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-size:18px;font-weight:600;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";display:grid;flex:none;place-items:center;width:27px;height:27px;border:1.5px solid var(--line);border-radius:5px;font:500 16px/1 var(--mono)}
-.faq details[open] summary::after{content:"\\2013"}
-.faq details p{max-width:40em;margin:-4px 0 22px;color:var(--ink-2)}
-.doc{padding:clamp(48px,7vw,88px) 0 clamp(72px,9vw,120px)}
-.doc .wrap{max-width:800px}
-.doc h1{font-size:clamp(40px,5.4vw,62px)}
-.doc h2{margin:48px 0 12px;font-size:clamp(24px,2.6vw,30px)}
-.doc p,.doc li{color:var(--ink-2)}
-.doc a{color:var(--ink)}
-.doc ul{margin:0 0 16px;padding-left:22px}
-.doc li{margin:0 0 8px;padding-left:4px}
-.doc li::marker{color:var(--cedar)}
-.doc .faq{margin-top:20px}
-.summary{margin:32px 0 0;padding:14px 0 6px;border:1.5px solid var(--line);border-radius:4px;background:var(--sheet)}
-.summary .label{margin:0 22px 8px}
-.summary ul{margin:0;padding:0;list-style:none}
-.summary li{margin:0;padding:10px 22px;color:var(--ink)}
-.summary li:nth-child(odd){background:var(--bar)}
-.site-foot{position:relative;padding:64px 0 40px;background:var(--sheet);border-top:1.5px solid var(--line)}
-.site-foot::before{content:"";position:absolute;top:12px;right:0;left:0;height:12px;background:radial-gradient(circle,var(--paper) 0 4.5px,transparent 5px) 6px 0/24px 12px repeat-x}
-.site-foot::after{content:"";position:absolute;top:34px;right:0;left:0;border-top:1px dashed var(--rule)}
-.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;margin:0 0 32px}
-.foot-top p{max-width:30em;margin:12px 0 0;color:var(--ink-2);font-size:15px}
-.foot-nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 26px}
-.foot-nav a{font:500 12.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-.legal{margin:0;padding:22px 0 0;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13.5px}
-.colophon{margin:10px 0 0;color:var(--ink-2);font:400 11.5px/1.5 var(--mono);letter-spacing:.04em}
-@media (min-width:600px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.facts li:nth-child(2){border-top:0}}
-@media (min-width:880px){.forms{grid-template-columns:repeat(2,minmax(0,1fr))}.asks{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:900px){.sec-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.index{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}}
-@media (min-width:1000px){.hero-in{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}.facts ul{grid-template-columns:repeat(4,minmax(0,1fr))}.facts li{padding:22px 0 22px 24px;border-top:0;border-left:1px dashed var(--rule)}.facts li:first-child{padding-left:0;border-left:0}}
-@media (max-width:820px){.nav{display:none}.top .btn{margin-left:auto}}
-@media (max-width:560px){.top-in{height:62px}.brand{gap:10px;font-size:17px}.mark{width:28px;height:28px}.btn.sm{min-height:38px;padding:0 13px;font-size:14px}.cta .btn{flex:1 1 auto}.preview{padding-top:0}.note{position:relative;top:auto;left:auto;display:inline-block;margin:0 0 -10px 10px;font-size:19px}.sheet{padding:16px 28px;transform:rotate(.6deg)}.sheet::before,.sheet::after{top:6px;bottom:6px;width:10px;background-size:10px 20px;background-image:radial-gradient(circle,var(--paper) 0 3.4px,transparent 3.9px)}.sheet::before{left:7px}.sheet::after{right:7px}.sheet-in{padding:0 6px}.sheet-head{font-size:10.5px}.sheet-meta{gap:2px 12px;font-size:10px}.tt{grid-template-columns:30px repeat(5,minmax(0,1fr))}.tt-times,.tt-col{height:280px}.tt-times span{font-size:9.5px}.ev{left:2px;right:2px;padding:4px 3px;font-size:9.5px}.ev b{font-size:10px;white-space:normal}.ev.short span{display:none}.week-sum div{padding:0 8px}.week-sum dd{font-size:14.5px}.form{padding:22px 18px 18px}.memo{padding:20px 18px}.ask .q{font-size:21px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}`;
+export function smart(html: string): string {
+  let literal = 0;
+  return html
+    .split(/(<[^>]*>)/)
+    .map((part) => {
+      if (part.startsWith('<')) {
+        if (/^<(?:code|pre|script|style)\b/i.test(part)) literal++;
+        else if (/^<\/(?:code|pre|script|style)>/i.test(part)) literal = Math.max(0, literal - 1);
+        return part;
+      }
+      if (literal) return part;
+      return part
+        .replace(/(\w)'(?=\w)/g, '$1’')
+        .replace(/(\w)'(?=[\s.,;:!?)]|$)/g, '$1’')
+        .replace(/(^|[\s(])"(?=\S)/g, '$1“')
+        .replace(/"/g, '”');
+    })
+    .join('');
+}
 
 /** The <head> tags every page shares. */
-function headTags(fullTitle: string, css: string, extra = '', preload: string[] = [FONT_URL]): string {
+function headTags(fullTitle: string, css: string, extra = ''): string {
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1a14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1ebdd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10110d" media="(prefers-color-scheme: dark)">
 <title>${escapeHtml(fullTitle)}</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-${preload.map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<link rel="preload" href="${FONTS.serif}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${FONTS.sans}" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 <script src="/forms.js" defer></script>
 ${extra}`;
@@ -315,25 +86,25 @@ ${extra}`;
 export interface PageOptions {
   /** Extra tags for <head>, e.g. a meta refresh. Must be trusted, escaped HTML. */
   head?: string;
-  /** Wider panel for reading pages. */
+  /** Wider slip, for pages with more to read. */
   wide?: boolean;
 }
 
-/** A focused single-card page (sign-in steps and their results). */
+/** A focused single-slip page (sign-in steps and their results). */
 export function page(title: string, body: string, opts: PageOptions = {}): string {
   const fullTitle = title === BRAND ? BRAND : `${title} · ${BRAND}`;
   return `<!doctype html>
 <html lang="en">
 <head>
-${headTags(fullTitle, CSS, opts.head ?? '')}
+${headTags(fullTitle, CARD_CSS, opts.head ?? '')}
 </head>
 <body>
 <div class="shell">
 <header class="brand">${MARK}<span>${BRAND}</span></header>
 <main class="panel${opts.wide ? ' wide' : ''}">
-${body}
+${smart(body)}
 </main>
-<footer class="foot">Planning aid only. It can't register you for courses. Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></footer>
+<footer class="foot">${smart("Planning aid only. It can't register you for courses.")} Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></footer>
 </div>
 </body>
 </html>`;
@@ -346,7 +117,7 @@ interface SiteMeta {
   description: string;
 }
 
-/** A page of the public website: sticky header, full-width sections, footer, link-preview tags. */
+/** A page of the public website: sticky header, content, the printout's tail as footer, link-preview tags. */
 function sitePage(config: Config, meta: SiteMeta, main: string): string {
   const fullTitle = meta.title === BRAND ? BRAND : `${meta.title} · ${BRAND}`;
   const base = escapeHtml(config.PUBLIC_BASE_URL);
@@ -364,11 +135,10 @@ function sitePage(config: Config, meta: SiteMeta, main: string): string {
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${BRAND}: plan a timetable that doesn't clash, in Claude and ChatGPT.">
 <meta name="twitter:card" content="summary_large_image">`;
-  const mail = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
   return `<!doctype html>
 <html lang="en">
 <head>
-${headTags(fullTitle, SITE_CSS, preview, [SITE_FONTS.serif, SITE_FONTS.sans])}
+${headTags(fullTitle, SITE_CSS, preview)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -380,21 +150,24 @@ ${headTags(fullTitle, SITE_CSS, preview, [SITE_FONTS.serif, SITE_FONTS.sans])}
 </div>
 </header>
 <main id="main">
-${main}
+${smart(main)}
 </main>
 <footer class="site-foot">
 <div class="wrap">
+<p class="eor" aria-hidden="true">* * * End of schedule * * *</p>
 <div class="foot-top">
 <div><a class="brand" href="/">${MARK}<span>${BRAND}</span></a><p>Timetables without clashes for AUB and LAU students, in Claude and ChatGPT.</p></div>
 <nav class="foot-nav" aria-label="Footer"><a href="/#setup">Set up</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:${SUPPORT_EMAIL}">Contact</a></nav>
 </div>
-<p class="legal">Planning aid only. It can't register you for courses. Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi. Not an official AUB or LAU service. Questions or problems: ${mail}</p>
+<p class="legal">${smart("Planning aid only. It can't register you for courses.")} Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi. Not an official AUB or LAU service. Questions or problems: ${MAIL}</p>
 <p class="colophon">Set in Young Serif, IBM Plex Sans and IBM Plex Mono, with notes in Caveat. Styled after the green-bar printouts class schedules used to come on.</p>
 </div>
 </footer>
 </body>
 </html>`;
 }
+
+const MAIL = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
 
 /**
  * The example week on the home page: a real result from generate_schedules (AUB, Spring 2026-2027,
@@ -404,8 +177,7 @@ const EXAMPLE = {
   term: 'Spring 2026-2027',
   constraint: 'No class before 10:00',
   option: 'Option 1 of 3',
-  ask: 'Make me a Spring schedule with CMPS 202, MATH 218 and ENGL 206, no classes before 10',
-  /** The sticky note on the printout: the same request, as a student would jot it down. */
+  /** The sticky note on the printout: the request, as a student would jot it down. */
   note: 'Spring: CMPS 202, MATH 218, ENGL 206. Nothing before 10, please!',
   /** Hours shown, 10:00 to 17:00. */
   from: 10 * 60,
@@ -428,8 +200,13 @@ const keepCodes = (text: string) => text.replace(/\b([A-Z]{2,5}) (\d{3}[A-Z]?)\b
 
 /** Short labels for section types, as a printout would show them. */
 const KIND_SHORT: Record<string, string> = { Lecture: 'LEC', Lab: 'LAB', Recitation: 'REC' };
+const TONE_CLASS = { a: 'hy', b: 'hp', c: 'hb' } as const;
 /** A hand-drawn check mark (pen ink). */
 const TICK = '<svg class="tick" viewBox="0 0 22 16" aria-hidden="true" focusable="false"><path d="M2 9.5c2 1.4 3.6 3 4.8 4.6C9.6 9.2 13.7 4.8 20 1.8"/></svg>';
+/** A paperclip, drawn as one wire. */
+const CLIP = '<svg class="clip" viewBox="0 0 28 70" aria-hidden="true" focusable="false"><path d="M9 20v32a5 5 0 0 0 10 0V13a8 8 0 0 0-16 0v41a11 11 0 0 0 22 0V22"/></svg>';
+/** The highlighter lying next to the printout. */
+const MARKER = `<svg class="marker" viewBox="0 0 300 60" aria-hidden="true" focusable="false"><rect x="18" y="15" width="40" height="30" rx="7" fill="#e7b51c"/><rect x="28" y="6" width="56" height="8" rx="4" fill="#e7b51c"/><rect x="46" y="13" width="170" height="34" rx="8" fill="#ffd84a"/><rect x="46" y="34" width="170" height="13" rx="6.5" fill="#000" opacity=".09"/><rect x="56" y="17.5" width="150" height="4.5" rx="2.25" fill="#fff" opacity=".55"/><path d="M214 13l27 5v24l-27 5z" fill="#24231e"/><path d="M241 20l18 3v14l-18 3z" fill="#3b3a33"/><path d="M259 24.5l15 1.5 7 7.5-22 2.5z" fill="#ffe680"/><path d="M274 26l7 7.5-8.5 1z" fill="#efc22c"/></svg>`;
 
 function weekPreview(): string {
   const { from, to } = EXAMPLE;
@@ -439,17 +216,18 @@ function weekPreview(): string {
   );
   const hours = Array.from({ length: span / 60 + 1 }, (_, i) => from / 60 + i);
   const times = hours.map((h, i) => `<span style="top:${percent(i / (hours.length - 1))}">${h}:00</span>`).join('');
-  // Highlighter strokes are never quite straight: tilt each block a little, the same way every time.
+  // The strokes appear one course at a time, the way a student works through a week with three
+  // highlighters. Strokes are never quite straight, so each block is tilted a little.
+  const stroke = new Map<string, number>();
+  for (const c of EXAMPLE.classes) for (const d of c.days) stroke.set(`${c.course} ${c.kind} ${d}`, stroke.size);
   const tilts = ['-0.6deg', '0.4deg', '-0.3deg', '0.7deg', '-0.5deg', '0.3deg'];
-  let stroke = 0;
   const columns = onDay
-    .map((classes) => {
+    .map((classes, d) => {
       const blocks = classes.map((c) => {
         const start = minutesOf(c.start);
         const length = minutesOf(c.end) - start;
-        const short = length < 60 ? ' short' : '';
-        const tilt = tilts[stroke++ % tilts.length];
-        return `<div class="ev ${c.tone}${short}" style="top:${percent((start - from) / span)};height:${percent(length / span)};--r:${tilt}"><b>${c.course}</b><span>${KIND_SHORT[c.kind] ?? c.kind}</span></div>`;
+        const i = stroke.get(`${c.course} ${c.kind} ${d}`) ?? 0;
+        return `<div class="ev ${c.tone}${length < 60 ? ' short' : ''}" style="top:${percent((start - from) / span)};height:${percent(length / span)};--r:${tilts[i % tilts.length]};--i:${i}"><b>${c.course}</b><span>${KIND_SHORT[c.kind] ?? c.kind}</span></div>`;
       });
       return `<div class="tt-col">${blocks.join('')}</div>`;
     })
@@ -477,12 +255,68 @@ function weekPreview(): string {
 <div><dt>No classes</dt><dd>${noClasses.map((d) => d.slice(0, 3)).join(', ') || 'None'}</dd></div>
 <div><dt>Longest gap</dt><dd>${longestGap ? duration(longestGap) : 'None'}</dd></div>
 </dl>
+<div class="sheet-foot" aria-hidden="true"><span>${BRAND}</span><span>Page 1 of 1</span></div>
 </div></div>
+${MARKER}
 <figcaption>An example result, drawn as a week. Sections from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>.</figcaption>
 </figure>`;
 }
 
-const MAIL = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
+/**
+ * Small illustrations for the feature list: scraps of the same printout, taped next to each
+ * feature. They are decoration (hidden from screen readers); the text beside them says it all.
+ */
+function scraps() {
+  // The example week again, small, with the mornings struck through in pen.
+  const from = 8 * 60;
+  const span = 9 * 60;
+  const week = EXAMPLE.classes
+    .flatMap((c) =>
+      c.days.map((d) => `<b class="${TONE_CLASS[c.tone]}" style="left:${d * 20}%;top:${percent((minutesOf(c.start) - from) / span)};height:${percent((minutesOf(c.end) - minutesOf(c.start)) / span)}"></b>`),
+    )
+    .join('');
+  const ring =
+    '<path d="M64 5C30 2 6 15 6 35c0 20 27 31 58 30 30-1 52-13 51-32C114 16 92 5 58 8" vector-effect="non-scaling-stroke"/>';
+  return {
+    week: `<div class="scrap mw" aria-hidden="true">
+<div class="days"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i></div>
+<div class="mw-g"><span class="hatch"></span>${week}</div>
+<span class="hand">nothing before 10</span>
+</div>`,
+    catalogue: `<div class="scrap ct" aria-hidden="true">
+<p class="ct-h">CCE · Technical electives</p>
+<p><i>EECE 334</i><i>Program. Lang. Design</i><i>3</i></p>
+<p class="on"><i>EECE 338</i><i>Theory of Computation</i><i>2</i></p>
+<p><i>EECE 340</i><i>Signals and Systems</i><i>3</i></p>
+<p><i>EECE 350</i><i>Computer Networks</i><i>3</i></p>
+<svg class="arrow" viewBox="0 0 34 30"><path d="M32 27C28 15 19 8 4 6M4 6l8-3.5M4 6l6.5 6.5"/></svg>
+<span class="hand">counts for CCE!</span>
+</div>`,
+    clash: `<div class="scrap cl" aria-hidden="true">
+<div class="days"><i>Tue</i><i>Thu</i></div>
+<div class="cl-g">
+<span class="cl-t" style="top:0">10:00</span><span class="cl-t" style="top:25%">11:00</span><span class="cl-t" style="top:50%">12:00</span><span class="cl-t" style="top:75%">13:00</span>
+<b class="hy" style="left:3%">CMPS 202</b><b class="hp" style="left:21%;top:29%">MATH 218</b>
+<b class="hy" style="left:53%">CMPS 202</b><b class="hp" style="left:71%;top:29%">MATH 218</b>
+<svg class="ring" style="left:0" viewBox="0 0 120 70" preserveAspectRatio="none">${ring}</svg>
+<svg class="ring" style="left:50%" viewBox="0 0 120 70" preserveAspectRatio="none">${ring}</svg>
+</div>
+<p class="cl-f">CRN 20831 × 22102 · 11:00–12:15</p>
+<span class="hand">clash!</span>
+</div>`,
+    saved: `<div class="scrap card sv" aria-hidden="true">
+${CLIP}
+<span class="hand sv-t">Plan A</span>
+<p>Spring 2026-2027</p>
+<p>CMPS 202 · MATH 218 · ENGL 206</p>
+<p>3 days on campus</p>
+<span class="hand sv-n">saved!</span>
+</div>`,
+  };
+}
+
+/** A rubber stamp, worn at the edges like the real thing. */
+const STAMP = `<svg class="stamp" viewBox="0 0 300 124" aria-hidden="true" focusable="false"><defs><filter id="stamp-ink" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="11" result="grit"/><feColorMatrix in="grit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.05" result="mask"/><feComposite in="rough" in2="mask" operator="in"/></filter></defs><g filter="url(#stamp-ink)" fill="none" stroke="currentColor"><rect x="7" y="7" width="286" height="110" rx="14" stroke-width="5.5"/><rect x="17.5" y="17.5" width="265" height="89" rx="7" stroke-width="1.8"/><text x="150" y="56" text-anchor="middle" fill="currentColor" stroke="none">CHECK BEFORE</text><text x="150" y="91" text-anchor="middle" fill="currentColor" stroke="none">YOU REGISTER</text></g></svg>`;
 
 /** Questions answered on the home page and the support page. Answers are trusted HTML. */
 const FAQ: [question: string, answer: string][] = [
@@ -505,12 +339,14 @@ export function landingPage(config: Config): string {
   const external = 'target="_blank" rel="noopener"';
   const ticket = (id: string) =>
     `<div class="ticket"><code id="${id}">${url}</code><button type="button" class="copy" data-copy="${url}" aria-controls="${id}" hidden>Copy</button></div>`;
-  const fact = (title: string, text: string) => `<li><b>${title}</b><span>${text}</span></li>`;
-  const item = (n: string, title: string, text: string, tool: string) =>
-    `<li><span class="n">${n}</span><div><h3>${title}</h3><p>${text}</p><code class="tool">${tool}</code></div></li>`;
-  const ask = (topic: string, text: string) => `<div class="ask"><p class="label">${topic}</p><p class="q">“${keepCodes(text)}”</p></div>`;
+  const fact = (title: string, text: string) => `<li>${TICK}<div><b>${title}</b><span>${text}</span></div></li>`;
+  const feat = (n: string, title: string, text: string, tool: string, scrap: string) =>
+    `<li class="feat"><span class="n">${n}</span><div><h3>${title}</h3><p>${text}</p><code class="tool">${tool}</code></div>${scrap}</li>`;
+  const sticky = (tone: string, topic: string, text: string) =>
+    `<div class="sticky ${tone}"><p class="label">${topic}</p><p class="q">“${keepCodes(text)}”</p></div>`;
   const head = (n: string, kicker: string, title: string, sub: string) =>
     `<div class="sec-head"><div><p class="kicker"><b>${n}</b>${kicker}</p><h2>${title}</h2></div>${sub ? `<p>${sub}</p>` : ''}</div>`;
+  const scrap = scraps();
   return sitePage(
     config,
     { title: BRAND, path: '/', description: DESCRIPTION },
@@ -518,7 +354,7 @@ export function landingPage(config: Config): string {
 <div class="wrap hero-in">
 <div>
 <p class="kicker">For AUB and LAU students</p>
-<h1>Plan a timetable that <mark>doesn’t clash</mark></h1>
+<h1><span>Plan a</span> <span>timetable that</span> <span><mark>doesn’t clash</mark></span></h1>
 <p class="lead">A connector for Claude and ChatGPT. Tell it the courses you need and when you'd rather not have class, and it finds section combinations that fit. It also knows the AUB catalogue: electives for your major, prerequisites, and what a course covers.</p>
 <div class="cta"><a class="btn" href="${claude}" ${external}>Add to Claude</a><a class="btn ghost" href="#chatgpt">Add to ChatGPT</a></div>
 <div class="connector"><p class="label">Connector URL</p>${ticket('connector-url')}</div>
@@ -537,15 +373,15 @@ ${fact('AUB catalogue', 'Majors, electives and prerequisites')}
 <section class="sec" id="how">
 <div class="wrap">
 ${head('01', 'What it does', 'Work out your timetable in one chat', 'Ask in plain words. It searches the timetable, checks for clashes and reads the catalogue for you.')}
-<ol class="index" role="list">
-${item('01', 'Schedules that fit', "Give it your courses and your limits: no class before 10, no classes on Fridays, short gaps, open seats only. It returns combinations that don't clash, with fewer days on campus and shorter gaps first.", 'generate_schedules')}
-${item('02', 'Knows your program', 'Technical electives, focus areas, minors and General Education for AUB majors, with prerequisites and course descriptions.', 'get_program_requirements')}
-${item('03', 'Checks your picks', 'Already have sections in mind? It checks them for clashes and builds the rest of the week around them.', 'check_conflicts')}
-${item('04', 'Saves for later', 'Sign in with your university email to save a schedule and pick it up again in a new chat.', 'save_schedule')}
+<ol class="feats" role="list">
+${feat('01', 'Schedules that fit', "Give it your courses and your limits: no class before 10, no classes on Fridays, short gaps, open seats only. It returns combinations that don't clash, with fewer days on campus and shorter gaps first.", 'generate_schedules', scrap.week)}
+${feat('02', 'Knows your program', 'Technical electives, focus areas, minors and General Education for AUB majors, with prerequisites and course descriptions.', 'get_program_requirements', scrap.catalogue)}
+${feat('03', 'Checks your picks', 'Already have sections in mind? It checks them for clashes and builds the rest of the week around them.', 'check_conflicts', scrap.clash)}
+${feat('04', 'Saves for later', 'Sign in with your university email to save a schedule and pick it up again in a new chat.', 'save_schedule', scrap.saved)}
 </ol>
 </div>
 </section>
-<section class="sec sheeted" id="setup">
+<section class="mat" id="setup">
 <div class="wrap">
 ${head('02', 'Set up', 'Add it in a couple of minutes', 'Use the button for your assistant, or copy the connector URL and add it by hand. You only do this once.')}
 <div class="connector wide"><p class="label">Connector URL</p>${ticket('connector-url-setup')}</div>
@@ -574,27 +410,27 @@ ${head('02', 'Set up', 'Add it in a couple of minutes', 'Use the button for your
 <p class="fine">ChatGPT has no link that fills the form in for you, so the button copies the URL for you to paste.</p>
 </article>
 </div>
-<div class="memo"><b>Saving schedules</b><p>You don't need an account to plan. To save schedules, sign in with your university email and type the 6-digit code it sends you (check Junk if you don't see it). It never asks for your AUBsis or Resis password, and saved schedules are kept here, not in your Resis or AUBsis account.</p></div>
+<aside class="icard">${CLIP}<h3>Saving schedules</h3><p>You don't need an account to plan. To save schedules, sign in with your university email and type the 6-digit code it sends you (check Junk if you don't see it). It never asks for your AUBsis or Resis password, and saved schedules are kept here, not in your Resis or AUBsis account.</p></aside>
 </div>
 </section>
 <section class="sec">
 <div class="wrap">
 ${head('03', 'Try it', 'Things to ask', 'Plain words work. Here are a few to start with.')}
-<div class="asks">
-${ask('Schedules', 'Make me a Spring schedule with CMPS 202, MATH 218 and ENGL 206, no classes before 10')}
-${ask('Electives', 'Which technical electives count for CCE, and which ones are offered this term?')}
-${ask('Prerequisites', 'What are the prerequisites for EECE 338?')}
+<div class="notes">
+${sticky('y', 'Schedules', 'Make me a Spring schedule with CMPS 202, MATH 218 and ENGL 206, no classes before 10')}
+${sticky('p', 'Electives', 'Which technical electives count for CCE, and which ones are offered this term?')}
+${sticky('b', 'Prerequisites', 'What are the prerequisites for EECE 338?')}
 </div>
 </div>
 </section>
-<section class="sec sheeted" id="data">
+<section class="sec" id="data">
 <div class="wrap">
 ${head('04', 'Sources', 'Where the data comes from', '')}
-<div class="cols">
-<div><p class="label">Timetables</p><p>Class timetables (sections, times and seats) come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. The planner checks Resis for updates every day.</p></div>
-<div><p class="label">Programs and courses</p><p>Program requirements and course descriptions come from AUB's undergraduate catalogue and department websites, used with AUB's permission.</p></div>
+<div class="src">
+<div><p class="label">Timetables</p><h3>Resis</h3><p>Class timetables (sections, times and seats) come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. The planner checks Resis for updates every day.</p></div>
+<div><p class="label">Programs and courses</p><h3>AUB catalogue</h3><p>Program requirements and course descriptions come from AUB's undergraduate catalogue and department websites, used with AUB's permission.</p></div>
+<div class="verify">${STAMP}<p>Always check sections, times and seats on your university's system before you register.</p></div>
 </div>
-<p class="warn">Always check sections, times and seats on your university's system before you register.</p>
 </div>
 </section>
 <section class="sec faq" id="faq">
@@ -608,16 +444,25 @@ ${faqList()}
   );
 }
 
+/** A reading page (privacy, terms, support), set on one long sheet of the printout. */
+const docPage = (title: string, stamp: string, body: string) => `<article class="doc">
+<div class="wrap">
+<div class="page">
+<div class="sheet-head"><span>${BRAND}</span><span>${stamp}</span></div>
+<h1>${title}</h1>
+${body}
+</div>
+</div>
+</article>`;
+
 export function privacyPage(config: Config): string {
-  const mail = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
   return sitePage(
     config,
     { title: 'Privacy', path: '/privacy', description: `What ${BRAND} stores, what it doesn't, and how to delete your data.` },
-    `<article class="doc">
-<div class="wrap">
-<p class="eyebrow">Last updated 9 November 2026</p>
-<h1>Privacy</h1>
-<p class="lead">${BRAND} helps AUB and LAU students plan timetables without clashes in Claude and ChatGPT. It is an independent project, not an official AUB or LAU service. Questions, problems or privacy requests: ${mail}.</p>
+    docPage(
+      'Privacy',
+      'Last updated 9 November 2026',
+      `<p class="lead">${BRAND} helps AUB and LAU students plan timetables without clashes in Claude and ChatGPT. It is an independent project, not an official AUB or LAU service. Questions, problems or privacy requests: ${MAIL}.</p>
 <div class="summary">
 <p class="label">In short</p>
 <ul>
@@ -654,11 +499,10 @@ export function privacyPage(config: Config): string {
 <li>To prevent abuse, we keep short-lived request counts keyed by a one-way hash of your network address, deleted within a day.</li>
 </ul>
 <h2>Deleting your data</h2>
-<p>Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${mail}.</p>
+<p>Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${MAIL}.</p>
 <h2>Course information</h2>
-<p>Class timetables come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. Program and course descriptions come from AUB's catalogue and department websites, used with AUB's permission. Always check sections, times and seats on your university's system before you register.</p>
-</div>
-</article>`,
+<p>Class timetables come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi, who shares its data with this planner. Program and course descriptions come from AUB's catalogue and department websites, used with AUB's permission. Always check sections, times and seats on your university's system before you register.</p>`,
+    ),
   );
 }
 
@@ -666,11 +510,10 @@ export function supportPage(config: Config): string {
   return sitePage(
     config,
     { title: 'Support', path: '/support', description: `Help with ${BRAND}: setup, common questions and how to reach us.` },
-    `<article class="doc">
-<div class="wrap">
-<p class="eyebrow">Support</p>
-<h1>Get help</h1>
-<p class="lead">Questions, problems or ideas: email ${MAIL}. If a section looks wrong or is missing, include the course, the term and what you expected to see.</p>
+    docPage(
+      'Get help',
+      'Support',
+      `<p class="lead">Questions, problems or ideas: email ${MAIL}. If a section looks wrong or is missing, include the course, the term and what you expected to see.</p>
 <h2>Setting it up</h2>
 <p>Follow the steps on the <a href="/#setup">home page</a>. In Claude, the <strong>Add to Claude</strong> button opens the connector form with everything filled in. In ChatGPT, the button copies the connector URL for you to paste.</p>
 <h2>Common questions</h2>
@@ -680,9 +523,8 @@ ${faqList()}
 <h2>Checking the information</h2>
 <p>Timetables come from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a> and are refreshed daily, and seats change quickly. Always check sections, times, seats and requirements on your university's system and with your advisor before you register.</p>
 <h2>Your data</h2>
-<p>The <a href="/privacy">privacy page</a> explains what we keep and how to delete it. The <a href="/terms">terms of use</a> explain how the planner may be used.</p>
-</div>
-</article>`,
+<p>The <a href="/privacy">privacy page</a> explains what we keep and how to delete it. The <a href="/terms">terms of use</a> explain how the planner may be used.</p>`,
+    ),
   );
 }
 
@@ -690,11 +532,10 @@ export function termsPage(config: Config): string {
   return sitePage(
     config,
     { title: 'Terms of use', path: '/terms', description: `The terms for using ${BRAND}.` },
-    `<article class="doc">
-<div class="wrap">
-<p class="eyebrow">Last updated 9 November 2026</p>
-<h1>Terms of use</h1>
-<p class="lead">These terms cover the ${BRAND} website and connector ("the planner"). It is an independent project, not an official AUB or LAU service. By using it, you agree to these terms. Questions: ${MAIL}.</p>
+    docPage(
+      'Terms of use',
+      'Last updated 9 November 2026',
+      `<p class="lead">These terms cover the ${BRAND} website and connector ("the planner"). It is an independent project, not an official AUB or LAU service. By using it, you agree to these terms. Questions: ${MAIL}.</p>
 <h2>What the planner is</h2>
 <p>A planning aid for AUB and LAU students. In Claude and ChatGPT, it searches class timetables, suggests schedules that don't clash, and answers questions about AUB's catalogue. It can't register you for courses, and it isn't connected to AUBsis, Banner or any university account.</p>
 <h2>Check before you register</h2>
@@ -715,8 +556,7 @@ export function termsPage(config: Config): string {
 <h2>Liability</h2>
 <p>To the extent the law allows, we aren't responsible for losses that come from using the planner or relying on its information, such as a missed registration, a full section or a course that doesn't count toward your degree.</p>
 <h2>Changes to these terms</h2>
-<p>We may update these terms. The date at the top shows the current version, and using the planner after a change means you accept it.</p>
-</div>
-</article>`,
+<p>We may update these terms. The date at the top shows the current version, and using the planner after a change means you accept it.</p>`,
+    ),
   );
 }

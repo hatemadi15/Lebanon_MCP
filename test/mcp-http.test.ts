@@ -7,6 +7,7 @@ import { loadConfig } from '../src/config.js';
 import { MemoryCatalog } from '../src/data/memory.js';
 import { BUNDLED_FIXTURES } from '../src/data/fixtures.js';
 import { createApp, type AuthIntegration } from '../src/http/app.js';
+import { page, smart } from '../src/http/pages.js';
 import { MemoryRateLimiter } from '../src/security/rate-limit.js';
 import { loadFixture } from './helpers.js';
 
@@ -396,6 +397,26 @@ describe('public pages', () => {
       expect(html).toContain('<a href="/support">Support</a>');
       expect(html).toContain('<a href="/terms">Terms</a>');
     }
+  });
+
+  it('set apostrophes and quotation marks typographically, in text only', async () => {
+    expect(smart("<p>It can't, and students' plans don't either.</p>")).toBe('<p>It can’t, and students’ plans don’t either.</p>');
+    expect(smart('<p>Choose (not "No sign-in") now.</p>')).toBe('<p>Choose (not “No sign-in”) now.</p>');
+    // Tags, attributes and code stay exactly as written.
+    const literal = `<a href="/x?y='z'" title="it's">the <code>it's "raw"</code> tool</a>`;
+    expect(smart(literal)).toBe(literal);
+    const home = await (await makeApp().fetch(new Request('https://planner.test/'))).text();
+    expect(home).toContain('when you’d rather not have class');
+    expect(home).toContain('(not “No sign-in”)');
+    expect(home).toContain('<code class="tool">generate_schedules</code>');
+  });
+
+  it('use the same look on the sign-in pages, with their text set typographically', () => {
+    const html = page('Signed in', "<h1>You're signed in</h1><input name=\"code\" value=\"it's\">");
+    expect(html).toContain('<h1>You’re signed in</h1>');
+    expect(html).toContain('value="it\'s"');
+    expect(html).toContain('/fonts/young-serif-latin-400.woff2');
+    expect(html).not.toContain('plus-jakarta');
   });
 
   it('never use the words "free" or "off" on the site', async () => {
