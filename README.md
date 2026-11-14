@@ -69,7 +69,7 @@ Supabase Postgres (private "planner" schema, RLS) ◀── /internal/cron (Verc
 | `src/data` | Repositories (memory/Postgres), account store, DB adapters |
 | `src/mcp` | Tool definitions and input validation |
 | `src/auth` | Authorization server, client registry (CIMD + DCR), providers |
-| `src/http` | Hono app, security middleware, HTML pages |
+| `src/http` | Hono app, security middleware, HTML pages (`pages.ts`) and their stylesheets (`styles.ts`) |
 | `supabase/migrations` | Schema, roles and RLS policies |
 
 **Key decisions**
@@ -78,6 +78,10 @@ Supabase Postgres (private "planner" schema, RLS) ◀── /internal/cron (Verc
 - **Mixed auth.** Catalog tools work anonymously. For signed-in tools, Claude only starts sign-in on an HTTP 401 sent before the MCP SDK runs, while ChatGPT expects a tool result carrying `_meta["mcp/www_authenticate"]`. `/mcp` sends the 401, except for clients whose User-Agent matches `CHATGPT_UA_PATTERN`. That pattern is a best guess and needs checking against live ChatGPT.
 - **A no-sign-in edition for directories.** `/public/mcp` serves every planning tool but none that needs an account (`buildServer({ publicOnly: true })`), so ChatGPT's plugin directory can list it as "No authentication" and reviewers need no test login. Its package is in `chatgpt-plugin/`. `docs/chatgpt-plugin.md` and `docs/claude-directory.md` have the submission steps for ChatGPT's plugin directory and Claude's Connectors Directory. A demo video of live answers is at `public/demo/lebanon-course-planner-demo.mp4` (re-record with `node scripts/demo/record-demo.cjs`).
 - **Magic link plus code.** The e-mail has both a link and a 6-digit code, and both only work in the browser that started sign-in (a secret cookie binds them). This stops "sign in with someone else's address" attacks. Opening the link shows a confirm button, because mail scanners such as Outlook Safe Links pre-fetch links. Domains come from an allowlist (`AUTH_EMAIL_DOMAINS`).
+- **Pages with no external assets.** The website and the sign-in pages are server-rendered strings with inline CSS, under a Content Security Policy that allows nothing external. The only script is `/forms.js`, and the pages work without it.
+  - **Look:** a student's desk during registration. The timetable is a green-bar printout marked up with highlighters, with taped scraps, a cutting mat, sticky notes and an index card around it.
+  - **Assets:** fonts (Young Serif, IBM Plex Sans and Mono, Caveat; all OFL) and a few SVG textures, served from `public/`.
+  - **Typography:** `smart()` sets apostrophes and quotation marks typographically in text, and leaves tags and code alone.
 - **Ingestion runs outside Vercel.** A polite crawl of a full term, one request every 2 s, takes longer than a Vercel function may run.
 
 ## Setup
