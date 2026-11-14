@@ -64,6 +64,10 @@ const fail = (message: string, extra: Record<string, unknown> = {}): CallToolRes
 });
 
 const SECTION_KINDS = ['requirements', 'electives', 'track', 'minor', 'general-education'] as const;
+/** A query that is a single course code, e.g. "EECE 503F" or "eece503f". */
+const COURSE_CODE = /^\s*[A-Za-z]{2,5}\s*-?\s*\d{3}[A-Za-z]{0,2}\s*$/;
+const SAME_NUMBER_NOTE =
+  'Same course number with a different letter: these are separate courses (at AUB, EECE 503 letters are different special topics; an L is often a lab).';
 /** Words in a free-text course query that signal a question about what counts for a program. */
 const PROGRAM_WORDS = /\b(?:electives?|technical|major|minor|track|concentration|focus|program|requirements?|counts?|approved)\b/i;
 const KindInput = z
@@ -84,11 +88,36 @@ const kindsOn = (page: CataloguePage) =>
   page.sections.reduce<Record<string, number>>((acc, sec) => ({ ...acc, [sec.kind]: (acc[sec.kind] ?? 0) + 1 }), {});
 const programRef = (m: ProgramMatch) => ({ program: m.program ?? null, department: m.page.title, faculty: m.page.faculty, url: m.page.url });
 
-async function resolveTerm(catalog: CatalogRepository, institution: Institution, term: string): Promise<TermInfo | string> {
+/**
+ * Season and calendar year of a term name. AUB names terms by academic year: "Fall 2026-2027" runs in
+ * 2026, "Spring 2026-2027" and "Summer 2026-2027" in 2027. LAU's "Fall 2026" runs in 2026.
+ */
+export function seasonYear(name: string): { season: string; year: number } | null {
+  const m = /^(fall|spring|summer)\s+(\d{4})(?:\s*-\s*(\d{4}))?$/i.exec(name.trim());
+  if (!m) return null;
+  const season = m[1]!.toLowerCase();
+  return { season, year: Number(m[3] && season !== 'fall' ? m[3] : m[2]) };
+}
+
+export async function resolveTerm(catalog: CatalogRepository, institution: Institution, term: string): Promise<TermInfo | string> {
   const all = await catalog.listTerms(institution);
   const q = term.trim().toLowerCase();
   const exact = all.find((t) => t.code === q || t.name.toLowerCase() === q);
-  const fuzzy = exact ? [exact] : all.filter((t) => q.split(/\s+/).every((w) => t.name.toLowerCase().includes(w)));
+  let fuzzy = exact ? [exact] : all.filter((t) => q.split(/\s+/).every((w) => t.name.toLowerCase().includes(w)));
+  // "Fall 2026" matches both "Fall 2025-2026" and "Fall 2026-2027": take the one that runs in 2026.
+  const asked = fuzzy.length > 1 ? seasonYear(q) : null;
+  if (asked) {
+    const sameYear = fuzzy.filter((t) => {
+      const sy = seasonYear(t.name);
+      return sy?.season === asked.season && sy.year === asked.year;
+    });
+    if (sameYear.length === 1) fuzzy = sameYear;
+  }
+  // Still several (e.g. "Fall"): the only one with timetable data is the one meant.
+  if (fuzzy.length > 1) {
+    const withData = fuzzy.filter((t) => t.fetchedAt);
+    if (withData.length === 1) fuzzy = withData;
+  }
   if (fuzzy.length !== 1) {
     const hint = fuzzy.length > 1 ? `"${term}" matches several terms: ${fuzzy.map((t) => `${t.code} (${t.name})`).join(', ')}.` : `Unknown term "${term}".`;
     return `${hint} Call list_terms to see valid term codes.`;
@@ -102,6 +131,30 @@ const userIdOf = (auth: AuthInfo | undefined) => (typeof auth?.extra?.userId ===
 
 export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {}): McpServer {
   const { catalog } = deps;
+
+  /**
+   * Courses in a term with the same number and another letter: EECE 503G and EECE 503I for EECE 503F
+   * (AUB's special topics), or EECE 321L for EECE 321.
+   */
+  const sameNumber = async (institution: Institution, termCode: string, key: string) => {
+    const m = /^([A-Z]{2,5}) (\d{3})[A-Z]*$/.exec(key);
+    if (!m) return [];
+    const base = `${m[1]} ${m[2]}`;
+    const hits = await catalog.searchCourses(institution, termCode, base, {}, 50);
+    return hits
+      .filter((h) => h.course.key !== key && h.course.key.startsWith(base) && /^[A-Z]*$/.test(h.course.key.slice(base.length)))
+      .slice(0, 12)
+      .map((h) => ({ course: h.course.key, title: h.course.title, sections: h.totalSections }));
+  };
+  /** Loaded terms, other than `except`, in which a course has sections. */
+  const otherTermsOffering = async (institution: Institution, key: string, except: string) => {
+    const out: { term: string; term_name: string }[] = [];
+    for (const t of (await catalog.listTerms(institution)).filter((x) => x.fetchedAt && x.code !== except)) {
+      if ((await catalog.getSections(institution, t.code, [key])).length) out.push({ term: t.code, term_name: t.name });
+    }
+    return out;
+  };
+
   const server = new McpServer(
     { name: 'lebanon-course-planner', version: '0.1.0' },
     {
@@ -256,6 +309,13 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         .map((x) => x.h)
         .slice(0, a.limit);
       if (countsFor) countsFor.offered_this_term = found.length;
+      const filtered = Boolean(
+        a.days?.length || a.start_after || a.end_before || a.instructor || a.attribute || a.open_seats_only || a.campus || a.courses?.length || a.counts_for,
+      );
+      const code = !hits.length && !filtered && COURSE_CODE.test(a.query) ? normalizeCourseKey(a.query) : null;
+      const [similar, elsewhere] = code
+        ? await Promise.all([sameNumber(a.institution, term.code, code), otherTermsOffering(a.institution, code, term.code)])
+        : [[], []];
       return json({
         ...provenance(term),
         counts_for: countsFor,
@@ -268,7 +328,10 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           total_sections: h.totalSections,
           sections: h.matchingSections.slice(0, 8).map((s) => compactSection(s)),
         })),
-        note: hits.length === 0 ? 'No matches. Only some courses are loaded in this data snapshot; try list_terms or a broader query.' : undefined,
+        note: hits.length === 0 ? `No course in ${term.name} matches${a.query.trim() ? ` "${a.query.trim()}"` : ''}${filtered ? ' with these filters' : ''}.` : undefined,
+        offered_in_other_terms: code ? elsewhere : undefined,
+        same_number_this_term: similar.length ? similar : undefined,
+        same_number_note: similar.length ? SAME_NUMBER_NOTE : undefined,
         hint:
           hits.length === 0 && !a.counts_for && PROGRAM_WORDS.test(a.query)
             ? 'The query only matches course codes, titles and instructors. To find courses that count for a program, use counts_for ' +
@@ -286,7 +349,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         'All sections of one course in a term: CRNs, meeting days/times (Asia/Beirut), locations, instructors, seats (when known), restrictions, ' +
         'and which components (e.g. lecture + recitation) must be taken together. For AUB, counts_toward lists the catalogue programs and ' +
         'lists the course counts for (electives, focus areas, minors...). Section attributes are registrar tags such as General Education ' +
-        'categories; an empty list does not mean the course counts for nothing.',
+        'categories; an empty list does not mean the course counts for nothing. If the course has no sections that term, the result says ' +
+        'so (offered: false) and lists other loaded terms that offer it and courses with the same number and another letter (e.g. other ' +
+        'EECE 503 special topics).',
       inputSchema: z.object({ term: TermInput, course: CourseInput, institution: InstitutionInput }),
       annotations: READ_ONLY,
       _meta: PUBLIC_META,
@@ -300,7 +365,20 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         catalog.getSections(a.institution, term.code, [key]),
         catalog.getLinkRules(a.institution, term.code, [key]),
       ]);
-      if (!course) return fail(`${key} is not offered in ${term.name}, or is not in the loaded data. Try search_courses.`);
+      if (!course) {
+        const [similar, elsewhere] = await Promise.all([sameNumber(a.institution, term.code, key), otherTermsOffering(a.institution, key, term.code)]);
+        const info = deps.catalogues?.[a.institution]?.course(key);
+        return json({
+          ...provenance(term),
+          course: key,
+          offered: false,
+          message: `${key} has no sections in ${term.name}.`,
+          catalogue: info ? { title: info.title, credits: info.credits ?? null } : undefined,
+          offered_in_other_terms: elsewhere,
+          same_number_this_term: similar.length ? similar : undefined,
+          note: similar.length ? SAME_NUMBER_NOTE : undefined,
+        });
+      }
       const rule = rules[0];
       const store = deps.catalogues?.[a.institution];
       const countsToward = store?.listedIn(key).map((x) => ({ program: x.section.context ?? x.page.title, list: x.section.heading, kind: x.section.kind }));
@@ -678,7 +756,16 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           data_as_of: t.fetchedAt,
         });
       }
-      if (!info && !listed.length && !offered.length) return fail(`Nothing found for ${key}. Check the code, or search with search_catalogue or search_courses.`);
+      const sameNumberOffered: { term: string; term_name: string; courses: Awaited<ReturnType<typeof sameNumber>> }[] = [];
+      if (!offered.length) {
+        for (const t of terms) {
+          const courses = await sameNumber(a.institution, t.code, key);
+          if (courses.length) sameNumberOffered.push({ term: t.code, term_name: t.name, courses });
+        }
+      }
+      if (!info && !listed.length && !offered.length && !sameNumberOffered.length) {
+        return fail(`Nothing found for ${key}. Check the code, or search with search_catalogue or search_courses.`);
+      }
       return json({
         course: key,
         catalogue: info
@@ -688,6 +775,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
             : noCatalogue(a.institution),
         listed_in: listed.map((x) => ({ department: x.page.title, program: x.section.context ?? null, list: x.section.heading, kind: x.section.kind, url: x.section.source ?? x.page.url })),
         offered,
+        offered_note: offered.length ? undefined : `No sections in ${terms.map((t) => t.name).join(' or ') || 'any loaded term'}.`,
+        same_number_offered: sameNumberOffered.length ? sameNumberOffered : undefined,
+        same_number_note: sameNumberOffered.length ? SAME_NUMBER_NOTE : undefined,
         note: info || !store ? undefined : `No description in the ${store.meta.title} (graduate courses are in the graduate catalogue).`,
       });
     },
