@@ -378,7 +378,7 @@ describe('public pages', () => {
   it('summarise the example week from its classes', async () => {
     const html = await (await makeApp().fetch(new Request('https://planner.test/'))).text();
     expect(html).toContain('<dt>Days on campus</dt><dd>3</dd>');
-    expect(html).toContain('<dt>Days off</dt><dd>Wed, Fri</dd>');
+    expect(html).toContain('<dt>No classes</dt><dd>Wed, Fri</dd>');
     expect(html).toContain('<dt>Longest gap</dt><dd>1h 45m</dd>');
   });
 
@@ -398,12 +398,12 @@ describe('public pages', () => {
     }
   });
 
-  it('never use the word "free" on the site', async () => {
+  it('never use the words "free" or "off" on the site', async () => {
     const app = makeApp();
     for (const path of ['/', '/privacy', '/terms', '/support']) {
       const html = await (await app.fetch(new Request(`https://planner.test${path}`))).text();
       const visible = html.replace(/<style>[\s\S]*?<\/style>/g, '');
-      expect(visible, path).not.toMatch(/\bfree\b/i);
+      expect(visible, path).not.toMatch(/\b(?:free|off)\b/i);
     }
   });
 

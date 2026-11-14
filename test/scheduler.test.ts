@@ -63,6 +63,25 @@ describe('generateSchedules', () => {
     expect(r.notes.join(' ')).toMatch(/does not publish which ones go together/);
   });
 
+  it('does not treat a section with no published times as an ideal pick', () => {
+    // ECON 212 with one section that lists no meetings at all, like ENGL 206 section 18 in Spring 2026-2027.
+    const econ = snapshot.sections.filter((s) => s.courseKey === 'ECON 212');
+    const ghost: Section = { ...econ[0]!, id: 'x:ghost', crn: '99999', section: '99', meetings: [] };
+    const r = generateSchedules({ sections: [...snapshot.sections, ghost], linkRules: snapshot.linkRules, requiredCourses: ['EECE 230', 'ECON 212'], limit: 5 });
+    const top = allSections(r.options[0]!);
+    expect(top.map((s) => s.crn)).not.toContain('99999');
+    const withGhost = r.options.find((o) => allSections(o).some((s) => s.crn === '99999'));
+    if (withGhost) expect(withGhost.summary).toMatch(/1 section\(s\) with no published times/);
+    expect(computeMetrics([ghost]).unscheduledSections).toBe(1);
+    expect(scoreMetrics(computeMetrics([ghost]))).toBeLessThan(scoreMetrics(computeMetrics([])));
+  });
+
+  it('does not count online sections without meetings as unscheduled', () => {
+    const econ = snapshot.sections.find((s) => s.courseKey === 'ECON 212')!;
+    const online: Section = { ...econ, id: 'x:online', crn: '99998', campus: 'Online', meetings: [] };
+    expect(computeMetrics([online]).unscheduledSections).toBe(0);
+  });
+
   it('keeps single-CRN lab courses as one section', () => {
     const r = generateSchedules({ ...base, requiredCourses: ['EECE 230'] });
     for (const o of r.options) expect(o.courses[0]!.sections).toHaveLength(1);

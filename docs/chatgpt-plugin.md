@@ -44,13 +44,16 @@ cd chatgpt-plugin && zip -r -X ../lebanon-course-planner-chatgpt.zip plugin.json
    1. The portal shows a token. In Vercel, open the project's Settings → Environment Variables and add `OPENAI_APPS_CHALLENGE` (Production) with that token, then redeploy. You can also send the token to Claude to do this; it isn't a secret.
    2. Check that https://lebanon-course-planner.vercel.app/.well-known/openai-apps-challenge shows the token, then click verify in the portal.
    3. OpenAI's docs don't say whether `*.vercel.app` hosts are accepted. If the portal refuses it, the fallback is a custom domain. That is a paid service, roughly $10–15 a year.
-6. **Record the demo video.**
+6. **Demo video.**
+   - A recording of the planner's live answers is in the repo at `public/demo/lebanon-course-planner-demo.mp4`, served at https://lebanon-course-planner.vercel.app/demo/lebanon-course-planner-demo.mp4. `scripts/demo/record-demo.cjs` re-records it (Playwright and ffmpeg).
+   - It shows each question, the tool called and the server's real answer. It is **not** a ChatGPT session. If OpenAI's reviewers want to see the plugin inside ChatGPT, record that version as described below.
+7. **Recording inside ChatGPT (if needed).**
    - Before the listing is approved, add the server to your own ChatGPT for the recording: chatgpt.com/plugins → **+** → **Add custom MCP server**, URL `https://lebanon-course-planner.vercel.app/public/mcp`, **No authentication**.
    - Follow the script below.
    - Upload the video as an unlisted YouTube video, or a Google Drive file shared with "anyone with the link".
-7. **Fill in the review details.** The five positive and three negative test cases come from `plugin.json`, so check that the form shows them. Add the demo video URL. No test credentials are needed.
-8. **Submit, then publish.** Submit for review and accept the attestations. After approval, click **Publish plugin**.
-9. **Point the website at the listing.** Send Claude the directory link, and the website's ChatGPT button will point to it.
+8. **Fill in the review details.** The five positive and three negative test cases come from `plugin.json`, so check that the form shows them. Add the demo video URL. No test credentials are needed.
+9. **Submit, then publish.** Submit for review and accept the attestations. After approval, click **Publish plugin**.
+10. **Point the website at the listing.** Send Claude the directory link, and the website's ChatGPT button will point to it.
 
 ## Demo video script (1–2 minutes)
 
