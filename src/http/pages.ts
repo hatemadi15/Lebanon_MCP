@@ -21,7 +21,7 @@ export const claudeInstallUrl = (mcpUrl: string) =>
   `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(BRAND)}&connectorUrl=${encodeURIComponent(mcpUrl)}`;
 
 const DESCRIPTION =
-  'A free connector for Claude and ChatGPT that builds clash-free timetables for AUB and LAU students and knows the AUB catalogue.';
+  'A connector for Claude and ChatGPT that builds AUB and LAU timetables without clashes and knows the AUB catalogue.';
 
 /** The cedar mark: three stacked timetable blocks and a trunk, on the brand tile. */
 const MARK = `<svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0F6B45"/><g fill="#fff" transform="translate(32 32) scale(.8) translate(-32 -30.5)"><rect x="22" y="8" width="20" height="8" rx="2.5"/><rect x="14" y="20" width="36" height="8" rx="2.5"/><rect x="6" y="32" width="52" height="8" rx="2.5"/><rect x="28.5" y="44" width="7" height="9" rx="2"/></g></svg>`;
@@ -205,7 +205,7 @@ mark{padding:0 .1em;margin:0 -.04em;color:inherit;background:url(/marks/swipe.sv
 .ev.a{--hl:var(--hl-y)}
 .ev.b{--hl:var(--hl-p)}
 .ev.c{--hl:var(--hl-b)}
-.free{position:absolute;top:46%;left:50%;color:var(--pen);font:600 23px/1 var(--hand);white-space:nowrap;transform:translate(-50%,-50%) rotate(-14deg)}
+.off{position:absolute;top:46%;left:50%;color:var(--pen);font:600 23px/1 var(--hand);white-space:nowrap;transform:translate(-50%,-50%) rotate(-14deg)}
 .week-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;padding:10px 0 0;border-top:3px double var(--ink)}
 .week-sum div{padding:0 12px}
 .week-sum div:first-child{padding-left:0}
@@ -295,7 +295,7 @@ mark{padding:0 .1em;margin:0 -.04em;color:inherit;background:url(/marks/swipe.sv
 @media (min-width:900px){.sec-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.index{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}}
 @media (min-width:1000px){.hero-in{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}.facts ul{grid-template-columns:repeat(4,minmax(0,1fr))}.facts li{padding:22px 0 22px 24px;border-top:0;border-left:1px dashed var(--rule)}.facts li:first-child{padding-left:0;border-left:0}}
 @media (max-width:820px){.nav{display:none}.top .btn{margin-left:auto}}
-@media (max-width:560px){.top-in{height:62px}.brand{gap:10px;font-size:17px}.mark{width:28px;height:28px}.btn.sm{min-height:38px;padding:0 13px;font-size:14px}.cta .btn{flex:1 1 auto}.preview{padding-top:0}.note{position:relative;top:auto;left:auto;display:inline-block;margin:0 0 -10px 10px;font-size:19px}.sheet{padding:16px 28px;transform:rotate(.6deg)}.sheet::before,.sheet::after{top:6px;bottom:6px;width:10px;background-size:10px 20px;background-image:radial-gradient(circle,var(--paper) 0 3.4px,transparent 3.9px)}.sheet::before{left:7px}.sheet::after{right:7px}.sheet-in{padding:0 6px}.sheet-head{font-size:10.5px}.sheet-meta{gap:2px 12px;font-size:10px}.tt{grid-template-columns:30px repeat(5,minmax(0,1fr))}.tt-times,.tt-col{height:280px}.tt-times span{font-size:9.5px}.ev{left:2px;right:2px;padding:4px 3px;font-size:9.5px}.ev b{font-size:10px;white-space:normal}.ev.short span{display:none}.free{font-size:18px}.week-sum div{padding:0 8px}.week-sum dd{font-size:14.5px}.form{padding:22px 18px 18px}.memo{padding:20px 18px}.ask .q{font-size:21px}}
+@media (max-width:560px){.top-in{height:62px}.brand{gap:10px;font-size:17px}.mark{width:28px;height:28px}.btn.sm{min-height:38px;padding:0 13px;font-size:14px}.cta .btn{flex:1 1 auto}.preview{padding-top:0}.note{position:relative;top:auto;left:auto;display:inline-block;margin:0 0 -10px 10px;font-size:19px}.sheet{padding:16px 28px;transform:rotate(.6deg)}.sheet::before,.sheet::after{top:6px;bottom:6px;width:10px;background-size:10px 20px;background-image:radial-gradient(circle,var(--paper) 0 3.4px,transparent 3.9px)}.sheet::before{left:7px}.sheet::after{right:7px}.sheet-in{padding:0 6px}.sheet-head{font-size:10.5px}.sheet-meta{gap:2px 12px;font-size:10px}.tt{grid-template-columns:30px repeat(5,minmax(0,1fr))}.tt-times,.tt-col{height:280px}.tt-times span{font-size:9.5px}.ev{left:2px;right:2px;padding:4px 3px;font-size:9.5px}.ev b{font-size:10px;white-space:normal}.ev.short span{display:none}.off{font-size:18px}.week-sum div{padding:0 8px}.week-sum dd{font-size:14.5px}.form{padding:22px 18px 18px}.memo{padding:20px 18px}.ask .q{font-size:21px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}`;
 
 /** The <head> tags every page shares. */
@@ -386,7 +386,7 @@ ${main}
 <footer class="site-foot">
 <div class="wrap">
 <div class="foot-top">
-<div><a class="brand" href="/">${MARK}<span>${BRAND}</span></a><p>Clash-free timetables for AUB and LAU students, in Claude and ChatGPT.</p></div>
+<div><a class="brand" href="/">${MARK}<span>${BRAND}</span></a><p>Timetables without clashes for AUB and LAU students, in Claude and ChatGPT.</p></div>
 <nav class="foot-nav" aria-label="Footer"><a href="/#setup">Set up</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:${SUPPORT_EMAIL}">Contact</a></nav>
 </div>
 <p class="legal">Planning aid only. It can't register you for courses. Timetables from <a href="https://resis.org" target="_blank" rel="noopener">Resis</a>, built by René Adaimi. Not an official AUB or LAU service. Questions or problems: ${mail}</p>
@@ -445,7 +445,7 @@ function weekPreview(): string {
   let stroke = 0;
   const columns = onDay
     .map((classes) => {
-      if (!classes.length) return '<div class="tt-col"><span class="free" aria-hidden="true">free!</span></div>';
+      if (!classes.length) return '<div class="tt-col"><span class="off" aria-hidden="true">off!</span></div>';
       const blocks = classes.map((c) => {
         const start = minutesOf(c.start);
         const length = minutesOf(c.end) - start;
@@ -457,10 +457,10 @@ function weekPreview(): string {
     })
     .join('');
   const label = WEEKDAYS.map((day, d) =>
-    onDay[d]!.length ? `${day}: ${onDay[d]!.map((c) => `${c.course} ${c.kind.toLowerCase()}, ${c.start} to ${c.end}`).join('; ')}` : `${day}: free`,
+    onDay[d]!.length ? `${day}: ${onDay[d]!.map((c) => `${c.course} ${c.kind.toLowerCase()}, ${c.start} to ${c.end}`).join('; ')}` : `${day}: no classes`,
   ).join('. ');
   const daysOn = onDay.filter((c) => c.length).length;
-  const free = WEEKDAYS.filter((_, d) => !onDay[d]!.length);
+  const daysOff = WEEKDAYS.filter((_, d) => !onDay[d]!.length);
   const longestGap = Math.max(
     0,
     ...onDay.flatMap((classes) => classes.slice(1).map((c, i) => minutesOf(c.start) - minutesOf(classes[i]!.end))),
@@ -476,7 +476,7 @@ function weekPreview(): string {
 </div>
 <dl class="week-sum">
 <div><dt>Days on campus</dt><dd>${daysOn}</dd></div>
-<div><dt>Free days</dt><dd>${free.map((d) => d.slice(0, 3)).join(', ') || 'None'}</dd></div>
+<div><dt>Days off</dt><dd>${daysOff.map((d) => d.slice(0, 3)).join(', ') || 'None'}</dd></div>
 <div><dt>Longest gap</dt><dd>${longestGap ? duration(longestGap) : 'None'}</dd></div>
 </dl>
 </div></div>
@@ -493,7 +493,7 @@ const FAQ: [question: string, answer: string][] = [
   ['Does it work for LAU?', 'Yes for timetables: LAU sections, times and seats come from Resis too. Program requirements and electives cover AUB for now.'],
   [
     "It won't let me add the connector.",
-    "In Claude, the free plan allows one custom connector, so remove another one first or use a paid plan. In ChatGPT, if you don't see <strong>Add custom MCP server</strong>, your plan doesn't allow custom servers: use Claude instead, where the free plan works.",
+    "Some Claude plans allow only one custom connector, so remove one you don't use, or upgrade. In ChatGPT, if you don't see <strong>Add custom MCP server</strong>, your plan doesn't allow custom servers: use Claude instead.",
   ],
   ['What does it keep about me?', 'Nothing that identifies you, unless you sign in to save schedules. Then it keeps a hashed form of your email and the schedules you save. The <a href="/privacy">privacy page</a> has the details.'],
   ['How do I delete my data?', `Ask the assistant to delete your data: the <code>delete_my_data</code> tool removes your account record, saved schedules and sign-ins at once. Or email ${MAIL}.`],
@@ -530,7 +530,7 @@ ${weekPreview()}
 </section>
 <section class="facts" aria-label="At a glance">
 <div class="wrap"><ul>
-${fact('Free', "Works on Claude's free plan")}
+${fact('AUB and LAU', 'Timetables for both universities')}
 ${fact('No passwords', 'Never asks for your AUBsis or Resis login')}
 ${fact('Updated daily', 'Sections, times and seats from Resis')}
 ${fact('AUB catalogue', 'Majors, electives and prerequisites')}
@@ -553,7 +553,7 @@ ${head('02', 'Set up', 'Add it in a couple of minutes', 'Use the button for your
 <div class="connector wide"><p class="label">Connector URL</p>${ticket('connector-url-setup')}</div>
 <div class="forms">
 <article class="form" id="claude">
-<div class="form-head"><h3>Claude</h3><span>The free plan works</span></div>
+<div class="form-head"><h3>Claude</h3><span>One-click setup</span></div>
 <a class="btn block" href="${claude}" ${external}>Open Claude with it filled in</a>
 <ol class="steps" role="list">
 <li>Click the button. Claude opens <strong>Add custom connector</strong> with the name and URL already filled in (sign in first if it asks).</li>
@@ -619,7 +619,7 @@ export function privacyPage(config: Config): string {
 <div class="wrap">
 <p class="eyebrow">Last updated 9 November 2026</p>
 <h1>Privacy</h1>
-<p class="lead">${BRAND} helps AUB and LAU students plan conflict-free timetables in Claude and ChatGPT. It is an independent project, not an official AUB or LAU service. Questions, problems or privacy requests: ${mail}.</p>
+<p class="lead">${BRAND} helps AUB and LAU students plan timetables without clashes in Claude and ChatGPT. It is an independent project, not an official AUB or LAU service. Questions, problems or privacy requests: ${mail}.</p>
 <div class="summary">
 <p class="label">In short</p>
 <ul>
@@ -698,7 +698,7 @@ export function termsPage(config: Config): string {
 <h1>Terms of use</h1>
 <p class="lead">These terms cover the ${BRAND} website and connector ("the planner"). It is an independent project, not an official AUB or LAU service. By using it, you agree to these terms. Questions: ${MAIL}.</p>
 <h2>What the planner is</h2>
-<p>A free planning aid for AUB and LAU students. In Claude and ChatGPT, it searches class timetables, suggests schedules that don't clash, and answers questions about AUB's catalogue. It can't register you for courses, and it isn't connected to AUBsis, Banner or any university account.</p>
+<p>A planning aid for AUB and LAU students. In Claude and ChatGPT, it searches class timetables, suggests schedules that don't clash, and answers questions about AUB's catalogue. It can't register you for courses, and it isn't connected to AUBsis, Banner or any university account.</p>
 <h2>Check before you register</h2>
 <p>Timetables, seats and catalogue information can be out of date or wrong, and an assistant can misread them. Always check sections, times, seats, prerequisites and program requirements on your university's systems and with your advisor before you register. Your registration decisions are your own.</p>
 <h2>Where the information comes from</h2>
@@ -713,7 +713,7 @@ export function termsPage(config: Config): string {
 <h2>Accounts</h2>
 <p>You only need an account to save schedules. You sign in with your university email and a one-time code; we never ask for a password. You can delete your account and everything it stores at any time: ask the assistant to delete your data (the <code>delete_my_data</code> tool), or email us. The <a href="/privacy">privacy page</a> explains what we store.</p>
 <h2>Availability</h2>
-<p>The planner is free and provided as is. It may change, be unavailable at times or stop, and features may be added or removed. We try to keep it accurate and running, but we can't guarantee either.</p>
+<p>The planner is provided as is. It may change, be unavailable at times or stop, and features may be added or removed. We try to keep it accurate and running, but we can't guarantee either.</p>
 <h2>Liability</h2>
 <p>To the extent the law allows, we aren't responsible for losses that come from using the planner or relying on its information, such as a missed registration, a full section or a course that doesn't count toward your degree.</p>
 <h2>Changes to these terms</h2>
