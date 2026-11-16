@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Plan AUB and LAU timetables without clashes and answer questions about AUB's undergraduate catalogue.",
   "author": {
-    "name": "Lebanon Course Planner",
+    "name": "Hatem Madi",
     "email": "hbm07@mail.aub.edu",
     "url": "https://lebanon-course-planner.vercel.app/"
   },
@@ -24,7 +24,7 @@
         "displayName": "Lebanon Course Planner",
         "shortDescription": "Plan AUB & LAU timetables",
         "longDescription": "Lebanon Course Planner helps students at the American University of Beirut (AUB) and the Lebanese American University (LAU) plan their semester.\n\nTell it the courses you need and when you'd rather not have class, and it builds timetables that don't clash. Lectures stay paired with their labs and recitations, and you can ask for no early classes, days with no class, short gaps, a campus, or open seats only. Options with fewer days on campus and shorter gaps come first.\n\nIt also knows AUB's undergraduate catalogue: technical electives, focus areas, minors and General Education for each major, course descriptions and prerequisites, and which of those courses are offered this term.\n\nThings you can ask:\n- Make a schedule without clashes for a set of courses\n- Check whether sections you picked clash\n- See every section of a course, with times, instructors and seats\n- Find electives that count for your major and are offered this term\n- Look up a course's description and prerequisites\n\nWhere the data comes from: class timetables (sections, times and seats) come from Resis (resis.org), built by René Adaimi, who shares its data with this planner, and are refreshed daily. Program requirements and course descriptions come from AUB's undergraduate catalogue and department websites, used with AUB's permission. LAU timetables are included; LAU program requirements are not yet.\n\nThis is a planning aid, not an official AUB or LAU service. It can't register you for courses: always check sections, times and seats on your university's system before you register. It needs no sign-in and keeps nothing that identifies you.",
-        "developerName": "Lebanon Course Planner",
+        "developerName": "Hatem Madi",
         "category": "Education",
         "capabilities": [
           "Builds timetables without clashes from AUB and LAU class schedules",
@@ -43,6 +43,7 @@
           "What are the prerequisites for EECE 338 at AUB?"
         ],
         "brandColor": "#0F6B45",
+        "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png"
       },
       "review": {
@@ -51,41 +52,31 @@
             {
               "description": "Build schedules without clashes for three courses with a time constraint.",
               "prompt": "Make me a Spring 2026-2027 schedule at AUB with CMPS 202, MATH 218 and ENGL 206, no classes before 10am.",
-              "tools_triggered": [
-                "generate_schedules"
-              ],
+              "tools_triggered": "generate_schedules",
               "expected_behavior": "Calls generate_schedules (list_terms first is fine). Returns ranked options with CRNs, days and times, none starting before 10:00, each lecture paired with its lab or recitation. Cites Resis as the source and says it cannot register the student."
             },
             {
               "description": "Find technical electives for a major that are offered this term.",
               "prompt": "Which technical electives count for Computer and Communications Engineering (CCE) at AUB, and which are offered in Spring 2026-2027?",
-              "tools_triggered": [
-                "search_courses"
-              ],
+              "tools_triggered": "search_courses",
               "expected_behavior": "Calls search_courses with counts_for set to CCE electives (find_programs or get_program_requirements may also run). Names the CCE elective lists from AUB's 2026–27 catalogue and lists elective courses that have sections that term, such as EECE 311, EECE 321 and EECE 338, with a link to the catalogue page and a note to confirm with an advisor."
             },
             {
               "description": "Look up a course's description and prerequisites.",
               "prompt": "What are the prerequisites for EECE 338 at AUB, and what does the course cover?",
-              "tools_triggered": [
-                "get_course_info"
-              ],
+              "tools_triggered": "get_course_info",
               "expected_behavior": "Calls get_course_info. Quotes AUB's 2026–27 catalogue: EECE 338 Theory of Computation, prerequisites EECE 330 and STAT 230 or STAT 233, with a short summary of the description (automata, computability, complexity) and the programs that list it."
             },
             {
               "description": "Check whether two chosen sections clash.",
               "prompt": "At AUB in Spring 2026-2027, can I take CRNs 20831 and 22102 together?",
-              "tools_triggered": [
-                "check_conflicts"
-              ],
+              "tools_triggered": "check_conflicts",
               "expected_behavior": "Calls check_conflicts. Reports that CMPS 202 L1 (20831) and MATH 218 L2 (22102) overlap on Tuesday and Thursday 11:00–12:15, and that each lecture still needs one of its lab or recitation sections."
             },
             {
               "description": "List the sections of an LAU course on one campus.",
               "prompt": "What sections of CSC 243 are offered at LAU Byblos in Fall 2026?",
-              "tools_triggered": [
-                "get_sections"
-              ],
+              "tools_triggered": "get_sections",
               "expected_behavior": "Calls get_sections for LAU, Fall 2026. Lists the Byblos sections with days, times, instructors and seats (Beirut sections are left out or labelled as Beirut), and cites Resis as the source."
             }
           ],
@@ -103,7 +94,13 @@
               "prompt": "Save this schedule to my account so I can open it next week."
             }
           ]
-        }
+        },
+        "demo_recording_url": "https://lebanon-course-planner.vercel.app/demo/lebanon-course-planner-demo.mp4",
+        "commerce": false,
+        "commerce_description": "Lebanon Course Planner doesn't sell anything or take payments."
+      },
+      "publication": {
+        "release_notes": "First release. Builds AUB and LAU timetables without clashes from Resis data, checks chosen sections for clashes, and answers questions about AUB's undergraduate catalogue: electives, programs and prerequisites."
       }
     }
   }

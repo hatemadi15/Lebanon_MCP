@@ -47,3 +47,27 @@ describe('Postgres catalog with Resis snapshots', () => {
     expect(back!.term.viewOnly).toBe(true);
   });
 });
+
+describe('Postgres catalog: a course across terms', () => {
+  it('summarises every loaded term a course ran in, the same as the in-memory catalog', async () => {
+    const fall = loadFixture();
+    const spring = loadResisFixture('aub-202720');
+    const { as } = await createTestDb();
+    await replaceTermSnapshot(as('planner_ingest'), fall.snapshot, fall.terms);
+    await replaceTermSnapshot(as('planner_ingest'), spring.snapshot, spring.terms);
+    const pgCat = new PostgresCatalog(as('planner_app'));
+    const mem = MemoryCatalog.fromFixtures([fall, spring]);
+
+    // Courses in both terms, in one, and in neither.
+    const inBoth = fall.snapshot.sections.map((s) => s.courseKey).find((k) => spring.snapshot.sections.some((s) => s.courseKey === k));
+    const springOnly = spring.snapshot.sections.map((s) => s.courseKey).find((k) => !fall.snapshot.sections.some((s) => s.courseKey === k));
+    expect(inBoth && springOnly).toBeTruthy();
+    for (const key of [inBoth!, springOnly!, 'ZZZZ 999']) {
+      const fromPg = await pgCat.courseOfferings('AUB', key);
+      expect(fromPg, key).toEqual(await mem.courseOfferings('AUB', key));
+    }
+    const both = await pgCat.courseOfferings('AUB', inBoth!);
+    expect(both.map((o) => o.termCode)).toEqual(['202720', '202710']);
+    expect(both[0]!.sections).toBe(spring.snapshot.sections.filter((s) => s.courseKey === inBoth).length);
+  });
+});

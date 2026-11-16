@@ -76,7 +76,7 @@ Supabase Postgres (private "planner" schema, RLS) ◀── /internal/cron (Verc
 - **MCP TypeScript SDK v2** (`@modelcontextprotocol/server`), not v1. v1 is a maintenance line capped at the 2025-11-25 spec. v2's stateless `createMcpHandler` serves the current 2026-07-28 revision and 2025-era clients, which is what Claude and ChatGPT still document.
 - **Our own authorization server.** The SDK only ships resource-server helpers now, so we implement the AS. It supports PKCE S256 only, public clients, Client ID Metadata Documents (preferred by both Claude and ChatGPT) with Dynamic Client Registration as a fallback, RFC 8707 audience binding, and the RFC 9207 `iss` parameter. Tokens are opaque and stored only as SHA-256 hashes. Refresh tokens rotate, and reuse revokes the whole grant.
 - **Mixed auth.** Catalog tools work anonymously. For signed-in tools, Claude only starts sign-in on an HTTP 401 sent before the MCP SDK runs, while ChatGPT expects a tool result carrying `_meta["mcp/www_authenticate"]`. `/mcp` sends the 401, except for clients whose User-Agent matches `CHATGPT_UA_PATTERN`. That pattern is a best guess and needs checking against live ChatGPT.
-- **A no-sign-in edition for directories.** `/public/mcp` serves every planning tool but none that needs an account (`buildServer({ publicOnly: true })`), so ChatGPT's plugin directory can list it as "No authentication" and reviewers need no test login. Its package is in `chatgpt-plugin/`. `docs/chatgpt-plugin.md` and `docs/claude-directory.md` have the submission steps for ChatGPT's plugin directory and Claude's Connectors Directory. A demo video of live answers is at `public/demo/lebanon-course-planner-demo.mp4` (re-record with `node scripts/demo/record-demo.cjs`).
+- **A no-sign-in edition for ChatGPT's directory.** `/public/mcp` serves every planning tool but none that needs an account (`buildServer({ publicOnly: true })`), so ChatGPT's plugin directory can list it as "No authentication" and reviewers need no test login. Its package is in `chatgpt-plugin/`, and `docs/chatgpt-plugin.md` has the submission steps. Claude's Connectors Directory lists the full connector at `/mcp` instead, which asks for sign-in only when a student uses saved schedules; `docs/claude-directory.md` has those steps. A demo video of live answers is at `public/demo/lebanon-course-planner-demo.mp4` (re-record with `node scripts/demo/record-demo.cjs`).
 - **Magic link plus code.** The e-mail has both a link and a 6-digit code, and both only work in the browser that started sign-in (a secret cookie binds them). This stops "sign in with someone else's address" attacks. Opening the link shows a confirm button, because mail scanners such as Outlook Safe Links pre-fetch links. Domains come from an allowlist (`AUTH_EMAIL_DOMAINS`).
 - **Pages with no external assets.** The website and the sign-in pages are server-rendered strings with inline CSS, under a Content Security Policy that allows nothing external. The only script is `/forms.js`, and the pages work without it.
   - **Look:** a student's desk during registration. The timetable is a green-bar printout marked up with highlighters, with taped scraps, a cutting mat, sticky notes and an index card around it.
@@ -153,6 +153,7 @@ To rotate a database password, set a new one for the role in Supabase and update
 - **Daily job** (`/internal/cron`):
   - Lists the semesters for AUB and LAU (2 Resis requests).
   - Re-downloads any of the two newest semesters per university whose Resis `lastUpdate` changed (at most 4 more requests). New semesters are picked up automatically.
+  - Keeps up to six older semesters per university for history questions (`RESIS_PAST_TERMS_PER_UNI`). A finished semester is downloaded once and then skipped. A first backfill stops starting downloads after 150 s (`RESIS_INGEST_BUDGET_SECONDS`) and carries on the next night.
   - Removes expired sign-in state.
 - **Production deploys** on every push to `main`.
 
@@ -198,6 +199,9 @@ What the data means for answers:
 - **LAU:** the samples have no `connected` field, so LAU labs are paired with any lecture *on the same campus*, plus a "confirm the pairing" note. LAU courses are split across Beirut and Byblos, so schedules can be limited by campus and are penalised for mixing them.
 - **Seats:** `seats.reserved` behaves like Banner's enrolled ("Actual") count in the LAU sample. In the AUB Spring sample it is 0 everywhere, probably because registration hasn't opened. This reading is unconfirmed.
 - **Timestamps:** `lastUpdate` is read as UTC. In the samples it sits exactly two hours behind the Beirut-local `time` field. Unconfirmed.
+- **Current and past terms:** each university's two newest terms with data are *current*: schedules, clash checks and saved schedules use only these.
+  - Older loaded terms are *past*. They are kept for history: when a course was last offered, and who taught it (`get_course_info` returns `offered_before`).
+  - A planning tool given a past term refuses and names the current ones. Any other answer about a past term says it is past.
 
 **Our own Banner scraper stays off.** It is built and tested, but AUB's Banner host has `robots.txt` set to `User-agent: * / Disallow: /`. AUB's [copyright terms](https://www.aub.edu.lb/Pages/CopyRight.aspx) allow non-commercial copies that carry an AUB notice, and republishing needs written permission (contact: feedback@aub.edu.lb). Ingestion is gated twice: `BANNER_INGEST_ENABLED=false`, plus a workflow variable. Even when enabled, the client refuses robots.txt-disallowed paths unless `BANNER_ROBOTS_OVERRIDE` records the university's written permission.
 
@@ -219,6 +223,10 @@ Students also ask what counts for their major: technical electives, tracks and c
   - Program pages: the catalogue on `www.aub.edu.lb/Registrar/catalogue<year>/ug/`.
   - Course descriptions: the six faculty catalogue PDFs. The web pages load descriptions through a `/_layouts/` service that robots.txt disallows, so the published PDFs are used instead.
   - Department websites: lists that departments publish beside the catalogue, such as approved science and technical electives, minors and focus areas. `crawl-aub-depts.ts` reads department and program pages, the lists those pages load in the browser, and their document libraries. `build-aub.ts` files each list under the catalogue program it belongs to, labelled "(department website)" with its URL, and only where the catalogue does not already list the same courses. For example, Chemical Engineering's approved science electives are a PDF that is linked only from a QR code on the department's curriculum chart.
+- **Programs the newest catalogue lacks.** AUB's 2026-27 catalogue has no page for the Computer Science and Engineering (CSE) major, though its other pages still refer to "the CSE Program".
+  - The CSE parts of the 2025-26 Electrical and Computer Engineering page are kept: requirements, focus areas, and math, science and pre-approved electives. That year's CCE and ECE parts are not, since 2026-27 has them.
+  - Every answer from that page carries `catalogue_year: "2025-26"` and a note that details may have changed.
+  - `scripts/catalogue/earlier-pages.ts` lists such pages. The crawler skips one once the newest catalogue has a page of the same name.
 - **What is left out on purpose.** Study plans (term-by-term curricula), academic rules (load, probation, residency), staff lists, mission statements and graduate programs.
 - **How answers use it.** Tools return the catalogue's own wording with the course codes it names.
   - Shorthand is expanded: "CHEN 314, 490", "MATH 218/219", "MATH/STAT 234" and "SOAN 240–242" each name several courses.
@@ -270,8 +278,10 @@ npx tsx scripts/catalogue/build-lau.ts --year auto
 
 1. **Data (implemented, waiting for a key).**
    - `src/sources/resis` turns Resis responses into the same `CatalogSnapshot` the Banner parser produces.
-   - `src/ingest/resis.ts` syncs the newest two semesters per university. It runs daily from `/internal/cron` (Vercel Cron), downloads a semester only when its `lastUpdate` changed, and refuses to replace stored data with a much smaller response unless forced.
-   - The API is `POST https://resis.org/api/` with `{"method": "listSemesters" | "getSemester", "uniId", "semesterId"}` and an `X-API-Key` header. Limits are 5 requests a minute and 500 a day; a sync uses at most 6.
+   - `src/ingest/resis.ts` syncs the newest two semesters per university, then up to six older ones kept for history. It runs daily from `/internal/cron` (Vercel Cron), downloads a semester only when its `lastUpdate` changed, and refuses to replace stored data with a much smaller response unless forced.
+   - The API is `POST https://resis.org/api/` with `{"method": "listSemesters" | "getSemester", "uniId", "semesterId"}` and an `X-API-Key` header. Limits are 5 requests a minute and 500 a day.
+     - A daily sync normally uses at most 6.
+     - While older semesters are first loaded, it uses up to about 10, and fewer each night until they are all in.
    - `.github/workflows/ingest-resis.yml` is a manual backup that needs GitHub secrets.
    - Offline: `npm run ingest -- --source resis --from-dir <saved responses> --out snapshots.json`.
 2. **Student accounts (not available).** Resis has no OAuth and none is planned for now, so students cannot link their Resis accounts. `src/auth/providers/resis.ts` stays a disabled stub and documents the plan:

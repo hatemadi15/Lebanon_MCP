@@ -22,9 +22,11 @@ To add saving to the listing later, we would need a reviewer login that works wi
 |---|---|
 | No-sign-in MCP endpoint | `/public/mcp`, built with `buildServer({ publicOnly: true })` |
 | Package for upload | `chatgpt-plugin/`: `plugin.json` (listing, review cases), `mcp.json` (server), `assets/logo.png` |
-| Package checks (limits, URLs, logo, review cases) | `test/chatgpt-plugin.test.ts` |
+| Package checks (limits, URLs, publisher, icons, review cases and fields) | `test/chatgpt-plugin.test.ts` |
 | Website, support, privacy, terms URLs (all four are required) | `/`, `/support`, `/privacy`, `/terms` |
 | Domain check | `/.well-known/openai-apps-challenge` serves the `OPENAI_APPS_CHALLENGE` variable |
+
+Field names, types and limits follow OpenAI's reference (checked 14 November 2026): [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission) and [MCP authentication](https://developers.openai.com/plugins/build/plugins#configure-mcp-authentication). The upload validates types. For example, `tools_triggered` is one string with comma-separated tool names, not a list.
 
 Build the ZIP from the package folder:
 
@@ -36,7 +38,7 @@ cd chatgpt-plugin && zip -r -X ../lebanon-course-planner-chatgpt.zip plugin.json
 
 1. **Merge and deploy.** Production must serve `/public/mcp`, `/support` and `/terms` before the portal checks them.
 2. **Verify your identity.** In the [OpenAI Platform](https://platform.openai.com/), open your organization's settings and complete **individual verification**. The directory shows the name from that verification. You need to be the organization owner, or have "Apps Management Write".
-3. **Upload the package.** Go to Platform → **Plugins** → **Upload new or existing plugin**. Choose your verified developer identity and upload the ZIP. Then wait for the automatic metadata checks; if one flags something, send it to Claude.
+3. **Upload the package.** Go to Platform → **Plugins** → **Upload new or existing plugin**. Choose your verified developer identity and upload the ZIP. Then wait for the automatic metadata checks; if one flags something, send it to Claude. If the upload itself is rejected, fix the package and upload it again.
 4. **Connect the server.**
    - URL: `https://lebanon-course-planner.vercel.app/public/mcp`
    - Authentication: **No authentication**
@@ -45,13 +47,21 @@ cd chatgpt-plugin && zip -r -X ../lebanon-course-planner-chatgpt.zip plugin.json
    2. Check that https://lebanon-course-planner.vercel.app/.well-known/openai-apps-challenge shows the token, then click verify in the portal.
    3. OpenAI's docs don't say whether `*.vercel.app` hosts are accepted. If the portal refuses it, the fallback is a custom domain. That is a paid service, roughly $10–15 a year.
 6. **Demo video.**
+   - The package sets it as `review.demo_recording_url`.
    - A recording of the planner's live answers is in the repo at `public/demo/lebanon-course-planner-demo.mp4`, served at https://lebanon-course-planner.vercel.app/demo/lebanon-course-planner-demo.mp4. `scripts/demo/record-demo.cjs` re-records it (Playwright and ffmpeg).
    - It shows each question, the tool called and the server's real answer. It is **not** a ChatGPT session. If OpenAI's reviewers want to see the plugin inside ChatGPT, record that version as described below.
 7. **Recording inside ChatGPT (if needed).**
    - Before the listing is approved, add the server to your own ChatGPT for the recording: chatgpt.com/plugins → **+** → **Add custom MCP server**, URL `https://lebanon-course-planner.vercel.app/public/mcp`, **No authentication**.
    - Follow the script below.
    - Upload the video as an unlisted YouTube video, or a Google Drive file shared with "anyone with the link".
-8. **Fill in the review details.** The five positive and three negative test cases come from `plugin.json`, so check that the form shows them. Add the demo video URL. No test credentials are needed.
+8. **Check the review details.**
+   - These come from `plugin.json`, and the dashboard shows them read-only:
+     - the five positive and three negative test cases;
+     - the demo video URL;
+     - the "no payments" declaration (`commerce: false`);
+     - the release notes.
+   - To change them, edit the package and upload a new version.
+   - No test credentials are needed.
 9. **Submit, then publish.** Submit for review and accept the attestations. After approval, click **Publish plugin**.
 10. **Point the website at the listing.** Send Claude the directory link, and the website's ChatGPT button will point to it.
 
@@ -91,7 +101,10 @@ CRNs and sections can change during a term. If OpenAI's review happens much late
   - AUB gave permission by email (November 2026) to use its catalogue and department websites.
   - Keep both emails at hand in case a reviewer asks.
   - The planner stores and processes the data itself, with its own scheduling logic; it isn't a pass-through to another service.
-- **Publisher shown on the website:** OpenAI asks that the public URLs identify the same publisher as the submission. The website currently says "independent project" without a name. Add the verified name to the footer and the terms before submitting.
+- **Publisher shown on the website:** OpenAI requires the public URLs to identify the same publisher as the submission.
+  - The pages name **Hatem Madi** (`PUBLISHER` in `src/http/pages.ts`) in the footer, the FAQ, the privacy page and the terms.
+  - `developerName` and `author.name` in `plugin.json` match, and a test checks this.
+  - The directory shows the name from your verified identity. If that name differs, change both.
 
 ## Not documented by OpenAI (as of November 2026)
 

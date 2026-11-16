@@ -85,6 +85,7 @@ export function createApp(deps: AppDeps): Hono {
           catalog: deps.catalog,
           accounts: deps.accounts,
           catalogues: deps.catalogues,
+          currentTermsPerUni: config.RESIS_TERMS_PER_UNI,
           authChallenge: () => bearerChallenge(config, { code: 'insufficient_scope', description: 'Sign in to use saved schedules' }),
         },
         { authInfo },
@@ -92,7 +93,7 @@ export function createApp(deps: AppDeps): Hono {
   );
 
   // The no-sign-in edition: the planning tools without saved schedules (see publicOnly).
-  const publicHandler = createMcpHandler(() => buildServer({ catalog: deps.catalog, catalogues: deps.catalogues, publicOnly: true }));
+  const publicHandler = createMcpHandler(() => buildServer({ catalog: deps.catalog, catalogues: deps.catalogues, publicOnly: true, currentTermsPerUni: config.RESIS_TERMS_PER_UNI }));
 
   // Security headers on every response.
   app.use('*', async (c, next) => {

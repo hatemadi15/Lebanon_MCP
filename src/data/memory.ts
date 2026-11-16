@@ -1,10 +1,24 @@
-import type { CatalogSnapshot, Term } from '../domain/types.js';
-import type { CatalogRepository, Institution, TermInfo } from './repository.js';
+import type { CatalogSnapshot, Section, Term } from '../domain/types.js';
+import type { CatalogRepository, CourseOffering, Institution, TermInfo } from './repository.js';
 import { searchCatalog } from './search.js';
 
 export interface FixtureFile {
   terms: Term[];
   snapshot: CatalogSnapshot;
+}
+
+const byNatural = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true });
+
+/** One term's sections of a course, summarised: section codes, instructors and titles, without repeats. */
+export function summarizeOffering(termCode: string, sections: Section[]): CourseOffering {
+  const instructors = [...new Set(sections.flatMap((s) => [...s.instructors, ...s.meetings.flatMap((m) => m.instructors)]))];
+  return {
+    termCode,
+    sections: sections.length,
+    sectionCodes: [...new Set(sections.map((s) => s.section))].sort(byNatural),
+    instructors: instructors.sort(byNatural),
+    titles: [...new Set(sections.map((s) => s.title))].sort(byNatural),
+  };
 }
 
 /** Catalog served from in-memory snapshots (the bundled fixtures, or tests). */
@@ -66,5 +80,12 @@ export class MemoryCatalog implements CatalogRepository {
   }
   async getLinkRules(institution: Institution, termCode: string, courseKeys: string[]) {
     return this.snap(institution, termCode)?.linkRules.filter((r) => courseKeys.includes(r.courseKey)) ?? [];
+  }
+  async courseOfferings(institution: Institution, courseKey: string) {
+    return this.snapshots
+      .filter((s) => s.institution === institution)
+      .map((s) => summarizeOffering(s.term.code, s.sections.filter((x) => x.courseKey === courseKey)))
+      .filter((o) => o.sections > 0)
+      .sort((a, b) => b.termCode.localeCompare(a.termCode));
   }
 }

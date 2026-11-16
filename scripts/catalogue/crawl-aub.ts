@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import { UA, arg, loadRobots, newestYear, sleep } from './common.js';
+import { EARLIER_PAGES } from './earlier-pages.js';
 
 const DELAY_MS = Number(arg('delay', '2500'));
 const MAX_PAGES = Number(arg('max', '700'));
@@ -43,6 +44,8 @@ export interface CachedPage {
   title: string;
   fetchedAt: string;
   external: boolean;
+  /** Set for a page from an earlier catalogue (EARLIER_PAGES), e.g. "2025-26". */
+  catalogueYear?: string;
   /** Main content HTML only. */
   html: string;
 }
@@ -53,6 +56,7 @@ interface ManifestEntry {
   sha256: string;
   bytes: number;
   fetchedAt: string;
+  catalogueYear?: string;
 }
 
 function slugFor(url: URL, external: boolean): string {
@@ -173,6 +177,39 @@ async function main() {
       console.log(`pdf ${path}`);
     } catch (e) {
       failures.push(`${path}: ${(e as Error).message}`);
+    }
+  }
+
+  // Pages from an earlier catalogue, for programs the newest one lacks (earlier-pages.ts).
+  for (const { year, url: href } of EARLIER_PAGES) {
+    const url = new URL(href);
+    const slug = slugFor(url, false);
+    if (pages[slug] && !pages[slug]!.catalogueYear) {
+      console.log(`${slug}: now in the ${YEAR} catalogue; the ${year} copy is no longer used.`);
+      continue;
+    }
+    if (!allowed(url.pathname)) {
+      failures.push(`${url.pathname}: disallowed by robots.txt`);
+      continue;
+    }
+    await sleep(DELAY_MS);
+    try {
+      const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html' }, redirect: 'follow', signal: AbortSignal.timeout(30_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const $ = cheerio.load(await res.text());
+      const html = $('div[id*="ControlWrapper_RichHtmlField"]')
+        .toArray()
+        .map((el) => $(el).html() ?? '')
+        .filter((h) => h.trim())
+        .join('\n<hr>\n');
+      if (!html) throw new Error('no page content');
+      const title = ($('#pageTitle').text() || $('title').text()).replace(/\s+/g, ' ').trim();
+      const page: CachedPage = { url: url.href, slug, title, fetchedAt: new Date().toISOString(), external: false, catalogueYear: year, html };
+      writeFileSync(join(OUT, 'pages', `${slug}.json`), JSON.stringify(page));
+      pages[slug] = { url: url.href, slug, title, sha256: createHash('sha256').update(html).digest('hex'), bytes: html.length, fetchedAt: page.fetchedAt, catalogueYear: year };
+      console.log(`earlier ${slug} (${html.length} B) ${title}, from the ${year} catalogue`);
+    } catch (e) {
+      failures.push(`${url.pathname}: ${(e as Error).message}`);
     }
   }
 

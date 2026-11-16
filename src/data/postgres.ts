@@ -2,7 +2,7 @@ import { compareSections } from '../domain/catalog.js';
 import type { CatalogSnapshot, Course, Day, LinkRule, Meeting, Section, Term } from '../domain/types.js';
 import type { Db } from './db.js';
 import { MemoryCatalog } from './memory.js';
-import type { CatalogRepository, Institution, TermInfo } from './repository.js';
+import type { CatalogRepository, CourseOffering, Institution, TermInfo } from './repository.js';
 import type { SectionFilters } from './search.js';
 
 const toTime = (min: number | null) => (min === null ? null : `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`);
@@ -275,5 +275,30 @@ export class PostgresCatalog implements CatalogRepository {
   }
   async getLinkRules(institution: Institution, termCode: string, courseKeys: string[]) {
     return (await this.term(institution, termCode))?.getLinkRules(institution, termCode, courseKeys) ?? [];
+  }
+  /**
+   * One query across loaded terms instead of loading every term into memory: the terms table drives
+   * it, so each term is one probe of the (institution, term_code, course_key) index.
+   */
+  async courseOfferings(institution: Institution, courseKey: string): Promise<CourseOffering[]> {
+    const rows = await this.db.query<{ term_code: string; sections: number; section_codes: string[]; titles: string[]; instructors: string[] }>(
+      `select s.term_code, count(distinct s.crn)::int as sections, array_agg(distinct s.section) as section_codes,
+          array_agg(distinct s.title) as titles, coalesce(array_agg(distinct i.name) filter (where i.name is not null), '{}') as instructors
+       from planner.terms t
+       join planner.sections s on s.institution = t.institution and s.term_code = t.code and s.course_key = $2
+       left join planner.section_instructors si on si.institution = s.institution and si.term_code = s.term_code and si.crn = s.crn
+       left join planner.instructors i on i.id = si.instructor_id
+       where t.institution = $1 and t.fetched_at is not null
+       group by s.term_code order by s.term_code desc`,
+      [institution, courseKey],
+    );
+    const natural = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true });
+    return rows.map((r) => ({
+      termCode: r.term_code,
+      sections: r.sections,
+      sectionCodes: [...r.section_codes].sort(natural),
+      instructors: [...r.instructors].sort(natural),
+      titles: [...r.titles].sort(natural),
+    }));
   }
 }

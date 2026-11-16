@@ -32,6 +32,11 @@ export interface CataloguePage {
   /** Degrees, minors, tracks and concentrations named on the page. */
   programs: string[];
   sections: CatalogueSection[];
+  /**
+   * Set when the page comes from an earlier catalogue because the current one has no page for the
+   * program, e.g. "2025-26" for AUB's Computer Science and Engineering (CSE) major. Tools label it.
+   */
+  catalogueYear?: string;
 }
 
 export interface CatalogueCourse {

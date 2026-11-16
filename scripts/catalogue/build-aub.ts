@@ -12,10 +12,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { extractCourseRefs } from '../../src/catalogue/codes.js';
 import { type DepartmentItem, type DepartmentResult, departmentSections } from '../../src/catalogue/depts.js';
-import { blocksToSections, blocksToText, htmlToBlocks } from '../../src/catalogue/html.js';
+import { type Block, blocksToSections, blocksToText, htmlToBlocks } from '../../src/catalogue/html.js';
 import { parseCourseDescriptions } from '../../src/catalogue/pdf.js';
 import type { CatalogueCourse, CatalogueData, CataloguePage, CatalogueSection } from '../../src/catalogue/types.js';
 import { arg, writeDataset } from './common.js';
+import { EARLIER_PAGES, type EarlierPage } from './earlier-pages.js';
 
 const requested = arg('year', 'auto');
 const YEAR = requested === 'auto' ? readFileSync(join('.cache', 'aub-catalogue', 'latest-year'), 'utf8').trim() : requested;
@@ -45,6 +46,8 @@ interface CachedPage {
   slug: string;
   title: string;
   fetchedAt: string;
+  /** A page from an earlier catalogue, for a program the newest one lacks (crawl-aub.ts EARLIER_PAGES). */
+  catalogueYear?: string;
   html: string;
 }
 
@@ -89,6 +92,21 @@ for (const file of readdirSync(join(CACHE, 'pages')).sort()) {
   }
   const prefix = p.slug.split('-')[0]!;
   const faculty = FACULTIES[prefix];
+  if (p.catalogueYear && p.catalogueYear !== YEAR) {
+    // A page from an earlier catalogue (earlier-pages.ts): only the parts for the program it is kept for.
+    const cfg = EARLIER_PAGES.find((e) => e.url.toLowerCase() === p.url.toLowerCase());
+    if (!cfg || !faculty) {
+      warnings.push(`${p.slug} (${p.catalogueYear} catalogue) has no entry in earlier-pages.ts; left out.`);
+      skippedPages.push(p.slug);
+      continue;
+    }
+    const sections = blocksToSections(p.slug, keepParts(p.slug, htmlToBlocks(p.html), cfg), knownSubjects, { program: cfg.program }).sections;
+    sections.forEach((s, i) => (s.id = `${p.slug}#${i + 1}`));
+    warnings.push(`${p.slug}: "${cfg.program}" comes from the ${p.catalogueYear} catalogue because the ${YEAR} one has no page for it. Check whether it does now.`);
+    const title = `${p.title.replace(/[\u200b]/g, '').replace(/\s+/g, ' ').trim()} (${p.catalogueYear.replace('-', '–')} catalogue)`;
+    pages.push({ id: p.slug, title, faculty, url: p.url, programs: [cfg.program], sections, catalogueYear: p.catalogueYear });
+    continue;
+  }
   // Faculty pages only; course-list pages ("...coll") are filled in by script and come from the PDFs instead.
   if (!faculty || !p.slug.includes('-') || /coll$/.test(p.slug)) {
     skippedPages.push(p.slug);
@@ -105,7 +123,24 @@ for (const file of readdirSync(join(CACHE, 'pages')).sort()) {
     skippedPages.push(p.slug);
     continue;
   }
-  pages.push({ id: p.slug, title: p.title.replace(/[\u200b]/g, '').replace(/\s+/g, ' ').trim(), faculty, url: p.url, programs, sections });
+  const earlier = p.catalogueYear && p.catalogueYear !== YEAR ? { catalogueYear: p.catalogueYear } : {};
+  if (earlier.catalogueYear) warnings.push(`${p.slug} comes from the ${earlier.catalogueYear} catalogue: the ${YEAR} one has no such page. Check whether it does now.`);
+  pages.push({ id: p.slug, title: p.title.replace(/[\u200b]/g, '').replace(/\s+/g, ' ').trim(), faculty, url: p.url, programs, sections, ...earlier });
+}
+
+/** The blocks of an earlier page that belong to its program: each part runs from (or after) one heading up to another. */
+function keepParts(slug: string, blocks: Block[], cfg: EarlierPage): Block[] {
+  const norm = (t: string) => t.replace(/\s+/g, ' ').replace(/:$/, '').trim().toLowerCase();
+  const at = (heading: string, start = 0) => blocks.findIndex((b, i) => i >= start && b.kind === 'heading' && norm(b.text) === norm(heading));
+  return cfg.parts.flatMap((part) => {
+    const head = at((part.after ?? part.from)!);
+    const end = head < 0 ? -1 : at(part.until, head + 1);
+    if (head < 0 || end < 0) {
+      warnings.push(`${slug}: could not find "${part.after ?? part.from}" … "${part.until}"; that part is left out.`);
+      return [];
+    }
+    return blocks.slice(part.after ? head + 1 : head, end);
+  });
 }
 
 /**
@@ -205,7 +240,7 @@ const lines = [
   '',
 ];
 for (const p of pages) {
-  lines.push(`### ${p.title} (${p.faculty}, ${p.id})`, '', `Programs: ${p.programs.join('; ') || '-'}`, '');
+  lines.push(`### ${p.title} (${p.faculty}, ${p.id}${p.catalogueYear ? `, from the ${p.catalogueYear} catalogue` : ''})`, '', `Programs: ${p.programs.join('; ') || '-'}`, '');
   for (const s of p.sections) lines.push(`- [${s.kind}] ${s.heading}${s.context ? ` (${s.context})` : ''}: ${s.courses.length} courses${s.excluded.length ? `, ${s.excluded.length} excluded` : ''}${s.patterns.length ? `, patterns ${s.patterns.join(' ')}` : ''}`);
   lines.push('');
 }

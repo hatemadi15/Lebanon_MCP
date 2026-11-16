@@ -68,11 +68,12 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     accounts = new PostgresAccountStore(db);
   }
 
-  // Daily scheduled job: sync the newest Resis semesters, then purge expired sign-in state.
+  // Daily scheduled job: sync the newest Resis semesters (and older ones kept for history), then purge expired sign-in state.
   const cron = config.CRON_SECRET
     ? {
         secret: config.CRON_SECRET,
         run: async (): Promise<Record<string, unknown>> => {
+          const started = Date.now();
           const out: Record<string, unknown> = {};
           if (config.RESIS_INGEST_ENABLED && config.RESIS_API_KEY && config.INGEST_DATABASE_URL) {
             // Bulk writes: a longer per-query limit than requests get.
@@ -82,6 +83,8 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
               out.resis = await ingestResis(client, postgresSnapshotStore(ingestDb), {
                 institutions: ['AUB', 'LAU'],
                 termsPerUni: config.RESIS_TERMS_PER_UNI,
+                pastTermsPerUni: config.RESIS_PAST_TERMS_PER_UNI,
+                deadline: started + config.RESIS_INGEST_BUDGET_SECONDS * 1000,
               });
               out.resisRequests = client.requests;
               if (catalog instanceof PostgresCatalog) catalog.invalidate();

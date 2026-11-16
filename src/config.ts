@@ -73,8 +73,15 @@ const EnvSchema = z.object({
   RESIS_API_KEY: z.string().optional(),
   /** Resis allows about 5 requests per minute; stay safely under it. */
   RESIS_MIN_DELAY_MS: z.coerce.number().int().min(1000).default(13_000),
-  /** How many of the newest semesters per university to keep in sync. */
+  /** How many of the newest semesters per university to keep in sync. These are the current terms: the ones schedules are built for. */
   RESIS_TERMS_PER_UNI: z.coerce.number().int().min(1).max(6).default(2),
+  /**
+   * Older semesters per university kept for history ("when was this course last offered, who taught it?").
+   * Never used for schedules. Each is downloaded once, since a finished semester no longer changes.
+   */
+  RESIS_PAST_TERMS_PER_UNI: z.coerce.number().int().min(0).max(12).default(6),
+  /** The daily job starts no past-term download after this many seconds, so a first backfill spreads over a few runs. */
+  RESIS_INGEST_BUDGET_SECONDS: z.coerce.number().int().min(30).max(800).default(150),
 
   /** Secret. Vercel sends it as "Authorization: Bearer <CRON_SECRET>" to scheduled jobs. */
   CRON_SECRET: z.string().min(32).optional(),
