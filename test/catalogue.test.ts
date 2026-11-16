@@ -218,6 +218,45 @@ describe('catalogue tools over MCP', () => {
     return { isError: r.isError, data: r.structuredContent as Record<string, any> };
   };
 
+  it('finds the CSE major, taken from the 2025-26 catalogue and labelled so', async () => {
+    // AUB's 2026-27 catalogue has no CSE page; the 2025-26 one is kept for it (scripts/catalogue/earlier-pages.ts).
+    const { data } = await call('find_programs', { query: 'CSE' });
+    const top = data.matches[0];
+    expect(top.program).toBe('Bachelor of Engineering (BE) Major: Computer Science and Engineering');
+    expect(top.catalogue_year).toBe('2025-26');
+    expect(top.catalogue_note).toMatch(/current catalogue has no page for this program/);
+    // CCE and ECE still come from the 2026-27 catalogue, with no year label.
+    const cce = (await call('find_programs', { query: 'CCE' })).data.matches[0];
+    expect(cce.program).toMatch(/Computer and Communications Engineering/);
+    expect(cce.catalogue_year).toBeUndefined();
+  });
+
+  it("answers CSE focus-area questions: EECE 503F is a Systems and Networks course", async () => {
+    const req = await call('get_program_requirements', { program: 'CSE', kind: 'track' });
+    expect(req.data.catalogue_year).toBe('2025-26');
+    const areas = req.data.sections.find((s: any) => /CSE Focus Areas/.test(s.heading));
+    expect(areas.text).toMatch(/Systems and Networks \(3 courses, 9 credits\):[^\n]*EECE 503F/);
+    expect(areas.courses).toContain('EECE 503F');
+
+    const info = await call('get_course_info', { course: 'EECE 503F' });
+    const listed = info.data.listed_in.find((l: any) => /CSE Focus Areas/.test(l.list));
+    expect(listed).toMatchObject({ program: 'Bachelor of Engineering (BE) Major: Computer Science and Engineering', kind: 'track', catalogue_year: '2025-26' });
+    expect(info.data.listed_in_note).toMatch(/earlier catalogue/);
+
+    const offered = await call('search_courses', { term: '202720', counts_for: { program: 'CSE', kind: 'track' } });
+    expect(offered.data.counts_for.catalogue).toBe('AUB Undergraduate Catalogue 2025–26');
+    expect(offered.data.counts_for.catalogue_year).toBe('2025-26');
+  });
+
+  it('keeps only the CSE parts of the 2025-26 page, not that year\'s CCE and ECE', () => {
+    const page = BUNDLED_CATALOGUE.pages.find((p) => p.catalogueYear)!;
+    expect(page.id).toBe('msfea-diem');
+    expect(page.programs).toEqual(['Bachelor of Engineering (BE) Major: Computer Science and Engineering']);
+    expect(page.sections.every((s) => s.context === page.programs[0])).toBe(true);
+    expect(page.sections.some((s) => /CCE Focus Area|ECE Focus Area|ECE Restricted/.test(s.heading))).toBe(false);
+    expect(BUNDLED_CATALOGUE.pages.filter((p) => p.catalogueYear)).toHaveLength(1);
+  });
+
   it('says in get_sections which programs a course counts toward', async () => {
     const { data } = await call('get_sections', { term: '202720', course: 'EECE 230' });
     expect(data.counts_toward.lists.some((l: any) => /Computer and Communications Engineering/.test(l.program))).toBe(true);

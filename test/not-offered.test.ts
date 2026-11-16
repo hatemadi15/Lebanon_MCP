@@ -120,7 +120,7 @@ describe('a course that is not offered', () => {
     expect(data.offered).toBe(false);
     expect(data.message).toBe('EECE 503F has no sections in Fall 2026-2027.');
     expect(data.same_number_this_term.map((c: { course: string }) => c.course)).toEqual(['EECE 503G', 'EECE 503I']);
-    expect(data.offered_in_other_terms).toEqual([{ term: '202720', term_name: 'Spring 2026-2027' }]);
+    expect(data.offered_in_other_terms).toEqual([{ term: '202720', term_name: 'Spring 2026-2027', status: 'current' }]);
     expect(data.note).toMatch(/special topics/);
   });
 
@@ -130,7 +130,7 @@ describe('a course that is not offered', () => {
     expect(data.note).toBe('No course in Fall 2026-2027 matches "EECE 503F".');
     expect(text).not.toMatch(/Only some courses are loaded/);
     expect(data.same_number_this_term).toHaveLength(2);
-    expect(data.offered_in_other_terms).toEqual([{ term: '202720', term_name: 'Spring 2026-2027' }]);
+    expect(data.offered_in_other_terms).toEqual([{ term: '202720', term_name: 'Spring 2026-2027', status: 'current' }]);
   });
 
   it('search_courses mentions filters when they are why nothing matched', async () => {
@@ -151,6 +151,6 @@ describe('a course that is not offered', () => {
   it('a lecture and its lab count as the same number', async () => {
     const { data } = await call('get_sections', { term: 'Spring 2026-2027', course: 'EECE 321' });
     expect(data.offered).toBe(false);
-    expect(data.offered_in_other_terms).toEqual([{ term: '202710', term_name: 'Fall 2026-2027' }]);
+    expect(data.offered_in_other_terms).toEqual([{ term: '202710', term_name: 'Fall 2026-2027', status: 'current' }]);
   });
 });

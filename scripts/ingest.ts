@@ -2,7 +2,7 @@
  * Catalog ingestion.
  *
  * Resis read-only API (the planned data source):
- *   npm run ingest -- --source resis [--uni AUB,LAU] [--terms 202720,202710] [--force]
+ *   npm run ingest -- --source resis [--uni AUB,LAU] [--terms 202720,202710] [--past 6] [--force]
  *   npm run ingest -- --source resis --from-dir <dir with saved responses> [--out snapshots.json]
  *
  * Banner (built, kept off; see README "Data source and terms"):
@@ -33,6 +33,7 @@ const { values } = parseArgs({
     terms: { type: 'string' },
     'from-dir': { type: 'string' },
     force: { type: 'boolean', default: false },
+    past: { type: 'string' },
     term: { type: 'string' },
     subjects: { type: 'string' },
     seats: { type: 'boolean', default: false },
@@ -70,6 +71,7 @@ if (values.source === 'resis' && !values['from-fixture']) {
     institutions,
     terms: values.terms?.split(',').map((s) => s.trim()),
     termsPerUni: config.RESIS_TERMS_PER_UNI,
+    pastTermsPerUni: values.past !== undefined ? Number(values.past) : config.RESIS_PAST_TERMS_PER_UNI,
     force: values.force,
     log: console.log,
   });

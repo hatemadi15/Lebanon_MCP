@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { PRIMARY_COMPONENT } from '../domain/catalog.js';
 import { DAY_NAMES } from '../domain/types.js';
 import type { CatalogRepository, Institution, TermInfo } from '../data/repository.js';
+import { summarizeOffering } from '../data/memory.js';
 import { findConflicts, unscheduledMeetings } from '../scheduler/conflicts.js';
 import { checkComponents, pairingMap } from '../scheduler/components.js';
 import { generateSchedules, normalizeCourseKey } from '../scheduler/generate.js';
@@ -46,6 +47,11 @@ export interface ServerDeps {
    * "No authentication" (ChatGPT's). It has no saved schedules and keeps nothing about anyone.
    */
   publicOnly?: boolean;
+  /**
+   * How many of each university's newest terms with data are current (RESIS_TERMS_PER_UNI): the terms
+   * schedules are built for. Older loaded terms are past, kept for history questions. Default 2.
+   */
+  currentTermsPerUni?: number;
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
@@ -86,7 +92,18 @@ const CatalogueInstitution = InstitutionInput.describe('AUB or LAU (LAU once its
 
 const kindsOn = (page: CataloguePage) =>
   page.sections.reduce<Record<string, number>>((acc, sec) => ({ ...acc, [sec.kind]: (acc[sec.kind] ?? 0) + 1 }), {});
-const programRef = (m: ProgramMatch) => ({ program: m.program ?? null, department: m.page.title, faculty: m.page.faculty, url: m.page.url });
+/**
+ * A page taken from an earlier catalogue because the current one has no page for its program (AUB's
+ * 2026-27 catalogue lacks the Computer Science and Engineering major): say which year, and why.
+ */
+const earlierCatalogue = (page: CataloguePage) =>
+  page.catalogueYear
+    ? {
+        catalogue_year: page.catalogueYear,
+        catalogue_note: `From the ${page.catalogueYear.replace('-', '–')} catalogue: the current catalogue has no page for this program, so details may have changed. Confirm with your advisor.`,
+      }
+    : {};
+const programRef = (m: ProgramMatch) => ({ program: m.program ?? null, department: m.page.title, faculty: m.page.faculty, url: m.page.url, ...earlierCatalogue(m.page) });
 
 /**
  * Season and calendar year of a term name. AUB names terms by academic year: "Fall 2026-2027" runs in
@@ -99,8 +116,28 @@ export function seasonYear(name: string): { season: string; year: number } | nul
   return { season, year: Number(m[3] && season !== 'fall' ? m[3] : m[2]) };
 }
 
-export async function resolveTerm(catalog: CatalogRepository, institution: Institution, term: string): Promise<TermInfo | string> {
-  const all = await catalog.listTerms(institution);
+/** current: schedules are built for it. past: loaded for history only. not loaded: listed, no data. */
+export type TermStatus = 'current' | 'past' | 'not loaded';
+export type TermWithStatus = TermInfo & { status: TermStatus };
+
+/**
+ * Each university's newest `perUni` terms with data are current: the ones schedules, clash checks and
+ * saved schedules use (the same terms the daily sync keeps fresh). Older terms with data are past:
+ * kept to answer questions such as when a course was last offered and who taught it.
+ */
+export function withStatus(terms: TermInfo[], perUni = 2): TermWithStatus[] {
+  const current = new Set<string>();
+  const counted = new Map<string, number>();
+  for (const t of terms.filter((x) => x.fetchedAt).sort((a, b) => b.code.localeCompare(a.code))) {
+    const n = counted.get(t.institution) ?? 0;
+    if (n < perUni) current.add(`${t.institution}:${t.code}`);
+    counted.set(t.institution, n + 1);
+  }
+  return terms.map((t) => ({ ...t, status: !t.fetchedAt ? 'not loaded' : current.has(`${t.institution}:${t.code}`) ? 'current' : 'past' }));
+}
+
+export async function resolveTerm(catalog: CatalogRepository, institution: Institution, term: string, perUni = 2): Promise<TermWithStatus | string> {
+  const all = withStatus(await catalog.listTerms(institution), perUni);
   const q = term.trim().toLowerCase();
   const exact = all.find((t) => t.code === q || t.name.toLowerCase() === q);
   let fuzzy = exact ? [exact] : all.filter((t) => q.split(/\s+/).every((w) => t.name.toLowerCase().includes(w)));
@@ -113,17 +150,23 @@ export async function resolveTerm(catalog: CatalogRepository, institution: Insti
     });
     if (sameYear.length === 1) fuzzy = sameYear;
   }
-  // Still several (e.g. "Fall"): the only one with timetable data is the one meant.
+  // Still several (e.g. "Fall"): the current one is meant, or else the only one with timetable data.
   if (fuzzy.length > 1) {
+    const current = fuzzy.filter((t) => t.status === 'current');
     const withData = fuzzy.filter((t) => t.fetchedAt);
-    if (withData.length === 1) fuzzy = withData;
+    if (current.length === 1) fuzzy = current;
+    else if (withData.length === 1) fuzzy = withData;
   }
   if (fuzzy.length !== 1) {
     const hint = fuzzy.length > 1 ? `"${term}" matches several terms: ${fuzzy.map((t) => `${t.code} (${t.name})`).join(', ')}.` : `Unknown term "${term}".`;
     return `${hint} Call list_terms to see valid term codes.`;
   }
   const t = fuzzy[0]!;
-  if (!t.fetchedAt) return `No course data has been loaded for ${t.name} (${t.code}) yet. Terms with data: ${all.filter((x) => x.fetchedAt).map((x) => `${x.code} (${x.name})`).join(', ') || 'none'}.`;
+  if (!t.fetchedAt) {
+    const list = (status: TermStatus) => all.filter((x) => x.status === status).map((x) => `${x.code} (${x.name})`).join(', ');
+    const past = list('past');
+    return `No course data has been loaded for ${t.name} (${t.code}) yet. Current terms: ${list('current') || 'none'}.${past ? ` Past terms, for history only: ${past}.` : ''}`;
+  }
   return t;
 }
 
@@ -131,6 +174,18 @@ const userIdOf = (auth: AuthInfo | undefined) => (typeof auth?.extra?.userId ===
 
 export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {}): McpServer {
   const { catalog } = deps;
+  const perUni = deps.currentTermsPerUni ?? 2;
+  const termsOf = async (institution: Institution) => withStatus(await catalog.listTerms(institution), perUni);
+  const resolve = (institution: Institution, term: string) => resolveTerm(catalog, institution, term, perUni);
+  /** Schedules, clash checks and saved schedules use current terms only; a past term gets a pointer to them. */
+  const pastTermRefusal = async (t: TermWithStatus): Promise<string | null> => {
+    if (t.status === 'current') return null;
+    const current = (await termsOf(t.institution)).filter((x) => x.status === 'current').map((x) => `${x.name} (${x.code})`);
+    return (
+      `${t.name} is a past term. It is kept to answer questions such as when a course was offered and who taught it, not for planning. ` +
+      `Schedules, clash checks and saved schedules use the current terms: ${current.join(', ') || 'none loaded'}.`
+    );
+  };
 
   /**
    * Courses in a term with the same number and another letter: EECE 503G and EECE 503I for EECE 503F
@@ -146,13 +201,12 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       .slice(0, 12)
       .map((h) => ({ course: h.course.key, title: h.course.title, sections: h.totalSections }));
   };
-  /** Loaded terms, other than `except`, in which a course has sections. */
+  /** Loaded terms, other than `except`, in which a course has sections: current ones and past ones (history). */
   const otherTermsOffering = async (institution: Institution, key: string, except: string) => {
-    const out: { term: string; term_name: string }[] = [];
-    for (const t of (await catalog.listTerms(institution)).filter((x) => x.fetchedAt && x.code !== except)) {
-      if ((await catalog.getSections(institution, t.code, [key])).length) out.push({ term: t.code, term_name: t.name });
-    }
-    return out;
+    const terms = new Map((await termsOf(institution)).map((t) => [t.code, t]));
+    return (await catalog.courseOfferings(institution, key))
+      .filter((o) => o.termCode !== except && terms.get(o.termCode)?.fetchedAt)
+      .map((o) => ({ term: o.termCode, term_name: terms.get(o.termCode)!.name, status: terms.get(o.termCode)!.status }));
   };
 
   const server = new McpServer(
@@ -160,7 +214,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     {
       instructions:
         'Course timetable planner for AUB and LAU students. Use list_terms to find a term, search_courses and get_sections to explore, ' +
-        'check_conflicts to validate a set of CRNs, and generate_schedules to build conflict-free timetables. Data is a snapshot: every result ' +
+        'check_conflicts to validate a set of CRNs, and generate_schedules to build conflict-free timetables. list_terms marks each term ' +
+        'current (schedules are built for these) or past (history only: when a course was offered and who taught it, e.g. via get_course_info). ' +
+        'Data is a snapshot: every result ' +
         'includes source and data_as_of; mention them when relevant. For AUB program questions (technical electives, tracks, concentrations, ' +
         'focus areas, minors, General Education, course descriptions and prerequisites) use find_programs, get_program_requirements, ' +
         'get_course_info and search_catalogue (undergraduate catalogues and department websites), and search_courses with counts_for to see what is offered. ' +
@@ -178,18 +234,21 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
     'list_terms',
     {
       title: 'List terms',
-      description: 'List academic terms (semesters) with their codes, whether course data is loaded, and when that data was fetched.',
+      description:
+        'List academic terms (semesters) with their codes, status, whether course data is loaded, and when it was fetched. Status current: the ' +
+        'terms schedules are built for. Status past: kept for history, such as when a course was offered and who taught it; not for planning.',
       inputSchema: z.object({ institution: InstitutionInput }),
       annotations: READ_ONLY,
       _meta: PUBLIC_META,
     },
     async ({ institution }) => {
-      const terms = await catalog.listTerms(institution);
+      const terms = await termsOf(institution);
       return json({
         institution,
         terms: terms.map((t) => ({
           code: t.code,
           name: t.name,
+          status: t.status,
           registration_open: t.viewOnly === null ? null : !t.viewOnly,
           has_data: Boolean(t.fetchedAt),
           source: t.source,
@@ -197,6 +256,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         })),
         source: terms.find((t) => t.source)?.source ?? 'none',
         data_as_of: terms.map((t) => t.fetchedAt).filter(Boolean).sort().at(-1) ?? null,
+        status_note:
+          'current: build schedules, check clashes and save schedules for these. past: history only, e.g. when a course was offered and who ' +
+          'taught it (get_course_info, get_sections); never use a past term for planning.',
         notice: NOT_REGISTRATION,
       });
     },
@@ -239,7 +301,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       _meta: PUBLIC_META,
     },
     async (a) => {
-      const term = await resolveTerm(catalog, a.institution, a.term);
+      const term = await resolve(a.institution, a.term);
       if (typeof term === 'string') return fail(term);
       let onlyCourses = a.courses?.map(normalizeCourseKey);
       let onlyPatterns: string[] | undefined;
@@ -276,7 +338,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           courses_in_lists: cf.courses.length,
           patterns: cf.patterns.length ? cf.patterns : undefined,
           excluded: cf.excluded.length ? cf.excluded : undefined,
-          catalogue: store.meta.title,
+          catalogue: cf.page.catalogueYear ? store.meta.title.replace(store.meta.year.replace('-', '–'), cf.page.catalogueYear.replace('-', '–')) : store.meta.title,
+          ...earlierCatalogue(cf.page),
           url: cf.page.url,
           note: CATALOGUE_NOTE,
         };
@@ -350,14 +413,14 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
         'and which components (e.g. lecture + recitation) must be taken together. For AUB, counts_toward lists the catalogue programs and ' +
         'lists the course counts for (electives, focus areas, minors...). Section attributes are registrar tags such as General Education ' +
         'categories; an empty list does not mean the course counts for nothing. If the course has no sections that term, the result says ' +
-        'so (offered: false) and lists other loaded terms that offer it and courses with the same number and another letter (e.g. other ' +
-        'EECE 503 special topics).',
+        'so (offered: false) and lists other loaded terms that offer it, current or past, and courses with the same number and another ' +
+        'letter (e.g. other EECE 503 special topics). Works for past terms too, e.g. to see who taught a course then.',
       inputSchema: z.object({ term: TermInput, course: CourseInput, institution: InstitutionInput }),
       annotations: READ_ONLY,
       _meta: PUBLIC_META,
     },
     async (a) => {
-      const term = await resolveTerm(catalog, a.institution, a.term);
+      const term = await resolve(a.institution, a.term);
       if (typeof term === 'string') return fail(term);
       const key = normalizeCourseKey(a.course);
       const [course, sections, rules] = await Promise.all([
@@ -381,7 +444,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       }
       const rule = rules[0];
       const store = deps.catalogues?.[a.institution];
-      const countsToward = store?.listedIn(key).map((x) => ({ program: x.section.context ?? x.page.title, list: x.section.heading, kind: x.section.kind }));
+      const countsToward = store
+        ?.listedIn(key)
+        .map((x) => ({ program: x.section.context ?? x.page.title, list: x.section.heading, kind: x.section.kind, ...(x.page.catalogueYear ? { catalogue_year: x.page.catalogueYear } : {}) }));
       const pairs = pairingMap(rule);
       const crnOf = new Map(sections.map((s) => [s.id, s.crn]));
       return json({
@@ -391,7 +456,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           ? {
               lists: countsToward.slice(0, 15),
               note:
-                `Programs and lists in the ${store!.meta.title} that name this course or its level. Departments can approve others; ` +
+                `Programs and lists in the ${store!.meta.title} that name this course or its level (catalogue_year marks a program taken from ` +
+                'an earlier catalogue, because the current one has no page for it). Departments can approve others; ' +
                 'get_course_info has details, get_program_requirements the full rules.',
             }
           : undefined,
@@ -418,7 +484,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       title: 'Check conflicts',
       description:
         'Check whether a set of sections (by CRN) can be taken together: reports time overlaps, meetings with no published time, unknown CRNs, ' +
-        'and courses missing a required companion section (e.g. a lecture without its recitation).',
+        'and courses missing a required companion section (e.g. a lecture without its recitation). Current terms only (see list_terms).',
       inputSchema: z.object({
         term: TermInput,
         crns: z.array(CrnInput).min(1).max(15),
@@ -428,8 +494,10 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       _meta: PUBLIC_META,
     },
     async (a) => {
-      const term = await resolveTerm(catalog, a.institution, a.term);
+      const term = await resolve(a.institution, a.term);
       if (typeof term === 'string') return fail(term);
+      const pastCheck = await pastTermRefusal(term);
+      if (pastCheck) return fail(pastCheck);
       const crns = [...new Set(a.crns)];
       const sections = await catalog.getSectionsByCrn(a.institution, term.code, crns);
       const unknown = crns.filter((c) => !sections.some((s) => s.crn === c));
@@ -472,7 +540,8 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       description:
         'Build ranked, conflict-free timetables for required courses (optionally choosing N more from a list, and keeping sections the student already has). ' +
         'Lectures are always paired with their required recitations/labs. Constraints: avoid days, earliest start, latest end, preferred or avoided ' +
-        'instructors, max gap between classes, max days on campus, campuses, open seats only. Returns the top options with a short explanation of tradeoffs.',
+        'instructors, max gap between classes, max days on campus, campuses, open seats only. Returns the top options with a short explanation of tradeoffs. ' +
+        'Current terms only (see list_terms).',
       inputSchema: z.object({
         term: TermInput,
         required_courses: z.array(CourseInput).max(8).default([]),
@@ -495,8 +564,10 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       _meta: PUBLIC_META,
     },
     async (a) => {
-      const term = await resolveTerm(catalog, a.institution, a.term);
+      const term = await resolve(a.institution, a.term);
       if (typeof term === 'string') return fail(term);
+      const pastCheck = await pastTermRefusal(term);
+      if (pastCheck) return fail(pastCheck);
       if (a.required_courses.length === 0 && !(a.choose_count > 0 && a.choose_from?.length)) {
         return fail('Give required_courses, or choose_from with choose_count > 0.');
       }
@@ -587,8 +658,10 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       async (a) => {
         const uid = requireUser();
         if (typeof uid !== 'string') return uid;
-        const term = await resolveTerm(catalog, a.institution, a.term);
+        const term = await resolve(a.institution, a.term);
         if (typeof term === 'string') return fail(term);
+        const pastCheck = await pastTermRefusal(term);
+        if (pastCheck) return fail(pastCheck);
         const found = await catalog.getSectionsByCrn(a.institution, term.code, a.crns);
         const unknown = a.crns.filter((c) => !found.some((s) => s.crn === c));
         if (unknown.length) return fail(`Unknown CRN(s) for ${term.name}: ${unknown.join(', ')}.`);
@@ -721,8 +794,9 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       title: 'Get course info',
       description:
         'A course\'s catalogue description, credits and prerequisites (AUB; LAU once loaded), which programs list it (e.g. as a technical ' +
-        'elective or in a track or minor), and in which loaded terms it is offered, with its General Education categories there. ' +
-        'Use it to answer "does this course count for my major/minor/track?".',
+        'elective or in a track or minor), and in which loaded terms it is offered, with its General Education categories there. Past terms ' +
+        'show when it ran before and who taught it (offered_before). Use it to answer "does this course count for my major/minor/track?" ' +
+        'and "when was this course last offered, and by whom?".',
       inputSchema: z.object({
         course: CourseInput,
         term: TermInput.optional().describe('Limit offerings to this term.'),
@@ -736,35 +810,59 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       const store = deps.catalogues?.[a.institution];
       const info = store?.course(key);
       const listed = store?.listedIn(key) ?? [];
-      let terms = (await catalog.listTerms(a.institution)).filter((t) => t.fetchedAt);
+      let scope: TermWithStatus[] = (await termsOf(a.institution)).filter((t) => t.fetchedAt);
       if (a.term) {
-        const t = await resolveTerm(catalog, a.institution, a.term);
+        const t = await resolve(a.institution, a.term);
         if (typeof t === 'string') return fail(t);
-        terms = [t];
+        scope = [t];
       }
+      const currentScope = scope.filter((t) => t.status === 'current');
+      const pastScope = scope.filter((t) => t.status === 'past');
       const offered = [];
-      for (const t of terms) {
+      for (const t of currentScope) {
         const secs = await catalog.getSections(a.institution, t.code, [key]);
         if (!secs.length) continue;
         offered.push({
           term: t.code,
           term_name: t.name,
           sections: secs.length,
+          instructors: summarizeOffering(t.code, secs).instructors,
           attributes: [...new Set(secs.flatMap((x) => x.attributes))],
           restrictions: [...new Set(secs.flatMap((x) => x.restrictions))].slice(0, 6),
           source: t.source,
           data_as_of: t.fetchedAt,
         });
       }
+      // Past terms: one lookup across all of them, newest first.
+      const pastByCode = new Map(pastScope.map((t) => [t.code, t]));
+      const offeredBefore = pastScope.length
+        ? (await catalog.courseOfferings(a.institution, key))
+            .filter((o) => pastByCode.has(o.termCode))
+            .map((o) => ({ term: o.termCode, term_name: pastByCode.get(o.termCode)!.name, sections: o.sections, instructors: o.instructors, section_titles: o.titles }))
+        : [];
       const sameNumberOffered: { term: string; term_name: string; courses: Awaited<ReturnType<typeof sameNumber>> }[] = [];
       if (!offered.length) {
-        for (const t of terms) {
+        for (const t of currentScope) {
           const courses = await sameNumber(a.institution, t.code, key);
           if (courses.length) sameNumberOffered.push({ term: t.code, term_name: t.name, courses });
         }
       }
-      if (!info && !listed.length && !offered.length && !sameNumberOffered.length) {
+      if (!info && !listed.length && !offered.length && !offeredBefore.length && !sameNumberOffered.length) {
         return fail(`Nothing found for ${key}. Check the code, or search with search_catalogue or search_courses.`);
+      }
+      const names = (ts: TermWithStatus[]) => ts.map((t) => t.name).join(' or ');
+      let offeredNote: string | undefined;
+      if (!offered.length) {
+        const parts: string[] = [];
+        if (currentScope.length) parts.push(`No sections in ${names(currentScope)}.`);
+        const last = offeredBefore[0];
+        if (last) {
+          parts.push(`Last offered in ${last.term_name}${last.instructors.length ? `, taught by ${last.instructors.join(', ')}` : ''}.`);
+        } else if (pastScope.length) {
+          const span = pastScope.length === 1 ? pastScope[0]!.name : `the past terms loaded (${pastScope.at(-1)!.name} to ${pastScope[0]!.name})`;
+          parts.push(`No sections in ${span}${currentScope.length ? ' either' : ''}.`);
+        }
+        offeredNote = parts.join(' ') || 'No sections in any loaded term.';
       }
       return json({
         course: key,
@@ -773,9 +871,24 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
           : store
             ? null
             : noCatalogue(a.institution),
-        listed_in: listed.map((x) => ({ department: x.page.title, program: x.section.context ?? null, list: x.section.heading, kind: x.section.kind, url: x.section.source ?? x.page.url })),
+        listed_in: listed.map((x) => ({
+          department: x.page.title,
+          program: x.section.context ?? null,
+          list: x.section.heading,
+          kind: x.section.kind,
+          url: x.section.source ?? x.page.url,
+          ...(x.page.catalogueYear ? { catalogue_year: x.page.catalogueYear } : {}),
+        })),
+        listed_in_note: listed.some((x) => x.page.catalogueYear)
+          ? 'Entries with catalogue_year come from an earlier catalogue, because the current one has no page for that program; details may have changed.'
+          : undefined,
         offered,
-        offered_note: offered.length ? undefined : `No sections in ${terms.map((t) => t.name).join(' or ') || 'any loaded term'}.`,
+        offered_note: offeredNote,
+        offered_before: offeredBefore.length ? offeredBefore : undefined,
+        history_note:
+          pastScope.length && !a.term
+            ? `Past terms loaded: ${pastScope.length === 1 ? pastScope[0]!.name : `${pastScope.at(-1)!.name} to ${pastScope[0]!.name}`}. Earlier offerings are not known here. Past terms are history, not for planning.`
+            : undefined,
         same_number_offered: sameNumberOffered.length ? sameNumberOffered : undefined,
         same_number_note: sameNumberOffered.length ? SAME_NUMBER_NOTE : undefined,
         note: info || !store ? undefined : `No description in the ${store.meta.title} (graduate courses are in the graduate catalogue).`,
@@ -816,6 +929,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
                 kind: h.section!.kind,
                 excerpt: snippet(h.section!.text, a.query),
                 url: h.page!.url,
+                ...(h.page!.catalogueYear ? { catalogue_year: h.page!.catalogueYear } : {}),
               },
         ),
         note: hits.length ? undefined : 'No matches. Try fewer or different words.',
@@ -835,7 +949,7 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
       _meta: PUBLIC_META,
     },
     async (a) => {
-      const term = await resolveTerm(catalog, a.institution, a.term);
+      const term = await resolve(a.institution, a.term);
       if (typeof term === 'string') return fail(term);
       const hits = await catalog.searchCourses(a.institution, term.code, '', {}, 10_000);
       const counts = new Map<string, Set<string>>();
