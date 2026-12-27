@@ -1,17 +1,20 @@
 # AUB catalogue 2026-27: build report
 
-Crawled 2026-11-16T18:45:31.124Z. 43 program pages, 390 sections, 1967 course descriptions.
+Crawled 2026-12-04T05:33:14.023Z. 43 program pages, 393 sections, 1967 course descriptions.
 
-Courses named in requirements but without a description (252): AGBU 292A, AGBU 292B, AGSC 215, AGSC 284, AGSC 295, AGSC 330, AHIS 222, ARAB 226, ARCH 022, ARCH 023, ARCH 039, ARCH 305B, ARCH 332, ARCH 344, ARDS 400, AROL 213, BIOL 267, BIOL 310, BIOL 370, BMEN 602, BMEN 798, BUSS 350D, CHEM 227, CHEM 470, CHEN 400, CHEN 471, CHEN 500, CHEN 531, CHEN 699, CHLA 211A, CHLA 214B, CIVE 350, CIVE 400, CIVE 450, CIVE 565, CMPS 200, CMPS 212, CMPS 256, CMPS 257, CMPS 272, CMPS 274, CMPS 276, CMPS 277, CMPS 281, CMPS 287, CMPS 297N, CMPS 314, CMPS 315, CMPS 316, CMPS 323, CMPS 332, CMPS 334, CMPS 345, CMPS 350, CMPS 351, CMPS 364, CMPS 365, CMPS 368, CMPS 371, CMPS 372, CMPS 373, CMPS 385, CMPS 396, CMPS 422, CMPS 423, CMPS 433, CMPS 466, CMPS 491, CMPS 603, CMPS 623, CMPS 636, CMPS 644, CMPS 660, CMPS 661, CMPS 665, CMPS 694, CMPS 696, DCSN 310, DCSN 340, ECON 224, ECON 325, ECON 341, ECON 342, EDUC 267, EDUC 268, EECE 351, EECE 401, EECE 431L, EECE 434L, EECE 500, EECE 503E, EECE 503F, EECE 503G, EECE 503J, EECE 530, EECE 601, EECE 602, EECE 604, EECE 605, EECE 633, EECE 639, EECE 647, EECE 652, EECE 663, EECE 664, EECE 672, EECE 694, EECE 696, EECE 798I, EECE 798J, ENGL 100A, ENGL 100B, ENGL 201, ENGL 208, ENGL 241A, ENGL 244R, ENGL 245G, ENGL 254A, ENGL 254G, ENGL 256B, ENGL 258I, ENGL 284, ENHL 234A, ENMG 500, ENMG 604, ENMG 616, ENMG 622, ENMG 627, ENMG 654, ENMG 655, ENMG 656, ENMG 663, ENMG 698E, ENST 300, ENST 320, ENST 396, ENST 396D, ENTM 320, FEAA 500, FEAA 500A, GEOL 202, GEOL 211, GEOL 212, GEOL 214, GEOL 222, GEOL 290B, GEOL 319, GRDS 020, HIST 259, HIST 260, HPCH 202, INFO 205, INFO 220, LDEM 215, LDEM 301, LDEM 302, LDEM 630, LDEM 633, MATH 101I, MATH 303, MATH 304, MATH 305, MATH 306, MATH 314, MATH 315, MATH 341, MATH 344, MATH 350, MATH 351, MATH 358, MCOM 212I, MCOM 225, MCOM 230, MCOM 239, MCOM 241, MCOM 244, MCOM 245, MCOM 259, MCOM 290E, MCOM 291P, MCOM 293N, MECH 341L, MECH 500, MECH 656, MECH 705, MECH 768, MECH 798C, MEST 315M, MKTG 220, MKTG 234, MKTG 306, MKTG 311, MKTG 312, MNGT 226, MNGT 229, NFSC 225A, NFSC 225B, NFSC 284A, NFSC 284B, NFSC 298F, NFSC 298S, NFSC 298W, NFSC 306, PBHL 303, PHIL 208A, PHIL 259, PHIL 263A, PHYS 301, PHYS 302, PHYS 303, PHYS 305, PHYS 306, PHYS 307, PSPA 288F, PSPA 289G, PSPA 289T, PSPA 290A, PSPA 290B, PSPA 290C, PSPA 293B, PSPA 293C, PSPA 293D, PSPA 293F, PSPA 300, PSYC 202, PSYC 211, PSYC 213, PSYC 228, PSYC 240K, PSYC 305, SOAN 200, SOAN 231, SOAN 235, SOAN 241, SOAN 318, SOAN 323G, STAT 332, STAT 333, STAT 338, STAT 348, URDS 664, URPL 621, URPL 630, URPL 660, VIPP 201A, VIPP 201B, VIPP 202A, VIPP 202B, VIPP 301A, VIPP 301B, VIPP 401A, VIPP 401B
+Courses named in requirements but without a description (250): AGBU 292A, AGBU 292B, AGSC 215, AGSC 284, AGSC 295, AGSC 330, AHIS 222, ARAB 226, ARCH 022, ARCH 023, ARCH 039, ARCH 305B, ARCH 332, ARCH 344, ARDS 400, AROL 213, BIOL 267, BIOL 310, BIOL 370, BMEN 602, BMEN 798, BUSS 350D, CHEM 227, CHEM 470, CHEN 400, CHEN 471, CHEN 500, CHEN 531, CHEN 699, CHLA 211A, CHLA 214B, CIVE 350, CIVE 400, CIVE 450, CIVE 565, CMPS 200, CMPS 212, CMPS 256, CMPS 257, CMPS 272, CMPS 274, CMPS 276, CMPS 277, CMPS 281, CMPS 287, CMPS 297N, CMPS 314, CMPS 315, CMPS 316, CMPS 323, CMPS 332, CMPS 334, CMPS 345, CMPS 350, CMPS 351, CMPS 364, CMPS 365, CMPS 368, CMPS 371, CMPS 372, CMPS 373, CMPS 385, CMPS 396, CMPS 422, CMPS 423, CMPS 433, CMPS 466, CMPS 491, CMPS 603, CMPS 623, CMPS 636, CMPS 644, CMPS 660, CMPS 661, CMPS 665, CMPS 694, CMPS 696, DCSN 310, DCSN 340, ECON 224, ECON 325, ECON 341, ECON 342, EDUC 267, EDUC 268, EECE 351, EECE 401, EECE 431L, EECE 434L, EECE 500, EECE 503E, EECE 503F, EECE 503G, EECE 503J, EECE 530, EECE 601, EECE 602, EECE 604, EECE 605, EECE 633, EECE 639, EECE 647, EECE 652, EECE 663, EECE 664, EECE 672, EECE 694, EECE 696, EECE 798I, EECE 798J, ENGL 100A, ENGL 100B, ENGL 201, ENGL 208, ENGL 241A, ENGL 244R, ENGL 245G, ENGL 254A, ENGL 254G, ENGL 284, ENHL 234A, ENMG 500, ENMG 604, ENMG 616, ENMG 622, ENMG 627, ENMG 654, ENMG 655, ENMG 656, ENMG 663, ENMG 698E, ENST 300, ENST 320, ENST 396, ENST 396D, ENTM 320, FEAA 500, FEAA 500A, GEOL 202, GEOL 211, GEOL 212, GEOL 214, GEOL 222, GEOL 290B, GEOL 319, GRDS 020, HIST 259, HIST 260, HIST 278A, HIST 279A, HPCH 202, INFO 205, INFO 220, LDEM 215, LDEM 301, LDEM 302, LDEM 630, LDEM 633, MATH 101I, MATH 303, MATH 304, MATH 305, MATH 306, MATH 314, MATH 315, MATH 341, MATH 344, MATH 350, MATH 351, MATH 358, MCOM 225, MCOM 230, MCOM 239, MCOM 241, MCOM 244, MCOM 245, MCOM 256, MCOM 259, MCOM 290E, MCOM 291P, MCOM 293N, MECH 341L, MECH 500, MECH 656, MECH 705, MECH 768, MECH 798C, MEST 315M, MKTG 220, MKTG 234, MKTG 306, MKTG 311, MKTG 312, MNGT 226, MNGT 229, NFSC 225A, NFSC 225B, NFSC 284A, NFSC 284B, NFSC 298F, NFSC 298S, NFSC 298W, NFSC 306, PBHL 303, PHIL 208A, PHIL 259, PHIL 263A, PHYS 301, PHYS 302, PHYS 303, PHYS 305, PHYS 306, PHYS 307, PSPA 288F, PSPA 289G, PSPA 290A, PSPA 290B, PSPA 290C, PSPA 293B, PSPA 293C, PSPA 293D, PSPA 293F, PSPA 300, PSYC 202, PSYC 211, PSYC 213, PSYC 228, PSYC 305, SOAN 200, SOAN 231, SOAN 235, SOAN 241, SOAN 318, SOAN 323G, STAT 332, STAT 333, STAT 338, STAT 348, URDS 664, URPL 621, URPL 630, URPL 660, VIPP 201A, VIPP 201B, VIPP 202A, VIPP 202B, VIPP 301A, VIPP 301B, VIPP 401A, VIPP 401B
 
 Pages left out (no requirements, electives, tracks, minors or GE sections, or not a program page): administration, admissions, assessmenttestingcenter, boardoftrustees, ccc, cce, default, endowedfacultychairs, facultylist, fafs-agriacccoll, fafs-agriaeccoll, fafs-agriagcccoll, fafs-agriagrcccoll, fafs-agriatccoll, fafs-ldemlacccoll, fafs-ldemleccoll, fafs-nfscecnndcoll, fafs-nfscfsmcccoll, fafs-nfscndcccoll, fafs-nfscndcpcccoll, fafs, fas-ampl, fas-cames, fas-cameslcacoll, fas-camesmescoll, fas-camesmsacoll, fas-casarascoll, fas-celrt, fas-chlacrfscoll, fas-chlasscocoll, fas-danelcoll, fas-dbbccoll, fas-dcccoll, fas-dcsaidscoll, fas-dcscapccoll, fas-dcscscoll, fas-dcsggc, fas-dcsiccoll, fas-dcsplccoll, fas-dcsscoll, fas-dcssecoll, fas-dcssncoll, fas-dcstcscoll, fas-desescoll, fas-dfaahahcoll, fas-dfaahmcoll, fas-dfaahsacoll, fas-dhaacoll, fas-dhahcoll, fas-dhamsccoll, fas-doecoll, fas-doedmcoll, fas-doednmcoll, fas-doencscoll, fas-doenlccoll, fas-doenlcocoll, fas-doentccoll, fas-dommcoll, fas-domscoll, fas-dopcelcoll, fas-dophypcoll, fas-doppcoll, fas-dopsypcoll, fas-dsamsmccoll, fas-dsamssacoll, fas-pspapspacoll, fas-smec, fas-tcahmg, fas-upp, fas-uppcoll, fas-znpm, fas, feesetwi, fhs-crph, fhs-dehehccoll, fhs-deph, fhs-dephccoll, fhs-dhmp, fhs-dhmpccoll, fhs-dhpchccoll, fhs-k2p, fhs-masccoll, fhs-misccoll, fhs-mlsccoll, fhs-spark, fhs, financialaid, guai, hson-main, hson-nccoll, hson, medicalrecordnssfhip, msfea-bwbdcaececoll, msfea-bwbdcaegdppcoll, msfea-bwbdcaegecoll, msfea-dceeccoll, msfea-dceecemscoll, msfea-dceeescoll, msfea-dceegscoll, msfea-dceemgsecoll, msfea-dceemscoll, msfea-dceescoll, msfea-dceesscoll, msfea-dceetscoll, msfea-dceewrscoll, msfea-deceececoll, msfea-dmemecoll, msfea-ecctcoll, msfea-iemiemcoll, msfea-sadaccoll, msfea-sadappcoll, msfea-saddmcoll, msfea-sadeccacoll, msfea-sadeccbcoll, msfea-sadgdccoll, msfea-sadgdppcoll, msfea-sadtypocoll, msfea, notice, officeofstudentaffairs, oip, osb-main, osb-ubc, osb-ubcaccoll, osb-ubcbccoll, osb-ubcbdsccoll, osb-ubceccoll, osb-ubcfccoll, osb-ubcisccoll, osb-ubcmaccoll, osb-ubcmccoll, osb, theuniversity, thewritingcenter
 
 ## Department websites
 
-Added (23):
+Added (26):
 - fas-main: [minor] Minor in Aquatic and Environmental Sciences (department website) (Minor in Environmental and aquatic sciences): 29 courses, https://www.aub.edu.lb/fas/biology/Pages/MinorAquatic.aspx
 - fas-dom: [minor] Minor in Actuarial Science (department website) (Minor in Actuarial Science): 10 courses, https://www.aub.edu.lb/fas/math/Pages/minor_actuarial_sciences.aspx
-- fas-main: [minor] Women and Gender Studies Minor (department website) (Minor in Women and gender studies): 9 courses, https://www.aub.edu.lb/fas/wgs/Pages/Women-Gender-Studies-Minor.aspx
+- fas-casar: [minor] American Studies Minor (department website) (Minor in American Studies): 42 courses, https://www.aub.edu.lb/fas/Pages/American-Studies-Minor.aspx
+- fas-main: [minor] Film and Visual Culture Minor (department website) (Minor in Film and visual culture): 21 courses, https://www.aub.edu.lb/fas/Pages/Film-Visual-Culture-Minor.aspx
+- fas-dsams: [minor] Media Studies Minor (department website) (Minors in Sociology, Anthropology, and Media Studies): 12 courses, https://www.aub.edu.lb/fas/Pages/Media-Studies-Minor.aspx
+- fas-main: [minor] Reporting in the Digital Age Minor (department website) (Minor in Reporting in the digital age): 9 courses, https://www.aub.edu.lb/fas/Pages/Reporting-Digital-Age-Minor.aspx
 - fhs-main: [minor] Minor in Environmental Health (department website) (Minor in Environmental Health): 9 courses, https://www.aub.edu.lb/fhs/Pages/minor-in-environment-health.aspx
 - fhs-main: [minor] Minor in Public Health (department website) (Minor in Public Health): 6 courses, https://www.aub.edu.lb/fhs/Pages/minor_ph.aspx
 - msfea-dece: [minor] Track and Minor in Artificial Intelligence (department website) (new program: Track and Minor in Artificial Intelligence): 47 courses, https://www.aub.edu.lb/msfea/ece/Pages/artificial-intelligence.aspx
@@ -33,7 +36,7 @@ Added (23):
 - fas-main: [minor] Minor in Reporting in the Digital Age (department website) (Minor in Reporting in the digital age): 11 courses, https://www.aub.edu.lb/fas/soam/Pages/Minors.aspx
 - msfea-bwbdceae: [electives] Approved Science Electives List (department website) (Bachelor of Engineering (BE) Major: Chemical Engineering): 11 courses, https://www.aub.edu.lb/msfea/cpe/CHEN-BS-BE/Documents/Approved-Science-Electives-List.pdf
 
-Not added (43):
+Not added (40):
 - fas-biology/page/minor: already in the catalogue under "Minor in Biology"
 - fas-philosophy/page/undergraduate: not a list of electives, a minor, a track or general education
 - msfea-bme/page/bme-minor: "Minor in Bioengineering Design" is not in the catalogue, and 2 courses are too few to describe it
@@ -58,7 +61,6 @@ Not added (43):
 - fas-soam/list/minors/minor-in-sociology: already in the catalogue under "Minor in Sociology"
 - fas-english/list/englishminors/minor-in-film-and-visual-culture: an older or duplicate version of "Minor in Film and Visual Culture (department website)"
 - fas-cames-gdis/list/tabs/your-courses: graduate program ("The Online Graduate Diploma in Islamic Studies")
-- fas-wgs/list/minors/stat-203-statistics-for-gender-studies-alice-ashkar: one course, not a list
 - fas-gpcs/list/gpcs-risk-analysis/management-of-resources-ensc-630-natural-resource-management: graduate program ("Graduate Program in Computational Science (GPCS)")
 - fas-gpcs/list/gpcs-risk-analysis/spatial-mapping-remote-sensing-which-can-be-applied-to-a-range-of-problems-in-health-science-agriculture-urban-planning: graduate program ("Graduate Program in Computational Science (GPCS)")
 - fas-gpcs/list/gpcs-risk-analysis/statistical-analysis-of-data: graduate program ("Graduate Program in Computational Science (GPCS)")
@@ -73,9 +75,7 @@ Not added (43):
 - fas-gpcs/list/gpcs-computational-mechanics/mech-550-computer-application-in-mechanical-engineering-application-of-ansys-to-cfd-and-fea-stress-analysis: graduate program ("Graduate Program in Computational Science (GPCS)")
 - fas-english/list/englishminors/minor-in-gender-studies: already in the catalogue under "Minor in Gender Studies"
 - fas-english/list/englishminors/minor-in-literature: already in the catalogue under "Minor in English Literature"
-- msfea-cpe/doc/curriculum-and-list-of-courses-gr: graduate program ("Curriculum and list of courses GR")
 - fhs/doc/approved-electives-september6-2021: graduate program ("its text")
-- fafs-esdu/doc/electives-msc-rcode-2018: graduate program ("Electives MSC RCODE 2018")
 - fhs/doc/student-resources-approved-electives: graduate program ("its text")
 
 ## Pages
@@ -150,6 +150,7 @@ Programs: Minor in American Studies
 
 - [minor] Minor in American Studies: 1 courses
 - [minor] Qualifying Course Options (Minor in American Studies): 36 courses
+- [minor] American Studies Minor (department website) (Minor in American Studies): 42 courses
 
 ### Critical Humanities for the Liberal Arts (CHLA) (FAS, fas-chla)
 
@@ -365,6 +366,7 @@ Programs: BA in Sociology and Anthropology; Diploma in Development Studies; BA i
 - [general-education] University General Education Requirements (BA in Media and Communication): 0 courses
 - [requirements] 39 Credits in MCOM (BA in Media and Communication): 16 courses
 - [minor] Minors in Sociology, Anthropology, and Media Studies: 67 courses
+- [minor] Media Studies Minor (department website) (Minors in Sociology, Anthropology, and Media Studies): 12 courses
 
 ### Freshman Program (FAS, fas-fp)
 
@@ -446,7 +448,8 @@ Programs: Minor in Actuarial Science; Minor in American studies; Minor in Anthro
 - [minor] Minor in Translation: 16 courses
 - [minor] Minor in Women and gender studies: 5 courses
 - [minor] Minor in Aquatic and Environmental Sciences (department website) (Minor in Environmental and aquatic sciences): 29 courses
-- [minor] Women and Gender Studies Minor (department website) (Minor in Women and gender studies): 9 courses
+- [minor] Film and Visual Culture Minor (department website) (Minor in Film and visual culture): 21 courses
+- [minor] Reporting in the Digital Age Minor (department website) (Minor in Reporting in the digital age): 9 courses
 - [minor] Minor in Human Rights and Transitional Justice (department website) (Minor in Human rights and transitional justice): 12 courses
 - [minor] Minor in Film and Visual Culture (department website) (Minor in Film and visual culture): 18 courses
 - [minor] Minor in Reporting in the Digital Age (department website) (Minor in Reporting in the digital age): 11 courses
