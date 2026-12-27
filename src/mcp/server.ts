@@ -212,6 +212,10 @@ export function buildServer(deps: ServerDeps, ctx: { authInfo?: AuthInfo } = {})
   const server = new McpServer(
     { name: 'lebanon-course-planner', version: '0.1.0' },
     {
+      // The tool list only changes with a deployment, so there is never a change to announce. The SDK
+      // advertises listChanged by default, and clients then hold a subscriptions/listen stream open: on
+      // Vercel each one kept a function running until the 300 s limit, which used up the free plan's memory.
+      capabilities: { tools: { listChanged: false } },
       instructions:
         'Course timetable planner for AUB and LAU students. Use list_terms to find a term, search_courses and get_sections to explore, ' +
         'check_conflicts to validate a set of CRNs, and generate_schedules to build conflict-free timetables. list_terms marks each term ' +

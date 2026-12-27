@@ -73,6 +73,40 @@ describe('MCP over HTTP', () => {
     expect(tools.find((t) => t.name === 'delete_my_data')!.annotations?.destructiveHint).toBe(true);
   });
 
+  it.each(['/mcp', '/public/mcp'])('ends a subscriptions/listen stream at once on %s', async (path) => {
+    // Left open, each stream keeps a serverless function running until the platform's time limit.
+    const version = '2026-07-28';
+    const res = await makeApp().fetch(
+      new Request(`https://planner.test${path}`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'mcp-protocol-version': version,
+          'mcp-method': 'subscriptions/listen',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'subscriptions/listen',
+          params: {
+            notifications: { toolsListChanged: true, promptsListChanged: true, resourcesListChanged: true },
+            _meta: {
+              'io.modelcontextprotocol/protocolVersion': version,
+              'io.modelcontextprotocol/clientInfo': { name: 'test', version: '1.0.0' },
+              'io.modelcontextprotocol/clientCapabilities': {},
+            },
+          },
+        }),
+      }),
+    );
+    expect(res.status).toBe(200);
+    // Resolves only once the server closes the stream.
+    const text = await Promise.race([res.text(), new Promise<string>((_, reject) => setTimeout(() => reject(new Error('stream still open')), 2_000))]);
+    expect(text).toContain('notifications/subscriptions/acknowledged');
+    expect(text).toContain('"resultType":"complete"');
+  });
+
   it('serves the catalog tools with source and data_as_of', async () => {
     const client = await connect(makeApp());
     const terms = data(await client.callTool({ name: 'list_terms', arguments: {} }));

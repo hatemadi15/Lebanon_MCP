@@ -17,7 +17,7 @@
     "ingest": "tsx scripts/ingest.ts",
     "db:migrate": "tsx scripts/migrate.ts"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "@hono/node-server": "^2.1.6",
     "@modelcontextprotocol/server": "^2.4.0",

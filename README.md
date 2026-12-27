@@ -126,7 +126,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport 
 
 Use `npx @modelcontextprotocol/inspector` without `--cli` for the browser UI, where you can also try the OAuth flow. `scripts/oauth-smoke.ts` runs the whole sign-in flow with the official MCP client SDK against a running local server; see the header of that file.
 
-**Production** needs Supabase (see [`supabase/README.md`](supabase/README.md)) and Vercel. Copy `.env.example` and set the values as Vercel environment variables. Secrets live only in environment variables. Then add the connector: [`docs/connectors.md`](docs/connectors.md). Nothing has been deployed yet.
+**Production** needs Supabase (see [`supabase/README.md`](supabase/README.md)) and Vercel. Copy `.env.example` and set the values as Vercel environment variables. Secrets live only in environment variables. Then add the connector: [`docs/connectors.md`](docs/connectors.md).
 
 ## Deployment
 
@@ -158,6 +158,9 @@ To rotate a database password, set a new one for the role in Supabase and update
 - **Production deploys** on every push to `main`.
 
 **Nothing needs regular attention.** Watch for:
+- **Vercel's free memory allowance** (360 GB-hours of Fluid Provisioned Memory a month, shared by every project on the team). Going over it pauses the whole team.
+  - This happened on 2026-11-19. AI apps held `subscriptions/listen` streams open, and each one kept a function running until the 300 s limit. With the daily job stopped too, Supabase paused the database a week later.
+  - The server now advertises `tools.listChanged: false`, so those streams end at once. Repeated "Task timed out after 300 seconds" errors on `/mcp` would mean the problem is back.
 - **Supabase pausing.** Free projects pause after a week of too little database activity, and Supabase emails a warning first. The daily job and normal use should keep the project active. If it does pause, click **Resume project** in the Supabase dashboard.
 - **A failed sync.** The previous data stays in place, and the next day's run tries again. Search the Vercel runtime logs for `internal/cron` to see the per-term results.
 
@@ -291,3 +294,9 @@ npx tsx scripts/catalogue/build-lau.ts --year auto
    - `delete_my_data` revokes the Resis grant.
 
    Nothing in this repository asks for, stores or forwards a Resis password.
+
+## License
+
+The code is released under the [MIT License](LICENSE), © 2026 Hatem Madi.
+
+The license does not cover third-party data in this repository. AUB's catalogue text and Banner pages, and the timetable data from Resis (everything under `fixtures/`), belong to their owners. See [`fixtures/README.md`](fixtures/README.md) and [Data source and terms](#data-source-and-terms). The fonts in `public/fonts/` are under the SIL Open Font License, included beside them.
