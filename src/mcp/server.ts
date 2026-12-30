@@ -19,6 +19,21 @@ export const USER_SCOPE = 'schedules';
 /** Tools that act on a signed-in user's data. The HTTP layer challenges for auth before these run. */
 export const PROTECTED_TOOLS = new Set(['save_schedule', 'get_saved_schedules', 'delete_my_data']);
 
+/** Every tool the full edition registers (the usage counter counts only these names). A test keeps it in step. */
+export const TOOL_NAMES = new Set([
+  'list_terms',
+  'search_courses',
+  'get_sections',
+  'check_conflicts',
+  'generate_schedules',
+  ...PROTECTED_TOOLS,
+  'find_programs',
+  'get_program_requirements',
+  'get_course_info',
+  'search_catalogue',
+  'list_course_attributes',
+]);
+
 export interface SavedSchedule {
   id: string;
   institution: string;

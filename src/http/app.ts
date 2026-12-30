@@ -4,7 +4,8 @@ import { Hono, type Context } from 'hono';
 import type { Config } from '../config.js';
 import type { CatalogRepository } from '../data/repository.js';
 import type { Db } from '../data/db.js';
-import { buildServer, PROTECTED_TOOLS, USER_SCOPE, type AccountStore } from '../mcp/server.js';
+import type { Edition, UsageCounter } from '../data/usage.js';
+import { buildServer, PROTECTED_TOOLS, TOOL_NAMES, USER_SCOPE, type AccountStore } from '../mcp/server.js';
 import { timingSafeEqual } from 'node:crypto';
 import { hmac } from '../security/crypto.js';
 import type { RateLimiter } from '../security/rate-limit.js';
@@ -29,6 +30,8 @@ export interface AppDeps {
   cron?: { secret: string; run: () => Promise<Record<string, unknown>> };
   /** Undergraduate catalogues per university (bundled datasets). */
   catalogues?: Partial<Record<'AUB' | 'LAU', CatalogueStore>>;
+  /** Daily tool-call counts (counts only, nothing about who called). */
+  usage?: UsageCounter;
 }
 
 const MAX_BODY_BYTES = 256 * 1024;
@@ -142,6 +145,17 @@ export function createApp(deps: AppDeps): Hono {
     return c.json({ ok: true, ms: Date.now() - started, ...summary });
   });
 
+  /** Count the tool calls of a request that went through. A failure here never affects the reply. */
+  const countTools = async (edition: Edition, status: number, tools: string[]) => {
+    const known = tools.filter((t) => TOOL_NAMES.has(t));
+    if (!deps.usage || status >= 400 || !known.length) return;
+    try {
+      await deps.usage.record(edition, known);
+    } catch (e) {
+      log({ event: 'usage_count_error', message: (e as Error).message?.slice(0, 200) });
+    }
+  };
+
   const tooMany = (c: Context, retryAfter: number) =>
     c.json({ jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Rate limit exceeded; try again shortly.' } }, 429, {
       'Retry-After': String(Math.max(1, retryAfter)),
@@ -212,6 +226,7 @@ export function createApp(deps: AppDeps): Hono {
     }
 
     const res = await handler.fetch(new Request(req, { body: text }), { authInfo, parsedBody: body });
+    await countTools('full', res.status, toolCalls);
     log({ path: '/mcp', status: res.status, methods, tools: toolCalls, authed: Boolean(authInfo), ms: Date.now() - started });
     return res;
   });
@@ -226,6 +241,7 @@ export function createApp(deps: AppDeps): Hono {
     if (!pre.post) return publicHandler.fetch(req);
     const { text, body, methods, toolCalls } = pre.post;
     const res = await publicHandler.fetch(new Request(req, { body: text }), { parsedBody: body });
+    await countTools('public', res.status, toolCalls);
     log({ path: '/public/mcp', status: res.status, methods, tools: toolCalls, ms: Date.now() - started });
     return res;
   });
