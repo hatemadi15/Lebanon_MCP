@@ -157,6 +157,13 @@ To rotate a database password, set a new one for the role in Supabase and update
   - Removes expired sign-in state.
 - **Production deploys** on every push to `main`.
 
+**How much it's used.** `planner.tool_usage` counts tool calls: one row per day (Beirut time), edition (`full` for `/mcp`, `public` for `/public/mcp`) and tool.
+- It holds counts only. There is no user, IP address, token or question, and the privacy page says so.
+- Only names of real tools are counted, and only requests that went through. A counting error is logged and never affects the reply.
+- Totals per tool: `select tool, sum(calls) from planner.tool_usage group by tool order by 2 desc;`
+- Calls per week: `select date_trunc('week', day)::date as week, sum(calls) from planner.tool_usage group by 1 order by 1;`
+- Vercel's request history isn't a substitute. Its API refuses observability queries for this account, and its runtime logs keep only an hour on the Hobby plan.
+
 **Nothing needs regular attention.** Watch for:
 - **Vercel's free memory allowance** (360 GB-hours of Fluid Provisioned Memory a month, shared by every project on the team). Going over it pauses the whole team.
   - This happened on 2026-11-19. AI apps held `subscriptions/listen` streams open, and each one kept a function running until the 300 s limit. With the daily job stopped too, Supabase paused the database a week later.

@@ -5,6 +5,7 @@ import { createPgDb, type Db } from './data/db.js';
 import { MemoryCatalog } from './data/memory.js';
 import { BUNDLED_FIXTURES } from './data/fixtures.js';
 import { PostgresCatalog } from './data/postgres.js';
+import { PostgresUsageCounter } from './data/usage.js';
 import type { CatalogRepository } from './data/repository.js';
 import { createApp, type AuthIntegration } from './http/app.js';
 import { PostgresAccountStore } from './data/accounts.js';
@@ -107,6 +108,7 @@ export async function buildRuntime(env: NodeJS.ProcessEnv = process.env) {
     : undefined;
 
   const catalogues = Object.fromEntries(Object.entries(BUNDLED_CATALOGUES).map(([inst, data]) => [inst, new CatalogueStore(data!)]));
-  const app = createApp({ config, catalog, rateLimiter, auth, accounts, db, cron, catalogues });
+  const usage = db ? new PostgresUsageCounter(db) : undefined;
+  const app = createApp({ config, catalog, rateLimiter, auth, accounts, db, cron, catalogues, usage });
   return { app, config, db };
 }

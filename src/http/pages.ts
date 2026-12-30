@@ -463,7 +463,7 @@ export function privacyPage(config: Config): string {
     { title: 'Privacy', path: '/privacy', description: `What ${BRAND} stores, what it doesn't, and how to delete your data.` },
     docPage(
       'Privacy',
-      'Last updated 14 November 2026',
+      'Last updated 30 December 2026',
       `<p class="lead">${BRAND} helps AUB and LAU students plan timetables without clashes in Claude and ChatGPT. It is an independent project by ${PUBLISHER}, not an official AUB or LAU service. Questions, problems or privacy requests: ${MAIL}.</p>
 <div class="summary">
 <p class="label">In short</p>
@@ -481,6 +481,7 @@ export function privacyPage(config: Config): string {
 <li>when you first and last signed in;</li>
 <li>the schedules you save: their names, terms and section numbers.</li>
 </ul>
+<p>To see how the planner is used, we also count how many times each tool is called each day, for example 40 schedule requests on 3 January. These counts say nothing about who made the calls or what they asked.</p>
 <h2>What we don't store</h2>
 <ul>
 <li>Passwords: we never ask for them, and we never connect to your Resis or AUBsis account.</li>
